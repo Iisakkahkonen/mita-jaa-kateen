@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Tietosuoja – Mitä jää käteen</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/sw-register.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./">Mitä jää käteen</a>
+      <nav aria-label="Sivuston osiot">
+        <a href="tietosuoja.html" aria-current="page">Tietosuoja</a>
+        <a href="https://github.com/Iisakkahkonen/mita-jaa-kateen">Lähdekoodi</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap prose">
+    <h1>Tietosuoja</h1>
+    <p class="lead">Mikään kirjoittamasi ei lähde selaimestasi.</p>
+
+    <h2>Mitä tämä tarkoittaa käytännössä</h2>
+    <ul>
+      <li><strong>Kaikki lasketaan laitteellasi.</strong> Sivustolla ei ole palvelinta, joka vastaanottaisi tietojasi. Laskenta tapahtuu selaimessasi JavaScriptillä.</li>
+      <li><strong>Ei tietokantaa, ei käyttäjätilejä.</strong> Emme tallenna mitään, koska emme saa mitään.</li>
+      <li><strong>Ei analytiikkaa, ei evästeitä.</strong> Emme seuraa käyntejä emmekä käytä mainos- tai tilastotyökaluja.</li>
+      <li><strong>Ei kolmansia osapuolia.</strong> Kaikki skriptit, tyylit ja fontit tulevat tältä samalta sivustolta. Sivun tietoturva-asetus (Content Security Policy) estää selainta lataamasta mitään muualta.</li>
+      <li><strong>Toimii ilman verkkoyhteyttä.</strong> Kun sivu on kerran ladattu, voit katkaista verkkoyhteyden ja laskea silti. Se on myös todiste siitä, ettei mitään lähetetä minnekään.</li>
+    </ul>
+
+    <h2>Tallentaminen</h2>
+    <p>Jos haluat, voit tallentaa syöttämäsi tiedot tämän selaimen omaan muistiin, jotta niitä ei tarvitse kirjoittaa uudelleen. Tämä on aina valinnaista, ja tiedot voi poistaa yhdellä painalluksella. Tiedot eivät silloinkaan lähde laitteeltasi.</p>
+
+    <h2>Jakaminen</h2>
+    <p>Jaettava kuva näyttää vain euromäärät, ei koskaan syöttämiäsi tietoja.</p>
+
+    <h2>Sivuston ylläpito</h2>
+    <p>Sivusto on staattinen ja sitä ylläpidetään GitHub Pagesissa. GitHub voi palvelun tarjoajana kirjata teknisiä tietoja, kuten IP-osoitteen, kun sivu ladataan, kuten mikä tahansa verkkopalvelin. Syöttämäsi tiedot eivät koskaan kulje GitHubin kautta.</p>
+
+    <h2>Tarkista itse</h2>
+    <p>Koko lähdekoodi on avoin: <a href="https://github.com/Iisakkahkonen/mita-jaa-kateen">github.com/Iisakkahkonen/mita-jaa-kateen</a>. Selaimen kehittäjätyökalujen Verkko-välilehdeltä näet, ettei sivu lähetä tietoja minnekään.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Tekijä Iisak Kähkönen. Ei puoluekytköstä, ei puoluerahoitusta. Koodi MIT, data CC BY 4.0.</p>
+    </div>
+  </footer>
+</body>
+</html>

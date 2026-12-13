@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Mitä jää käteen</title>
+  <meta name="description" content="Näe euroina vuodessa, mitä kunkin puolueen malli tarkoittaisi juuri sinulle. Kaikki lasketaan selaimessasi.">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./">Mitä jää käteen</a>
+      <nav aria-label="Sivuston osiot">
+        <a href="tietosuoja.html">Tietosuoja</a>
+        <a href="https://github.com/Iisakkahkonen/mita-jaa-kateen">Lähdekoodi</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <h1>Paljonko sinulle jää käteen eri puolueiden malleilla?</h1>
+      <p>Kerro muutama asia tilanteestasi. Näet euroina vuodessa, miten nykyinen laki ja kunkin puolueen malli vaikuttaisivat sinuun.</p>
+      <p class="privacy-note">Mikään kirjoittamasi ei lähde selaimestasi. <a href="tietosuoja.html">Lue lisää</a> tai <a href="https://github.com/Iisakkahkonen/mita-jaa-kateen">tarkista koodi</a>.</p>
+    </section>
+
+    <form id="quick-form" class="card" novalidate>
+      <h2>Pikalaskenta</h2>
+
+      <label for="income">Bruttotulot työstä, € vuodessa</label>
+      <input id="income" name="income" type="number" inputmode="numeric" min="0" step="100" placeholder="esim. 40000" required>
+
+      <label for="municipality">Kotikunta</label>
+      <select id="municipality" name="municipality" required>
+        <option value="">Valitse kunta</option>
+      </select>
+
+      <fieldset>
+        <legend>Ajatko autoa?</legend>
+        <label class="inline"><input type="radio" name="drives" value="yes"> Kyllä</label>
+        <label class="inline"><input type="radio" name="drives" value="no" checked> En</label>
+      </fieldset>
+
+      <button type="submit">Laske</button>
+    </form>
+
+    <section id="result" class="card" aria-live="polite" hidden></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Vertailuvuosi 2027. Malli on staattinen: se ei arvioi käyttäytymis-, kasvu- tai työllisyysvaikutuksia.</p>
+      <p>Tekijä Iisak Kähkönen. Ei puoluekytköstä, ei puoluerahoitusta. Koodi MIT, data CC BY 4.0.</p>
+    </div>
+  </footer>
+</body>
+</html>

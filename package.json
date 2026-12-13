@@ -1,0 +1,16 @@
+{
+  "name": "mita-jaa-kateen",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Mitä jää käteen: what each party's plan would mean for you, in euros per year. Runs entirely in the browser.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "build": "node scripts/build.js",
+    "test": "node --test tests/"
+  }
+}
