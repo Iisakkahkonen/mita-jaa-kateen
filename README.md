@@ -23,7 +23,7 @@ Vertailuvuosi on 2027 (hallituksen vuoden 2027 talousarvio). Malli on staattinen
 
 ## Ajaminen paikallisesti
 
-Tarvitset Node.js:n (versio 20 tai uudempi). Riippuvuuksia ei ole.
+Tarvitset Node.js:n (versio 22 tai uudempi). Riippuvuuksia ei ole.
 
 ```
 npm start
