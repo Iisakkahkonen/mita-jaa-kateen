@@ -1,0 +1,137 @@
+{
+  "he-174-2026": {
+    "url": "https://www.eduskunta.fi/pdf/HE+174/2026",
+    "final_url": "https://api.eduskunta.fi/documents/fi/06AA9446-7D4B-4750-A5D8-CE7D626BA1EA.pdf",
+    "file": "files/he-174-2026.pdf",
+    "fetched_at": "2026-12-13T23:53:45.826Z",
+    "bytes": 5300267,
+    "sha256": "12109321e50b779fda6c9b07361ff680b89b11d8a127c04c593c639fa2a6d537",
+    "content_type": "application/pdf"
+  },
+  "kela-euromaarat-2027": {
+    "url": "https://www.kela.fi/documents/d/guest/etuuksien-euromaaria-ja-tulorajoja-1-1-2027-fi-pdf",
+    "final_url": "https://www.kela.fi/documents/d/guest/etuuksien-euromaaria-ja-tulorajoja-1-1-2027-fi-pdf",
+    "file": "files/kela-euromaarat-2027.pdf",
+    "fetched_at": "2026-12-13T23:53:46.574Z",
+    "bytes": 250145,
+    "sha256": "d1bd644ec6b54577672a874382a590ae1831140bb3dc709288b8e62cad01260d",
+    "content_type": "application/pdf"
+  },
+  "kela-muutokset-2027": {
+    "url": "https://www.kela.fi/ajankohtaista/sosiaaliturvaan-on-tulossa-monia-muutoksia-vuonna-2027",
+    "final_url": "https://www.kela.fi/ajankohtaista/sosiaaliturvaan-on-tulossa-monia-muutoksia-vuonna-2027",
+    "file": "files/kela-muutokset-2027.html",
+    "fetched_at": "2026-12-13T23:53:46.976Z",
+    "bytes": 1003551,
+    "sha256": "522b128a78adbbafc21af0e4ec92b5402e00acf7f4c2b343884778b6e61f698a",
+    "content_type": "text/html; charset=utf-8"
+  },
+  "keskusta-vaihtoehtobudjetti-2027": {
+    "url": "https://keskusta.fi/wp-content/uploads/2026/11/Keskustan-vaihtoehtobudjetti-2027.pdf",
+    "final_url": "https://keskusta.fi/wp-content/uploads/2026/11/Keskustan-vaihtoehtobudjetti-2027.pdf",
+    "file": "files/keskusta-vaihtoehtobudjetti-2027.pdf",
+    "fetched_at": "2026-12-13T23:53:47.966Z",
+    "bytes": 5147861,
+    "sha256": "5007ecce6ec94ec14d227a0841f29541fb621979f0c1939e97f15bb8d3ea6064",
+    "content_type": "application/pdf"
+  },
+  "sdp-laskelmia-2027": {
+    "url": "https://www.sdp.fi/app/uploads/sites/2/2026/11/laskelmia-sdp-n-vaihtoehtobudjetin-reformien-vaikutuksista.pdf",
+    "final_url": "https://www.sdp.fi/app/uploads/sites/2/2026/11/laskelmia-sdp-n-vaihtoehtobudjetin-reformien-vaikutuksista.pdf",
+    "file": "files/sdp-laskelmia-2027.pdf",
+    "fetched_at": "2026-12-13T23:53:47.551Z",
+    "bytes": 1438431,
+    "sha256": "f0a55ec353d60a97c4964e065d4ffde565590f06fc8b8c0baa1cbd051cbfe9f9",
+    "content_type": "application/pdf"
+  },
+  "sdp-vaihtoehtobudjetti-2027": {
+    "url": "https://www.sdp.fi/app/uploads/sites/2/2026/11/sdp-vaihtoehtobudjetti-2027.pdf",
+    "final_url": "https://www.sdp.fi/app/uploads/sites/2/2026/11/sdp-vaihtoehtobudjetti-2027.pdf",
+    "file": "files/sdp-vaihtoehtobudjetti-2027.pdf",
+    "fetched_at": "2026-12-13T23:53:47.285Z",
+    "bytes": 1414707,
+    "sha256": "7317b69bdcaaa0111ecfcbc5a4dff33b5f8867b16fb31c8faf3e951515d8d179",
+    "content_type": "application/pdf"
+  },
+  "vasemmisto-vaihtoehtobudjetti-2027": {
+    "url": "https://www.sttinfo.fi/files/69821237/72527414/564006/fi",
+    "final_url": "https://www.sttinfo.fi/files/69821237/72527414/564006/fi",
+    "file": "files/vasemmisto-vaihtoehtobudjetti-2027.pdf",
+    "fetched_at": "2026-12-13T23:53:48.378Z",
+    "bytes": 1360596,
+    "sha256": "6ec19a16d5837a97449b3ad7a36a28c07f2f9410d143b64a6f70aac8b855b204",
+    "content_type": "application/pdf"
+  },
+  "vavm-28-2026": {
+    "url": "https://www.eduskunta.fi/pdf/VaVM+28/2026",
+    "final_url": "https://api.eduskunta.fi/documents/fi/EB49E21A-4CAD-C800-84CD-A1B133B00000.pdf",
+    "file": "files/vavm-28-2026.pdf",
+    "fetched_at": "2026-12-13T23:53:46.471Z",
+    "bytes": 740848,
+    "sha256": "ee5ec1de3acc3af49e549f7250076d6a2521974a3406422cab10c650543e36ce",
+    "content_type": "application/pdf"
+  },
+  "vero-ennakonpidatys-2026": {
+    "url": "https://www.vero.fi/syventavat-vero-ohjeet/paatokset/47363/verohallinnon-paatos-ennakonpidatysprosenttien-laskentaperusteista-palkkatuloa-varten-ja-ennakonkannossa-maarattavan-ennakkoveron-laskentaperusteista-vuodelle-2026/",
+    "final_url": "https://www.vero.fi/syventavat-vero-ohjeet/paatokset/47363/verohallinnon-paatos-ennakonpidatysprosenttien-laskentaperusteista-palkkatuloa-varten-ja-ennakonkannossa-maarattavan-ennakkoveron-laskentaperusteista-vuodelle-2026/",
+    "file": "files/vero-ennakonpidatys-2026.html",
+    "fetched_at": "2026-12-13T23:55:00.304Z",
+    "bytes": 154366,
+    "sha256": "7657763719015f46ab5d3f7ad3018eb07751404ead52fde083f22c339b4edbfb",
+    "content_type": "text/html; charset=utf-8"
+  },
+  "vero-ennakonpidatys-2027": {
+    "url": "https://www.vero.fi/syventavat-vero-ohjeet/paatokset/47363/verohallinnon-paatos-ennakonpidatysprosenttien-laskentaperusteista-palkkatuloa-varten-ja-ennakonkannossa-maarattavan-ennakkoveron-laskentaperusteista-vuodelle-2027/",
+    "final_url": "https://www.vero.fi/syventavat-vero-ohjeet/paatokset/47363/verohallinnon-paatos-ennakonpidatysprosenttien-laskentaperusteista-palkkatuloa-varten-ja-ennakonkannossa-maarattavan-ennakkoveron-laskentaperusteista-vuodelle-2027/",
+    "file": "files/vero-ennakonpidatys-2027.html",
+    "fetched_at": "2026-12-13T23:53:44.904Z",
+    "bytes": 151016,
+    "sha256": "29efee1d2196d6fe9e6cad97137ba92be73efba94d84a27e5f302fa5f377aec2",
+    "content_type": "text/html; charset=utf-8"
+  },
+  "vero-kunta-seurakunta-2027": {
+    "url": "https://www.vero.fi/syventavat-vero-ohjeet/paatokset/47465/kuntien-ja-seurakuntien-tuloveroprosentit-vuonna-2027/",
+    "final_url": "https://www.vero.fi/syventavat-vero-ohjeet/paatokset/47465/kuntien-ja-seurakuntien-tuloveroprosentit-vuonna-2027/",
+    "file": "files/vero-kunta-seurakunta-2027.html",
+    "fetched_at": "2026-12-13T23:53:44.986Z",
+    "bytes": 207768,
+    "sha256": "6d01185b9d4a813f73e1ac70b2bab18cab021698b6c17355e7345724a6f79f4f",
+    "content_type": "text/html; charset=utf-8"
+  },
+  "vero-valmistevero-muutokset-2027": {
+    "url": "https://www.vero.fi/tietoa-verohallinnosta/uutishuone/verotuksen_muutoksia/valmisteverotuksen-muutoksia-1.1.2027",
+    "final_url": "https://www.vero.fi/tietoa-verohallinnosta/uutishuone/verotuksen_muutoksia/valmisteverotuksen-muutoksia-1.1.2027",
+    "file": "files/vero-valmistevero-muutokset-2027.html",
+    "fetched_at": "2026-12-13T23:53:47.046Z",
+    "bytes": 108597,
+    "sha256": "ce1cbdbd553efa8cb86e8818d04387ee86289deceea52f68736c0b2cd1ae3366",
+    "content_type": "text/html; charset=utf-8"
+  },
+  "veronmaksajat-palkansaajan-veroprosentti-2027": {
+    "url": "https://www.veronmaksajat.fi/globalassets/2-tutkimustilastot/21-suomen-verot--menot/palkansaajan-veroprosentin-muutos-2027_201126.pdf",
+    "final_url": "https://www.veronmaksajat.fi/globalassets/2-tutkimustilastot/21-suomen-verot--menot/palkansaajan-veroprosentin-muutos-2027_201126.pdf",
+    "file": "files/veronmaksajat-palkansaajan-veroprosentti-2027.pdf",
+    "fetched_at": "2026-12-13T23:55:00.365Z",
+    "bytes": 187106,
+    "sha256": "9983b3311ce1eac2a230e5a81084e9fb557ba1d5c8e22c6374529e1cba153eb5",
+    "content_type": "application/pdf"
+  },
+  "veronmaksajat-valillinen-2027": {
+    "url": "https://www.veronmaksajat.fi/globalassets/5-medialle/50-lehdistotiedotteet/valillisen-verotuksen-muutoksia-2027-06112026.pdf",
+    "final_url": "https://www.veronmaksajat.fi/globalassets/5-medialle/50-lehdistotiedotteet/valillisen-verotuksen-muutoksia-2027-06112026.pdf",
+    "file": "files/veronmaksajat-valillinen-2027.pdf",
+    "fetched_at": "2026-12-13T23:53:47.132Z",
+    "bytes": 554413,
+    "sha256": "add89f147d9a9bafbc3dfaa1130bd2324bb87f60ca548c4f046c0658e065def8",
+    "content_type": "application/pdf"
+  },
+  "vihreat-vaihtoehtobudjetti-2027": {
+    "url": "https://www.sttinfo.fi/files/69818932/72516649/559855/fi",
+    "final_url": "https://www.sttinfo.fi/files/69818932/72516649/559855/fi",
+    "file": "files/vihreat-vaihtoehtobudjetti-2027.pdf",
+    "fetched_at": "2026-12-13T23:53:48.264Z",
+    "bytes": 3961550,
+    "sha256": "f16acb591ce5c239a7ca9371b1f75af2a5fcd2307384ec68f312cc3cce1bf010",
+    "content_type": "application/pdf"
+  }
+}

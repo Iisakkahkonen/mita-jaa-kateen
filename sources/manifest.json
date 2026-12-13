@@ -1,0 +1,125 @@
+{
+  "about": "Every source document the calculator relies on. Fetched by scripts/fetch-sources.js into sources/files/; fetch dates and hashes are in sources/index.json.",
+  "sources": [
+    {
+      "id": "vero-ennakonpidatys-2027",
+      "title": "Verohallinnon päätös ennakonpidätysprosenttien laskentaperusteista vuodelle 2027 (VH/4933/00.01.00/2026)",
+      "publisher": "Verohallinto",
+      "url": "https://www.vero.fi/syventavat-vero-ohjeet/paatokset/47363/verohallinnon-paatos-ennakonpidatysprosenttien-laskentaperusteista-palkkatuloa-varten-ja-ennakonkannossa-maarattavan-ennakkoveron-laskentaperusteista-vuodelle-2027/",
+      "format": "html",
+      "used_for": "Baseline: contribution rates, deductions, Yle tax, capital income tax"
+    },
+    {
+      "id": "vero-kunta-seurakunta-2027",
+      "title": "Kuntien ja seurakuntien tuloveroprosentit vuonna 2027 (VH/5774/00.01.00/2026)",
+      "publisher": "Verohallinto",
+      "url": "https://www.vero.fi/syventavat-vero-ohjeet/paatokset/47465/kuntien-ja-seurakuntien-tuloveroprosentit-vuonna-2027/",
+      "format": "html",
+      "used_for": "Baseline: municipal and church tax rates"
+    },
+    {
+      "id": "he-174-2026",
+      "title": "HE 174/2026 vp: laeiksi vuoden 2027 tuloveroasteikosta ja tuloverolain muuttamisesta",
+      "publisher": "Valtioneuvosto / Eduskunta",
+      "url": "https://www.eduskunta.fi/pdf/HE+174/2026",
+      "format": "pdf",
+      "used_for": "Baseline: state income tax scale 2027, basic deduction, work income deduction"
+    },
+    {
+      "id": "vavm-28-2026",
+      "title": "VaVM 28/2026 vp: valtiovarainvaliokunnan mietintö HE 174/2026 vp",
+      "publisher": "Eduskunta",
+      "url": "https://www.eduskunta.fi/pdf/VaVM+28/2026",
+      "format": "pdf",
+      "used_for": "Baseline: confirms the scale law passed committee unchanged; SDP dissent (vastalause) with its own tax law texts"
+    },
+    {
+      "id": "vero-ennakonpidatys-2026",
+      "title": "Verohallinnon päätös ennakonpidätysprosenttien laskentaperusteista vuodelle 2026",
+      "publisher": "Verohallinto",
+      "url": "https://www.vero.fi/syventavat-vero-ohjeet/paatokset/47363/verohallinnon-paatos-ennakonpidatysprosenttien-laskentaperusteista-palkkatuloa-varten-ja-ennakonkannossa-maarattavan-ennakkoveron-laskentaperusteista-vuodelle-2026/",
+      "format": "html",
+      "used_for": "Validation only: 2026 contribution rates used in the HE 174/2026 tax-rate tables"
+    },
+    {
+      "id": "veronmaksajat-palkansaajan-veroprosentti-2027",
+      "title": "Palkansaajan veroprosentin muutos 2027 (20.11.2026)",
+      "publisher": "Veronmaksajain Keskusliitto",
+      "url": "https://www.veronmaksajat.fi/globalassets/2-tutkimustilastot/21-suomen-verot--menot/palkansaajan-veroprosentin-muutos-2027_201126.pdf",
+      "format": "pdf",
+      "used_for": "Validation only: independent 2027 tax calculation for wage earners"
+    },
+    {
+      "id": "kela-euromaarat-2027",
+      "title": "Etuuksien euromääriä ja tulorajoja 1.1.2027",
+      "publisher": "Kela",
+      "url": "https://www.kela.fi/documents/d/guest/etuuksien-euromaaria-ja-tulorajoja-1-1-2027-fi-pdf",
+      "format": "pdf",
+      "used_for": "Baseline: benefit amounts and income limits"
+    },
+    {
+      "id": "kela-muutokset-2027",
+      "title": "Sosiaaliturvaan on tulossa monia muutoksia vuonna 2027",
+      "publisher": "Kela",
+      "url": "https://www.kela.fi/ajankohtaista/sosiaaliturvaan-on-tulossa-monia-muutoksia-vuonna-2027",
+      "format": "html",
+      "used_for": "Baseline: overview of 2027 benefit changes (yleistuki etc.)"
+    },
+    {
+      "id": "vero-valmistevero-muutokset-2027",
+      "title": "Valmisteverotuksen muutoksia 1.1.2027",
+      "publisher": "Verohallinto",
+      "url": "https://www.vero.fi/tietoa-verohallinnosta/uutishuone/verotuksen_muutoksia/valmisteverotuksen-muutoksia-1.1.2027",
+      "format": "html",
+      "used_for": "Baseline: excise changes in 2027"
+    },
+    {
+      "id": "veronmaksajat-valillinen-2027",
+      "title": "Välillisen verotuksen muutoksia 2027 (6.11.2026)",
+      "publisher": "Veronmaksajain Keskusliitto",
+      "url": "https://www.veronmaksajat.fi/globalassets/5-medialle/50-lehdistotiedotteet/valillisen-verotuksen-muutoksia-2027-06112026.pdf",
+      "format": "pdf",
+      "used_for": "Cross-check: summary of 2027 VAT and excise changes"
+    },
+    {
+      "id": "sdp-vaihtoehtobudjetti-2027",
+      "title": "SDP:n vaihtoehtobudjetti 2027",
+      "publisher": "SDP",
+      "url": "https://www.sdp.fi/app/uploads/sites/2/2026/11/sdp-vaihtoehtobudjetti-2027.pdf",
+      "format": "pdf",
+      "used_for": "Plan: SDP"
+    },
+    {
+      "id": "sdp-laskelmia-2027",
+      "title": "Laskelmia SDP:n vaihtoehtobudjetin reformien vaikutuksista",
+      "publisher": "SDP",
+      "url": "https://www.sdp.fi/app/uploads/sites/2/2026/11/laskelmia-sdp-n-vaihtoehtobudjetin-reformien-vaikutuksista.pdf",
+      "format": "pdf",
+      "used_for": "Plan: SDP (cross-check of effects)"
+    },
+    {
+      "id": "keskusta-vaihtoehtobudjetti-2027",
+      "title": "Keskustan vaihtoehtobudjetti 2027",
+      "publisher": "Suomen Keskusta",
+      "url": "https://keskusta.fi/wp-content/uploads/2026/11/Keskustan-vaihtoehtobudjetti-2027.pdf",
+      "format": "pdf",
+      "used_for": "Plan: Keskusta"
+    },
+    {
+      "id": "vihreat-vaihtoehtobudjetti-2027",
+      "title": "Vihreiden vaihtoehtobudjetti 2027",
+      "publisher": "Vihreät",
+      "url": "https://www.sttinfo.fi/files/69818932/72516649/559855/fi",
+      "format": "pdf",
+      "used_for": "Plan: Vihreät"
+    },
+    {
+      "id": "vasemmisto-vaihtoehtobudjetti-2027",
+      "title": "Vasemmistoliiton vaihtoehtobudjetti 2027",
+      "publisher": "Vasemmistoliitto",
+      "url": "https://www.sttinfo.fi/files/69821237/72527414/564006/fi",
+      "format": "pdf",
+      "used_for": "Plan: Vasemmistoliitto"
+    }
+  ]
+}

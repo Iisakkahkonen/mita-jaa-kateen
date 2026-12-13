@@ -1,0 +1,1876 @@
+{
+ "about": "Municipal and parish income tax rates for 2027, as fractions. Extracted by scripts/extract/municipalities.js.",
+ "year": 2027,
+ "source": {
+  "id": "vero-kunta-seurakunta-2027",
+  "locator": "Taulukko: Kunta / Kunnan tuloveroprosentti / Ev.lut. seurakunnan tuloveroprosentti / Ortodoks. seurakunnan tuloveroprosentti",
+  "fetched_at": "2026-12-13T23:53:44.986Z",
+  "sha256": "6d01185b9d4a813f73e1ac70b2bab18cab021698b6c17355e7345724a6f79f4f"
+ },
+ "municipalities": [
+  {
+   "name": "Akaa",
+   "municipalRate": 0.099,
+   "lutheranRate": 0.017,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Alajärvi",
+   "municipalRate": 0.094,
+   "lutheranRate": 0.017,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Alavieska",
+   "municipalRate": 0.093,
+   "lutheranRate": 0.018,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Alavus",
+   "municipalRate": 0.096,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Asikkala",
+   "municipalRate": 0.081,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Askola",
+   "municipalRate": 0.092,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Aura",
+   "municipalRate": 0.089,
+   "lutheranRate": 0.0135,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Brändö",
+   "municipalRate": 0.177,
+   "lutheranRate": 0.02,
+   "orthodoxRate": 0.0195,
+   "aland": true
+  },
+  {
+   "name": "Eckerö",
+   "municipalRate": 0.185,
+   "lutheranRate": 0.018,
+   "orthodoxRate": 0.0195,
+   "aland": true
+  },
+  {
+   "name": "Enonkoski",
+   "municipalRate": 0.084,
+   "lutheranRate": 0.016,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Enontekiö",
+   "municipalRate": 0.087,
+   "lutheranRate": 0.017,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Espoo",
+   "municipalRate": 0.053,
+   "lutheranRate": 0.01,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Eura",
+   "municipalRate": 0.097,
+   "lutheranRate": 0.0155,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Eurajoki",
+   "municipalRate": 0.064,
+   "lutheranRate": 0.0165,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Evijärvi",
+   "municipalRate": 0.098,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Finström",
+   "municipalRate": 0.19,
+   "lutheranRate": 0.0195,
+   "orthodoxRate": 0.0195,
+   "aland": true
+  },
+  {
+   "name": "Forssa",
+   "municipalRate": 0.085,
+   "lutheranRate": 0.014,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Föglö",
+   "municipalRate": 0.185,
+   "lutheranRate": 0.02,
+   "orthodoxRate": 0.0195,
+   "aland": true
+  },
+  {
+   "name": "Geta",
+   "municipalRate": 0.185,
+   "lutheranRate": 0.0195,
+   "orthodoxRate": 0.0195,
+   "aland": true
+  },
+  {
+   "name": "Haapajärvi",
+   "municipalRate": 0.102,
+   "lutheranRate": 0.017,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Haapavesi",
+   "municipalRate": 0.094,
+   "lutheranRate": 0.018,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Hailuoto",
+   "municipalRate": 0.089,
+   "lutheranRate": 0.018,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Halsua",
+   "municipalRate": 0.099,
+   "lutheranRate": 0.0165,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Hamina",
+   "municipalRate": 0.094,
+   "lutheranRate": 0.0155,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Hammarland",
+   "municipalRate": 0.18,
+   "lutheranRate": 0.018,
+   "orthodoxRate": 0.0195,
+   "aland": true
+  },
+  {
+   "name": "Hankasalmi",
+   "municipalRate": 0.094,
+   "lutheranRate": 0.019,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Hanko",
+   "municipalRate": 0.091,
+   "lutheranRate": 0.016,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Harjavalta",
+   "municipalRate": 0.094,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Hartola",
+   "municipalRate": 0.092,
+   "lutheranRate": 0.017,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Hattula",
+   "municipalRate": 0.089,
+   "lutheranRate": 0.0145,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Hausjärvi",
+   "municipalRate": 0.093,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Heinola",
+   "municipalRate": 0.082,
+   "lutheranRate": 0.0145,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Heinävesi",
+   "municipalRate": 0.095,
+   "lutheranRate": 0.016,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Helsinki",
+   "municipalRate": 0.053,
+   "lutheranRate": 0.01,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Hirvensalmi",
+   "municipalRate": 0.074,
+   "lutheranRate": 0.017,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Hollola",
+   "municipalRate": 0.083,
+   "lutheranRate": 0.017,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Huittinen",
+   "municipalRate": 0.094,
+   "lutheranRate": 0.0165,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Humppila",
+   "municipalRate": 0.098,
+   "lutheranRate": 0.018,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Hyrynsalmi",
+   "municipalRate": 0.09,
+   "lutheranRate": 0.018,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Hyvinkää",
+   "municipalRate": 0.077,
+   "lutheranRate": 0.0125,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Hämeenkyrö",
+   "municipalRate": 0.102,
+   "lutheranRate": 0.017,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Hämeenlinna",
+   "municipalRate": 0.084,
+   "lutheranRate": 0.013,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Ii",
+   "municipalRate": 0.089,
+   "lutheranRate": 0.015,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Iisalmi",
+   "municipalRate": 0.079,
+   "lutheranRate": 0.0165,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Iitti",
+   "municipalRate": 0.086,
+   "lutheranRate": 0.0165,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Ikaalinen",
+   "municipalRate": 0.099,
+   "lutheranRate": 0.0185,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Ilmajoki",
+   "municipalRate": 0.092,
+   "lutheranRate": 0.017,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Ilomantsi",
+   "municipalRate": 0.086,
+   "lutheranRate": 0.016,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Imatra",
+   "municipalRate": 0.09,
+   "lutheranRate": 0.0165,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Inari",
+   "municipalRate": 0.064,
+   "lutheranRate": 0.017,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Inkoo",
+   "municipalRate": 0.089,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Isojoki",
+   "municipalRate": 0.093,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Isokyrö",
+   "municipalRate": 0.095,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Janakkala",
+   "municipalRate": 0.089,
+   "lutheranRate": 0.0165,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Joensuu",
+   "municipalRate": 0.081,
+   "lutheranRate": 0.015,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Jokioinen",
+   "municipalRate": 0.09,
+   "lutheranRate": 0.018,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Jomala",
+   "municipalRate": 0.175,
+   "lutheranRate": 0.017,
+   "orthodoxRate": 0.0195,
+   "aland": true
+  },
+  {
+   "name": "Joroinen",
+   "municipalRate": 0.088,
+   "lutheranRate": 0.017,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Joutsa",
+   "municipalRate": 0.09,
+   "lutheranRate": 0.0145,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Juuka",
+   "municipalRate": 0.085,
+   "lutheranRate": 0.017,
+   "orthodoxRate": 0.0185
+  },
+  {
+   "name": "Juupajoki",
+   "municipalRate": 0.089,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Juva",
+   "municipalRate": 0.091,
+   "lutheranRate": 0.017,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Jyväskylä",
+   "municipalRate": 0.081,
+   "lutheranRate": 0.0145,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Jämijärvi",
+   "municipalRate": 0.099,
+   "lutheranRate": 0.018,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Jämsä",
+   "municipalRate": 0.094,
+   "lutheranRate": 0.0155,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Järvenpää",
+   "municipalRate": 0.078,
+   "lutheranRate": 0.0125,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Kaarina",
+   "municipalRate": 0.078,
+   "lutheranRate": 0.012,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Kaavi",
+   "municipalRate": 0.099,
+   "lutheranRate": 0.0145,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Kajaani",
+   "municipalRate": 0.084,
+   "lutheranRate": 0.016,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Kalajoki",
+   "municipalRate": 0.083,
+   "lutheranRate": 0.016,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Kangasala",
+   "municipalRate": 0.094,
+   "lutheranRate": 0.0135,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Kangasniemi",
+   "municipalRate": 0.094,
+   "lutheranRate": 0.0165,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Kankaanpää",
+   "municipalRate": 0.091,
+   "lutheranRate": 0.018,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Kannonkoski",
+   "municipalRate": 0.092,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Kannus",
+   "municipalRate": 0.097,
+   "lutheranRate": 0.017,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Karijoki",
+   "municipalRate": 0.098,
+   "lutheranRate": 0.018,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Karkkila",
+   "municipalRate": 0.091,
+   "lutheranRate": 0.015,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Karstula",
+   "municipalRate": 0.09,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Karvia",
+   "municipalRate": 0.089,
+   "lutheranRate": 0.018,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Kaskinen",
+   "municipalRate": 0.103,
+   "lutheranRate": 0.0185,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Kauhajoki",
+   "municipalRate": 0.096,
+   "lutheranRate": 0.018,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Kauhava",
+   "municipalRate": 0.091,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Kauniainen",
+   "municipalRate": 0.047,
+   "lutheranRate": 0.01,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Kaustinen",
+   "municipalRate": 0.099,
+   "lutheranRate": 0.0165,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Keitele",
+   "municipalRate": 0.089,
+   "lutheranRate": 0.0165,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Kemi",
+   "municipalRate": 0.096,
+   "lutheranRate": 0.016,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Kemijärvi",
+   "municipalRate": 0.089,
+   "lutheranRate": 0.017,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Keminmaa",
+   "municipalRate": 0.086,
+   "lutheranRate": 0.0135,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Kemiönsaari",
+   "municipalRate": 0.071,
+   "lutheranRate": 0.02,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Kempele",
+   "municipalRate": 0.089,
+   "lutheranRate": 0.0145,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Kerava",
+   "municipalRate": 0.075,
+   "lutheranRate": 0.0125,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Keuruu",
+   "municipalRate": 0.095,
+   "lutheranRate": 0.018,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Kihniö",
+   "municipalRate": 0.094,
+   "lutheranRate": 0.019,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Kinnula",
+   "municipalRate": 0.095,
+   "lutheranRate": 0.018,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Kirkkonummi",
+   "municipalRate": 0.071,
+   "lutheranRate": 0.0125,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Kitee",
+   "municipalRate": 0.081,
+   "lutheranRate": 0.018,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Kittilä",
+   "municipalRate": 0.073,
+   "lutheranRate": 0.016,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Kiuruvesi",
+   "municipalRate": 0.095,
+   "lutheranRate": 0.015,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Kivijärvi",
+   "municipalRate": 0.091,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Kokemäki",
+   "municipalRate": 0.099,
+   "lutheranRate": 0.0185,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Kokkola",
+   "municipalRate": 0.092,
+   "lutheranRate": 0.0165,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Kolari",
+   "municipalRate": 0.084,
+   "lutheranRate": 0.018,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Konnevesi",
+   "municipalRate": 0.098,
+   "lutheranRate": 0.0165,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Kontiolahti",
+   "municipalRate": 0.088,
+   "lutheranRate": 0.015,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Korsnäs",
+   "municipalRate": 0.092,
+   "lutheranRate": 0.0185,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Koski Tl",
+   "municipalRate": 0.086,
+   "lutheranRate": 0.0145,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Kotka",
+   "municipalRate": 0.094,
+   "lutheranRate": 0.015,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Kouvola",
+   "municipalRate": 0.091,
+   "lutheranRate": 0.0155,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Kristiinankaupunki",
+   "municipalRate": 0.089,
+   "lutheranRate": 0.02,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Kruunupyy",
+   "municipalRate": 0.089,
+   "lutheranRate": 0.02,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Kuhmo",
+   "municipalRate": 0.094,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Kuhmoinen",
+   "municipalRate": 0.091,
+   "lutheranRate": 0.017,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Kumlinge",
+   "municipalRate": 0.193,
+   "lutheranRate": 0.02,
+   "orthodoxRate": 0.0195,
+   "aland": true
+  },
+  {
+   "name": "Kuopio",
+   "municipalRate": 0.081,
+   "lutheranRate": 0.0145,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Kuortane",
+   "municipalRate": 0.084,
+   "lutheranRate": 0.0185,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Kurikka",
+   "municipalRate": 0.084,
+   "lutheranRate": 0.017,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Kustavi",
+   "municipalRate": 0.053,
+   "lutheranRate": 0.018,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Kuusamo",
+   "municipalRate": 0.086,
+   "lutheranRate": 0.0155,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Kyyjärvi",
+   "municipalRate": 0.099,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Kärkölä",
+   "municipalRate": 0.094,
+   "lutheranRate": 0.017,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Kärsämäki",
+   "municipalRate": 0.095,
+   "lutheranRate": 0.018,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Kökar",
+   "municipalRate": 0.197,
+   "lutheranRate": 0.02,
+   "orthodoxRate": 0.0195,
+   "aland": true
+  },
+  {
+   "name": "Lahti",
+   "municipalRate": 0.086,
+   "lutheranRate": 0.0145,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Laihia",
+   "municipalRate": 0.106,
+   "lutheranRate": 0.015,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Laitila",
+   "municipalRate": 0.084,
+   "lutheranRate": 0.016,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Lapinjärvi",
+   "municipalRate": 0.089,
+   "lutheranRate": 0.0165,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Lapinlahti",
+   "municipalRate": 0.094,
+   "lutheranRate": 0.0165,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Lappajärvi",
+   "municipalRate": 0.097,
+   "lutheranRate": 0.017,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Lappeenranta",
+   "municipalRate": 0.083,
+   "lutheranRate": 0.014,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Lapua",
+   "municipalRate": 0.089,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Laukaa",
+   "municipalRate": 0.099,
+   "lutheranRate": 0.0165,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Lemi",
+   "municipalRate": 0.099,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Lemland",
+   "municipalRate": 0.18,
+   "lutheranRate": 0.017,
+   "orthodoxRate": 0.0195,
+   "aland": true
+  },
+  {
+   "name": "Lempäälä",
+   "municipalRate": 0.087,
+   "lutheranRate": 0.0145,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Leppävirta",
+   "municipalRate": 0.084,
+   "lutheranRate": 0.016,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Lestijärvi",
+   "municipalRate": 0.089,
+   "lutheranRate": 0.02,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Lieksa",
+   "municipalRate": 0.084,
+   "lutheranRate": 0.015,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Lieto",
+   "municipalRate": 0.071,
+   "lutheranRate": 0.0135,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Liminka",
+   "municipalRate": 0.094,
+   "lutheranRate": 0.017,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Liperi",
+   "municipalRate": 0.095,
+   "lutheranRate": 0.016,
+   "orthodoxRate": 0.0185
+  },
+  {
+   "name": "Lohja",
+   "municipalRate": 0.079,
+   "lutheranRate": 0.015,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Loimaa",
+   "municipalRate": 0.084,
+   "lutheranRate": 0.0155,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Loppi",
+   "municipalRate": 0.088,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Loviisa",
+   "municipalRate": 0.081,
+   "lutheranRate": 0.0165,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Luhanka",
+   "municipalRate": 0.064,
+   "lutheranRate": 0.0145,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Lumijoki",
+   "municipalRate": 0.094,
+   "lutheranRate": 0.0195,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Lumparland",
+   "municipalRate": 0.195,
+   "lutheranRate": 0.017,
+   "orthodoxRate": 0.0195,
+   "aland": true
+  },
+  {
+   "name": "Luoto",
+   "municipalRate": 0.083,
+   "lutheranRate": 0.019,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Luumäki",
+   "municipalRate": 0.093,
+   "lutheranRate": 0.017,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Maalahti",
+   "municipalRate": 0.089,
+   "lutheranRate": 0.019,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Maarianhamina",
+   "municipalRate": 0.17,
+   "lutheranRate": 0.0155,
+   "orthodoxRate": 0.0195,
+   "aland": true
+  },
+  {
+   "name": "Marttila",
+   "municipalRate": 0.088,
+   "lutheranRate": 0.0145,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Masku",
+   "municipalRate": 0.085,
+   "lutheranRate": 0.016,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Merijärvi",
+   "municipalRate": 0.101,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Merikarvia",
+   "municipalRate": 0.089,
+   "lutheranRate": 0.019,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Miehikkälä",
+   "municipalRate": 0.101,
+   "lutheranRate": 0.0155,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Mikkeli",
+   "municipalRate": 0.094,
+   "lutheranRate": 0.0145,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Muhos",
+   "municipalRate": 0.094,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Multia",
+   "municipalRate": 0.098,
+   "lutheranRate": 0.018,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Muonio",
+   "municipalRate": 0.089,
+   "lutheranRate": 0.017,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Mustasaari",
+   "municipalRate": 0.089,
+   "lutheranRate": 0.018,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Muurame",
+   "municipalRate": 0.069,
+   "lutheranRate": 0.0155,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Mynämäki",
+   "municipalRate": 0.091,
+   "lutheranRate": 0.0165,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Myrskylä",
+   "municipalRate": 0.099,
+   "lutheranRate": 0.0185,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Mäntsälä",
+   "municipalRate": 0.083,
+   "lutheranRate": 0.0125,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Mänttä-Vilppula",
+   "municipalRate": 0.099,
+   "lutheranRate": 0.018,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Mäntyharju",
+   "municipalRate": 0.085,
+   "lutheranRate": 0.019,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Naantali",
+   "municipalRate": 0.064,
+   "lutheranRate": 0.0135,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Nakkila",
+   "municipalRate": 0.094,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Nivala",
+   "municipalRate": 0.099,
+   "lutheranRate": 0.017,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Nokia",
+   "municipalRate": 0.084,
+   "lutheranRate": 0.015,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Nousiainen",
+   "municipalRate": 0.091,
+   "lutheranRate": 0.0155,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Nurmes",
+   "municipalRate": 0.092,
+   "lutheranRate": 0.017,
+   "orthodoxRate": 0.0185
+  },
+  {
+   "name": "Nurmijärvi",
+   "municipalRate": 0.079,
+   "lutheranRate": 0.0145,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Närpiö",
+   "municipalRate": 0.084,
+   "lutheranRate": 0.016,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Orimattila",
+   "municipalRate": 0.087,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Oripää",
+   "municipalRate": 0.089,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Orivesi",
+   "municipalRate": 0.094,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Oulainen",
+   "municipalRate": 0.1,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Oulu",
+   "municipalRate": 0.081,
+   "lutheranRate": 0.013,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Outokumpu",
+   "municipalRate": 0.089,
+   "lutheranRate": 0.016,
+   "orthodoxRate": 0.0185
+  },
+  {
+   "name": "Padasjoki",
+   "municipalRate": 0.084,
+   "lutheranRate": 0.017,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Paimio",
+   "municipalRate": 0.082,
+   "lutheranRate": 0.0145,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Paltamo",
+   "municipalRate": 0.094,
+   "lutheranRate": 0.0165,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Parainen",
+   "municipalRate": 0.079,
+   "lutheranRate": 0.016,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Parikkala",
+   "municipalRate": 0.095,
+   "lutheranRate": 0.017,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Parkano",
+   "municipalRate": 0.094,
+   "lutheranRate": 0.017,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Pedersören kunta",
+   "municipalRate": 0.093,
+   "lutheranRate": 0.018,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Pelkosenniemi",
+   "municipalRate": 0.091,
+   "lutheranRate": 0.015,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Pello",
+   "municipalRate": 0.095,
+   "lutheranRate": 0.018,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Perho",
+   "municipalRate": 0.093,
+   "lutheranRate": 0.019,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Petäjävesi",
+   "municipalRate": 0.099,
+   "lutheranRate": 0.019,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Pieksämäki",
+   "municipalRate": 0.094,
+   "lutheranRate": 0.0145,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Pielavesi",
+   "municipalRate": 0.091,
+   "lutheranRate": 0.0165,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Pietarsaari",
+   "municipalRate": 0.09,
+   "lutheranRate": 0.018,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Pihtipudas",
+   "municipalRate": 0.089,
+   "lutheranRate": 0.018,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Pirkkala",
+   "municipalRate": 0.079,
+   "lutheranRate": 0.014,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Polvijärvi",
+   "municipalRate": 0.09,
+   "lutheranRate": 0.016,
+   "orthodoxRate": 0.0185
+  },
+  {
+   "name": "Pomarkku",
+   "municipalRate": 0.109,
+   "lutheranRate": 0.0155,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Pori",
+   "municipalRate": 0.087,
+   "lutheranRate": 0.0155,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Pornainen",
+   "municipalRate": 0.083,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Porvoo",
+   "municipalRate": 0.071,
+   "lutheranRate": 0.014,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Posio",
+   "municipalRate": 0.091,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Pudasjärvi",
+   "municipalRate": 0.094,
+   "lutheranRate": 0.015,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Pukkila",
+   "municipalRate": 0.104,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Punkalaidun",
+   "municipalRate": 0.094,
+   "lutheranRate": 0.017,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Puolanka",
+   "municipalRate": 0.089,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Puumala",
+   "municipalRate": 0.066,
+   "lutheranRate": 0.0145,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Pyhtää",
+   "municipalRate": 0.081,
+   "lutheranRate": 0.017,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Pyhäjoki",
+   "municipalRate": 0.078,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Pyhäjärvi",
+   "municipalRate": 0.097,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Pyhäntä",
+   "municipalRate": 0.08,
+   "lutheranRate": 0.019,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Pyhäranta",
+   "municipalRate": 0.094,
+   "lutheranRate": 0.015,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Pälkäne",
+   "municipalRate": 0.089,
+   "lutheranRate": 0.018,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Pöytyä",
+   "municipalRate": 0.086,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Raahe",
+   "municipalRate": 0.091,
+   "lutheranRate": 0.019,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Raasepori",
+   "municipalRate": 0.093,
+   "lutheranRate": 0.015,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Raisio",
+   "municipalRate": 0.076,
+   "lutheranRate": 0.0115,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Rantasalmi",
+   "municipalRate": 0.094,
+   "lutheranRate": 0.016,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Ranua",
+   "municipalRate": 0.081,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Rauma",
+   "municipalRate": 0.079,
+   "lutheranRate": 0.015,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Rautalampi",
+   "municipalRate": 0.099,
+   "lutheranRate": 0.018,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Rautavaara",
+   "municipalRate": 0.094,
+   "lutheranRate": 0.018,
+   "orthodoxRate": 0.0185
+  },
+  {
+   "name": "Rautjärvi",
+   "municipalRate": 0.085,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Reisjärvi",
+   "municipalRate": 0.102,
+   "lutheranRate": 0.017,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Riihimäki",
+   "municipalRate": 0.083,
+   "lutheranRate": 0.014,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Ristijärvi",
+   "municipalRate": 0.093,
+   "lutheranRate": 0.0165,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Rovaniemi",
+   "municipalRate": 0.089,
+   "lutheranRate": 0.014,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Ruokolahti",
+   "municipalRate": 0.086,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Ruovesi",
+   "municipalRate": 0.094,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Rusko",
+   "municipalRate": 0.073,
+   "lutheranRate": 0.0145,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Rääkkylä",
+   "municipalRate": 0.099,
+   "lutheranRate": 0.018,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Saarijärvi",
+   "municipalRate": 0.093,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Salla",
+   "municipalRate": 0.089,
+   "lutheranRate": 0.0185,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Salo",
+   "municipalRate": 0.081,
+   "lutheranRate": 0.0145,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Saltvik",
+   "municipalRate": 0.185,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.0195,
+   "aland": true
+  },
+  {
+   "name": "Sastamala",
+   "municipalRate": 0.089,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Sauvo",
+   "municipalRate": 0.088,
+   "lutheranRate": 0.0145,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Savitaipale",
+   "municipalRate": 0.089,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Savonlinna",
+   "municipalRate": 0.093,
+   "lutheranRate": 0.016,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Savukoski",
+   "municipalRate": 0.091,
+   "lutheranRate": 0.015,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Seinäjoki",
+   "municipalRate": 0.092,
+   "lutheranRate": 0.016,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Sievi",
+   "municipalRate": 0.096,
+   "lutheranRate": 0.0185,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Siikainen",
+   "municipalRate": 0.094,
+   "lutheranRate": 0.018,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Siikajoki",
+   "municipalRate": 0.094,
+   "lutheranRate": 0.019,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Siikalatva",
+   "municipalRate": 0.093,
+   "lutheranRate": 0.019,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Siilinjärvi",
+   "municipalRate": 0.095,
+   "lutheranRate": 0.0135,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Simo",
+   "municipalRate": 0.094,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Sipoo",
+   "municipalRate": 0.068,
+   "lutheranRate": 0.0135,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Siuntio",
+   "municipalRate": 0.086,
+   "lutheranRate": 0.0165,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Sodankylä",
+   "municipalRate": 0.069,
+   "lutheranRate": 0.015,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Soini",
+   "municipalRate": 0.091,
+   "lutheranRate": 0.0185,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Somero",
+   "municipalRate": 0.085,
+   "lutheranRate": 0.0145,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Sonkajärvi",
+   "municipalRate": 0.086,
+   "lutheranRate": 0.0165,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Sotkamo",
+   "municipalRate": 0.085,
+   "lutheranRate": 0.016,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Sottunga",
+   "municipalRate": 0.18,
+   "lutheranRate": 0.02,
+   "orthodoxRate": 0.0195,
+   "aland": true
+  },
+  {
+   "name": "Sulkava",
+   "municipalRate": 0.084,
+   "lutheranRate": 0.016,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Sund",
+   "municipalRate": 0.187,
+   "lutheranRate": 0.0195,
+   "orthodoxRate": 0.0195,
+   "aland": true
+  },
+  {
+   "name": "Suomussalmi",
+   "municipalRate": 0.089,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Suonenjoki",
+   "municipalRate": 0.089,
+   "lutheranRate": 0.018,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Sysmä",
+   "municipalRate": 0.064,
+   "lutheranRate": 0.017,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Säkylä",
+   "municipalRate": 0.089,
+   "lutheranRate": 0.018,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Taipalsaari",
+   "municipalRate": 0.089,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Taivalkoski",
+   "municipalRate": 0.085,
+   "lutheranRate": 0.0165,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Taivassalo",
+   "municipalRate": 0.069,
+   "lutheranRate": 0.018,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Tammela",
+   "municipalRate": 0.089,
+   "lutheranRate": 0.017,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Tampere",
+   "municipalRate": 0.076,
+   "lutheranRate": 0.0125,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Tervo",
+   "municipalRate": 0.099,
+   "lutheranRate": 0.0185,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Tervola",
+   "municipalRate": 0.069,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Teuva",
+   "municipalRate": 0.096,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Tohmajärvi",
+   "municipalRate": 0.091,
+   "lutheranRate": 0.018,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Toholampi",
+   "municipalRate": 0.099,
+   "lutheranRate": 0.02,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Toivakka",
+   "municipalRate": 0.094,
+   "lutheranRate": 0.0145,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Tornio",
+   "municipalRate": 0.087,
+   "lutheranRate": 0.0145,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Turku",
+   "municipalRate": 0.071,
+   "lutheranRate": 0.012,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Tuusniemi",
+   "municipalRate": 0.099,
+   "lutheranRate": 0.0145,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Tuusula",
+   "municipalRate": 0.073,
+   "lutheranRate": 0.0145,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Tyrnävä",
+   "municipalRate": 0.099,
+   "lutheranRate": 0.018,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Ulvila",
+   "municipalRate": 0.094,
+   "lutheranRate": 0.0165,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Urjala",
+   "municipalRate": 0.103,
+   "lutheranRate": 0.017,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Utajärvi",
+   "municipalRate": 0.084,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Utsjoki",
+   "municipalRate": 0.089,
+   "lutheranRate": 0.017,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Uurainen",
+   "municipalRate": 0.092,
+   "lutheranRate": 0.0195,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Uusikaarlepyy",
+   "municipalRate": 0.085,
+   "lutheranRate": 0.019,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Uusikaupunki",
+   "municipalRate": 0.089,
+   "lutheranRate": 0.015,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Vaala",
+   "municipalRate": 0.083,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Vaasa",
+   "municipalRate": 0.084,
+   "lutheranRate": 0.014,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Valkeakoski",
+   "municipalRate": 0.091,
+   "lutheranRate": 0.016,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Vantaa",
+   "municipalRate": 0.064,
+   "lutheranRate": 0.01,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Varkaus",
+   "municipalRate": 0.093,
+   "lutheranRate": 0.0145,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Vehmaa",
+   "municipalRate": 0.091,
+   "lutheranRate": 0.018,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Vesanto",
+   "municipalRate": 0.095,
+   "lutheranRate": 0.0185,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Vesilahti",
+   "municipalRate": 0.093,
+   "lutheranRate": 0.0165,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Veteli",
+   "municipalRate": 0.098,
+   "lutheranRate": 0.0185,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Vieremä",
+   "municipalRate": 0.084,
+   "lutheranRate": 0.018,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Vihti",
+   "municipalRate": 0.078,
+   "lutheranRate": 0.0145,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Viitasaari",
+   "municipalRate": 0.088,
+   "lutheranRate": 0.018,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Vimpeli",
+   "municipalRate": 0.098,
+   "lutheranRate": 0.017,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Virolahti",
+   "municipalRate": 0.101,
+   "lutheranRate": 0.0155,
+   "orthodoxRate": 0.0195
+  },
+  {
+   "name": "Virrat",
+   "municipalRate": 0.086,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Vårdö",
+   "municipalRate": 0.19,
+   "lutheranRate": 0.0195,
+   "orthodoxRate": 0.0195,
+   "aland": true
+  },
+  {
+   "name": "Vöyri",
+   "municipalRate": 0.095,
+   "lutheranRate": 0.0195,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Ylitornio",
+   "municipalRate": 0.084,
+   "lutheranRate": 0.017,
+   "orthodoxRate": 0.023
+  },
+  {
+   "name": "Ylivieska",
+   "municipalRate": 0.103,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Ylöjärvi",
+   "municipalRate": 0.092,
+   "lutheranRate": 0.0165,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Ypäjä",
+   "municipalRate": 0.093,
+   "lutheranRate": 0.018,
+   "orthodoxRate": 0.018
+  },
+  {
+   "name": "Ähtäri",
+   "municipalRate": 0.106,
+   "lutheranRate": 0.0175,
+   "orthodoxRate": 0.02
+  },
+  {
+   "name": "Äänekoski",
+   "municipalRate": 0.094,
+   "lutheranRate": 0.016,
+   "orthodoxRate": 0.0195
+  }
+ ]
+}

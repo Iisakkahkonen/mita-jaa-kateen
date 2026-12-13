@@ -1,0 +1,103 @@
+// Validates the income tax engine against published official calculations.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { incomeTax, scaleTax } from '../engine/income-tax.js';
+import { values, merge } from '../engine/params.js';
+
+const p2027 = values(JSON.parse(await readFile(new URL('../data/2027/income-tax.json', import.meta.url), 'utf8')));
+
+// HE 174/2026 vp, section 4.2.4 (pages 34–36 of sources/files/he-174-2026.pdf):
+// tax rates under the proposed 2027 scale and deductions, computed by the Ministry of
+// Finance with 2026 average municipal and church tax rates and 2026 contribution rates.
+// The 2026 contribution rates come from sources/vero-ennakonpidatys-2026 (kohdat 4.3.1, 7.1).
+// The averages are not printed in the bill: 7.57 % is the published 2026 mainland average
+// municipal rate (Kuntaliitto); the church rate 1.38 % is our assumption. Results depend
+// almost only on their sum, and every row matches to the table's rounding.
+const heTableParams = merge(p2027, {
+  employeeUnemploymentRate: 0.0089,
+  dailyAllowanceContribution: { rate: 0.0088, threshold: 17255 },
+  medicalCareContribution: { rate: 0.0110, surchargeRate: 0.0039 },
+});
+const heAverages = { municipalRate: 0.0757, churchRate: 0.0138 };
+
+// Table rows: [income €/yr, tax rate % under the 2027 proposal]
+const HE_WAGE = [[5000, 8.19], [10000, 8.19], [20000, 9.58], [30000, 17.88], [40000, 23.21], [50000, 28.31],
+  [60000, 31.97], [70000, 34.87], [80000, 37.05], [90000, 38.75], [100000, 40.10], [110000, 41.21],
+  [120000, 42.14], [130000, 42.92], [140000, 43.59], [150000, 44.17], [160000, 44.68], [170000, 45.13],
+  [180000, 45.53], [190000, 45.88], [200000, 46.21]];
+const HE_BENEFIT = [[5000, 3.27], [10000, 15.25], [20000, 21.85], [30000, 25.16], [40000, 28.03], [50000, 31.08],
+  [60000, 33.62], [70000, 35.67], [80000, 37.20], [90000, 38.39], [100000, 39.35], [150000, 42.21], [200000, 43.64]];
+
+// The table gives rates to 2 decimals: allow half a unit of that rounding, plus €2.
+const tolerance = (income, decimals) => income * 0.5 * 10 ** -decimals / 100 + 2;
+
+test('state scale reproduces the cumulative amounts printed in the law', () => {
+  for (const b of p2027.stateScale) assert.ok(Math.abs(scaleTax(p2027.stateScale, b.from) - b.taxAtFrom) < 0.01, `at ${b.from}`);
+});
+
+test('wage earners match HE 174/2026 tax-rate table', () => {
+  for (const [wage, rate] of HE_WAGE) {
+    const { total } = incomeTax(heTableParams, { wage, ...heAverages });
+    const expected = wage * rate / 100;
+    assert.ok(Math.abs(total - expected) <= tolerance(wage, 2), `wage ${wage}: got ${total.toFixed(0)}, table ${expected.toFixed(0)}`);
+  }
+});
+
+test('benefit income matches HE 174/2026 tax-rate table', () => {
+  for (const [benefits, rate] of HE_BENEFIT) {
+    const { total } = incomeTax(heTableParams, { taxableBenefits: benefits, ...heAverages });
+    const expected = benefits * rate / 100;
+    assert.ok(Math.abs(total - expected) <= tolerance(benefits, 2), `benefits ${benefits}: got ${total.toFixed(0)}, table ${expected.toFixed(0)}`);
+  }
+});
+
+// Veronmaksajain Keskusliitto, 20.11.2026 (sources/files/veronmaksajat-palkansaajan-veroprosentti-2027.pdf):
+// 2027 tax rates with 2027 contribution rates, average municipal and church rates
+// (2026 + 0.02 points), and 2026 wages raised 3.2 %. Rates are given to 1 decimal.
+const VM_2027 = [[20000, 9.5], [25000, 14.4], [30000, 18.4], [35000, 21.1], [37500, 22.3], [40000, 23.8], [45000, 26.5],
+  [50000, 28.9], [56250, 31.3], [62500, 33.3], [75000, 36.5], [87500, 38.7], [100000, 40.4], [125000, 42.8]];
+
+// Their exact average rates are not published, so this secondary check allows the
+// rate rounding plus €40; the strict check is the HE 174/2026 table above.
+test('wage earners match Veronmaksajat 2027 estimates', () => {
+  for (const [wage2026, rate] of VM_2027) {
+    const wage = wage2026 * 1.032;
+    const { total } = incomeTax(p2027, { wage, municipalRate: 0.0759, churchRate: 0.0140 });
+    const expected = wage * rate / 100;
+    assert.ok(Math.abs(total - expected) <= tolerance(wage, 1) + 40, `wage ${wage}: got ${total.toFixed(0)}, estimate ${expected.toFixed(0)}`);
+  }
+});
+
+test('lines sum to total and no line is negative', () => {
+  for (const wage of [0, 3000, 15000, 40000, 90000]) {
+    const r = incomeTax(p2027, { wage, taxableBenefits: 2000, capitalIncome: 500, municipalRate: 0.075, churchRate: 0.014 });
+    const sum = r.lines.reduce((s, l) => s + l.amount, 0);
+    assert.ok(Math.abs(sum - r.total) < 0.05);
+    for (const l of r.lines) assert.ok(l.amount >= 0, `${l.key} negative at ${wage}`);
+  }
+});
+
+test('children raise the work income deduction cap', () => {
+  const base = { wage: 30000, municipalRate: 0.075, churchRate: 0 };
+  const none = incomeTax(p2027, base);
+  const two = incomeTax(p2027, { ...base, children: 2 });
+  const twoSole = incomeTax(p2027, { ...base, children: 2, soleGuardianChildren: 2 });
+  assert.equal(two.detail.workIncomeDeduction - none.detail.workIncomeDeduction, 210);
+  assert.equal(twoSole.detail.workIncomeDeduction - none.detail.workIncomeDeduction, 420);
+});
+
+test('Åland residents pay the media fee instead of the Yle tax and a lower state tax', () => {
+  const mainland = incomeTax(p2027, { wage: 50000, municipalRate: 0.17 });
+  const aland = incomeTax(p2027, { wage: 50000, municipalRate: 0.17, aland: true });
+  const line = (r, k) => r.lines.find((l) => l.key === k)?.amount ?? 0;
+  assert.equal(line(aland, 'alandMediaFee'), 128);
+  assert.equal(line(aland, 'yleTax'), 0);
+  assert.ok(line(aland, 'stateTax') < line(mainland, 'stateTax'));
+});
+
+test('capital income tax: 30 % up to 30 000 €, 34 % above', () => {
+  const line = (cap) => incomeTax(p2027, { capitalIncome: cap }).lines.find((l) => l.key === 'capitalTax').amount;
+  assert.equal(line(10000), 3000);
+  assert.equal(line(40000), 9000 + 3400);
+});
