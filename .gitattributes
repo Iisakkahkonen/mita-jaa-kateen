@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# Saved source documents are kept byte-for-byte so their SHA-256 hashes stay valid.
+sources/files/** -text
+*.pdf binary
