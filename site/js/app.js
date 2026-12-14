@@ -359,7 +359,13 @@ forget.addEventListener('click', () => {
   statusLine.textContent = t('forgotten');
   remember.focus();
 });
-remember.addEventListener('change', () => { if (!remember.checked && !forget.hidden) forget.click(); });
+// Unticking "remember" deletes the saved copy but keeps what is on the screen.
+remember.addEventListener('change', () => {
+  if (remember.checked || forget.hidden) return;
+  localStorage.removeItem(STORAGE_KEY);
+  forget.hidden = true;
+  statusLine.textContent = t('forgotten');
+});
 
 // --- Results ------------------------------------------------------------------------------
 
