@@ -101,7 +101,7 @@ const model = { files, spending, municipalities, toimeentulotukiHousing, plans }
 test('calculate returns a result per plan with category totals that add up', () => {
   for (const input of [
     { wage: 42000, municipality: 'Tampere', church: 'lutheran', drives: true },
-    { wage: 0, municipality: 'Helsinki', unemployedMonths: 12, children: 2, children10to17: 1, singleParent: true, housing: { type: 'rent', rent: 950 } },
+    { wage: 0, municipality: 'Helsinki', unemployedMonths: 12, children: 2, children10to17: 1, singleParent: true, housing: { type: 'rent', rent: 950 }, toimeentulotuki: true },
   ]) {
     const r = calculate(input, model);
     assert.equal(r.plans.length, plans.length);

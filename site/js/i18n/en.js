@@ -67,6 +67,8 @@ export default {
   'noDegree.hint': 'Without a degree, the general allowance has a waiting period of up to 21 weeks. Upper secondary school (lukio) is not a vocational degree.',
   'workCondition.label': 'I have worked at least 12 months in the last 28 months',
   'workCondition.hint': 'The work condition: a month counts when the pay was at least €930. Then there is no waiting period, and your parents’ income does not limit the general allowance.',
+  'toimeentulotuki.label': 'I get basic social assistance or plan to apply for it',
+  'toimeentulotuki.hint': 'Social assistance (toimeentulotuki) is the last resort: savings must be used and other benefits applied for first, for a student also the student loan. So the calculator counts it only if you tick this.',
   'drives.legend': 'Do you drive a petrol, diesel or hybrid car?',
   'drives.yes': 'Yes',
   'drives.no': 'No',
@@ -204,6 +206,7 @@ export default {
   'asumistukiZero.owner': 'Under the 2027 law, owner-occupied homes do not get general housing allowance.',
   'asumistukiZero.student': 'A student renting a home who has aid months left gets the housing supplement, not general housing allowance. When studies continue in the autumn, there is no general housing allowance for the summer either.',
   'asumistukiZero.assets': 'With assets of €50,000 or more, you get no general housing allowance.',
+  'toimeentulotuki.notCounted': ({ amount }) => `Basic social assistance is not included. Based on your income and expenses it could be about ${amount} a year, if you meet its conditions. Tick “I get basic social assistance” in the form to include it.`,
   'yleistukiZero.student': ({ months }) => `${months} months unemployed fall during studies or the summer between terms. A full-time student gets no general allowance for them.`,
   'yleistukiZero.minimum': 'The monthly general allowance would be under half the daily allowance, so it is not paid.',
 

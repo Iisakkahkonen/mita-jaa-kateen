@@ -226,6 +226,7 @@ function readForm() {
     study: data.get('study') || 'none',
     aidMonths: num('aidMonths'),
     noDegree: data.get('noDegree') === 'on',
+    toimeentulotuki: data.get('toimeentulotuki') === 'on',
     workCondition: data.get('workCondition') === 'on',
     parentsIncome: num('parentsIncome'),
     parentsChildren: num('parentsChildren') ?? 0,
@@ -609,6 +610,8 @@ function benefitsBox(r) {
     box.append(linesTable(t('base.benefits', { amount: eurPlain(ben.total) }), lines, ben.total,
       (line) => toggleButton(t('toggle.benefit'), label(line.key), () => benefitExplanation(line.key, r), detailRow)));
   }
+  const tto = ben.detail.toimeentulotuki;
+  if (tto && !tto.counted && tto.estimate > 0) box.append(el('p', { class: 'muted small' }, t('toimeentulotuki.notCounted', { amount: eurPlain(tto.estimate) })));
   const yt = ben.detail.yleistuki;
   if (yt.blockedMonths) box.append(el('p', { class: 'muted small' }, t('yleistukiZero.student', { months: yt.blockedMonths })));
   if (yt.belowMinimum) box.append(el('p', { class: 'muted small' }, t('yleistukiZero.minimum')));

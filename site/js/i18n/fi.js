@@ -70,6 +70,8 @@ export default {
   'noDegree.hint': 'Ilman tutkintoa yleistukeen tulee enintään 21 viikon odotusaika. Lukio ei ole ammatillinen tutkinto.',
   'workCondition.label': 'Olen ollut töissä vähintään 12 kuukautta viimeisten 28 kuukauden aikana',
   'workCondition.hint': 'Työssäoloehto: kuukausi lasketaan, kun palkka oli vähintään 930 €. Silloin odotusaikaa ei tule, eivätkä vanhempien tulot rajoita yleistukea.',
+  'toimeentulotuki.label': 'Saan perustoimeentulotukea tai aion hakea sitä',
+  'toimeentulotuki.hint': 'Toimeentulotuki on viimesijainen tuki: ennen sitä on käytettävä säästöt ja haettava muut tuet, opiskelijan myös opintolaina. Siksi laskuri laskee sen vain, jos valitset tämän.',
   'drives.legend': 'Ajatko bensiini-, diesel- tai hybridiautoa?',
   'drives.yes': 'Kyllä',
   'drives.no': 'En',
@@ -210,6 +212,7 @@ export default {
   'asumistukiZero.owner': 'Vuoden 2027 laissa omistusasunnosta ei saa yleistä asumistukea.',
   'asumistukiZero.student': 'Vuokralla asuva opiskelija, jolla on opintotukikuukausia, saa asumislisää eikä yleistä asumistukea. Kun opinnot jatkuvat syksyllä, kesältäkään ei saa yleistä asumistukea.',
   'asumistukiZero.assets': 'Jos varallisuutta on vähintään 50 000 euroa, yleistä asumistukea ei saa.',
+  'toimeentulotuki.notCounted': ({ amount }) => `Perustoimeentulotukea ei ole laskettu mukaan. Tulojesi ja menojesi perusteella se voisi olla noin ${amount} vuodessa, jos täytät sen ehdot. Valitse lomakkeesta »Saan perustoimeentulotukea», niin se lasketaan mukaan.`,
   'yleistukiZero.student': ({ months }) => `${months} työttömyyskuukautta osuu opiskeluaikaan tai lukukausien väliseen kesään. Päätoiminen opiskelija ei saa niiltä yleistukea.`,
   'yleistukiZero.minimum': 'Kuukausittainen yleistuki jäisi alle puolen päivärahasta, joten sitä ei makseta.',
 

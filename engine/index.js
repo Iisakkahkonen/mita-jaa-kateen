@@ -97,6 +97,7 @@ export function resolveInput(input, model) {
     wageWhileUnemployed,
     ...studyInput(input),
     noDegree: Boolean(input.noDegree),
+    toimeentulotuki: input.toimeentulotuki === true,
     workCondition: Boolean(input.workCondition),
     parentsIncome: input.parentsIncome === null || input.parentsIncome === undefined || input.parentsIncome === '' ? null : pos(input.parentsIncome),
     parentsChildren: Math.floor(pos(input.parentsChildren)),
@@ -135,7 +136,12 @@ function studyInput(input) {
 function evaluate(params, resolved, model) {
   const primary = benefits(params.benefits, resolved.situation);
   const tax = incomeTax(params.incomeTax, { ...resolved.person, taxableBenefits: primary.taxable });
-  const tt = toimeentulotuki(params.benefits, resolved.situation, model.toimeentulotukiHousing?.limits, primary, tax);
+  const estimate = toimeentulotuki(params.benefits, resolved.situation, model.toimeentulotukiHousing?.limits, primary, tax);
+  // Toimeentulotuki is the last resort: savings and every other benefit, the student loan
+  // included, come first, and it must be applied for month by month. It is counted only for
+  // someone who says they get it (or will apply); otherwise the estimate is kept for a note.
+  const counted = Boolean(resolved.situation.toimeentulotuki);
+  const tt = { ...estimate, counted, estimate: estimate.amount, amount: counted ? estimate.amount : 0 };
   const ben = {
     lines: [...primary.lines, { key: 'toimeentulotuki', amount: tt.amount, taxable: false }],
     taxable: primary.taxable,

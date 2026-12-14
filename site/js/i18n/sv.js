@@ -66,6 +66,8 @@ export default {
   'noDegree.hint': 'Utan examen har det allmänna stödet en väntetid på högst 21 veckor. Gymnasiet är inte en yrkesinriktad examen.',
   'workCondition.label': 'Jag har arbetat minst 12 månader under de senaste 28 månaderna',
   'workCondition.hint': 'Arbetsvillkoret: en månad räknas när lönen var minst 930 €. Då blir det ingen väntetid, och föräldrarnas inkomster begränsar inte det allmänna stödet.',
+  'toimeentulotuki.label': 'Jag får grundläggande utkomststöd eller tänker ansöka om det',
+  'toimeentulotuki.hint': 'Utkomststöd är ett stöd i sista hand: före det ska man använda sina besparingar och ansöka om andra stöd, en studerande också studielån. Därför räknar kalkylatorn ut det bara om du väljer detta.',
   'drives.legend': 'Kör du en bensin-, diesel- eller hybridbil?',
   'drives.yes': 'Ja',
   'drives.no': 'Nej',
@@ -203,6 +205,7 @@ export default {
   'asumistukiZero.owner': 'Enligt lagen för 2027 får en ägarbostad inte allmänt bostadsbidrag.',
   'asumistukiZero.student': 'En studerande som bor på hyra och har stödmånader kvar får bostadstillägg och inte allmänt bostadsbidrag. När studierna fortsätter på hösten får man inte allmänt bostadsbidrag för sommaren heller.',
   'asumistukiZero.assets': 'Med en förmögenhet på 50 000 euro eller mer får man inte allmänt bostadsbidrag.',
+  'toimeentulotuki.notCounted': ({ amount }) => `Grundläggande utkomststöd har inte räknats med. Utifrån dina inkomster och utgifter kunde det vara cirka ${amount} per år, om du uppfyller villkoren. Välj »Jag får grundläggande utkomststöd» i formuläret så räknas det med.`,
   'yleistukiZero.student': ({ months }) => `${months} arbetslöshetsmånader infaller under studietiden eller sommaren mellan terminerna. En heltidsstuderande får inte allmänt stöd för dem.`,
   'yleistukiZero.minimum': 'Det månatliga allmänna stödet skulle bli under hälften av dagpenningen, så det betalas inte.',
 

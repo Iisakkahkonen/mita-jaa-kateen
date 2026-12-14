@@ -254,7 +254,11 @@ test('toimeentulotuki: earned income deduction (150 €/kk), lapsilisä exemptio
       }],
     }],
   };
-  const r = calculate({ wage: 0, municipality: 'Helsinki', unemployedMonths: 12, housing: { type: 'rent', rent: 700 } }, model);
+  const r = calculate({ wage: 0, municipality: 'Helsinki', unemployedMonths: 12, toimeentulotuki: true, housing: { type: 'rent', rent: 700 } }, model);
+  const off = calculate({ wage: 0, municipality: 'Helsinki', unemployedMonths: 12, housing: { type: 'rent', rent: 700 } }, model);
+  assert.equal(off.baseline.benefits.detail.toimeentulotuki.amount, 0);
+  assert.ok(off.baseline.benefits.detail.toimeentulotuki.estimate > 1000);
+  assert.equal(off.plans[0].lines.find((l) => l.key === 'toimeentulotuki')?.amount ?? 0, 0);
   assert.ok(r.baseline.benefits.detail.toimeentulotuki.amount > 1000);
   const atChange = r.plans[0].lines.find((l) => l.key === 'asumistuki')?.amount ?? 0;
   const ttChange = r.plans[0].lines.find((l) => l.key === 'toimeentulotuki')?.amount ?? 0;
