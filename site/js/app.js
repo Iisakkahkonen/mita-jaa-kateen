@@ -18,16 +18,17 @@ const getJson = (path) => fetch(new URL(path, import.meta.url)).then((r) => {
   return r.json();
 });
 
-const [incomeTaxFile, consumptionFile, spending, municipalities, manifest, planIndex] = await Promise.all([
+const [incomeTaxFile, consumptionFile, benefitsFile, spending, municipalities, manifest, planIndex] = await Promise.all([
   getJson(`../data/${BASELINE_YEAR}/income-tax.json`),
   getJson(`../data/${BASELINE_YEAR}/consumption.json`),
+  getJson(`../data/${BASELINE_YEAR}/benefits.json`),
   getJson(`../data/${BASELINE_YEAR}/spending.json`),
   getJson(`../data/${BASELINE_YEAR}/municipalities.json`),
   getJson('../sources/manifest.json'),
   getJson('../plans/index.json'),
 ]);
 const plans = await Promise.all(planIndex.map((id) => getJson(`../plans/${id}.json`)));
-const model = { files: { incomeTax: incomeTaxFile, consumption: consumptionFile }, spending, municipalities, plans };
+const model = { files: { incomeTax: incomeTaxFile, consumption: consumptionFile, benefits: benefitsFile }, spending, municipalities, plans };
 const sources = Object.fromEntries(manifest.sources.map((s) => [s.id, s]));
 const ctx = { sources, files: model.files, municipalities };
 
@@ -67,6 +68,20 @@ function readForm() {
     bikeBenefit: num('bikeBenefit') ?? 0,
     capitalIncome: num('capitalIncome') ?? 0,
     longTermUnemployedStartingWork: data.get('longTermUnemployedStartingWork') === 'on',
+    childrenUnder3: num('childrenUnder3') ?? 0,
+    unemployedMonths: num('unemployedMonths') ?? 0,
+    wageWhileUnemployed: num('wageWhileUnemployed'),
+    studyMonths: num('studyMonths') ?? 0,
+    housing: {
+      type: data.get('housingType') || 'rent',
+      rent: num('rent') ?? 0,
+      maintenance: num('maintenance') ?? 0,
+      loanInterest: num('loanInterest') ?? 0,
+      waterSeparate: data.get('waterSeparate') === 'on',
+      heatingSeparate: data.get('heatingSeparate') === 'on',
+      heatingRegion: data.get('heatingRegion') || 'base',
+    },
+    assets: num('assets') ?? 0,
     fuelType: data.get('fuelType') || 'petrol',
     fuelLitres: num('fuelLitres') === null ? null : num('fuelLitres') * 12,
     spending: {},
@@ -82,12 +97,32 @@ function validate(input) {
   if (!(input.wage >= 0) || form.wage.value === '') return 'Syötä bruttotulosi työstä (voi olla 0).';
   if (!input.municipality) return 'Valitse kotikunta.';
   if (input.birthYear && (input.birthYear < 1900 || input.birthYear > BASELINE_YEAR)) return 'Tarkista syntymävuosi.';
+  for (const [name, label] of [['unemployedMonths', 'Työttömyyskuukausia'], ['studyMonths', 'Opiskelukuukausia']]) {
+    const v = input[name];
+    if (!(v >= 0 && v <= 12 && Number.isInteger(v))) return `${label} voi olla 0–12.`;
+  }
+  if (input.unemployedMonths + input.studyMonths > 12) return 'Työttömyys- ja opiskelukuukausia voi olla yhteensä enintään 12.';
+  if (input.childrenUnder3 > input.children) return 'Alle 3-vuotiaita lapsia ei voi olla enemmän kuin lapsia.';
+  if (input.wageWhileUnemployed !== null && input.wageWhileUnemployed > input.wage) return 'Työttömyyskuukausina ansaittu palkka on osa bruttotuloistasi työstä, joten se ei voi olla niitä suurempi.';
   return null;
 }
 
 // Shows the defaults the calculation would use as placeholders, so a person sees
 // what they are overriding.
+// Shows only the fields that apply to the chosen situation.
+function updateVisibility() {
+  const type = form.housingType.value;
+  for (const box of form.querySelectorAll('[data-show]')) box.hidden = !box.dataset.show.split(' ').includes(type);
+  const unemployed = Number(form.unemployedMonths.value) > 0;
+  form.querySelector('[data-show-unemployed]').hidden = !unemployed;
+  form.querySelector('[data-show-heating]').hidden = !form.heatingSeparate.checked;
+  const months = Number(form.unemployedMonths.value);
+  const wage = Number(form.wage.value) || 0;
+  form.wageWhileUnemployed.placeholder = String(months === 12 ? wage : 0);
+}
+
 function updatePlaceholders() {
+  updateVisibility();
   const input = readForm();
   if (validate(input)) return;
   try {
@@ -134,6 +169,7 @@ forget.addEventListener('click', () => {
   remember.checked = false;
   forget.hidden = true;
   form.reset();
+  updatePlaceholders();
   result.hidden = true;
   result.replaceChildren();
 });
@@ -169,9 +205,6 @@ function changedParams(measure) {
   return out;
 }
 
-// For a partial object change, show only the fields the plan changes.
-const only = (value) => (value && typeof value === 'object' && !Array.isArray(value) ? Object.keys(value) : undefined);
-
 function measureDetail(planFile, m) {
   const measure = planFile.measures.find((x) => x.id === m.id);
   const box = el('div', { class: 'detail' });
@@ -184,7 +217,7 @@ function measureDetail(planFile, m) {
       box.append(
         el('p', { class: 'param-name' }, LABELS[p.key] ?? p.key),
         el('div', { class: 'param-compare' },
-          el('div', {}, el('span', { class: 'muted' }, 'Vuoden 2027 laki'), formatValue(p.key, p.base, only(p.value))),
+          el('div', {}, el('span', { class: 'muted' }, 'Vuoden 2027 laki'), formatValue(p.key, p.base, p.value)),
           el('div', {}, el('span', { class: 'muted' }, 'Malli'), formatValue(p.key, p.value))),
       );
     }
@@ -268,13 +301,81 @@ function sourceLink(id) {
   return s ? el('a', { href: s.url, rel: 'noopener noreferrer' }, 'Lähde') : '';
 }
 
+const money = (x) => `${new Intl.NumberFormat('fi-FI', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(x)} €`;
+
+const ASUMISTUKI_ZERO = {
+  housing: 'Asumismuodollasi ei saa yleistä asumistukea.',
+  owner: 'Vuoden 2027 laissa omistusasunnosta ei saa yleistä asumistukea.',
+  student: 'Opiskelija, jolla on opintotukikuukausia, saa asumislisää eikä yleistä asumistukea, ei myöskään kesällä.',
+  assets: 'Vähintään 50 000 euron varallisuudella ei saa yleistä asumistukea.',
+};
+
+// How each benefit line was calculated, in the person's own numbers.
+function benefitExplanation(key, r) {
+  const d = r.baseline.benefits.detail;
+  const box = el('div', { class: 'detail' });
+  const steps = [];
+  if (key === 'yleistuki') {
+    const y = d.yleistuki;
+    steps.push(`Täysi yleistuki ${money(y.full)} kuukaudessa (päiväraha × 21,5 päivää${r.situation.children ? ', lapsikorotukset mukaan lukien' : ''}).`);
+    if (y.meansCut) steps.push(`Pääomatulot ylittävät 311 €/kk: vähennys ${money(y.meansCut)} kuukaudessa.`);
+    if (y.adjustCut) steps.push(`Työttömyysaikainen palkka: puolet siitä vähentää tukea, ${money(y.adjustCut)} kuukaudessa.`);
+    steps.push(`Tuki ${money(y.monthly)} × ${y.months} kk = ${money(y.amount)}. Tuki on veronalaista tuloa.`);
+    box.append(el('ul', { class: 'lines' }, ...steps.map((x) => el('li', {}, x))), paramInfo('yleistuki', r, ctx));
+  } else if (key === 'opintoraha' || key === 'asumislisa') {
+    const o = d.opintotuki;
+    if (o.cancelled) steps.push(`Vuositulosi ylittävät ${o.studyMonths} tukikuukauden tulorajan, joten laskuri jättää ${o.cancelled} kuukautta nostamatta (Kela perisi ne muuten takaisin).`);
+    if (key === 'opintoraha') {
+      steps.push(`Opintoraha ${money(o.monthlyOpintoraha)} × ${o.months} kk${o.guardian ? ` ja huoltajakorotus yhteensä ${money(o.guardian)}` : ''}. Opintoraha on veronalaista tuloa.`);
+    } else {
+      steps.push(`Asumislisä on 80 % vuokrasta kunnan enimmäismäärään asti: ${money(o.monthlyAsumislisa)} × ${o.months} kk. Asumislisä on verotonta.`);
+    }
+    box.append(el('ul', { class: 'lines' }, ...steps.map((x) => el('li', {}, x))), paramInfo('opintotuki', r, ctx));
+  } else if (key === 'asumistuki') {
+    const a = d.asumistuki;
+    steps.push(`Tuloina otetaan huomioon ${eurPlain(a.income)} kuukaudessa (palkka, pääomatulot ja veronalaiset etuudet vuoden keskiarvona${r.situation.assets > 10000 ? ', varallisuuden osuus mukaan lukien' : ''}).`);
+    steps.push(`Hyväksyttävät asumismenot ${money(a.accepted)} kuukaudessa (kuntasi ja ruokakuntasi enimmäismäärä ${eurPlain(a.maxCost)}).`);
+    steps.push(`Perusomavastuu ${money(a.ownShare)} kuukaudessa.`);
+    steps.push(`Tuki ${money(a.monthly)} kuukaudessa × ${a.months} kk = ${money(a.amount)}. Asumistuki on verotonta.`);
+    box.append(el('ul', { class: 'lines' }, ...steps.map((x) => el('li', {}, x))), paramInfo('asumistuki', r, ctx));
+  } else if (key === 'lapsilisa') {
+    box.append(el('p', {}, `Lapsilisä ${money(d.lapsilisa.monthly)} kuukaudessa × 12. Lapsilisä on verotonta.`), paramInfo('lapsilisa', r, ctx));
+  }
+  return box;
+}
+
+function benefitsTable(r) {
+  const ben = r.baseline.benefits;
+  const lines = ben.lines.filter((l) => l.amount);
+  const box = el('div', {});
+  if (lines.length) {
+    const table = el('table', { class: 'baseline-lines' });
+    for (const line of lines) {
+      const row = el('tr', {}, el('th', { scope: 'row' }, LABELS[line.key]), el('td', {}, eurPlain(line.amount)));
+      row.append(el('td', {}, toggleButton('Laskenta ja lähde', () => el('tr', {}, el('td', { colspan: '3' }, benefitExplanation(line.key, r))))));
+      table.append(row);
+    }
+    table.append(el('tr', { class: 'total' }, el('th', { scope: 'row' }, 'Yhteensä'), el('td', {}, eurPlain(ben.total)), el('td')));
+    box.append(table);
+  }
+  const reason = ASUMISTUKI_ZERO[ben.detail.asumistuki.reason];
+  if (reason && r.situation.housing.type !== 'none') box.append(el('p', { class: 'muted small' }, reason));
+  box.append(el('p', { class: 'muted small' }, 'Laskuri olettaa, että asut yksin tai lastesi kanssa. Puolison, kämppisten tai vanhempien tuloja ei lasketa, joten jos asut heidän kanssaan, asumistuki ja yleistuki voivat olla todellisuudessa pienempiä.'));
+  return box;
+}
+
 function baselineSection(r) {
   const section = el('section', { class: 'card baseline' });
   const tax = r.baseline.incomeTax;
   section.append(
     el('h2', {}, `Vuoden ${r.year} lailla`),
-    el('p', { class: 'lead' }, `Tuloverojen ja maksujen jälkeen sinulle jää noin ${eurPlain(r.baseline.netIncome)} vuodessa.`),
+    el('p', { class: 'lead' }, r.baseline.benefits.total
+      ? `Kun etuudet lasketaan mukaan ja tuloverot ja maksut vähennetään, sinulle jää noin ${eurPlain(r.baseline.netIncome)} vuodessa.`
+      : `Tuloverojen ja maksujen jälkeen sinulle jää noin ${eurPlain(r.baseline.netIncome)} vuodessa.`),
   );
+  section.append(el('details', {}, el('summary', {}, r.baseline.benefits.total
+    ? `Kelan etuudet: ${eurPlain(r.baseline.benefits.total)} vuodessa`
+    : 'Kelan etuudet: ei laskettuja etuuksia'), benefitsTable(r)));
   const table = el('table', { class: 'baseline-lines' });
   for (const line of tax.lines) {
     if (!line.amount) continue;
@@ -298,7 +399,7 @@ function render(r) {
   const intro = el('section', { class: 'card' },
     el('h2', {}, 'Puolueiden mallit'),
     el('p', {}, `Luku kertoo, paljonko enemmän (+) tai vähemmän (−) sinulle jäisi käteen vuodessa kunkin puolueen vaihtoehtobudjetilla kuin vuoden ${r.year} lailla. Puolueet ovat aakkosjärjestyksessä.`),
-    el('p', { class: 'notice' }, 'Kesken: etuuksien (asumistuki, opintotuki, työttömyysturva, lapsilisä) muutokset eivät vielä ole mukana. Ne lisätään ennen julkaisua.'),
+    el('p', { class: 'muted small' }, 'Etuuksista mukana ovat yleistuki, yleinen asumistuki, opintoraha ja opintotuen asumislisä sekä lapsilisä. Toimeentulotuki ja ansiosidonnainen työttömyysturva eivät ole mukana.'),
     el('p', { class: 'muted small' }, 'Malli on staattinen: verojen muutoksen oletetaan siirtyvän hintoihin täysimääräisesti, ja ostosten määrän oletetaan pysyvän ennallaan.'),
   );
   const government = el('article', { class: 'card plan' },

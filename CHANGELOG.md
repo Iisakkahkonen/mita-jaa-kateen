@@ -14,3 +14,5 @@ Jokainen muutos laskentasääntöihin ja puolueiden malleihin kirjataan tänne. 
 - Puolueiden mallit: Keskusta, SDP, Vasemmistoliitto ja Vihreät (vaihtoehtobudjetit 2027). Aukot täydennetty puolueen vastalauseesta valtiovarainvaliokunnan mietintöön VaVM 28/2026 ja merkitty tulkituiksi.
 - Tulossivu: tulos puolueittain, jaottelu luokittain, jokaisen toimen lähde ja laskenta sekä luettelo toimista, jotka eivät ole luvussa mukana.
 - Menetelmä- ja muutoslokisivut.
+- Kelan etuudet: yleistuki, yleinen asumistuki, opintoraha ja asumislisä sekä lapsilisä vuoden 2027 säännöillä. Testattu Kelan esimerkkejä ja tulorajoja vastaan.
+- Puolueiden etuustoimet: indeksijäädytysten peruminen, asumistuen vuosien 2024–2025 leikkausten peruminen, suojaosat, lapsikorotukset, opiskelijoiden asumistuki ja opintorahan korotus. Aukot täydennetty vastalauseista talousarviomietintöön VaVM 39/2026.

@@ -49,6 +49,37 @@
         <option value="orthodox">Ortodoksinen kirkko</option>
       </select>
 
+      <label for="housingType">Asuminen</label>
+      <select id="housingType" name="housingType">
+        <option value="rent">Vuokra-asunnossa</option>
+        <option value="rightOfOccupancy">Asumisoikeusasunnossa</option>
+        <option value="ownerShare">Omistusasunnossa (asunto-osakeyhtiö)</option>
+        <option value="ownerHouse">Omistamassani omakotitalossa</option>
+        <option value="none">Muu (esim. vanhempien luona)</option>
+      </select>
+      <div data-show="rent rightOfOccupancy">
+        <label for="rent">Vuokra tai käyttövastike, € kuukaudessa</label>
+        <input id="rent" name="rent" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+        <p class="hint">Oma osuutesi, jos jaat asunnon muiden kuin perheesi kanssa. Ilman vuokraa asumistukea ei voi laskea.</p>
+      </div>
+      <div data-show="ownerShare">
+        <label for="maintenance">Hoitovastike, € kuukaudessa</label>
+        <input id="maintenance" name="maintenance" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+      </div>
+      <div data-show="ownerShare ownerHouse">
+        <label for="loanInterest">Asuntolainan korot, € kuukaudessa</label>
+        <input id="loanInterest" name="loanInterest" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+        <p class="hint">Vuoden 2027 laissa omistusasunnosta ei saa yleistä asumistukea. Kysymme tiedot, koska osa puolueista palauttaisi tuen.</p>
+      </div>
+
+      <label for="unemployedMonths">Työttömänä vuonna 2027, kuukautta</label>
+      <input id="unemployedMonths" name="unemployedMonths" type="number" inputmode="numeric" min="0" max="12" step="1" placeholder="0">
+      <p class="hint">Kelan yleistuella. Ansiosidonnaista päivärahaa laskuri ei laske.</p>
+
+      <label for="studyMonths">Opiskelen korkeakoulussa opintotuella vuonna 2027, kuukautta</label>
+      <input id="studyMonths" name="studyMonths" type="number" inputmode="numeric" min="0" max="12" step="1" placeholder="0">
+      <p class="hint">Jos opintotukikuukautesi ovat loppuneet, jätä 0: silloin lasketaan yleinen asumistuki.</p>
+
       <fieldset>
         <legend>Ajatko polttomoottori- tai hybridiautoa?</legend>
         <label class="inline"><input type="radio" name="drives" value="yes"> Kyllä</label>
@@ -66,7 +97,10 @@
 
         <label for="children">Alaikäisten lasten määrä, joiden huoltaja olet</label>
         <input id="children" name="children" type="number" inputmode="numeric" min="0" max="15" step="1" placeholder="0">
+        <label for="childrenUnder3">Joista alle 3-vuotiaita vuonna 2027</label>
+        <input id="childrenUnder3" name="childrenUnder3" type="number" inputmode="numeric" min="0" max="15" step="1" placeholder="0">
         <label class="inline check"><input id="singleParent" name="singleParent" type="checkbox"> Olen lasten ainoa huoltaja</label>
+        <p class="hint">Laskuri olettaa, että lapset asuvat kanssasi ja että asut ilman puolisoa. Puolison tuloja ei lasketa.</p>
 
         <h3>Työ</h3>
         <label for="commuteKm">Työmatkat omalla autolla, km vuodessa</label>
@@ -79,6 +113,12 @@
         <input id="unemploymentFundFee" name="unemploymentFundFee" type="number" inputmode="numeric" min="0" step="10" placeholder="0">
         <p class="hint">Jos maksat liitolle ja kassalle yhden maksun, liitto kertoo kassan osuuden vuosi-ilmoituksessa.</p>
 
+        <div data-show-unemployed>
+          <label for="wageWhileUnemployed">Työttömyyskuukausina ansaittu palkka, € yhteensä</label>
+          <input id="wageWhileUnemployed" name="wageWhileUnemployed" type="number" inputmode="numeric" min="0" step="10">
+          <p class="hint">Osa bruttotuloistasi työstä. Oletus: koko palkka, jos olet työtön koko vuoden, muuten ei mitään.</p>
+        </div>
+
         <label for="bikeBenefit">Työsuhdepolkupyöräedun arvo, € vuodessa</label>
         <input id="bikeBenefit" name="bikeBenefit" type="number" inputmode="numeric" min="0" step="10" placeholder="0">
 
@@ -88,6 +128,21 @@
         <label for="capitalIncome">Pääomatulot, € vuodessa</label>
         <input id="capitalIncome" name="capitalIncome" type="number" inputmode="numeric" min="0" step="100" placeholder="0">
         <p class="hint">Esim. korot, vuokratulot ja luovutusvoitot vähennysten jälkeen. Osinkojen erityissääntöjä ei lasketa.</p>
+
+        <h3>Asumismenot ja varallisuus</h3>
+        <label class="inline check"><input id="waterSeparate" name="waterSeparate" type="checkbox"> Maksan vesimaksun vuokran tai vastikkeen lisäksi</label>
+        <label class="inline check"><input id="heatingSeparate" name="heatingSeparate" type="checkbox"> Maksan lämmityksen itse</label>
+        <div data-show-heating>
+          <label for="heatingRegion">Alue (lämmityskulujen normi)</label>
+          <select id="heatingRegion" name="heatingRegion">
+            <option value="base">Muu Suomi</option>
+            <option value="east">Etelä-Savo, Pohjois-Savo tai Pohjois-Karjala</option>
+            <option value="north">Pohjois-Pohjanmaa, Kainuu tai Lappi</option>
+          </select>
+        </div>
+        <label for="assets">Talletukset ja sijoitukset, € yhteensä</label>
+        <input id="assets" name="assets" type="number" inputmode="numeric" min="0" step="100" placeholder="0">
+        <p class="hint">Asumistuessa yli 10 000 euron nettovarallisuudesta 20 % lasketaan vuodessa tuloksi, ja 50 000 eurosta alkaen tukea ei saa. Asuntoa, jossa asut, ei lasketa.</p>
 
         <h3>Auto</h3>
         <label for="fuelType">Käyttövoima</label>

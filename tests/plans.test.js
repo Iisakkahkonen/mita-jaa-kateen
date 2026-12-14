@@ -6,7 +6,11 @@ import { readFile, readdir } from 'node:fs/promises';
 import { CATEGORIES, MODULES, baselineParams, calculate } from '../engine/index.js';
 
 const read = async (f) => JSON.parse(await readFile(new URL(f, import.meta.url), 'utf8'));
-const files = { incomeTax: await read('../data/2027/income-tax.json'), consumption: await read('../data/2027/consumption.json') };
+const files = {
+  incomeTax: await read('../data/2027/income-tax.json'),
+  consumption: await read('../data/2027/consumption.json'),
+  benefits: await read('../data/2027/benefits.json'),
+};
 const spending = await read('../data/2027/spending.json');
 const municipalities = await read('../data/2027/municipalities.json');
 const manifest = await read('../sources/manifest.json');
@@ -18,12 +22,28 @@ const base = baselineParams(files);
 const CONFIDENCE = ['exact', 'interpreted'];
 // Maps whose keys are spending groups rather than fixed parameter names.
 const GROUP_KEYED = { consumption: ['vatGroupRates', 'priceChanges'] };
+// Housing allowance municipality groups: a plan may add a group (e.g. Helsinki on its own).
+const municipalityNames = new Set(municipalities.municipalities.map((m) => m.name));
+const HOUSING_GROUPS = {
+  'asumistuki.maxCosts': (where, v) => {
+    assert.ok(Array.isArray(v.byPersons) && v.byPersons.length === 4 && Number.isFinite(v.perExtraPerson), `${where}: needs byPersons[4] and perExtraPerson`);
+  },
+  'asumistuki.municipalityGroups': (where, v) => {
+    assert.ok(Array.isArray(v), `${where}: must be a list`);
+    for (const name of v) assert.ok(municipalityNames.has(name), `${where}: unknown municipality ${name}`);
+  },
+};
 
 function checkPath(module, change, baseValue, where) {
   for (const [key, value] of Object.entries(change)) {
     const groupKeyed = where.length === 0 && GROUP_KEYED[module]?.includes(key);
     if (groupKeyed) {
       for (const g of Object.keys(value)) assert.ok(g in spending.groups, `${module}.${key}.${g}: unknown spending group`);
+      continue;
+    }
+    const housing = module === 'benefits' && HOUSING_GROUPS[where.join('.')];
+    if (housing) {
+      housing(`${module}.${[...where, key].join('.')}`, value);
       continue;
     }
     assert.ok(baseValue && key in baseValue, `${module}.${[...where, key].join('.')}: not a baseline parameter`);

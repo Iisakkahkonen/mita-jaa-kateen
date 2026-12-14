@@ -3,6 +3,7 @@
 // person's net euros per year, by category. See docs/spec.md.
 import { incomeTax } from './income-tax.js';
 import { consumptionBaseline, consumptionChange, defaultSpending, defaultFuelLitres } from './consumption.js';
+import { benefits } from './benefits.js';
 import { values, merge } from './params.js';
 
 export const BASELINE_YEAR = 2027;
@@ -10,14 +11,14 @@ export const BASELINE_YEAR = 2027;
 export const CATEGORIES = ['incomeTax', 'benefits', 'vat', 'fuelAndExcise', 'other'];
 
 // Modules whose parameters a plan can change, and the parameter file each starts from.
-export const MODULES = ['incomeTax', 'consumption'];
+export const MODULES = ['incomeTax', 'consumption', 'benefits'];
 
 const round2 = (x) => Math.round(x * 100) / 100;
 const pos = (x) => Math.max(0, Number(x) || 0);
 
 /**
  * Baseline parameter values for every module.
- * files: { incomeTax: <data/2027/income-tax.json>, consumption: <data/2027/consumption.json> }
+ * files: { incomeTax, consumption, benefits }: data/2027/income-tax.json, consumption.json, benefits.json
  */
 export function baselineParams(files) {
   return Object.fromEntries(MODULES.map((m) => [m, values(files[m])]));
@@ -42,7 +43,10 @@ export function applyMeasures(base, measures) {
  *   'lutheran' | 'orthodox'), children, singleParent, commuteKm, unionFee,
  *   unemploymentFundFee, longTermUnemployedStartingWork,
  *   drives, fuelType ('petrol' | 'diesel' | 'hybrid' | 'electric'), fuelLitres,
- *   spending: { [groupId]: €/yr } overrides of the defaults
+ *   spending: { [groupId]: €/yr } overrides of the defaults,
+ *   childrenUnder3, unemployedMonths, wageWhileUnemployed (part of wage), studyMonths,
+ *   housing: { type, rent, waterSeparate, heatingSeparate, heatingRegion, maintenance,
+ *              loanInterest } (€/month), assets (€)
  * }
  */
 export function resolveInput(input, model) {
@@ -67,15 +71,55 @@ export function resolveInput(input, model) {
     soleGuardianChildren: input.singleParent ? children : 0,
     taxableBenefits: 0,
   };
+  // Fringe benefits count as wages in Kela's income tests at their taxable value.
+  const wage = person.wage + person.bikeBenefit;
+  const months = (x) => Math.min(12, Math.max(0, Math.round(Number(x) || 0)));
+  const h = input.housing ?? {};
+  const unemployedMonths = months(input.unemployedMonths);
+  const given = input.wageWhileUnemployed;
+  // Default: all wages if unemployed the whole year, otherwise none earned during unemployment.
+  const wageWhileUnemployed = given === null || given === undefined || given === ''
+    ? (unemployedMonths === 12 ? wage : 0)
+    : Math.min(wage, pos(given));
+  const situation = {
+    wage,
+    capitalIncome: person.capitalIncome,
+    age: person.birthYear ? BASELINE_YEAR - person.birthYear : undefined,
+    children,
+    childrenUnder3: Math.min(children, Math.floor(pos(input.childrenUnder3))),
+    singleParent: Boolean(input.singleParent) && children > 0,
+    unemployedMonths,
+    wageWhileUnemployed,
+    studyMonths: months(input.studyMonths),
+    housing: {
+      type: ['rent', 'rightOfOccupancy', 'ownerShare', 'ownerHouse', 'none'].includes(h.type) ? h.type : 'none',
+      rent: pos(h.rent),
+      waterSeparate: Boolean(h.waterSeparate),
+      heatingSeparate: Boolean(h.heatingSeparate),
+      heatingRegion: ['base', 'east', 'north'].includes(h.heatingRegion) ? h.heatingRegion : 'base',
+      maintenance: pos(h.maintenance),
+      loanInterest: pos(h.loanInterest),
+    },
+    assets: pos(input.assets),
+    municipality: muni.name,
+    aland: Boolean(muni.aland),
+  };
   // OECD modified scale for one adult and children. Children 14 and over count 0.5 in
   // the scale; the calculator asks only for the number of children and uses 0.3.
   const consumptionUnits = 1 + 0.3 * children;
-  return { person, muni, consumptionUnits };
+  return { person, muni, consumptionUnits, situation };
 }
 
-function householdFor(input, model, baseTax, resolved) {
+// Benefits first (they depend on gross income only), then tax on wages and taxable benefits.
+function evaluate(params, resolved) {
+  const ben = benefits(params.benefits, resolved.situation);
+  const tax = incomeTax(params.incomeTax, { ...resolved.person, taxableBenefits: ben.taxable });
+  return { ben, tax };
+}
+
+function householdFor(input, model, baseline, resolved) {
   const { person, consumptionUnits } = resolved;
-  const disposable = person.wage + person.capitalIncome - baseTax.total;
+  const disposable = person.wage + person.capitalIncome + baseline.ben.total - baseline.tax.total;
   const defaults = defaultSpending(model.spending, disposable, consumptionUnits);
   const spending = { ...defaults };
   const overridden = [];
@@ -97,24 +141,28 @@ function householdFor(input, model, baseTax, resolved) {
   return { spending, defaults, overridden, fuel, disposableIncome: round2(disposable), consumptionUnits };
 }
 
-function effects(base, params, model, person, household, baseTax) {
-  const tax = incomeTax(params.incomeTax, person);
+function effects(base, params, model, resolved, household, baseline) {
+  const { ben, tax } = evaluate(params, resolved);
   const taxLines = tax.lines.map((l) => {
-    const b = baseTax.lines.find((x) => x.key === l.key)?.amount ?? 0;
+    const b = baseline.tax.lines.find((x) => x.key === l.key)?.amount ?? 0;
     return { key: l.key, category: 'incomeTax', amount: round2(b - l.amount), params: l.params };
+  }).filter((l) => Math.abs(l.amount) >= 0.005);
+  const benefitLines = ben.lines.map((l) => {
+    const b = baseline.ben.lines.find((x) => x.key === l.key)?.amount ?? 0;
+    return { key: l.key, category: 'benefits', amount: round2(l.amount - b) };
   }).filter((l) => Math.abs(l.amount) >= 0.005);
   const consLines = consumptionChange(base.consumption, params.consumption, model.spending, household)
     .map((l) => ({ ...l, amount: -l.amount }));
-  const lines = [...taxLines, ...consLines];
+  const lines = [...benefitLines, ...taxLines, ...consLines];
   const byCategory = Object.fromEntries(CATEGORIES.map((c) => [c, 0]));
   for (const l of lines) byCategory[l.category] = round2(byCategory[l.category] + l.amount);
-  return { lines, byCategory, total: round2(lines.reduce((s, l) => s + l.amount, 0)), tax };
+  return { lines, byCategory, total: round2(lines.reduce((s, l) => s + l.amount, 0)), tax, ben };
 }
 
 /**
  * Calculate a person's yearly net euros under the baseline and each plan.
  * model: {
- *   files: { incomeTax, consumption }  parameter files (data/2027/*.json)
+ *   files: { incomeTax, consumption, benefits }  parameter files (data/2027/*.json)
  *   spending, municipalities           data files
  *   plans: [plan files]                 plans/*.json
  * }
@@ -125,15 +173,15 @@ export function calculate(input, model) {
   const base = baselineParams(model.files);
   const resolved = resolveInput(input, model);
   const { person } = resolved;
-  const baseTax = incomeTax(base.incomeTax, person);
-  const household = householdFor(input, model, baseTax, resolved);
+  const baseline = evaluate(base, resolved);
+  const household = householdFor(input, model, baseline, resolved);
   const baseConsumption = consumptionBaseline(base.consumption, model.spending, household);
 
   const plans = model.plans.map((plan) => {
     const measures = plan.measures ?? [];
-    const all = effects(base, applyMeasures(base, measures), model, person, household, baseTax);
+    const all = effects(base, applyMeasures(base, measures), model, resolved, household, baseline);
     const perMeasure = measures.map((m) => {
-      const e = effects(base, applyMeasures(base, [m]), model, person, household, baseTax);
+      const e = effects(base, applyMeasures(base, [m]), model, resolved, household, baseline);
       return { id: m.id, title: m.title, category: m.category, confidence: m.confidence, total: e.total, byCategory: e.byCategory, lines: e.lines };
     });
     const separate = round2(perMeasure.reduce((s, m) => s + m.total, 0));
@@ -158,10 +206,12 @@ export function calculate(input, model) {
     person,
     municipality: resolved.muni,
     household,
+    situation: resolved.situation,
     baseline: {
-      incomeTax: baseTax,
+      incomeTax: baseline.tax,
+      benefits: baseline.ben,
       consumption: baseConsumption,
-      netIncome: round2(person.wage + person.capitalIncome - baseTax.total),
+      netIncome: round2(person.wage + person.capitalIncome + baseline.ben.total - baseline.tax.total),
     },
     plans,
   };

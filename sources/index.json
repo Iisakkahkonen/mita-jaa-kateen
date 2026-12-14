@@ -1,4 +1,13 @@
 {
+  "he-112-2025": {
+    "url": "https://www.eduskunta.fi/pdf/HE+112/2025",
+    "final_url": "https://api.eduskunta.fi/documents/fi/FE3F2F3E-437B-C528-84E4-99767F900000.pdf",
+    "file": "files/he-112-2025.pdf",
+    "fetched_at": "2026-12-14T00:25:29.124Z",
+    "bytes": 12699928,
+    "sha256": "8368b691d8bcf55aa07ff797d3924a1561d0f8e5c75469d87f8bb9f20c8c24d7",
+    "content_type": "application/pdf"
+  },
   "he-121-2024": {
     "url": "https://www.eduskunta.fi/pdf/HE+121/2024",
     "final_url": "https://api.eduskunta.fi/documents/fi/35C8DBFB-675D-42B5-88D2-754D265BF880.pdf",
@@ -6,6 +15,15 @@
     "fetched_at": "2026-12-14T00:04:53.868Z",
     "bytes": 494315,
     "sha256": "c46496cdd30342d8d44e0d2fbb2e325b4359dd71ce5f652a7b322595dd522e04",
+    "content_type": "application/pdf"
+  },
+  "he-126-2024": {
+    "url": "https://www.eduskunta.fi/pdf/HE+126/2024",
+    "final_url": "https://api.eduskunta.fi/documents/fi/A82B7E02-FD5A-C20E-8503-9222AEF00000.pdf",
+    "file": "files/he-126-2024.pdf",
+    "fetched_at": "2026-12-14T00:28:33.535Z",
+    "bytes": 341232,
+    "sha256": "703e8ddff2a7e63d8ad408346c1304c9c32df5aa09e16ed7487ec126b520fbbb",
     "content_type": "application/pdf"
   },
   "he-132-2025": {
@@ -17,6 +35,15 @@
     "sha256": "b3dabbf5ff75a2109df5d297e345d7a958031a3ec0c5b62276f5072d4da9a5a1",
     "content_type": "application/pdf"
   },
+  "he-160-2024": {
+    "url": "https://www.eduskunta.fi/pdf/HE+160/2024",
+    "final_url": "https://api.eduskunta.fi/documents/fi/E04AB934-3417-4EB4-8A2D-B0AC42BE7BCF.pdf",
+    "file": "files/he-160-2024.pdf",
+    "fetched_at": "2026-12-14T00:25:33.075Z",
+    "bytes": 305078,
+    "sha256": "608bc108e731300fd42752f6bccc3fd3fc0e6cdcf3cf5085fa6d3ce827be2f66",
+    "content_type": "application/pdf"
+  },
   "he-174-2026": {
     "url": "https://www.eduskunta.fi/pdf/HE+174/2026",
     "final_url": "https://api.eduskunta.fi/documents/fi/06AA9446-7D4B-4750-A5D8-CE7D626BA1EA.pdf",
@@ -24,6 +51,15 @@
     "fetched_at": "2026-12-13T23:53:45.826Z",
     "bytes": 5300267,
     "sha256": "12109321e50b779fda6c9b07361ff680b89b11d8a127c04c593c639fa2a6d537",
+    "content_type": "application/pdf"
+  },
+  "he-177-2026": {
+    "url": "https://www.eduskunta.fi/pdf/HE+177/2026",
+    "final_url": "https://api.eduskunta.fi/documents/fi/5E860434-CE85-4D28-86D2-0DFCE084642E.pdf",
+    "file": "files/he-177-2026.pdf",
+    "fetched_at": "2026-12-14T00:25:33.749Z",
+    "bytes": 8371214,
+    "sha256": "f2ee133de3fd474822448e396616e227af18addec7d80b3de25ee1f3ee5f5b7d",
     "content_type": "application/pdf"
   },
   "he-37-2023": {
@@ -35,6 +71,33 @@
     "sha256": "fe20fafaba208ca53ca160ee16b42e7301d3264919df8f8ab7a4949e2a773eb0",
     "content_type": "application/pdf"
   },
+  "he-73-2023": {
+    "url": "https://www.eduskunta.fi/pdf/HE+73/2023",
+    "final_url": "https://api.eduskunta.fi/documents/fi/142F4F88-F2E0-CD39-86F0-8B2403E00000.pdf",
+    "file": "files/he-73-2023.pdf",
+    "fetched_at": "2026-12-14T00:25:30.875Z",
+    "bytes": 2535833,
+    "sha256": "217e17a33c090d8f220e2c5a7f7299b4cd5ad8de3b3cdf5df1869b1e1ca870e9",
+    "content_type": "application/pdf"
+  },
+  "he-74-2023": {
+    "url": "https://www.eduskunta.fi/pdf/HE+74/2023",
+    "final_url": "https://api.eduskunta.fi/documents/fi/6192494B-44E5-CA35-8693-8B23B9D00000.pdf",
+    "file": "files/he-74-2023.pdf",
+    "fetched_at": "2026-12-14T00:25:31.548Z",
+    "bytes": 1024317,
+    "sha256": "4b710b24ad5db6de75c31a2ffe877ee496caeef12da45dea17502b0051295f57",
+    "content_type": "application/pdf"
+  },
+  "he-75-2023": {
+    "url": "https://www.eduskunta.fi/pdf/HE+75/2023",
+    "final_url": "https://api.eduskunta.fi/documents/fi/287C68AC-AD14-C6D5-84C0-8B23C7E00000.pdf",
+    "file": "files/he-75-2023.pdf",
+    "fetched_at": "2026-12-14T00:25:32.446Z",
+    "bytes": 1198279,
+    "sha256": "aee3f424d99ab6438051a78b9059df731fc8f2949abf739e6b64ef7e76e20c41",
+    "content_type": "application/pdf"
+  },
   "he-98-2025": {
     "url": "https://www.eduskunta.fi/pdf/HE+98/2025",
     "final_url": "https://api.eduskunta.fi/documents/fi/AD9E16BB-6432-40A5-A214-83C15C8F2075.pdf",
@@ -43,6 +106,24 @@
     "bytes": 4646028,
     "sha256": "4f3fce2afef742b9ef5951b4090a699103cd2a549c5a71390deb6932dec177e1",
     "content_type": "application/pdf"
+  },
+  "kela-asumislisa": {
+    "url": "https://www.kela.fi/opintotuki-asumislisa",
+    "final_url": "https://www.kela.fi/opintotuki-asumislisa",
+    "file": "files/kela-asumislisa.html",
+    "fetched_at": "2026-12-14T00:25:34.662Z",
+    "bytes": 1119714,
+    "sha256": "a18585900974f683790a6ed75e6441dfcf1f6a950fab265541c7e277b35b05e5",
+    "content_type": "text/html; charset=utf-8"
+  },
+  "kela-asumismenojen-ylarajat": {
+    "url": "https://www.kela.fi/asumismenojen-ylarajat",
+    "final_url": "https://www.kela.fi/miten-tulot-ja-menot-vaikuttavat",
+    "file": "files/kela-asumismenojen-ylarajat.html",
+    "fetched_at": "2026-12-14T00:25:34.128Z",
+    "bytes": 1183258,
+    "sha256": "fceb787e3812554ccb6accb3eaddd0a0c58dd17133a8cbda636585d457b6158c",
+    "content_type": "text/html; charset=utf-8"
   },
   "kela-euromaarat-2027": {
     "url": "https://www.kela.fi/documents/d/guest/etuuksien-euromaaria-ja-tulorajoja-1-1-2027-fi-pdf",
@@ -60,6 +141,33 @@
     "fetched_at": "2026-12-13T23:53:46.976Z",
     "bytes": 1003551,
     "sha256": "522b128a78adbbafc21af0e4ec92b5402e00acf7f4c2b343884778b6e61f698a",
+    "content_type": "text/html; charset=utf-8"
+  },
+  "kela-opintoraha-maara": {
+    "url": "https://www.kela.fi/opintoraha-korkeakoulussa",
+    "final_url": "https://www.kela.fi/opintoraha-korkeakoulussa",
+    "file": "files/kela-opintoraha-maara.html",
+    "fetched_at": "2026-12-14T00:25:58.230Z",
+    "bytes": 1051131,
+    "sha256": "4f1b086051acc511fbf1366774715e4de3c05342fe2d1520db7f7af06db6b21e",
+    "content_type": "text/html; charset=utf-8"
+  },
+  "kela-opintotuki-tulorajat": {
+    "url": "https://www.kela.fi/tulojen-vaikutus-korkeakoulussa",
+    "final_url": "https://www.kela.fi/tulojen-vaikutus-korkeakoulussa",
+    "file": "files/kela-opintotuki-tulorajat.html",
+    "fetched_at": "2026-12-14T00:25:57.968Z",
+    "bytes": 1153467,
+    "sha256": "4838edbee7f471f125169f17eef354917f9564a1b34c612d53b164647c2f7692",
+    "content_type": "text/html; charset=utf-8"
+  },
+  "kela-yleistuki-tulot": {
+    "url": "https://www.kela.fi/yleistuki",
+    "final_url": "https://www.kela.fi/tyottomyys-yleistuki",
+    "file": "files/kela-yleistuki-tulot.html",
+    "fetched_at": "2026-12-14T00:25:57.729Z",
+    "bytes": 1096248,
+    "sha256": "eb0f756767f1b823ca7b37c810b125de1e4b77ba53438567fdea8e0f6f68f6be",
     "content_type": "text/html; charset=utf-8"
   },
   "keskusta-vaihtoehtobudjetti-2027": {
@@ -112,6 +220,32 @@
     "fetched_at": "2026-12-14T00:06:27.349Z",
     "bytes": 1887,
     "sha256": "5ccf49de605a6a3fc3709dcdf30f49512975c29c532cc4d8089f507ceb534ce2",
+    "content_type": "application/json; charset=utf-8"
+  },
+  "statfin-eki-2022-2026": {
+    "url": "https://pxdata.stat.fi/PxWeb/api/v1/fi/StatFin/khi/11xl.px",
+    "query": {
+      "query": [
+        {
+          "code": "timeperiod_m",
+          "selection": {
+            "filter": "item",
+            "values": [
+              "2022M10",
+              "2026M10"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "format": "json-stat2"
+      }
+    },
+    "final_url": "https://pxdata.stat.fi/PxWeb/api/v1/fi/StatFin/khi/11xl.px",
+    "file": "files/statfin-eki-2022-2026.json",
+    "fetched_at": "2026-12-14T00:32:38.910Z",
+    "bytes": 1923,
+    "sha256": "d53ba5135db93e3b8ce8c2eb1fd2f1d5d1e3f3767df1d1fe8914570def4c197a",
     "content_type": "application/json; charset=utf-8"
   },
   "statfin-khi-2022-2026": {
@@ -392,6 +526,15 @@
     "sha256": "4570d360e980d72e6600819f5aeaf8cb8fd9209ec4b9682f2db0610894e15ebf",
     "content_type": "application/json; charset=utf-8"
   },
+  "stvm-28-2025": {
+    "url": "https://www.eduskunta.fi/pdf/StVM+28/2025",
+    "final_url": "https://api.eduskunta.fi/documents/fi/763CF180-DDC2-C366-8D97-9CB83E000000.pdf",
+    "file": "files/stvm-28-2025.pdf",
+    "fetched_at": "2026-12-14T00:25:30.017Z",
+    "bytes": 940085,
+    "sha256": "a39cd8a5306fa7d4d7947abb7f20efa3bf6bec825033a4fd4d1e81a5eac826af",
+    "content_type": "application/pdf"
+  },
   "vasemmisto-vaihtoehtobudjetti-2027": {
     "url": "https://www.sttinfo.fi/files/69821237/72527414/564006/fi",
     "final_url": "https://www.sttinfo.fi/files/69821237/72527414/564006/fi",
@@ -408,6 +551,15 @@
     "fetched_at": "2026-12-13T23:53:46.471Z",
     "bytes": 740848,
     "sha256": "ee5ec1de3acc3af49e549f7250076d6a2521974a3406422cab10c650543e36ce",
+    "content_type": "application/pdf"
+  },
+  "vavm-39-2026": {
+    "url": "https://www.eduskunta.fi/pdf/VaVM+39/2026",
+    "final_url": "https://api.eduskunta.fi/documents/fi/9106EBDB-19F7-C299-9B96-A2653B700001.pdf",
+    "file": "files/vavm-39-2026.pdf",
+    "fetched_at": "2026-12-14T00:31:28.858Z",
+    "bytes": 2327281,
+    "sha256": "195c860fb0166767088ae97014f89a4bcb6c14639b285a0ea4cab2278512a8fa",
     "content_type": "application/pdf"
   },
   "vero-alv-kannat": {

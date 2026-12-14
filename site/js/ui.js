@@ -81,6 +81,14 @@ export const LABELS = {
   beer: 'Olut',
   hygieneProducts: 'Kuukautissuojat, inkontinenssisuojat ja vaipat',
   otherGeneral: 'Muut yleisen verokannan ostokset',
+  // Benefits: result lines and parameters.
+  yleistuki: 'Yleistuki (työttömyys)',
+  opintoraha: 'Opintoraha',
+  asumislisa: 'Opintotuen asumislisä',
+  asumistuki: 'Yleinen asumistuki',
+  lapsilisa: 'Lapsilisä',
+  opintotuki: 'Opintotuki',
+  indexFactors: 'Indeksitarkistus',
 };
 
 /** A list of cited sources: title, publisher, where in the document, and the quoted wording. */
@@ -103,7 +111,7 @@ export function paramInfo(key, result, ctx) {
     box.append(el('p', {}, `${result.municipality.name}: ${pct(value)}`), sourceList([{ ...ctx.municipalities.source, excerpt: '' }], ctx));
     return box;
   }
-  const entry = ctx.files.incomeTax.params[key] ?? ctx.files.consumption.params[key];
+  const entry = ctx.files.incomeTax.params[key] ?? ctx.files.consumption.params[key] ?? ctx.files.benefits.params[key];
   if (!entry) return box;
   box.append(formatValue(key, entry.value));
   box.append(sourceList([entry.source], ctx));
@@ -120,8 +128,37 @@ const FIELD_LABELS = {
   threshold: 'tuloraja', upperRate: 'korotettu prosentti', method: 'laskutapa', general: 'yleinen kanta',
   reduced: 'alennettu kanta', petrol: 'bensiini', diesel: 'diesel', surchargeRate: 'lisäprosentti',
   phaseOutRate: 'pienenemisprosentti', taxYear: 'verovuosi',
+  // Benefits
+  nationalPension: 'kansaneläkeindeksiin sidotut määrät, kerroin', housingCosts: 'enimmäisasumismenot, kerroin',
+  dailyAmount: 'päiväraha, €', daysPerMonth: 'maksupäiviä kuukaudessa', adjustmentRate: 'palkasta vähennetään tuesta',
+  protectedEarnings: 'suojaosa, €/kk', meansTest: 'tarveharkinta (muut tulot)', childIncrease: 'lapsikorotus, €/päivä',
+  one: '1 lapsi', two: '2 lasta', threeOrMore: '3 lasta tai enemmän', ageFrom: 'ikä vähintään', ageTo: 'ikä enintään',
+  ownShare: 'perusomavastuu', base: 'tuloraja, €/kk', perAdult: 'lisäys aikuista kohden, €', minimum: 'jätetään huomiotta, jos alle €',
+  earnedIncomeDeduction: 'ansiotulovähennys palkasta, €/kk', minimumPayment: 'pienin maksettava tuki, €/kk',
+  maxCosts: 'enimmäisasumismenot, €/kk', byPersons: 'henkilömäärän mukaan (1, 2, 3, 4)', perExtraPerson: 'jokaista seuraavaa henkilöä kohden',
+  capital: 'pääkaupunkiseutu', helsinki: 'Helsinki', cities: 'muut suuret kaupungit', other: 'muut kunnat',
+  municipalityGroups: 'kuntaryhmät', water: 'vesinormi', perPerson: 'henkilöä kohden, €/kk', heating: 'lämmitysnormi',
+  first: 'ensimmäinen henkilö, €/kk', east: 'Itä-Suomi', north: 'Pohjois-Suomi',
+  assetTest: 'varallisuusharkinta', enabled: 'käytössä', thresholdOneAdult: 'varallisuusraja yksin asuvalle, €', cutoff: 'tukea ei saa, kun varallisuus vähintään €',
+  owners: 'omistusasunnot', eligible: 'tukeen oikeutettu', interestShare: 'asuntolainan koroista hyväksytään',
+  shareMaintenanceCapShare: 'hoitomenot enintään osuus enimmäismenoista', financingCapShare: 'rahoitusmenot enintään osuus enimmäismenoista',
+  houseMaintenance: 'omakotitalon hoitomenot', studentsEligible: 'opiskelijat yleisen asumistuen piirissä', aland: 'Ahvenanmaa',
+  opintorahaAddition: 'tasokorotus, €/kk', guardianIncrease: 'huoltajakorotus, €/kk',
+  guardianPerExtraChild: 'huoltajakorotus jokaisesta seuraavasta lapsesta, €/kk', guardianPerExtraChildFromMonth: 'alkaen kuukaudesta',
+  asumislisa: 'asumislisä', incomeLimits: 'vuositulorajat', perSupportMonth: 'tukikuukautta kohden, €', perOtherMonth: 'muuta kuukautta kohden, €',
+  tolerance: 'ylitysvara, €', byOrder: 'lapsen järjestyksen mukaan, €/kk', under3Supplement: 'alle 3-vuotiaan korotus, €/kk',
+  singleParentSupplement: 'yksinhuoltajakorotus, €/kk', opintoraha: 'opintoraha, €/kk',
 };
-const PERCENT_FIELDS = new Set(['rate', 'upperRate', 'general', 'reduced', 'surchargeRate', 'phaseOutRate']);
+// Field names whose meaning depends on the parameter they belong to.
+const FIELD_LABELS_IN = {
+  ownShare: { rate: 'osuus tulorajan ylittävistä tuloista', perChild: 'lisäys lasta kohden, €' },
+  meansTest: { threshold: 'tuloraja, €/kk', rate: 'tulorajan ylittävästä osasta vähennetään' },
+  assetTest: { rate: 'rajan ylittävästä varallisuudesta tuloksi vuodessa' },
+  asumistuki: { rate: 'korvausaste' },
+  asumislisa: { rate: 'osuus vuokrasta', municipalityGroups: 'kuntaryhmät' },
+  aland: { rate: 'korvausaste' },
+};
+const PERCENT_FIELDS = new Set(['rate', 'upperRate', 'general', 'reduced', 'surchargeRate', 'phaseOutRate', 'adjustmentRate', 'interestShare', 'shareMaintenanceCapShare', 'financingCapShare']);
 const PERCENT_PARAMS = new Set(['employeePensionRate', 'employeeUnemploymentRate', 'vatGroupRates', 'priceChanges', 'alandStateRateReduction']);
 const METHODS = { flat: '30 % / 34 % (pääomatuloveroasteikko)', earnedScale: 'valtion ansiotuloasteikko ja kunnallisvero' };
 const num = new Intl.NumberFormat('fi-FI', { maximumFractionDigits: 3 });
@@ -134,8 +171,13 @@ function formatScalar(v, asPercent) {
   return num.format(v);
 }
 
-/** Readable rendering of a parameter value; `only` limits an object to the given fields. */
-export function formatValue(param, value, only) {
+const isPlain = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
+
+/**
+ * Readable rendering of a parameter value. `shape`, an object such as a plan's change,
+ * limits the rendering to the fields it has, at every level.
+ */
+export function formatValue(param, value, shape) {
   if (param === 'stateScale' && Array.isArray(value)) {
     return el('table', { class: 'scale' },
       el('tr', {}, el('th', {}, 'Tulo alkaen €'), el('th', {}, 'Vero alarajalla €'), el('th', {}, '%')),
@@ -152,14 +194,15 @@ export function formatValue(param, value, only) {
   if (value === null || typeof value !== 'object') return el('span', {}, formatScalar(value, percentParam));
   if (Array.isArray(value)) {
     if (!value.length) return el('span', {}, 'ei mitään');
+    if (value.every((v) => typeof v !== 'object')) return el('span', {}, value.map((v) => formatScalar(v, percentParam)).join('; '));
     return el('ul', { class: 'values' }, ...value.map((item) => el('li', {}, formatValue(param, item))));
   }
-  const keys = Object.keys(value).filter((k) => !only || only.includes(k));
+  const keys = Object.keys(value).filter((k) => !isPlain(shape) || k in shape);
   if (!keys.length) return el('span', {}, 'ei poikkeuksia');
   return el('ul', { class: 'values' }, ...keys.map((k) => {
     const v = value[k];
-    const label = FIELD_LABELS[k] ?? LABELS[k] ?? k;
-    if (v && typeof v === 'object') return el('li', {}, `${label}: `, formatValue(k, v));
+    const label = FIELD_LABELS_IN[param]?.[k] ?? FIELD_LABELS[k] ?? LABELS[k] ?? k;
+    if (v && typeof v === 'object') return el('li', {}, `${label}: `, formatValue(k, v, isPlain(shape) ? shape[k] : undefined));
     return el('li', {}, `${label}: ${formatScalar(v, percentParam || PERCENT_FIELDS.has(k))}`);
   }));
 }

@@ -11,9 +11,21 @@
       "title": "Työmatkavähennys: omavastuu 750 euroon, enimmäismäärä 8 400 euroon, oma auto +2 snt/km",
       "category": "incomeTax",
       "confidence": "interpreted",
-      "changes": { "incomeTax": { "commutingDeduction": { "selfShare": 750, "max": 8400, "perKmOwnCar": 0.30 } } },
+      "changes": {
+        "incomeTax": {
+          "commutingDeduction": {
+            "selfShare": 750,
+            "max": 8400,
+            "perKmOwnCar": 0.3
+          }
+        }
+      },
       "sources": [
-        { "id": "keskusta-vaihtoehtobudjetti-2027", "locator": "s. 13–14 (PDF), Työmatkavähennyksen parantaminen", "excerpt": "Enimmäismäärä nostettaisiin 8 400 euroon ja omavastuu laskettaisiin 750 euroon vuoden 2023 tapaan. Oman auton käytön perusteella laskettavaa kilometrikohtaista vähennystä korotettaisiin 2 snt / kilometri tavanomaisen tarkistuksen lisäksi." }
+        {
+          "id": "keskusta-vaihtoehtobudjetti-2027",
+          "locator": "s. 13–14 (PDF), Työmatkavähennyksen parantaminen",
+          "excerpt": "Enimmäismäärä nostettaisiin 8 400 euroon ja omavastuu laskettaisiin 750 euroon vuoden 2023 tapaan. Oman auton käytön perusteella laskettavaa kilometrikohtaista vähennystä korotettaisiin 2 snt / kilometri tavanomaisen tarkistuksen lisäksi."
+        }
       ],
       "note": "Tulkinta: vuoden 2027 vertailutason 0,28 €/km sisältää jo tavanomaisen tarkistuksen, joten korotettu määrä on 0,30 €/km. Omavastuu ja enimmäismäärä ovat budjetissa tarkkoja."
     }
@@ -22,43 +34,90 @@
     {
       "title": "Työttömyysturvan suojaosan palauttaminen",
       "amount": "−50 milj. €",
-      "reason": "Budjetti ei kerro suojaosan suuruutta: se mitoitettaisiin rahoituksen mukaan.",
-      "sources": [{ "id": "keskusta-vaihtoehtobudjetti-2027", "locator": "s. 14 (PDF)", "excerpt": "Suojaosan taso ja ehdot mitoitettaisiin rahoitukseen siten, että myös siirtyminen kokoaikatyöhön säilyy kannattavana." }]
+      "reason": "Puolue ei kerro suojaosan suuruutta: \"Suojaosan taso ja ehdot on sovitettava tähän rahoitukseen\".",
+      "sources": [
+        {
+          "id": "keskusta-vaihtoehtobudjetti-2027",
+          "locator": "s. 14 (PDF)",
+          "excerpt": "Suojaosan taso ja ehdot mitoitettaisiin rahoitukseen siten, että myös siirtyminen kokoaikatyöhön säilyy kannattavana."
+        },
+        {
+          "id": "vavm-39-2026",
+          "locator": "Vastalause 2 /kesk, s. 172, 20. Työttömyysturva",
+          "excerpt": "Muutokseen varaisimme 50 milj. euroa. Suojaosan taso ja ehdot on sovitettava tähän rahoitukseen siten, että myös kokoaikatyöhön siirtyminen kannattaa."
+        }
+      ]
     },
     {
       "title": "Kotitalouksien sähköveron alennus, rahoitetaan datakeskusten korkeammalla sähköverolla",
       "amount": "nettovaikutus 0 €",
       "reason": "Alennuksen suuruutta (senttiä kilowattitunnilta) ei kerrota.",
-      "sources": [{ "id": "keskusta-vaihtoehtobudjetti-2027", "locator": "s. 14 (PDF)", "excerpt": "Keskusta korottaisi datakeskusten sähköveroa ja alentaisi kotitalouksien sähköveroa vastaavalla tuotolla." }]
+      "sources": [
+        {
+          "id": "keskusta-vaihtoehtobudjetti-2027",
+          "locator": "s. 14 (PDF)",
+          "excerpt": "Keskusta korottaisi datakeskusten sähköveroa ja alentaisi kotitalouksien sähköveroa vastaavalla tuotolla."
+        }
+      ]
     },
     {
       "title": "Ansiosidonnaisen työttömyysturvan eläkekarttuma poistetaan; työttömyysvakuutusmaksut alenevat ja ansiotuloverotus kiristyy vastaavasti",
       "amount": "+650 milj. €",
       "reason": "Budjetti ei kerro, miten maksujen alennus jakautuu työntekijöille ja työnantajille eikä millä verokeinolla ansiotuloverotusta kiristetään.",
-      "sources": [{ "id": "keskusta-vaihtoehtobudjetti-2027", "locator": "s. 8 (PDF)", "excerpt": "Keskusta tavoittelisi valtiolle 650 miljoonan euron välitöntä hyötyä korottamalla ansiotuloverotusta työttömyysvakuutusmaksujen alennusta vastaavasti." }]
+      "sources": [
+        {
+          "id": "keskusta-vaihtoehtobudjetti-2027",
+          "locator": "s. 8 (PDF)",
+          "excerpt": "Keskusta tavoittelisi valtiolle 650 miljoonan euron välitöntä hyötyä korottamalla ansiotuloverotusta työttömyysvakuutusmaksujen alennusta vastaavasti."
+        }
+      ]
     },
     {
       "title": "Alkoholin etämyynnin verotuksen tehostaminen",
       "amount": "+150 milj. €",
       "reason": "Valvontatoimi; vaikutus yksittäisen ostajan hintoihin ei ole laskettavissa.",
-      "sources": [{ "id": "keskusta-vaihtoehtobudjetti-2027", "locator": "s. 8–9 (PDF)", "excerpt": "Keskusta tehostaisi etämyynnin verovalvontaa rekisteröitymisvelvoitteella" }]
+      "sources": [
+        {
+          "id": "keskusta-vaihtoehtobudjetti-2027",
+          "locator": "s. 8–9 (PDF)",
+          "excerpt": "Keskusta tehostaisi etämyynnin verovalvontaa rekisteröitymisvelvoitteella"
+        }
+      ]
     }
   ],
   "companyLevel": [
     {
       "title": "Yhteisöveron alennus perutaan",
       "amount": "+850 milj. €",
-      "sources": [{ "id": "keskusta-vaihtoehtobudjetti-2027", "locator": "s. 8 (PDF)", "excerpt": "Keskusta jättäisi yhteisöveron alennuksen toteuttamatta ja vahvistaisi näin valtion tuloja 850 miljoonalla eurolla." }]
+      "sources": [
+        {
+          "id": "keskusta-vaihtoehtobudjetti-2027",
+          "locator": "s. 8 (PDF)",
+          "excerpt": "Keskusta jättäisi yhteisöveron alennuksen toteuttamatta ja vahvistaisi näin valtion tuloja 850 miljoonalla eurolla."
+        }
+      ]
     },
     {
       "title": "Työmarkkinajärjestöjen ja muiden suurten yleishyödyllisten toimijoiden sijoitustuottojen verotus",
       "amount": "+100 milj. €",
-      "sources": [{ "id": "keskusta-vaihtoehtobudjetti-2027", "locator": "s. 9 (PDF)", "excerpt": "Keskusta ulottaisi sijoitustuottojen verotusta työmarkkinajärjestöihin ja muihin suuriin yleishyödyllisiin toimijoihin." }]
+      "sources": [
+        {
+          "id": "keskusta-vaihtoehtobudjetti-2027",
+          "locator": "s. 9 (PDF)",
+          "excerpt": "Keskusta ulottaisi sijoitustuottojen verotusta työmarkkinajärjestöihin ja muihin suuriin yleishyödyllisiin toimijoihin."
+        }
+      ]
     },
     {
       "title": "Maa- ja metsätalouden tuotantorakennusten kiinteistöverovapautus ja energiaveron palautuksen korotus; tuki ensimmäisen työntekijän palkkaamiseen",
       "amount": "−85 milj. €",
-      "sources": [{ "id": "keskusta-vaihtoehtobudjetti-2027", "locator": "s. 11 (PDF)", "excerpt": "vapauttamalla maa- ja metsätalouden tuotantorakennukset kiinteistöverosta ja korottamalla energiaveron palautusta ... Keskusta varaisi 35 miljoonaa euroa tukeen, jolla ensimmäisen työntekijän työnantajalle aiheutuvat sivukulut puolitettaisiin enintään 12 kuukaudeksi." }]
+      "sources": [
+        {
+          "id": "keskusta-vaihtoehtobudjetti-2027",
+          "locator": "s. 11 (PDF)",
+          "excerpt": "vapauttamalla maa- ja metsätalouden tuotantorakennukset kiinteistöverosta ja korottamalla energiaveron palautusta ... Keskusta varaisi 35 miljoonaa euroa tukeen, jolla ensimmäisen työntekijän työnantajalle aiheutuvat sivukulut puolitettaisiin enintään 12 kuukaudeksi."
+        }
+      ]
     }
   ],
   "outOfScope": [
@@ -66,7 +125,13 @@
       "title": "Sote-asiakasmaksujen lisäkorotukset perutaan",
       "amount": "−80 milj. €",
       "reason": "Palvelujen maksut riippuvat palvelujen käytöstä; laskuri ei arvioi niitä.",
-      "sources": [{ "id": "keskusta-vaihtoehtobudjetti-2027", "locator": "s. 12 (PDF)", "excerpt": "Keskusta torjuisi sosiaali- ja terveyspalvelujen asiakasmaksujen uudet korotukset ja varaisi tähän 80 miljoonaa euroa." }]
+      "sources": [
+        {
+          "id": "keskusta-vaihtoehtobudjetti-2027",
+          "locator": "s. 12 (PDF)",
+          "excerpt": "Keskusta torjuisi sosiaali- ja terveyspalvelujen asiakasmaksujen uudet korotukset ja varaisi tähän 80 miljoonaa euroa."
+        }
+      ]
     }
   ]
 }

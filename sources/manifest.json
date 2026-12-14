@@ -458,6 +458,143 @@
       "url": "https://www.eduskunta.fi/pdf/HE+37/2023",
       "format": "pdf",
       "used_for": "Beer tax cut that the Left Alliance would reverse"
+    },
+    {
+      "id": "he-112-2025",
+      "title": "HE 112/2025 vp: yleistukea koskeva lainsäädäntö",
+      "publisher": "Valtioneuvosto / Eduskunta",
+      "url": "https://www.eduskunta.fi/pdf/HE+112/2025",
+      "format": "pdf",
+      "used_for": "Baseline: yleistuki rules (amount, earnings adjustment, means test)"
+    },
+    {
+      "id": "stvm-28-2025",
+      "title": "StVM 28/2025 vp: sosiaali- ja terveysvaliokunnan mietintö HE 112/2025 vp",
+      "publisher": "Eduskunta",
+      "url": "https://www.eduskunta.fi/pdf/StVM+28/2025",
+      "format": "pdf",
+      "used_for": "Baseline: changes the committee made to the yleistuki bill"
+    },
+    {
+      "id": "he-73-2023",
+      "title": "HE 73/2023 vp: työttömyysturvalain muuttaminen (työssäoloehto, sovittelun suojaosa, lapsikorotukset)",
+      "publisher": "Valtioneuvosto / Eduskunta",
+      "url": "https://www.eduskunta.fi/pdf/HE+73/2023",
+      "format": "pdf",
+      "used_for": "Unemployment benefit rules before 2024 that plans would restore: protected earnings amount, child increases"
+    },
+    {
+      "id": "he-74-2023",
+      "title": "HE 74/2023 vp: yleisestä asumistuesta annetun lain muuttaminen",
+      "publisher": "Valtioneuvosto / Eduskunta",
+      "url": "https://www.eduskunta.fi/pdf/HE+74/2023",
+      "format": "pdf",
+      "used_for": "Housing allowance rules before 2024 that plans would restore"
+    },
+    {
+      "id": "he-75-2023",
+      "title": "HE 75/2023 vp: indeksitarkistusten jäädyttäminen",
+      "publisher": "Valtioneuvosto / Eduskunta",
+      "url": "https://www.eduskunta.fi/pdf/HE+75/2023",
+      "format": "pdf",
+      "used_for": "Index freeze 2024–2027 that plans would reverse"
+    },
+    {
+      "id": "he-160-2024",
+      "title": "HE 160/2024 vp: opiskelijat yleisen asumistuen piiristä opintotuen asumislisän piiriin",
+      "publisher": "Valtioneuvosto / Eduskunta",
+      "url": "https://www.eduskunta.fi/pdf/HE+160/2024",
+      "format": "pdf",
+      "used_for": "Baseline: opintotuen asumislisä rules from 1.8.2025"
+    },
+    {
+      "id": "he-177-2026",
+      "title": "HE 177/2026 vp: opintoetuuslaki",
+      "publisher": "Valtioneuvosto / Eduskunta",
+      "url": "https://www.eduskunta.fi/pdf/HE+177/2026",
+      "format": "pdf",
+      "used_for": "Baseline: student benefits from 1.8.2027"
+    },
+    {
+      "id": "kela-asumismenojen-ylarajat",
+      "title": "Miten tulot ja asumismenot vaikuttavat yleiseen asumistukeen?",
+      "publisher": "Kela",
+      "url": "https://www.kela.fi/asumismenojen-ylarajat",
+      "format": "html",
+      "used_for": "Baseline: housing allowance maximum costs and basic own share"
+    },
+    {
+      "id": "kela-asumislisa",
+      "title": "Opintotuen asumislisä",
+      "publisher": "Kela",
+      "url": "https://www.kela.fi/opintotuki-asumislisa",
+      "format": "html",
+      "used_for": "Baseline: asumislisä amounts"
+    },
+    {
+      "id": "kela-yleistuki-tulot",
+      "title": "Yleistuki työttömyyden aikana",
+      "publisher": "Kela",
+      "url": "https://www.kela.fi/yleistuki",
+      "format": "html",
+      "used_for": "Baseline: how income reduces yleistuki"
+    },
+    {
+      "id": "kela-opintotuki-tulorajat",
+      "title": "Tulojen vaikutus opintotukeen korkeakoulussa",
+      "publisher": "Kela",
+      "url": "https://www.kela.fi/tulojen-vaikutus-korkeakoulussa",
+      "format": "html",
+      "used_for": "Baseline: student aid annual income limits"
+    },
+    {
+      "id": "kela-opintoraha-maara",
+      "title": "Opintoraha korkeakoulussa",
+      "publisher": "Kela",
+      "url": "https://www.kela.fi/opintoraha-korkeakoulussa",
+      "format": "html",
+      "used_for": "Baseline: opintoraha amounts"
+    },
+    {
+      "id": "he-126-2024",
+      "title": "HE 126/2024 vp: yleisestä asumistuesta ja eläkkeensaajan asumistuesta annettujen lakien muuttaminen",
+      "publisher": "Valtioneuvosto / Eduskunta",
+      "url": "https://www.eduskunta.fi/pdf/HE+126/2024",
+      "format": "pdf",
+      "used_for": "Housing allowance changes in 2025 (asset test, municipality groups) that plans would reverse"
+    },
+    {
+      "id": "vavm-39-2026",
+      "title": "VaVM 39/2026 vp: valtiovarainvaliokunnan mietintö hallituksen esityksestä valtion talousarvioksi vuodelle 2027",
+      "publisher": "Eduskunta",
+      "url": "https://www.eduskunta.fi/pdf/VaVM+39/2026",
+      "format": "pdf",
+      "used_for": "Opposition parties' dissents (vastalauseet) to the 2027 budget: levels of benefit measures left open in the alternative budgets"
+    },
+    {
+      "id": "statfin-eki-2022-2026",
+      "title": "Elinkustannusindeksi (1951:10=100), lokakuu 2022 ja lokakuu 2026 (StatFin 11xl)",
+      "publisher": "Tilastokeskus",
+      "url": "https://pxdata.stat.fi/PxWeb/api/v1/fi/StatFin/khi/11xl.px",
+      "format": "json",
+      "query": {
+        "query": [
+          {
+            "code": "timeperiod_m",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "2022M10",
+                "2026M10"
+              ]
+            }
+          }
+        ],
+        "response": {
+          "format": "json-stat2"
+        }
+      },
+      "used_for": "Index-freeze reversal: housing allowance maximum costs are tied to the October cost-of-living index (HE 75/2023, 2 §)"
     }
   ]
 }

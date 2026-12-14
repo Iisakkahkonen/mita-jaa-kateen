@@ -1,0 +1,271 @@
+{
+  "about": "Baseline benefit rules for 2027: Kela's yleistuki, yleinen asumistuki, opintoraha with asumislisä, and lapsilisä. Monthly amounts in euros unless the unit says otherwise. Each value cites a source id from sources/manifest.json.",
+  "year": 2027,
+  "params": {
+    "indexFactors": {
+      "value": {
+        "nationalPension": 1,
+        "housingCosts": 1
+      },
+      "unit": "multipliers applied to amounts tied to the national pension index (nationalPension) and to the maximum housing costs tied to the cost-of-living index (housingCosts)",
+      "source": {
+        "id": "he-75-2023",
+        "locator": "1. lakiehdotus, 1 §",
+        "excerpt": "seuraavia kansaneläkeindeksiin ja elinkustannusindeksiin sidottuja etuuksia ja rahamääriä ei tarkisteta vuosina 2024–2027: ... 3) työttömyysturvalain mukaisen peruspäivärahan, peruspäivärahan korotusosan ja lapsikorotuksen määrät; ... 5) yleisestä asumistuesta annetun lain mukaiset rahamäärät; ... 7) opintotukilain mukaisen opintorahan, opintorahan huoltajakorotuksen ja oppimateriaalisän määrät"
+      },
+      "note": "Vuoden 2027 lailla indeksitarkistukset on jäädytetty, joten kertoimet ovat 1. Kerroin koskee laskurissa yleistuen päivärahaa ja lapsikorotuksia, opintorahaa ja huoltajakorotusta sekä yleisen asumistuen rahamääriä (perusomavastuun tulorajat, vesi- ja lämmitysnormit, omistusasunnon hoitomenot) ja enimmäisasumismenoja."
+    },
+    "yleistuki": {
+      "value": {
+        "dailyAmount": 37.21,
+        "daysPerMonth": 21.5,
+        "adjustmentRate": 0.5,
+        "protectedEarnings": 0,
+        "meansTest": {
+          "threshold": 311,
+          "rate": 0.5
+        },
+        "childIncrease": {
+          "one": 0,
+          "two": 0,
+          "threeOrMore": 0
+        },
+        "ageFrom": 18,
+        "ageTo": 64
+      },
+      "unit": "dailyAmount and childIncrease €/day; protectedEarnings and meansTest.threshold €/month; rates as fractions",
+      "source": {
+        "id": "he-112-2025",
+        "locator": "1. lakiehdotus (yleistukilaki), 15 § ja 17 §; s. 163–164",
+        "excerpt": "Täysimääräinen yleistuki on työttömyysturvalain 6 luvun 1 §:ssä tarkoitetun ansiopäivärahan perusosan suuruinen. ... täysimääräisen yleistuen kuukautta kohden lasketusta määrästä vähennetään 50 prosenttia siitä 16 §:ssä säädetyn mukaisesti määrätystä tulojen osasta, joka ylittää 311 euroa kuukaudessa."
+      },
+      "note": "Määrä 37,21 e/pv: Kelan euromäärät 1.1.2027 (kela-euromaarat-2027, s. 2). Kuukausimäärä on 21,5 maksupäivää (Kela: keskimäärin 800,02 e/kk, kela-yleistuki-tulot). Työttömyysaikaiset palkkatulot soviteltaisiin: puolet palkasta vähentää tukea, ja 300 euron suojaosa poistui 1.4.2024 (HE 112/2025 s. 14). Työttömyysetuuksien lapsikorotukset poistuivat samana päivänä (sama kohta). Tarveharkinnan tuloihin lasketaan laskurissa pääomatulot; lapsilisä ja asumistuki eivät ole tuloa (16 §). Ikäraja 18–64 vuotta: kela-yleistuki-tulot."
+    },
+    "asumistuki": {
+      "value": {
+        "rate": 0.7,
+        "ownShare": {
+          "rate": 0.5,
+          "base": 667,
+          "perAdult": 94,
+          "perChild": 296,
+          "minimum": 10
+        },
+        "earnedIncomeDeduction": 0,
+        "minimumPayment": 15,
+        "maxCosts": {
+          "capital": {
+            "byPersons": [
+              563,
+              808,
+              1019,
+              1188
+            ],
+            "perExtraPerson": 148
+          },
+          "cities": {
+            "byPersons": [
+              447,
+              652,
+              828,
+              981
+            ],
+            "perExtraPerson": 134
+          },
+          "other": {
+            "byPersons": [
+              394,
+              574,
+              734,
+              875
+            ],
+            "perExtraPerson": 129
+          }
+        },
+        "municipalityGroups": {
+          "capital": [
+            "Espoo",
+            "Helsinki",
+            "Kauniainen",
+            "Vantaa"
+          ],
+          "cities": [
+            "Hyvinkää",
+            "Hämeenlinna",
+            "Joensuu",
+            "Jyväskylä",
+            "Järvenpää",
+            "Kerava",
+            "Kirkkonummi",
+            "Kuopio",
+            "Lahti",
+            "Lohja",
+            "Nokia",
+            "Nurmijärvi",
+            "Oulu",
+            "Porvoo",
+            "Raisio",
+            "Riihimäki",
+            "Rovaniemi",
+            "Seinäjoki",
+            "Sipoo",
+            "Siuntio",
+            "Tampere",
+            "Turku",
+            "Tuusula",
+            "Vihti"
+          ]
+        },
+        "water": {
+          "perPerson": 20
+        },
+        "heating": {
+          "base": {
+            "first": 46,
+            "perExtraPerson": 16
+          },
+          "east": {
+            "first": 48,
+            "perExtraPerson": 17
+          },
+          "north": {
+            "first": 50,
+            "perExtraPerson": 17
+          }
+        },
+        "assetTest": {
+          "enabled": true,
+          "thresholdOneAdult": 10000,
+          "rate": 0.2,
+          "cutoff": 50000
+        },
+        "owners": {
+          "eligible": false,
+          "interestShare": 0.73,
+          "shareMaintenanceCapShare": 0.3,
+          "financingCapShare": 0.7,
+          "houseMaintenance": {
+            "byPersons": [
+              107,
+              129,
+              162,
+              191
+            ],
+            "perExtraPerson": 59
+          }
+        },
+        "studentsEligible": false,
+        "aland": {
+          "rate": 0.8,
+          "ownShare": {
+            "rate": 0.42,
+            "base": 667,
+            "perAdult": 111,
+            "perChild": 246,
+            "minimum": 10
+          },
+          "maxCosts": {
+            "byPersons": [
+              470,
+              687,
+              871,
+              1032
+            ],
+            "perExtraPerson": 141
+          }
+        }
+      },
+      "unit": "€/month; rates as fractions",
+      "source": {
+        "id": "kela-asumismenojen-ylarajat",
+        "locator": "Miten asumistuki lasketaan?; Asumistuen kuntakohtaiset ylärajat; Perusomavastuun laskukaava; Asumismenot, joihin voit saada asumistukea; Näin omaisuutesi vaikuttaa tukeen",
+        "excerpt": "Asumistuen määrä lasketaan kaavalla 0,7 x (hyväksyttävät asumismenot – perusomavastuu). ... Perusomavastuu = 0,5 x [T – (667 + 94 x A + 296 x L)] ... Espoo, Helsinki, Kauniainen ja Vantaa ... 1 henkilö, asumismenoiksi hyväksytään enintään 563 e/kk ... Vesimaksuksi hyväksytään 20 e/kk henkilöä kohti. ... lämmityskuluiksi hyväksytään 46 e/kk ... lisätään 16 e/kk jokaista seuraavaa henkilöä kohti. ... Jos ruokakunnallasi on omaisuutta 50 000 euroa tai enemmän, asumistukea ei makseta lainkaan."
+      },
+      "note": "Kela: yleiseen asumistukeen ei tule muutoksia vuonna 2027 (kela-muutokset-2027). Alle 15 euron tukea ei makseta: Kelan tulorajat (esim. yksin asuva Helsingissä 1 844 e/kk) vastaavat 15 euron tukea. Alle 10 euron perusomavastuuta ei oteta huomioon (HE 74/2023, 16 §). Lämmitysnormi: east = Etelä-Savo, Pohjois-Savo ja Pohjois-Karjala, north = Pohjois-Pohjanmaa, Kainuu ja Lappi. Omistusasuntoon ei makseta yleistä asumistukea (HE 74/2023); owners-arvot ovat vuoden 2023 sääntöjä niitä malleja varten, jotka palauttaisivat tuen. Omakotitalon hoitomenot (houseMaintenance) on muunnettu lain euromääristä 89, 107, 135, 159 ja 49 (938/2014, 9 §) samalla kertoimella kuin perusomavastuun 555 → 667, joten ne ovat arvioita. Opiskelija, jolla on oikeus asumislisään, ei voi saada yleistä asumistukea, ei myöskään kesällä (HE 160/2024, 8 §:n perustelut)."
+    },
+    "opintotuki": {
+      "value": {
+        "opintoraha": 279.38,
+        "opintorahaAddition": 0,
+        "guardianIncrease": 141.63,
+        "guardianPerExtraChild": 30,
+        "guardianPerExtraChildFromMonth": 10,
+        "asumislisa": {
+          "enabled": true,
+          "rate": 0.8,
+          "maxCosts": {
+            "capital": 370,
+            "cities": 310,
+            "other": 270
+          },
+          "municipalityGroups": {
+            "capital": [
+              "Espoo",
+              "Helsinki",
+              "Kauniainen",
+              "Vantaa"
+            ],
+            "cities": [
+              "Hyvinkää",
+              "Hämeenlinna",
+              "Joensuu",
+              "Jyväskylä",
+              "Järvenpää",
+              "Kerava",
+              "Kirkkonummi",
+              "Kuopio",
+              "Lahti",
+              "Lohja",
+              "Nokia",
+              "Nurmijärvi",
+              "Oulu",
+              "Porvoo",
+              "Raisio",
+              "Riihimäki",
+              "Rovaniemi",
+              "Seinäjoki",
+              "Sipoo",
+              "Siuntio",
+              "Tampere",
+              "Turku",
+              "Tuusula",
+              "Vihti"
+            ]
+          }
+        },
+        "incomeLimits": {
+          "perSupportMonth": 1118,
+          "perOtherMonth": 3355,
+          "tolerance": 374
+        }
+      },
+      "unit": "€/month; incomeLimits € per month of the calendar year",
+      "source": {
+        "id": "kela-opintoraha-maara",
+        "locator": "Opintorahan määrä",
+        "excerpt": "279,38 e/kk ... Jos olet alle 18-vuotiaan lapsen huoltaja, voit saada opintorahan huoltajakorotuksen, joka on 141,63 e/kk."
+      },
+      "note": "Laskuri olettaa itsenäisesti asuvan, vähintään 18-vuotiaan korkeakouluopiskelijan. Asumislisä on 80 % vuokrasta, enintään 370, 310 tai 270 e/kk asumismenoista kunnan mukaan; kuntaryhmät ovat samat kuin yleisessä asumistuessa (kela-asumislisa); vesi- ja lämmityskuluja ei hyväksytä. Vuositulorajat 1 118 e/tukikuukausi ja 3 355 e/tuettomat kuukaudet, ylitys enintään 374 e sallitaan (kela-opintotuki-tulorajat). Uusi opintoetuuslaki tulee voimaan 1.8.2027, eikä se muuta opintorahaa tai omia tulorajoja; huoltajakorotukseen tulee 1.10.2027 alkaen 30 e/kk kustakin muusta lapsesta (HE 177/2026, s. 38 ja 23 §)."
+    },
+    "lapsilisa": {
+      "value": {
+        "byOrder": [
+          94.88,
+          104.84,
+          133.79,
+          173.24,
+          192.69
+        ],
+        "under3Supplement": 26,
+        "singleParentSupplement": 73.3
+      },
+      "unit": "€/month per child; byOrder lists the first to the fifth and later child",
+      "source": {
+        "id": "kela-euromaarat-2027",
+        "locator": "s. 1, Lapsilisä",
+        "excerpt": "ensimmäisestä lapsesta, 3-vuotias tai vanhempi 94,88 ... alle 3-vuotias 120,88 ... toisesta lapsesta, 3-vuotias tai vanhempi 104,84 ... kolmannesta lapsesta ... 133,79 ... neljännestä lapsesta ... 173,24 ... viidennestä lapsesta alkaen ... 192,69 ... yksinhuoltajakorotus 73,30"
+      },
+      "note": "Alle 3-vuotiaan lisä on 26 e/kk jokaisessa järjestyksessä (esim. 120,88 − 94,88). Lapsilisää maksetaan alle 17-vuotiaasta lapsesta. Lapsilisä on verotonta eikä vaikuta asumistukeen tai yleistukeen."
+    }
+  }
+}

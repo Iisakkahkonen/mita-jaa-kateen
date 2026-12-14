@@ -6,7 +6,10 @@
     "source": "vasemmisto-vaihtoehtobudjetti-2027"
   },
   "supplementary": [
-    { "title": "Vastalause 3 (vas) valtiovarainvaliokunnan mietintöön VaVM 28/2026", "source": "vavm-28-2026" }
+    {
+      "title": "Vastalause 3 (vas) valtiovarainvaliokunnan mietintöön VaVM 28/2026",
+      "source": "vavm-28-2026"
+    }
   ],
   "measures": [
     {
@@ -17,18 +20,50 @@
       "changes": {
         "incomeTax": {
           "stateScale": [
-            { "from": 0, "taxAtFrom": 0, "rate": 0.1264 },
-            { "from": 22700, "taxAtFrom": 2869.28, "rate": 0.19 },
-            { "from": 33600, "taxAtFrom": 4940.28, "rate": 0.31 },
-            { "from": 41400, "taxAtFrom": 7358.28, "rate": 0.3325 },
-            { "from": 53800, "taxAtFrom": 11481.28, "rate": 0.375 },
-            { "from": 85800, "taxAtFrom": 23481.28, "rate": 0.4555 }
+            {
+              "from": 0,
+              "taxAtFrom": 0,
+              "rate": 0.1264
+            },
+            {
+              "from": 22700,
+              "taxAtFrom": 2869.28,
+              "rate": 0.19
+            },
+            {
+              "from": 33600,
+              "taxAtFrom": 4940.28,
+              "rate": 0.31
+            },
+            {
+              "from": 41400,
+              "taxAtFrom": 7358.28,
+              "rate": 0.3325
+            },
+            {
+              "from": 53800,
+              "taxAtFrom": 11481.28,
+              "rate": 0.375
+            },
+            {
+              "from": 85800,
+              "taxAtFrom": 23481.28,
+              "rate": 0.4555
+            }
           ]
         }
       },
       "sources": [
-        { "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 48 (PDF), Liite 3, VAS 2027", "excerpt": "0–22 700 0 12,64 · 22 700–33 600 2 869,28 19,00 · 33 600–41 400 4 940,28 31,00 · 41 400–53 800 7358,28 33,25 · 53 800–85 800 11 481,28 37,50 · 85 800 – 23 481,28 45,55" },
-        { "id": "vavm-28-2026", "locator": "s. 47 (PDF), Vastalause 3, tuloveroasteikko", "excerpt": "0 0 12,64 · 22 700 2 869,28 19 · 33 600 4 940,28 31 · 41 400 7 358,28 33,25 · 53 800 11 481,28 37,5 · 85 800 23 481,28 45,55" }
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "s. 48 (PDF), Liite 3, VAS 2027",
+          "excerpt": "0–22 700 0 12,64 · 22 700–33 600 2 869,28 19,00 · 33 600–41 400 4 940,28 31,00 · 41 400–53 800 7358,28 33,25 · 53 800–85 800 11 481,28 37,50 · 85 800 – 23 481,28 45,55"
+        },
+        {
+          "id": "vavm-28-2026",
+          "locator": "s. 47 (PDF), Vastalause 3, tuloveroasteikko",
+          "excerpt": "0 0 12,64 · 22 700 2 869,28 19 · 33 600 4 940,28 31 · 41 400 7 358,28 33,25 · 53 800 11 481,28 37,5 · 85 800 23 481,28 45,55"
+        }
       ]
     },
     {
@@ -40,14 +75,26 @@
         "incomeTax": {
           "workIncomeDeduction": {
             "phaseOut": [
-              { "from": 24250, "to": 42550, "rate": 0.0222 },
-              { "from": 42550, "to": null, "rate": 0.0484 }
+              {
+                "from": 24250,
+                "to": 42550,
+                "rate": 0.0222
+              },
+              {
+                "from": 42550,
+                "to": null,
+                "rate": 0.0484
+              }
             ]
           }
         }
       },
       "sources": [
-        { "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 48 (PDF), Liite 3, Työtulovähennys, VAS 2027", "excerpt": "1. prosentti 18 · 1. tuloraja 24 250 · 2. prosentti 2,22 · 2. tuloraja 42 550 · 3. prosentti 4,84 · Enimmäismäärä 3 660 · Lapsikorotus 105 · Ikäkorotus 1 200" }
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "s. 48 (PDF), Liite 3, Työtulovähennys, VAS 2027",
+          "excerpt": "1. prosentti 18 · 1. tuloraja 24 250 · 2. prosentti 2,22 · 2. tuloraja 42 550 · 3. prosentti 4,84 · Enimmäismäärä 3 660 · Lapsikorotus 105 · Ikäkorotus 1 200"
+        }
       ],
       "note": "Taulukon mukaan vähennys pienenee 2,22 % puhtaan ansiotulon 24 250 euroa ylittävältä osalta 42 550 euroon asti ja 4,84 % sen ylittävältä osalta, kunnes vähennys on nolla."
     },
@@ -56,9 +103,19 @@
       "title": "Pääomatulot verotetaan valtion tuloveroasteikolla ja kunnallisverolla",
       "category": "incomeTax",
       "confidence": "interpreted",
-      "changes": { "incomeTax": { "capitalIncomeTax": { "method": "earnedScale" } } },
+      "changes": {
+        "incomeTax": {
+          "capitalIncomeTax": {
+            "method": "earnedScale"
+          }
+        }
+      },
       "sources": [
-        { "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 4 (PDF), Tuloverotus", "excerpt": "Pääomatuloverojen verotuksessa siirrytään käyttämään valtion tuloveroasteikkoa sekä kunnallisveroa. Pääomatulot verotetaan edelleen erillään muusta ansiotulosta eikä muutoksella ole vaikutusta vähennyksiin." }
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "s. 4 (PDF), Tuloverotus",
+          "excerpt": "Pääomatuloverojen verotuksessa siirrytään käyttämään valtion tuloveroasteikkoa sekä kunnallisveroa. Pääomatulot verotetaan edelleen erillään muusta ansiotulosta eikä muutoksella ole vaikutusta vähennyksiin."
+        }
       ],
       "note": "Tulkinta: pääomatulosta lasketaan Vasemmiston valtion tuloveroasteikon mukainen vero ja asuinkunnan kunnallisvero erikseen ansiotuloista, ilman ansiotulojen vähennyksiä, kirkollisveroa tai sairaanhoitomaksua. Budjetti ei kerro näitä yksityiskohtia."
     },
@@ -67,10 +124,25 @@
       "title": "Työmatkavähennys: omavastuu 750 euroon, enimmäismäärä 8 400 euroon",
       "category": "incomeTax",
       "confidence": "exact",
-      "changes": { "incomeTax": { "commutingDeduction": { "selfShare": 750, "max": 8400 } } },
+      "changes": {
+        "incomeTax": {
+          "commutingDeduction": {
+            "selfShare": 750,
+            "max": 8400
+          }
+        }
+      },
       "sources": [
-        { "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 4 (PDF), Tuloverotus", "excerpt": "Työmatkakulujen omavastuu alennetaan 750 euroon ja enimmäismäärän korottaminen 8 400 euroon" },
-        { "id": "vavm-28-2026", "locator": "s. 49 (PDF), Vastalause 3, 93 §", "excerpt": "Näitä matkakustannuksia voidaan kuitenkin vähentää enintään 8 400 euroa ja vain siltä osin kuin ne ylittävät verovuonna 750 euroa (omavastuuosuus)." }
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "s. 4 (PDF), Tuloverotus",
+          "excerpt": "Työmatkakulujen omavastuu alennetaan 750 euroon ja enimmäismäärän korottaminen 8 400 euroon"
+        },
+        {
+          "id": "vavm-28-2026",
+          "locator": "s. 49 (PDF), Vastalause 3, 93 §",
+          "excerpt": "Näitä matkakustannuksia voidaan kuitenkin vähentää enintään 8 400 euroa ja vain siltä osin kuin ne ylittävät verovuonna 750 euroa (omavastuuosuus)."
+        }
       ]
     },
     {
@@ -78,10 +150,25 @@
       "title": "Ammattiliiton jäsenmaksu vähennyskelpoiseksi kaksinkertaisena",
       "category": "incomeTax",
       "confidence": "exact",
-      "changes": { "incomeTax": { "unionFeeDeduction": { "deductible": true, "multiplier": 2 } } },
+      "changes": {
+        "incomeTax": {
+          "unionFeeDeduction": {
+            "deductible": true,
+            "multiplier": 2
+          }
+        }
+      },
       "sources": [
-        { "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 4 (PDF), Tuloverotus", "excerpt": "Palautetaan työmarkkinajärjestöjen jäsenmaksujen vähennyskelpoisuus kaksinkertaisena" },
-        { "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 37 (PDF), L1.1 Työmarkkinajärjestöjen jäsenmaksut", "excerpt": "Vasemmiston vaihtoehdossa työmarkkinajärjestöjen jäsenmaksut palautetaan vähennyskelpoiseksi kaksinkertaisina. Kassan jäsenmaksun vähennyskelpoisuus säilyy ennallaan." }
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "s. 4 (PDF), Tuloverotus",
+          "excerpt": "Palautetaan työmarkkinajärjestöjen jäsenmaksujen vähennyskelpoisuus kaksinkertaisena"
+        },
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "s. 37 (PDF), L1.1 Työmarkkinajärjestöjen jäsenmaksut",
+          "excerpt": "Vasemmiston vaihtoehdossa työmarkkinajärjestöjen jäsenmaksut palautetaan vähennyskelpoiseksi kaksinkertaisina. Kassan jäsenmaksun vähennyskelpoisuus säilyy ennallaan."
+        }
       ]
     },
     {
@@ -89,10 +176,24 @@
       "title": "Työsuhdepolkupyörä taas verovapaaksi 1 200 euroon asti",
       "category": "incomeTax",
       "confidence": "exact",
-      "changes": { "incomeTax": { "bikeBenefitTaxFree": { "max": 1200 } } },
+      "changes": {
+        "incomeTax": {
+          "bikeBenefitTaxFree": {
+            "max": 1200
+          }
+        }
+      },
       "sources": [
-        { "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 4 (PDF), Tuloverotus", "excerpt": "Perutaan työsuhdepolkupyöräedun verovapauden poistaminen" },
-        { "id": "he-98-2025", "locator": "s. 11, 2.4", "excerpt": "työnantajan työntekijälleen antama enintään 1 200 euron arvoinen polkupyöräetu on verovapaata tuloa" }
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "s. 4 (PDF), Tuloverotus",
+          "excerpt": "Perutaan työsuhdepolkupyöräedun verovapauden poistaminen"
+        },
+        {
+          "id": "he-98-2025",
+          "locator": "s. 11, 2.4",
+          "excerpt": "työnantajan työntekijälleen antama enintään 1 200 euron arvoinen polkupyöräetu on verovapaata tuloa"
+        }
       ],
       "note": "Poiston peruminen palauttaa ennen vuotta 2026 voimassa olleen säännön."
     },
@@ -101,9 +202,18 @@
       "title": "Kiky-maksut takaisin työnantajille: palkansaajan työttömyysvakuutusmaksu −0,31 ja eläkemaksu −1,2 prosenttiyksikköä",
       "category": "incomeTax",
       "confidence": "exact",
-      "changes": { "incomeTax": { "employeeUnemploymentRate": 0.0043, "employeePensionRate": 0.061 } },
+      "changes": {
+        "incomeTax": {
+          "employeeUnemploymentRate": 0.0043,
+          "employeePensionRate": 0.061
+        }
+      },
       "sources": [
-        { "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 37 (PDF), L1.1 Maksumuutokset", "excerpt": "Reformissa siirretään työttömyysvakuutusmaksuja 0,31 prosenttiyksikköä työntekijöiltä työnantajille ... Työeläkemaksujen osalta siirretään 1,2 prosenttiyksikköä työntekijöiltä työnantajille." }
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "s. 37 (PDF), L1.1 Maksumuutokset",
+          "excerpt": "Reformissa siirretään työttömyysvakuutusmaksuja 0,31 prosenttiyksikköä työntekijöiltä työnantajille ... Työeläkemaksujen osalta siirretään 1,2 prosenttiyksikköä työntekijöiltä työnantajille."
+        }
       ],
       "note": "Vertailutason maksut 0,74 % ja 7,30 % (Verohallinnon ennakonpidätyspäätös 2027). Työnantajan maksujen nousu ei näy henkilön tuloksessa."
     },
@@ -112,10 +222,24 @@
       "title": "Yleinen arvonlisäverokanta takaisin 24 prosenttiin",
       "category": "vat",
       "confidence": "exact",
-      "changes": { "consumption": { "vatRates": { "general": 0.24 } } },
+      "changes": {
+        "consumption": {
+          "vatRates": {
+            "general": 0.24
+          }
+        }
+      },
       "sources": [
-        { "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 4 (PDF), Kulutusverot", "excerpt": "Perutaan yleisen arvonlisäverokannan nosto (2025)" },
-        { "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 8 (PDF), taulukko 2.1, 3.1", "excerpt": "3.1. Perutaan yleisen arvonlisäverokannan nosto -1 011" }
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "s. 4 (PDF), Kulutusverot",
+          "excerpt": "Perutaan yleisen arvonlisäverokannan nosto (2025)"
+        },
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "s. 8 (PDF), taulukko 2.1, 3.1",
+          "excerpt": "3.1. Perutaan yleisen arvonlisäverokannan nosto -1 011"
+        }
       ],
       "note": "Nosto oli 24 %:sta 25,5 %:iin 1.9.2024 (vero.fi, Arvonlisäverokantojen muutokset tiivistetysti)."
     },
@@ -126,12 +250,27 @@
       "confidence": "exact",
       "changes": {
         "consumption": {
-          "vatGroupRates": { "medicines": 0.10, "accommodation": 0.10, "cultureSport": 0.10, "publicTransport": 0.10, "taxi": 0.10, "otherPassengerTransport": 0.10 }
+          "vatGroupRates": {
+            "medicines": 0.1,
+            "accommodation": 0.1,
+            "cultureSport": 0.1,
+            "publicTransport": 0.1,
+            "taxi": 0.1,
+            "otherPassengerTransport": 0.1
+          }
         }
       },
       "sources": [
-        { "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 4 (PDF), Kulutusverot", "excerpt": "Perutaan 10 prosentin alv-kantaan kuuluvien tuotteiden siirto 14 prosenttiin (2025)" },
-        { "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 8 (PDF), taulukko 2.1, 3.2", "excerpt": "Alennetaan lääkkeet, majoituspalvelut, urheilu- ja virkistyspalvelut, kulttuuripalvelut ja henkilökuljetuspalvelut takaisin 10 prosentin kantaan -179" }
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "s. 4 (PDF), Kulutusverot",
+          "excerpt": "Perutaan 10 prosentin alv-kantaan kuuluvien tuotteiden siirto 14 prosenttiin (2025)"
+        },
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "s. 8 (PDF), taulukko 2.1, 3.2",
+          "excerpt": "Alennetaan lääkkeet, majoituspalvelut, urheilu- ja virkistyspalvelut, kulttuuripalvelut ja henkilökuljetuspalvelut takaisin 10 prosentin kantaan -179"
+        }
       ]
     },
     {
@@ -139,9 +278,19 @@
       "title": "Kuukautissuojat, inkontinenssisuojat ja vaipat 10 prosentin kantaan",
       "category": "vat",
       "confidence": "exact",
-      "changes": { "consumption": { "vatGroupRates": { "hygieneProducts": 0.10 } } },
+      "changes": {
+        "consumption": {
+          "vatGroupRates": {
+            "hygieneProducts": 0.1
+          }
+        }
+      },
       "sources": [
-        { "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 4 (PDF), Kulutusverot", "excerpt": "Siirretään inkontinenssisuojat, kuukautissuojat ja vaipat 10 prosentin kantaan" }
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "s. 4 (PDF), Kulutusverot",
+          "excerpt": "Siirretään inkontinenssisuojat, kuukautissuojat ja vaipat 10 prosentin kantaan"
+        }
       ]
     },
     {
@@ -149,9 +298,19 @@
       "title": "Kirjojen arvonlisävero nollaan",
       "category": "vat",
       "confidence": "exact",
-      "changes": { "consumption": { "vatGroupRates": { "books": 0 } } },
+      "changes": {
+        "consumption": {
+          "vatGroupRates": {
+            "books": 0
+          }
+        }
+      },
       "sources": [
-        { "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 4 (PDF), Kulutusverot", "excerpt": "Alennetaan kirjojen arvonlisävero nollakantaan" }
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "s. 4 (PDF), Kulutusverot",
+          "excerpt": "Alennetaan kirjojen arvonlisävero nollakantaan"
+        }
       ]
     },
     {
@@ -159,10 +318,24 @@
       "title": "Oluen veronalennus perutaan",
       "category": "fuelAndExcise",
       "confidence": "interpreted",
-      "changes": { "consumption": { "priceChanges": { "beer": 0.0152 } } },
+      "changes": {
+        "consumption": {
+          "priceChanges": {
+            "beer": 0.0152
+          }
+        }
+      },
       "sources": [
-        { "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 8 (PDF), taulukko 2.1, 3.5", "excerpt": "3.5. Perutaan oluen verotuksen kevennys +25 HE 37/2023" },
-        { "id": "he-37-2023", "locator": "s. 1, esityksen pääasiallinen sisältö", "excerpt": "Oluiden hinnat laskisivat arviolta keskimäärin 1,5 prosenttia" }
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "s. 8 (PDF), taulukko 2.1, 3.5",
+          "excerpt": "3.5. Perutaan oluen verotuksen kevennys +25 HE 37/2023"
+        },
+        {
+          "id": "he-37-2023",
+          "locator": "s. 1, esityksen pääasiallinen sisältö",
+          "excerpt": "Oluiden hinnat laskisivat arviolta keskimäärin 1,5 prosenttia"
+        }
       ],
       "note": "Tulkinta: alennuksen peruminen nostaa oluen hintaa saman verran kuin alennus sitä laski, eli 1 / (1 − 0,015) − 1 ≈ 1,52 %. Hintavaikutus on hallituksen esityksen vuoden 2023 arvio."
     },
@@ -171,25 +344,471 @@
       "title": "Jakeluvelvoitteen alennukset perutaan (polttoaine kallistuu)",
       "category": "fuelAndExcise",
       "confidence": "exact",
-      "changes": { "consumption": { "fuelPumpPrice": { "petrol": 0.071, "diesel": 0.071 } } },
+      "changes": {
+        "consumption": {
+          "fuelPumpPrice": {
+            "petrol": 0.071,
+            "diesel": 0.071
+          }
+        }
+      },
       "sources": [
-        { "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 4 (PDF), Kulutusverot", "excerpt": "Perutaan jakeluvelvoitteen muutokset (2024–2027)" },
-        { "id": "he-121-2024", "locator": "s. 19, taulukko 1", "excerpt": "EUR / litra, diesel 2027: Aikaisempi laki 1,885 ... Hallitusohjelma 1,814 ... E10 bensiini 2027: Aikaisempi laki 1,899 ... Hallitusohjelma 1,828" }
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "s. 4 (PDF), Kulutusverot",
+          "excerpt": "Perutaan jakeluvelvoitteen muutokset (2024–2027)"
+        },
+        {
+          "id": "he-121-2024",
+          "locator": "s. 19, taulukko 1",
+          "excerpt": "EUR / litra, diesel 2027: Aikaisempi laki 1,885 ... Hallitusohjelma 1,814 ... E10 bensiini 2027: Aikaisempi laki 1,899 ... Hallitusohjelma 1,828"
+        }
       ],
       "note": "Hintavaikutus on hallituksen esityksen arvio vuodelle 2027: diesel 1,885 − 1,814 = 0,071 €/l ja bensiini 1,899 − 1,828 = 0,071 €/l. Esitys itse toteaa arvion epävarmaksi."
+    },
+    {
+      "confidence": "exact",
+      "id": "indeksijaadytys-peruminen",
+      "title": "Etuuksien indeksijäädytykset 2024–2027 perutaan",
+      "category": "benefits",
+      "changes": {
+        "benefits": {
+          "indexFactors": {
+            "nationalPension": 1.098615,
+            "housingCosts": 1.090909
+          }
+        }
+      },
+      "note": "Jäädytyksen peruminen tarkoittaa, että etuudet ja rahamäärät tarkistetaan vuoden 2027 kansaneläkeindeksillä 1983 eikä jäädytystä edeltäneellä pisteluvulla 1805: kerroin 1983 / 1805 = 1,098615. Se koskee yleistuen päivärahaa ja lapsikorotuksia, opintorahaa ja huoltajakorotusta sekä yleisen asumistuen rahamääriä. Asumistuen enimmäisasumismenot on sidottu lokakuun elinkustannusindeksiin, joten niiden kerroin on lokakuun 2026 ja lokakuun 2022 pistelukujen suhde 2412 / 2211 = 1,090909. Lapsilisä ei ole indeksisidonnainen. Laskuri ei laske eläkkeensaajan asumistukea, sairauspäivärahan vähimmäismäärää eikä kotihoidon tukea, joita jäädytys myös koskee.",
+      "sources": [
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "s. 3 ja liite, kohta 2.1",
+          "excerpt": "Perutaan indeksisidonnaisten etuuksien jäädytykset vuodelta 2024–2027 ... 2.1. Indeksisidonnaisten etuuksien jäädytysten peruminen -361"
+        },
+        {
+          "id": "he-75-2023",
+          "locator": "1. lakiehdotus, 1 § ja 2 §",
+          "excerpt": "seuraavia kansaneläkeindeksiin ja elinkustannusindeksiin sidottuja etuuksia ja rahamääriä ei tarkisteta vuosina 2024–2027 ... ne ovat saman suuruiset kuin voimassa olevat etuudet ja rahamäärät ovat kansaneläkeindeksin pisteluvulla 1 805 tarkistettuna."
+        },
+        {
+          "id": "kela-euromaarat-2027",
+          "locator": "s. 1",
+          "excerpt": "Kansaneläkeindeksin pisteluku: 1983"
+        },
+        {
+          "id": "statfin-eki-2022-2026",
+          "locator": "Elinkustannusindeksi (1951:10=100), 2022M10 ja 2026M10",
+          "excerpt": "2022M10: 2211; 2026M10: 2412"
+        }
+      ]
+    },
+    {
+      "confidence": "exact",
+      "id": "asumistuki-korvausaste",
+      "title": "Yleisen asumistuen korvausaste takaisin 80 prosenttiin",
+      "category": "benefits",
+      "changes": {
+        "benefits": {
+          "asumistuki": {
+            "rate": 0.8
+          }
+        }
+      },
+      "note": "Vuodesta 2024 tuki on ollut 70 % hyväksyttävien asumismenojen ja perusomavastuun erotuksesta, sitä ennen 80 %.",
+      "sources": [
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "s. 3 ja liite, kohdat 2.3.a–2.3.h",
+          "excerpt": "Perutaan seuraavat yleiseen asumistukeen tehdyt muutokset vuosilta 2024 ja 2025 a. Kuntaryhmän I yhdistäminen kuntaryhmään II (2024) b. Korvausasteen alentaminen (2024) c. Ansiotulovähennyksen poistuminen (2024) d. Omavastuun kaavan muutokset (2024) e. Asumistuen poistuminen omistusasujilta (2024) f. Yleisen asumistuen varallisuusharkinta (2025) g. Kouvolan, Mikkelin, Porin, Kajaanin, Lappeenrannan ja Vaasan siirto yleisen asumistuen kuntaryhmään III (2025) h. Opiskelijoiden siirtäminen opintotuen asumislisän piiriin"
+        },
+        {
+          "id": "he-74-2023",
+          "locator": "s. 1 (pääasiallinen sisältö) ja rinnakkaisteksti 8 §, 13 §, 16 § (s. 39–40)",
+          "excerpt": "Ruokakunnalla on oikeus saada asumistukea 80 prosenttia ... Ruokakunnan jäsenen yhteenlasketuista palkkatuloista ... vähennetään 300 euroa kuukaudessa ... Perusomavastuuosuus on 42 prosenttia ... Täysimääräiseen tukeen oikeuttava tulo on 555 euroa lisättynä 92 eurolla jokaista ruokakuntaan kuuluvaa aikuista ja 205 eurolla jokaista ruokakuntaan kuuluvaa lasta kohden."
+        }
+      ]
+    },
+    {
+      "confidence": "exact",
+      "id": "asumistuki-ansiotulovahennys",
+      "title": "Asumistuen 300 euron ansiotulovähennys palautetaan",
+      "category": "benefits",
+      "changes": {
+        "benefits": {
+          "asumistuki": {
+            "earnedIncomeDeduction": 300
+          }
+        }
+      },
+      "note": "Palkkatuloista vähennetään 300 e/kk ennen kuin tulot vaikuttavat tukeen. Laskuri käyttää vuoden keskimääräistä kuukausipalkkaa, kuten Kela keskiarvotulossa.",
+      "sources": [
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "s. 3 ja liite, kohdat 2.3.a–2.3.h",
+          "excerpt": "Perutaan seuraavat yleiseen asumistukeen tehdyt muutokset vuosilta 2024 ja 2025 a. Kuntaryhmän I yhdistäminen kuntaryhmään II (2024) b. Korvausasteen alentaminen (2024) c. Ansiotulovähennyksen poistuminen (2024) d. Omavastuun kaavan muutokset (2024) e. Asumistuen poistuminen omistusasujilta (2024) f. Yleisen asumistuen varallisuusharkinta (2025) g. Kouvolan, Mikkelin, Porin, Kajaanin, Lappeenrannan ja Vaasan siirto yleisen asumistuen kuntaryhmään III (2025) h. Opiskelijoiden siirtäminen opintotuen asumislisän piiriin"
+        },
+        {
+          "id": "he-74-2023",
+          "locator": "s. 1 (pääasiallinen sisältö) ja rinnakkaisteksti 8 §, 13 §, 16 § (s. 39–40)",
+          "excerpt": "Ruokakunnalla on oikeus saada asumistukea 80 prosenttia ... Ruokakunnan jäsenen yhteenlasketuista palkkatuloista ... vähennetään 300 euroa kuukaudessa ... Perusomavastuuosuus on 42 prosenttia ... Täysimääräiseen tukeen oikeuttava tulo on 555 euroa lisättynä 92 eurolla jokaista ruokakuntaan kuuluvaa aikuista ja 205 eurolla jokaista ruokakuntaan kuuluvaa lasta kohden."
+        }
+      ]
+    },
+    {
+      "confidence": "exact",
+      "id": "asumistuki-omavastuukaava",
+      "title": "Asumistuen perusomavastuun kaava vuoden 2023 mukaiseksi",
+      "category": "benefits",
+      "changes": {
+        "benefits": {
+          "asumistuki": {
+            "ownShare": {
+              "rate": 0.42,
+              "base": 667,
+              "perAdult": 111,
+              "perChild": 246
+            }
+          }
+        }
+      },
+      "note": "Ennen vuotta 2024 perusomavastuu oli 42 % siitä tulojen osasta, joka ylittää 555 + 92 × aikuiset + 205 × lapset euroa lain tasossa. Vuoden 2023 (jäädytetyssä) tasossa raja on 667 + 111 × aikuiset + 246 × lapset, sama kaava jota Ahvenanmaalla edelleen käytetään.",
+      "sources": [
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "s. 3 ja liite, kohdat 2.3.a–2.3.h",
+          "excerpt": "Perutaan seuraavat yleiseen asumistukeen tehdyt muutokset vuosilta 2024 ja 2025 a. Kuntaryhmän I yhdistäminen kuntaryhmään II (2024) b. Korvausasteen alentaminen (2024) c. Ansiotulovähennyksen poistuminen (2024) d. Omavastuun kaavan muutokset (2024) e. Asumistuen poistuminen omistusasujilta (2024) f. Yleisen asumistuen varallisuusharkinta (2025) g. Kouvolan, Mikkelin, Porin, Kajaanin, Lappeenrannan ja Vaasan siirto yleisen asumistuen kuntaryhmään III (2025) h. Opiskelijoiden siirtäminen opintotuen asumislisän piiriin"
+        },
+        {
+          "id": "he-74-2023",
+          "locator": "s. 1 (pääasiallinen sisältö) ja rinnakkaisteksti 8 §, 13 §, 16 § (s. 39–40)",
+          "excerpt": "Ruokakunnalla on oikeus saada asumistukea 80 prosenttia ... Ruokakunnan jäsenen yhteenlasketuista palkkatuloista ... vähennetään 300 euroa kuukaudessa ... Perusomavastuuosuus on 42 prosenttia ... Täysimääräiseen tukeen oikeuttava tulo on 555 euroa lisättynä 92 eurolla jokaista ruokakuntaan kuuluvaa aikuista ja 205 eurolla jokaista ruokakuntaan kuuluvaa lasta kohden."
+        },
+        {
+          "id": "kela-asumismenojen-ylarajat",
+          "locator": "Asumistuki Ahvenanmaalla",
+          "excerpt": "Perusomavastuun määrä lasketaan alla olevalla kaavalla ... 0,42 x [T - (667 + 111 x A + 246 x L)]"
+        }
+      ]
+    },
+    {
+      "confidence": "interpreted",
+      "id": "asumistuki-helsinki",
+      "title": "Helsinki takaisin omaksi asumistuen kuntaryhmäkseen",
+      "category": "benefits",
+      "changes": {
+        "benefits": {
+          "asumistuki": {
+            "maxCosts": {
+              "helsinki": {
+                "byPersons": [
+                  582,
+                  841,
+                  1073,
+                  1253
+                ],
+                "perExtraPerson": 156
+              }
+            },
+            "municipalityGroups": {
+              "helsinki": [
+                "Helsinki"
+              ],
+              "capital": [
+                "Espoo",
+                "Kauniainen",
+                "Vantaa"
+              ]
+            }
+          }
+        }
+      },
+      "note": "Helsingin enimmäisasumismenot vuoden 2023 tasossa: yhden hengen 582 e/kk on HE 74/2023:sta. Muut koot on laskettu lain alkuperäisistä euromääristä (938/2014, 10 §: 735, 937 ja 1 095 e sekä 137 e jokaisesta lisähenkilöstä) samalla suhteella, jolla Espoon, Kauniaisen ja Vantaan ryhmän lain luvut on korotettu: 582, 841, 1073, 1253 e/kk ja 156 e lisähenkilöltä. Luvut voivat poiketa Kelan pyöristyksestä eurolla.",
+      "sources": [
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "s. 3 ja liite, kohdat 2.3.a–2.3.h",
+          "excerpt": "Perutaan seuraavat yleiseen asumistukeen tehdyt muutokset vuosilta 2024 ja 2025 a. Kuntaryhmän I yhdistäminen kuntaryhmään II (2024) b. Korvausasteen alentaminen (2024) c. Ansiotulovähennyksen poistuminen (2024) d. Omavastuun kaavan muutokset (2024) e. Asumistuen poistuminen omistusasujilta (2024) f. Yleisen asumistuen varallisuusharkinta (2025) g. Kouvolan, Mikkelin, Porin, Kajaanin, Lappeenrannan ja Vaasan siirto yleisen asumistuen kuntaryhmään III (2025) h. Opiskelijoiden siirtäminen opintotuen asumislisän piiriin"
+        },
+        {
+          "id": "he-74-2023",
+          "locator": "s. 10 ja rinnakkaisteksti 10 § (s. 39)",
+          "excerpt": "Esimerkiksi yksinasuvalla enimmäisasumismenot tippuvat Helsingissä 582 eurosta 563 euroon vuoden 2023 tasossa. ... 1) I kuntaryhmään kuuluu: Helsinki; 2) II kuntaryhmään kuuluvat: Espoo, Kauniainen ja Vantaa"
+        }
+      ]
+    },
+    {
+      "confidence": "interpreted",
+      "id": "asumistuki-omistusasunnot",
+      "title": "Yleinen asumistuki takaisin omistusasuntoihin",
+      "category": "benefits",
+      "changes": {
+        "benefits": {
+          "asumistuki": {
+            "owners": {
+              "eligible": true
+            }
+          }
+        }
+      },
+      "note": "Osakeasunnossa hyväksyttiin vastike sekä erikseen maksettavat vesi- ja lämmityskulut enintään 30 % enimmäisasumismenoista ja 73 % asuntolainan koroista enintään 70 % enimmäisasumismenoista. Omakotitalossa hoitomenot olivat kiinteät euromäärät ruokakunnan koon mukaan; laskuri on muuntanut ne vuoden 2023 tasoon arviona (ks. benefits.json).",
+      "sources": [
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "s. 3 ja liite, kohdat 2.3.a–2.3.h",
+          "excerpt": "Perutaan seuraavat yleiseen asumistukeen tehdyt muutokset vuosilta 2024 ja 2025 a. Kuntaryhmän I yhdistäminen kuntaryhmään II (2024) b. Korvausasteen alentaminen (2024) c. Ansiotulovähennyksen poistuminen (2024) d. Omavastuun kaavan muutokset (2024) e. Asumistuen poistuminen omistusasujilta (2024) f. Yleisen asumistuen varallisuusharkinta (2025) g. Kouvolan, Mikkelin, Porin, Kajaanin, Lappeenrannan ja Vaasan siirto yleisen asumistuen kuntaryhmään III (2025) h. Opiskelijoiden siirtäminen opintotuen asumislisän piiriin"
+        },
+        {
+          "id": "he-74-2023",
+          "locator": "s. 1 ja rinnakkaisteksti 9 § (s. 38)",
+          "excerpt": "Lisäksi yleinen asumistuki omistusasuntoihin lakkautettaisiin. ... Omistusasunnossa asuvan ruokakunnan rahoitusmenoiksi hyväksytään asunnon hankkimiseksi ja perusparantamiseksi otettujen henkilökohtaisten lainojen kuukausittaisista koroista 73 prosenttia."
+        }
+      ]
+    },
+    {
+      "confidence": "exact",
+      "id": "asumistuki-varallisuus",
+      "title": "Yleisen asumistuen varallisuusharkinta poistetaan",
+      "category": "benefits",
+      "changes": {
+        "benefits": {
+          "asumistuki": {
+            "assetTest": {
+              "enabled": false
+            }
+          }
+        }
+      },
+      "note": "Vuodesta 2025 yli 10 000 euron nettovarallisuudesta 20 % on laskettu tuloksi, ja vähintään 50 000 euron varallisuudella tukea ei saa.",
+      "sources": [
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "s. 3 ja liite, kohdat 2.3.a–2.3.h",
+          "excerpt": "Perutaan seuraavat yleiseen asumistukeen tehdyt muutokset vuosilta 2024 ja 2025 a. Kuntaryhmän I yhdistäminen kuntaryhmään II (2024) b. Korvausasteen alentaminen (2024) c. Ansiotulovähennyksen poistuminen (2024) d. Omavastuun kaavan muutokset (2024) e. Asumistuen poistuminen omistusasujilta (2024) f. Yleisen asumistuen varallisuusharkinta (2025) g. Kouvolan, Mikkelin, Porin, Kajaanin, Lappeenrannan ja Vaasan siirto yleisen asumistuen kuntaryhmään III (2025) h. Opiskelijoiden siirtäminen opintotuen asumislisän piiriin"
+        },
+        {
+          "id": "he-126-2024",
+          "locator": "s. 9, 4.1.1",
+          "excerpt": "Tuen määräytymisperusteisiin palautettaisiin varallisuusharkinta. ... Tukea ei myönnettäisi lainkaan, jos ruokakunnan jäsenten yhteenlaskettu nettovarallisuus olisi vähintään 50 000 euroa."
+        }
+      ]
+    },
+    {
+      "confidence": "exact",
+      "id": "asumistuki-kuusi-kaupunkia",
+      "title": "Kajaani, Kouvola, Lappeenranta, Mikkeli, Pori ja Vaasa takaisin kaupunkien kuntaryhmään",
+      "category": "benefits",
+      "changes": {
+        "benefits": {
+          "asumistuki": {
+            "municipalityGroups": {
+              "cities": [
+                "Hyvinkää",
+                "Hämeenlinna",
+                "Joensuu",
+                "Jyväskylä",
+                "Järvenpää",
+                "Kajaani",
+                "Kerava",
+                "Kirkkonummi",
+                "Kouvola",
+                "Kuopio",
+                "Lahti",
+                "Lappeenranta",
+                "Lohja",
+                "Mikkeli",
+                "Nokia",
+                "Nurmijärvi",
+                "Oulu",
+                "Pori",
+                "Porvoo",
+                "Raisio",
+                "Riihimäki",
+                "Rovaniemi",
+                "Seinäjoki",
+                "Sipoo",
+                "Siuntio",
+                "Tampere",
+                "Turku",
+                "Tuusula",
+                "Vaasa",
+                "Vihti"
+              ]
+            }
+          }
+        }
+      },
+      "note": "Siirto alempaan kuntaryhmään vuonna 2025 laski näissä kunnissa hyväksyttäviä enimmäisasumismenoja.",
+      "sources": [
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "s. 3 ja liite, kohdat 2.3.a–2.3.h",
+          "excerpt": "Perutaan seuraavat yleiseen asumistukeen tehdyt muutokset vuosilta 2024 ja 2025 a. Kuntaryhmän I yhdistäminen kuntaryhmään II (2024) b. Korvausasteen alentaminen (2024) c. Ansiotulovähennyksen poistuminen (2024) d. Omavastuun kaavan muutokset (2024) e. Asumistuen poistuminen omistusasujilta (2024) f. Yleisen asumistuen varallisuusharkinta (2025) g. Kouvolan, Mikkelin, Porin, Kajaanin, Lappeenrannan ja Vaasan siirto yleisen asumistuen kuntaryhmään III (2025) h. Opiskelijoiden siirtäminen opintotuen asumislisän piiriin"
+        },
+        {
+          "id": "he-126-2024",
+          "locator": "s. 9, 4.1.1",
+          "excerpt": "Kouvola, Mikkeli, Pori, Kajaani, Lappeenranta ja Vaasa siirrettäisiin nykyisestä II kuntaryhmästä III kuntaryhmään."
+        }
+      ]
+    },
+    {
+      "confidence": "exact",
+      "id": "opiskelijat-yleiselle-asumistuelle",
+      "title": "Opiskelijat takaisin yleisen asumistuen piiriin",
+      "category": "benefits",
+      "changes": {
+        "benefits": {
+          "asumistuki": {
+            "studentsEligible": true
+          },
+          "opintotuki": {
+            "asumislisa": {
+              "enabled": false
+            }
+          }
+        }
+      },
+      "note": "Ennen 1.8.2025 opiskelijat saivat yleistä asumistukea ympäri vuoden, ja opintoraha luettiin tuloksi. Asumislisä korvasi sen vain opiskelukuukausilta.",
+      "sources": [
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "s. 3 ja liite, kohdat 2.3.a–2.3.h",
+          "excerpt": "Perutaan seuraavat yleiseen asumistukeen tehdyt muutokset vuosilta 2024 ja 2025 a. Kuntaryhmän I yhdistäminen kuntaryhmään II (2024) b. Korvausasteen alentaminen (2024) c. Ansiotulovähennyksen poistuminen (2024) d. Omavastuun kaavan muutokset (2024) e. Asumistuen poistuminen omistusasujilta (2024) f. Yleisen asumistuen varallisuusharkinta (2025) g. Kouvolan, Mikkelin, Porin, Kajaanin, Lappeenrannan ja Vaasan siirto yleisen asumistuen kuntaryhmään III (2025) h. Opiskelijoiden siirtäminen opintotuen asumislisän piiriin"
+        },
+        {
+          "id": "he-160-2024",
+          "locator": "s. 1",
+          "excerpt": "Esityksen mukaan asumislisään olisivat oikeutettuja opiskelijat, joka asuvat vuokra- tai asumisoikeusasunnossa."
+        }
+      ]
+    },
+    {
+      "confidence": "exact",
+      "id": "tyottomyysturva-suojaosa-500",
+      "title": "Työttömyysturvan suojaosa palautetaan ja korotetaan 500 euroon kuukaudessa",
+      "category": "benefits",
+      "changes": {
+        "benefits": {
+          "yleistuki": {
+            "protectedEarnings": 500
+          }
+        }
+      },
+      "note": "Työttömyysaikaisista palkkatuloista 500 e/kk ei pienennä tukea; sen ylittävästä osasta puolet vähentää tukea. Ennen 1.4.2024 suojaosa oli 300 e/kk.",
+      "sources": [
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "s. 3 ja liite, kohdat 2.2.e, 2.2.f ja 2.2.k",
+          "excerpt": "b. Suojaosien poistuminen (2024) c. Lapsikorotusten poistuminen (2024) ... a. Työttömyysturvan suojaosa korotetaan 500 euroon"
+        },
+        {
+          "id": "he-73-2023",
+          "locator": "s. 13 (2.4.3)",
+          "excerpt": "Soviteltu työttömyysetuus lasketaan siten, että etuus ja 50 prosenttia saadun tulon siitä osasta, joka ylittää suojaosan, voivat sovittelujakson aikana yhteensä nousta määrään, joka etuutena muutoin olisi voitu maksaa. Suojaosan määrä on: 1) 300 euroa kuukauden sovittelujakson aikana"
+        }
+      ]
+    },
+    {
+      "confidence": "exact",
+      "id": "tyottomyysturva-lapsikorotukset",
+      "title": "Työttömyysetuuksien lapsikorotukset palautetaan",
+      "category": "benefits",
+      "changes": {
+        "benefits": {
+          "yleistuki": {
+            "childIncrease": {
+              "one": 5.84,
+              "two": 8.57,
+              "threeOrMore": 11.05
+            }
+          }
+        }
+      },
+      "note": "Vuoden 2023 tason lapsikorotukset (ilman vuoden 2023 väliaikaista korotusta), 21,5 päivää kuukaudessa. Lapsikorotusta maksetaan alle 18-vuotiaasta lapsesta; laskuri käyttää lomakkeen lapsimäärää. Jos myös indeksijäädytys perutaan, korotukset tarkistetaan samalla kertoimella.",
+      "sources": [
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "s. 3 ja liite, kohdat 2.2.e, 2.2.f ja 2.2.k",
+          "excerpt": "b. Suojaosien poistuminen (2024) c. Lapsikorotusten poistuminen (2024) ... a. Työttömyysturvan suojaosa korotetaan 500 euroon"
+        },
+        {
+          "id": "he-73-2023",
+          "locator": "s. 15 (2.4.4)",
+          "excerpt": "Ilman väliaikaista korotusta lapsikorotus olisi yhdestä lapsesta 5,84 euroa päivässä (noin 125 euroa kuukaudessa), kahdesta lapsesta 8,57 euroa päivässä ja kolmesta tai useammasta lapsesta 11,05 euroa päivässä."
+        }
+      ]
+    },
+    {
+      "confidence": "exact",
+      "id": "opintoraha-50",
+      "title": "Opintorahaa korotetaan 50 eurolla kuukaudessa",
+      "category": "benefits",
+      "changes": {
+        "benefits": {
+          "opintotuki": {
+            "opintorahaAddition": 50
+          }
+        }
+      },
+      "note": "Puolue: euromääräinen tasokorotus lisätään indeksitarkistettuun opintorahan määrään.",
+      "sources": [
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "s. 4, erilliset reformit e; liite kohta 2.11",
+          "excerpt": "e. Korotetaan opintorahojen perusmääriä 50 eurolla indeksijäädytyksen perumisen lisäksi (euromääräinen tasokorotus lisätään indeksitarkistettuun opintorahan määrään)"
+        }
+      ]
     }
   ],
-  "notCalculable": [],
+  "notCalculable": [
+    {
+      "title": "Yleistuki perutaan ja palataan peruspäivärahaan ja työmarkkinatukeen",
+      "amount": "−3 milj. €",
+      "reason": "Vaikutus riippuu työhistoriasta: palattaisiinko peruspäivärahaan vai tarveharkittuun työmarkkinatukeen. Laskurissa ero näkyisi vain, jos pääomatulot ylittävät 311 e/kk.",
+      "sources": [
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "liite, kohta 2.2.a",
+          "excerpt": "2.2.a. Perutaan yleistuki -3 HE 112/2025"
+        }
+      ]
+    },
+    {
+      "title": "Työttömyysturvan muut vuosien 2024–2025 muutokset perutaan",
+      "amount": "yhteensä −121 milj. €",
+      "reason": "Työssäoloehto, omavastuupäivät ja lomakorvausten jaksotus vaikuttavat siihen, milloin tukea saa, eivät vuoden tuen määrään laskurin oletuksilla. Korotusosat koskevat palveluihin osallistumista.",
+      "sources": [
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "liite, kohdat 2.2.b, 2.2.c ja 2.2.g–2.2.j",
+          "excerpt": "2.2.g. Perutaan lomakorvausten jaksotus -28 ... 2.2.h. Perutaan omavastuupäivien poistuminen -10 ... 2.2.i. Perutaan työssäoloehdon pidentäminen -66 ... 2.2.j. Perutaan tuloperusteinen työssäoloehto -17"
+        }
+      ]
+    }
+  ],
   "companyLevel": [
     {
       "title": "Työnantajien sosiaalivakuutusmaksut nousevat, kun kiky-maksut siirretään takaisin",
       "amount": "+972 milj. € (työnantajan maksut)",
-      "sources": [{ "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 5 (PDF), taulukko 2.1", "excerpt": "Työantajan maksut +972 milj. euroa" }]
+      "sources": [
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "s. 5 (PDF), taulukko 2.1",
+          "excerpt": "Työantajan maksut +972 milj. euroa"
+        }
+      ]
     },
     {
       "title": "Yrittäjävähennyksen korotus perutaan",
       "amount": "+13 milj. €",
-      "sources": [{ "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 5 (PDF), taulukko 2.1, 1.6", "excerpt": "1.6. Perutaan yrittäjävähennyksen korottaminen +13" }]
+      "sources": [
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "s. 5 (PDF), taulukko 2.1, 1.6",
+          "excerpt": "1.6. Perutaan yrittäjävähennyksen korottaminen +13"
+        }
+      ]
     }
   ],
   "outOfScope": [
@@ -197,18 +816,72 @@
       "title": "Listaamattomien yhtiöiden osinkojen verotus yhtenäistetään listattujen kanssa (85 % osingosta pääomatuloa)",
       "amount": "+550 milj. €",
       "reason": "Koskee osakasyrittäjiä ja listaamattomien yhtiöiden omistajia; laskuri ei erittele osinkoja.",
-      "sources": [{ "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 4 ja 5 (PDF)", "excerpt": "Listaamattomien yhtiöiden osinkoverotus yhtenäistetään listattujen yhtiöiden osinkoverotuksen kanssa. Osingosta 85 prosenttia verotetaan pääomatulona." }]
+      "sources": [
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "s. 4 ja 5 (PDF)",
+          "excerpt": "Listaamattomien yhtiöiden osinkoverotus yhtenäistetään listattujen yhtiöiden osinkoverotuksen kanssa. Osingosta 85 prosenttia verotetaan pääomatulona."
+        }
+      ]
     },
     {
       "title": "Eläketulon lisäveron tuloraja 60 000 eurosta 47 000 euroon",
       "reason": "Eläketuloja ei vielä lasketa.",
-      "sources": [{ "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 48 (PDF), Liite 3", "excerpt": "Eläketulon lisävero: Tuloraja, € 60 000 / 60 000 / 47 000; Veroprosentti 5,85" }]
+      "sources": [
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "s. 48 (PDF), Liite 3",
+          "excerpt": "Eläketulon lisävero: Tuloraja, € 60 000 / 60 000 / 47 000; Veroprosentti 5,85"
+        }
+      ]
     },
     {
       "title": "Kotitalousvähennyksen määräaikainen korotus perutaan",
       "amount": "+77 milj. €",
       "reason": "Laskuri ei vielä kysy kotitalousvähennykseen oikeuttavia ostoja.",
-      "sources": [{ "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 5 (PDF), taulukko 2.1, 1.7", "excerpt": "1.7. Perutaan kotitalousvähennyksen määräaikainen korottaminen +77" }]
+      "sources": [
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "s. 5 (PDF), taulukko 2.1, 1.7",
+          "excerpt": "1.7. Perutaan kotitalousvähennyksen määräaikainen korottaminen +77"
+        }
+      ]
+    },
+    {
+      "title": "Ansiosidonnaisen työttömyysturvan porrastus perutaan",
+      "amount": "−149 milj. €",
+      "reason": "Ansiosidonnainen työttömyysturva ei ole laskurissa.",
+      "sources": [
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "liite, kohta 2.2.d",
+          "excerpt": "2.2.d. Perutaan työttömyysturvan tason porrastaminen keston mukaan -149 HE 13/2024"
+        }
+      ]
+    },
+    {
+      "title": "Eläkkeensaajan asumistuen, sairauspäivärahan, kuntoutusrahan, omaishoidon tuen ja kotihoidon tuen muutokset",
+      "amount": "yhteensä noin −200 milj. €",
+      "reason": "Etuudet eivät ole laskurissa.",
+      "sources": [
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "liite, kohdat 2.3.b, 2.3.c, 2.3.i, 2.4, 2.5, 2.8 ja 2.9",
+          "excerpt": "2.3.i. Lisätään eläkkeensaajan asumistukeen 300 euron ansiotulovähennys -12 ... 2.9. Omaishoidontuen hoitopalkkioiden korottaminen 20 prosenttia -66"
+        }
+      ]
+    },
+    {
+      "title": "Toimeentulotuen leikkausten peruminen ja lapsilisä etuoikeutetuksi tuloksi",
+      "amount": "−46 milj. € ja −95 milj. €",
+      "reason": "Toimeentulotuki ei ole vielä laskurissa.",
+      "sources": [
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "liite, kohdat 2.6, 2.7 ja 2.10",
+          "excerpt": "2.6. Perutaan toimeentulotuen perusosien alentaminen -28 ... 2.10. Lapsilisän etuoikeuttaminen toimeentulotuessa -95"
+        }
+      ]
     }
   ]
 }
