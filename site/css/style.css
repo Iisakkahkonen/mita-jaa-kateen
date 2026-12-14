@@ -84,3 +84,59 @@ button {
 .site-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
 .site-footer p { margin: .6rem 0; }
 .site-footer .wrap { padding-top: .6rem; padding-bottom: .6rem; }
+
+/* Form details */
+.hint { color: var(--muted); font-size: .88rem; margin: .3rem 0 0; }
+.more { margin-top: 1.25rem; border-top: 1px solid var(--line); padding-top: .75rem; }
+.more summary, details > summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+.more h3 { font-size: 1.05rem; margin: 1.5rem 0 0; }
+label.check { margin: .9rem 0 0; display: flex; align-items: flex-start; gap: .5rem; }
+label.check input { margin-top: .35rem; }
+.actions { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; }
+button.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+button.link { margin: .2rem 0 0; padding: 0; background: none; border: 0; color: var(--accent); font-weight: 400; font-size: .9rem; text-decoration: underline; cursor: pointer; }
+@media (prefers-color-scheme: dark) { button.secondary, button.link { color: var(--accent); } }
+.error { color: #b3261e; font-weight: 600; margin: .8rem 0 0; }
+@media (prefers-color-scheme: dark) { .error { color: #f2b8b5; } }
+
+/* Results */
+#result { margin-top: .5rem; }
+#result h2 { margin-bottom: .5rem; }
+.muted { color: var(--muted); }
+.small { font-size: .88rem; }
+.plan h3 { margin: 0; font-size: 1.15rem; }
+.plan > p { margin: .2rem 0; }
+.big { font-size: 1.9rem; font-weight: 700; margin: .6rem 0 .4rem !important; font-variant-numeric: tabular-nums; }
+table { width: 100%; border-collapse: collapse; margin: .5rem 0; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: .35rem .2rem; border-bottom: 1px solid var(--line); vertical-align: top; font-weight: 400; }
+td:nth-child(2) { text-align: right; white-space: nowrap; }
+tr.total th, tr.total td { font-weight: 700; border-bottom: 0; }
+details { margin-top: .8rem; }
+details[open] > summary { margin-bottom: .5rem; }
+ul.measures { list-style: none; padding: 0; margin: 0; }
+ul.measures > li { border-bottom: 1px solid var(--line); padding: .55rem 0; }
+ul.measures > li.zero .measure-title, ul.measures > li.zero .measure-amount { color: var(--muted); }
+.measure-row { display: flex; justify-content: space-between; gap: 1rem; }
+.measure-amount { white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; }
+.badge { display: inline-block; font-size: .75rem; font-weight: 600; border: 1px solid var(--line); border-radius: 999px; padding: 0 .45rem; color: var(--muted); vertical-align: 1px; }
+.badge.interpreted { border-style: dashed; }
+.detail { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: .75rem .9rem; margin: .5rem 0; font-size: .92rem; }
+.detail h5, .param h5, .not-counted-group h5 { font-size: .95rem; margin: .8rem 0 .3rem; }
+.detail > :first-child { margin-top: 0; }
+.param-name { font-weight: 600; margin: .6rem 0 .2rem; }
+.param-compare { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+pre { font-size: .78rem; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: .4rem .5rem; overflow-x: auto; margin: .2rem 0; white-space: pre-wrap; word-break: break-word; }
+blockquote { margin: .3rem 0 .6rem; padding-left: .7rem; border-left: 3px solid var(--line); font-style: italic; }
+ul.sources { padding-left: 1.1rem; margin: .3rem 0; }
+ul.sources li { margin-bottom: .4rem; }
+ul.lines { padding-left: 1.1rem; margin: .3rem 0; }
+.not-counted ul { padding-left: 1.1rem; }
+.not-counted li { margin-bottom: .6rem; }
+.not-counted details.src { margin-top: .2rem; }
+.not-counted details.src summary { font-weight: 400; font-size: .88rem; }
+.nc-title { font-weight: 600; }
+@media (max-width: 30rem) { .param-compare { grid-template-columns: 1fr; } .big { font-size: 1.6rem; } }
+ul.values { padding-left: 1rem; margin: .2rem 0; }
+table.scale { font-size: .85rem; }
+table.scale th { font-weight: 600; }
+table.scale td:nth-child(2) { text-align: left; }

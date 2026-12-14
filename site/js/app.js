@@ -1,31 +1,334 @@
 // Entry point for the main page. Everything here runs in the browser only;
-// nothing the user types is sent anywhere.
+// nothing the user types is sent anywhere. Data files are read from this same site.
 import './sw-register.js';
 import { BASELINE_YEAR, calculate } from '../engine/index.js';
+import { values } from '../engine/params.js';
+import { vatRate } from '../engine/consumption.js';
+import { el, eur, eurPlain, pct, sourceList, paramInfo, formatValue, LABELS } from './ui.js';
 
-const form = document.getElementById('quick-form');
+const STORAGE_KEY = 'mjk-inputs';
+const form = document.getElementById('form');
 const result = document.getElementById('result');
+const formError = document.getElementById('form-error');
+const remember = document.getElementById('remember');
+const forget = document.getElementById('forget');
 
-function readInputs() {
+const getJson = (path) => fetch(new URL(path, import.meta.url)).then((r) => {
+  if (!r.ok) throw new Error(`${path}: ${r.status}`);
+  return r.json();
+});
+
+const [incomeTaxFile, consumptionFile, spending, municipalities, manifest, planIndex] = await Promise.all([
+  getJson(`../data/${BASELINE_YEAR}/income-tax.json`),
+  getJson(`../data/${BASELINE_YEAR}/consumption.json`),
+  getJson(`../data/${BASELINE_YEAR}/spending.json`),
+  getJson(`../data/${BASELINE_YEAR}/municipalities.json`),
+  getJson('../sources/manifest.json'),
+  getJson('../plans/index.json'),
+]);
+const plans = await Promise.all(planIndex.map((id) => getJson(`../plans/${id}.json`)));
+const model = { files: { incomeTax: incomeTaxFile, consumption: consumptionFile }, spending, municipalities, plans };
+const sources = Object.fromEntries(manifest.sources.map((s) => [s.id, s]));
+const ctx = { sources, files: model.files, municipalities };
+
+// --- Form setup -------------------------------------------------------------
+
+const muniSelect = document.getElementById('municipality');
+for (const m of [...municipalities.municipalities].sort((a, b) => a.name.localeCompare(b.name, 'fi'))) {
+  muniSelect.append(el('option', { value: m.name }, m.name));
+}
+
+const spendingFields = document.getElementById('spending-fields');
+for (const [id, g] of Object.entries(spending.groups)) {
+  const inputId = `spend-${id}`;
+  spendingFields.append(
+    el('label', { for: inputId }, g.label),
+    el('input', { id: inputId, name: inputId, type: 'number', inputmode: 'numeric', min: '0', step: '1', 'data-group': id }),
+  );
+}
+
+function readForm() {
   const data = new FormData(form);
-  return {
-    income: Number(data.get('income')) || 0,
-    municipality: data.get('municipality') || null,
-    drives: data.get('drives') === 'yes',
+  const num = (name) => {
+    const v = data.get(name);
+    return v === null || v === '' ? null : Number(v);
   };
+  const input = {
+    wage: num('wage') ?? 0,
+    municipality: data.get('municipality') || '',
+    church: data.get('church') || 'none',
+    drives: data.get('drives') === 'yes',
+    birthYear: num('birthYear') || undefined,
+    children: num('children') ?? 0,
+    singleParent: data.get('singleParent') === 'on',
+    commuteKm: num('commuteKm') ?? 0,
+    unionFee: num('unionFee') ?? 0,
+    unemploymentFundFee: num('unemploymentFundFee') ?? 0,
+    bikeBenefit: num('bikeBenefit') ?? 0,
+    capitalIncome: num('capitalIncome') ?? 0,
+    longTermUnemployedStartingWork: data.get('longTermUnemployedStartingWork') === 'on',
+    fuelType: data.get('fuelType') || 'petrol',
+    fuelLitres: num('fuelLitres') === null ? null : num('fuelLitres') * 12,
+    spending: {},
+  };
+  for (const id of Object.keys(spending.groups)) {
+    const v = num(`spend-${id}`);
+    if (v !== null) input.spending[id] = v * 12;
+  }
+  return input;
+}
+
+function validate(input) {
+  if (!(input.wage >= 0) || form.wage.value === '') return 'Syötä bruttotulosi työstä (voi olla 0).';
+  if (!input.municipality) return 'Valitse kotikunta.';
+  if (input.birthYear && (input.birthYear < 1900 || input.birthYear > BASELINE_YEAR)) return 'Tarkista syntymävuosi.';
+  return null;
+}
+
+// Shows the defaults the calculation would use as placeholders, so a person sees
+// what they are overriding.
+function updatePlaceholders() {
+  const input = readForm();
+  if (validate(input)) return;
+  try {
+    const { household } = calculate({ ...input, drives: true, spending: {} }, { ...model, plans: [] });
+    for (const [id, v] of Object.entries(household.defaults)) {
+      const field = document.getElementById(`spend-${id}`);
+      field.placeholder = String(Math.round(v / 12));
+    }
+    document.getElementById('fuelLitres').placeholder = String(Math.round((household.fuel?.litres ?? 0) / 12));
+  } catch { /* incomplete input: keep old placeholders */ }
+}
+
+// --- Saving inputs (opt-in) ---------------------------------------------------
+
+function saveInputs() {
+  if (!remember.checked) return;
+  const saved = {};
+  for (const f of form.elements) {
+    if (!f.name) continue;
+    if (f.type === 'checkbox') saved[f.name] = f.checked;
+    else if (f.type === 'radio') { if (f.checked) saved[f.name] = f.value; }
+    else saved[f.name] = f.value;
+  }
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+  forget.hidden = false;
+}
+
+function restoreInputs() {
+  let saved;
+  try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch { saved = null; }
+  if (!saved) return;
+  for (const f of form.elements) {
+    if (!f.name || !(f.name in saved)) continue;
+    if (f.type === 'checkbox') f.checked = saved[f.name];
+    else if (f.type === 'radio') f.checked = saved[f.name] === f.value;
+    else f.value = saved[f.name];
+  }
+  remember.checked = true;
+  forget.hidden = false;
+}
+
+forget.addEventListener('click', () => {
+  localStorage.removeItem(STORAGE_KEY);
+  remember.checked = false;
+  forget.hidden = true;
+  form.reset();
+  result.hidden = true;
+  result.replaceChildren();
+});
+remember.addEventListener('change', () => { if (!remember.checked) forget.click(); });
+
+// --- Results --------------------------------------------------------------------
+
+const CATEGORY_LABELS = {
+  incomeTax: 'Tuloverot ja maksut',
+  benefits: 'Etuudet',
+  vat: 'Arvonlisävero',
+  fuelAndExcise: 'Polttoaineet ja valmisteverot',
+  other: 'Muut',
+};
+
+const CONFIDENCE = {
+  exact: { label: 'Tarkka', title: 'Luku on suoraan puolueen asiakirjasta.' },
+  interpreted: { label: 'Tulkittu', title: 'Puolueen asiakirja jättää yksityiskohtia auki; tulkinta on selitetty.' },
+};
+
+function changedParams(measure) {
+  const out = [];
+  for (const [module, change] of Object.entries(measure.changes ?? {})) {
+    for (const [key, value] of Object.entries(change)) {
+      const baseParams = values(model.files[module]);
+      // Groups without their own rate use their class rate; show that rate as the baseline.
+      const base = key === 'vatGroupRates'
+        ? Object.fromEntries(Object.keys(value).map((g) => [g, vatRate(baseParams, spending, g)]))
+        : baseParams[key];
+      out.push({ module, key, value, base });
+    }
+  }
+  return out;
+}
+
+// For a partial object change, show only the fields the plan changes.
+const only = (value) => (value && typeof value === 'object' && !Array.isArray(value) ? Object.keys(value) : undefined);
+
+function measureDetail(planFile, m) {
+  const measure = planFile.measures.find((x) => x.id === m.id);
+  const box = el('div', { class: 'detail' });
+  if (measure.note) box.append(el('p', {}, measure.note));
+  box.append(el('h5', {}, 'Lähteet'), sourceList(measure.sources, ctx));
+  const params = changedParams(measure);
+  if (params.length) {
+    box.append(el('h5', {}, 'Muutetut parametrit'));
+    for (const p of params) {
+      box.append(
+        el('p', { class: 'param-name' }, LABELS[p.key] ?? p.key),
+        el('div', { class: 'param-compare' },
+          el('div', {}, el('span', { class: 'muted' }, 'Vuoden 2027 laki'), formatValue(p.key, p.base, only(p.value))),
+          el('div', {}, el('span', { class: 'muted' }, 'Malli'), formatValue(p.key, p.value))),
+      );
+    }
+  }
+  if (m.lines.length) {
+    box.append(el('h5', {}, 'Vaikutus sinuun'));
+    box.append(el('ul', { class: 'lines' }, ...m.lines.map((l) => el('li', {}, `${LABELS[l.key] ?? l.key}: ${eur(l.amount)}`))));
+  }
+  return box;
+}
+
+function toggleButton(label, makeDetail) {
+  const button = el('button', { type: 'button', class: 'link', 'aria-expanded': 'false' }, label);
+  let detail = null;
+  button.addEventListener('click', () => {
+    const open = button.getAttribute('aria-expanded') === 'true';
+    if (open) { detail?.remove(); detail = null; } else { detail = makeDetail(); button.closest('li, tr, div').after(detail); }
+    button.setAttribute('aria-expanded', String(!open));
+  });
+  return button;
+}
+
+function notCountedList(title, items) {
+  if (!items.length) return null;
+  return el('div', { class: 'not-counted-group' },
+    el('h5', {}, title),
+    el('ul', {}, ...items.map((item) => el('li', {},
+      el('span', { class: 'nc-title' }, item.title),
+      item.amount ? el('span', { class: 'muted' }, ` (${item.amount})`) : null,
+      item.reason ? el('p', { class: 'muted small' }, item.reason) : null,
+      el('details', { class: 'src' }, el('summary', {}, 'Lähde'), sourceList(item.sources, ctx)),
+    ))));
+}
+
+function planCard(planResult) {
+  const planFile = plans.find((p) => p.id === planResult.id);
+  const card = el('article', { class: 'card plan' });
+  card.append(
+    el('h3', {}, planResult.party),
+    el('p', { class: 'muted small' }, `${planResult.document.title} · `, sourceLink(planResult.document.source)),
+    el('p', { class: `big ${planResult.total > 0.5 ? 'up' : planResult.total < -0.5 ? 'down' : ''}` }, `${eur(planResult.total)} vuodessa`),
+  );
+
+  const table = el('table', { class: 'categories' });
+  for (const [cat, amount] of Object.entries(planResult.byCategory)) {
+    if (cat === 'other' && !amount) continue;
+    table.append(el('tr', {}, el('th', { scope: 'row' }, CATEGORY_LABELS[cat]), el('td', {}, eur(amount))));
+  }
+  card.append(table);
+
+  const affecting = planResult.measures.filter((m) => Math.abs(m.total) >= 0.5);
+  const list = el('ul', { class: 'measures' });
+  for (const m of planResult.measures) {
+    const conf = CONFIDENCE[m.confidence];
+    list.append(el('li', { class: Math.abs(m.total) < 0.5 ? 'zero' : '' },
+      el('div', { class: 'measure-row' },
+        el('span', { class: 'measure-title' }, m.title, ' ', el('span', { class: `badge ${m.confidence}`, title: conf.title }, conf.label)),
+        el('span', { class: 'measure-amount' }, eur(m.total))),
+      toggleButton('Näytä lähde ja laskenta', () => measureDetail(planFile, m))));
+  }
+  if (Math.abs(planResult.interaction) >= 0.5) {
+    list.append(el('li', {}, el('div', { class: 'measure-row' },
+      el('span', { class: 'measure-title' }, 'Toimien yhteisvaikutus', el('p', { class: 'muted small' }, 'Toimet vaikuttavat toisiinsa (esim. vähennys on arvokkaampi, kun veroprosentti on korkeampi). Tämä on kokonaisuuden ja yksittäisten toimien summan erotus.')),
+      el('span', { class: 'measure-amount' }, eur(planResult.interaction)))));
+  }
+  card.append(el('details', { class: 'measures-box' },
+    el('summary', {}, `Laskelman toimet (${affecting.length} vaikuttaa sinuun, yhteensä ${planResult.measures.length})`), list));
+
+  const groups = [
+    notCountedList('Ei laskettavissa: toimesta puuttuu taso tai veroaste', planResult.notCalculable),
+    notCountedList('Yrityksiin kohdistuvat verot (eivät näy henkilön tuloksessa)', planResult.companyLevel),
+    notCountedList('Laskurin ulkopuolella', planResult.outOfScope),
+  ].filter(Boolean);
+  const count = planResult.notCalculable.length + planResult.companyLevel.length + planResult.outOfScope.length;
+  if (count) card.append(el('details', { class: 'not-counted' }, el('summary', {}, `Mallissa, mutta ei mukana luvussa (${count})`), ...groups));
+  return card;
+}
+
+function sourceLink(id) {
+  const s = sources[id];
+  return s ? el('a', { href: s.url, rel: 'noopener noreferrer' }, 'Lähde') : '';
+}
+
+function baselineSection(r) {
+  const section = el('section', { class: 'card baseline' });
+  const tax = r.baseline.incomeTax;
+  section.append(
+    el('h2', {}, `Vuoden ${r.year} lailla`),
+    el('p', { class: 'lead' }, `Tuloverojen ja maksujen jälkeen sinulle jää noin ${eurPlain(r.baseline.netIncome)} vuodessa.`),
+  );
+  const table = el('table', { class: 'baseline-lines' });
+  for (const line of tax.lines) {
+    if (!line.amount) continue;
+    const row = el('tr', {}, el('th', { scope: 'row' }, LABELS[line.key] ?? line.key), el('td', {}, eurPlain(line.amount)));
+    row.append(el('td', {}, toggleButton('Lähde', () => {
+      const box = el('div', { class: 'detail' });
+      for (const key of line.params) box.append(paramInfo(key, r, ctx));
+      return el('tr', {}, el('td', { colspan: '3' }, box));
+    })));
+    table.append(row);
+  }
+  table.append(el('tr', { class: 'total' }, el('th', { scope: 'row' }, 'Yhteensä'), el('td', {}, eurPlain(tax.total)), el('td')));
+  section.append(el('details', {}, el('summary', {}, 'Näin verot muodostuvat'), table,
+    el('p', { class: 'muted small' }, `Kunnallisvero ${pct(r.municipality.municipalRate)} (${r.municipality.name})${r.person.churchRate ? `, kirkollisvero ${pct(r.person.churchRate)}` : ''}.`)));
+  const vat = r.baseline.consumption.vat;
+  section.append(el('p', {}, `Arvonlisäveroa maksat ostoksissasi arviolta ${eurPlain(vat)} vuodessa niissä tuoteryhmissä, joihin jokin puolue esittää muutoksia${r.household.fuel ? ' (polttoaine mukaan lukien)' : ''}.`));
+  return section;
+}
+
+function render(r) {
+  const intro = el('section', { class: 'card' },
+    el('h2', {}, 'Puolueiden mallit'),
+    el('p', {}, `Luku kertoo, paljonko enemmän (+) tai vähemmän (−) sinulle jäisi käteen vuodessa kunkin puolueen vaihtoehtobudjetilla kuin vuoden ${r.year} lailla. Puolueet ovat aakkosjärjestyksessä.`),
+    el('p', { class: 'notice' }, 'Kesken: etuuksien (asumistuki, opintotuki, työttömyysturva, lapsilisä) muutokset eivät vielä ole mukana. Ne lisätään ennen julkaisua.'),
+    el('p', { class: 'muted small' }, 'Malli on staattinen: verojen muutoksen oletetaan siirtyvän hintoihin täysimääräisesti, ja ostosten määrän oletetaan pysyvän ennallaan.'),
+  );
+  const government = el('article', { class: 'card plan' },
+    el('h3', {}, 'Hallituspuolueet'),
+    el('p', { class: 'big' }, `${eur(0)} vuodessa`),
+    el('p', { class: 'muted small' }, `Hallituksen talousarvioesitys ${r.year} on laskelman vertailutaso, joten muutos siihen on nolla. Oppositiopuolueiden vaihtoehtobudjetit on laadittu samaa talousarviota vastaan.`));
+  const cards = [...r.plans].sort((a, b) => a.party.localeCompare(b.party, 'fi')).map(planCard);
+  result.replaceChildren(baselineSection(r), intro, ...cards, government);
+  result.hidden = false;
 }
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
-  result.hidden = false;
+  const input = readForm();
+  const problem = validate(input);
+  formError.hidden = !problem;
+  formError.textContent = problem ?? '';
+  if (problem) return;
+  saveInputs();
   try {
-    const outcome = calculate(readInputs());
-    result.textContent = JSON.stringify(outcome);
+    render(calculate(input, model));
+    result.scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (error) {
-    // The engine is not built yet: say so plainly instead of showing a number.
-    const p = document.createElement('p');
-    p.className = 'notice';
-    p.textContent = `Laskentamoottori on vielä rakenteilla (vertailuvuosi ${BASELINE_YEAR}). Tuloksia ei näytetä ennen kuin ne on testattu.`;
-    result.replaceChildren(p);
+    formError.hidden = false;
+    formError.textContent = `Laskenta epäonnistui: ${error.message}`;
   }
 });
+
+form.addEventListener('input', updatePlaceholders);
+form.addEventListener('change', updatePlaceholders);
+
+restoreInputs();
+updatePlaceholders();

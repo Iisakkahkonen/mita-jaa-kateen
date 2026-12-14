@@ -6,3 +6,11 @@ Jokainen muutos laskentasääntöihin ja puolueiden malleihin kirjataan tänne. 
 
 - Repo, lisenssit (MIT koodille, CC BY 4.0 datalle), tietosuojaseloste ja sivuston runko.
 - Vertailuvuodeksi valittu 2027 (hallituksen vuoden 2027 talousarvio). Ks. [docs/spec.md](docs/spec.md), kohta Decisions.
+
+## 2026-12-15
+
+- Ansiotuloverotuksen laskenta vuoden 2027 säännöillä (Verohallinnon ennakonpidätyspäätös 2027, HE 174/2026). Testattu HE 174/2026:n veroastetaulukoita ja Veronmaksajien arvioita vastaan.
+- Kulutusverot: arvonlisävero tuoteryhmittäin sekä polttoaineen ja oluen valmisteverojen muutokset. Kulutusoletukset Tilastokeskuksen kulutustutkimuksesta 2022 nykyhintoihin korotettuina.
+- Puolueiden mallit: Keskusta, SDP, Vasemmistoliitto ja Vihreät (vaihtoehtobudjetit 2027). Aukot täydennetty puolueen vastalauseesta valtiovarainvaliokunnan mietintöön VaVM 28/2026 ja merkitty tulkituiksi.
+- Tulossivu: tulos puolueittain, jaottelu luokittain, jokaisen toimen lähde ja laskenta sekä luettelo toimista, jotka eivät ole luvussa mukana.
+- Menetelmä- ja muutoslokisivut.

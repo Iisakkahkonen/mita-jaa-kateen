@@ -11,7 +11,7 @@ const spending = await read('../data/2027/spending.json');
 const municipalities = await read('../data/2027/municipalities.json');
 const manifest = await read('../sources/manifest.json');
 const sourceIds = new Set(manifest.sources.map((s) => s.id));
-const planFiles = (await readdir(new URL('../plans/', import.meta.url))).filter((f) => f.endsWith('.json'));
+const planFiles = (await readdir(new URL('../plans/', import.meta.url))).filter((f) => f.endsWith('.json') && f !== 'index.json');
 const plans = await Promise.all(planFiles.map((f) => read(`../plans/${f}`)));
 const base = baselineParams(files);
 
@@ -42,6 +42,12 @@ const checkSources = (list, where) => {
 };
 
 test('there is at least one plan', () => assert.ok(plans.length > 0));
+
+test('plans/index.json lists exactly the plan files, by id', async () => {
+  const index = await read('../plans/index.json');
+  assert.deepEqual([...index].sort(), plans.map((p) => p.id).sort());
+  for (const p of plans) assert.ok(planFiles.includes(`${p.id}.json`), `${p.id}: file name must match id`);
+});
 
 for (const plan of plans) {
   test(`plan ${plan.id} is well-formed`, () => {

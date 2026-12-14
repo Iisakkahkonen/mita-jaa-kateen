@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Menetelmä – Mitä jää käteen</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/sw-register.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./">Mitä jää käteen</a>
+      <nav aria-label="Sivuston osiot">
+        <a href="menetelma.html" aria-current="page">Menetelmä</a>
+        <a href="muutokset.html">Muutosloki</a>
+        <a href="tietosuoja.html" >Tietosuoja</a>
+        <a href="https://github.com/Iisakkahkonen/mita-jaa-kateen">Lähdekoodi</a>
+      </nav>
+    </div>
+
+  <main class="wrap prose">
+    <h1>Menetelmä</h1>
+    <p class="lead">Laskuri näyttää, paljonko enemmän tai vähemmän sinulle jäisi käteen vuodessa kunkin puolueen mallilla kuin vuoden 2027 lailla. Kaikki puolueet lasketaan samoilla säännöillä ja oletuksilla.</p>
+
+    <h2>Vertailutaso</h2>
+    <p>Vertailutaso on vuoden 2027 laki: hallituksen talousarvio ja sen veroratkaisut sellaisina kuin eduskunta ne hyväksyy. Oppositiopuolueiden vaihtoehtobudjetit on laadittu tätä samaa talousarviota vastaan, joten jokainen malli kuvataan muutoksina siihen. Tulos koskee yhtä vuotta, 2027.</p>
+    <p>Hallituspuolueiden malli on tässä vertailutaso, joten niiden muutos on 0 €.</p>
+
+    <h2>Mistä puolueiden toimet tulevat</h2>
+    <ul>
+      <li><strong>Ensisijainen lähde on puolueen vaihtoehtobudjetti.</strong> Jos budjetti kertoo toimen tarkasti (esim. verokanta tai euromäärä), se merkitään <em>tarkaksi</em>.</li>
+      <li><strong>Aukkoja täydennetään puolueen omista asiakirjoista.</strong> Jos budjetti kertoo vain toimen suunnan tai kokonaissumman, toteutustapa haetaan puolueen vastalauseesta valtiovarainvaliokunnan mietintöön (VaVM 28/2026) tai vaaliohjelmasta. Silloin toimi merkitään <em>tulkituksi</em>, ja tulkinta selitetään.</li>
+      <li><strong>Epämääräisiä toimia ei arvata.</strong> Jos toimesta on vain euromäärä ilman veroastetta tai tasoa, se näytetään kohdassa ”Mallissa, mutta ei mukana luvussa”.</li>
+      <li><strong>Yrityksiin kohdistuvat verot</strong> (esim. yhteisövero) listataan erikseen eivätkä näy henkilön tuloksessa, koska ei ole yksimielisyyttä siitä, kuka ne lopulta maksaa.</li>
+      <li>Jokainen toimi on luettavassa tiedostossa (<a href="https://github.com/Iisakkahkonen/mita-jaa-kateen/tree/main/plans">plans/</a>) lähdeasiakirjan, sivunumeron ja lainauksen kera. Kaikki lähdeasiakirjat on tallennettu repoon tarkistussummineen.</li>
+    </ul>
+
+    <h2>Mitä lasketaan</h2>
+    <ul>
+      <li><strong>Ansiotulojen verot ja maksut:</strong> valtion tulovero, kunnallis- ja kirkollisvero, sairausvakuutusmaksut, työeläke- ja työttömyysvakuutusmaksu, Yle-vero sekä keskeiset vähennykset (tulonhankkimis-, matkakulu-, perus- ja työtulovähennys, ammattiliiton ja kassan jäsenmaksut). Laskenta noudattaa Verohallinnon vuoden 2027 ennakonpidätyspäätöstä, ja se on testattu valtiovarainministeriön HE 174/2026:ssa julkaisemia veroasteita vastaan.</li>
+      <li><strong>Pääomatulovero</strong> yksinkertaistettuna: yksi pääomatulojen summa.</li>
+      <li><strong>Arvonlisävero</strong> niissä tuoteryhmissä, joihin jokin puolue esittää muutoksia.</li>
+      <li><strong>Polttoaineet ja valmisteverot</strong> siltä osin kuin jokin puolue niitä muuttaa (polttoaineen vero ja jakeluvelvoite, olut).</li>
+      <li><strong>Etuudet</strong> (yleinen asumistuki, opintotuki ja asumislisä, Kelan työttömyysturva, lapsilisä) lisätään ennen julkaisua.</li>
+    </ul>
+
+    <h2>Oletukset</h2>
+    <ul>
+      <li><strong>Staattinen malli.</strong> Laskuri ei arvioi käyttäytymisen, talouskasvun tai työllisyyden muutoksia, joita puolueet itse toimilleen esittävät.</li>
+      <li><strong>Täysi hintavaikutus.</strong> Arvonlisäveron ja valmisteverojen muutoksen oletetaan siirtyvän kuluttajahintoihin täysimääräisesti, ja ostosten määrän oletetaan pysyvän ennallaan.</li>
+      <li><strong>Kulutusoletukset</strong> tulevat Tilastokeskuksen kulutustutkimuksesta 2022. Menot kulutusyksikköä kohden interpoloidaan tuloviidennesten välillä käytettävissä olevien tulojesi mukaan ja korotetaan nykyhintoihin kuluttajahintaindeksillä tuoteryhmittäin. Lapset lasketaan OECD:n muunnetulla asteikolla 0,3 kulutusyksikköä kohden. Voit korvata jokaisen oletuksen omalla luvullasi.</li>
+      <li><strong>Polttoaineen oletus</strong> on autollisten kotitalouksien keskiarvo: kulutustutkimuksen polttoainemenot litroiksi muutettuna ja jaettuna autollisten kotitalouksien osuudella.</li>
+      <li><strong>Ikärajat</strong> pyöristetään koko vuoteen: jos täytät ikärajan vuoden 2027 aikana, maksun oletetaan koskevan koko vuotta.</li>
+      <li><strong>Yksi aikuinen.</strong> Ensimmäinen versio laskee yhden aikuisen tilanteen, lapset mukaan lukien. Puolisoa, kotitalouden yhteisiä tuloja tai päivähoitomaksuja ei vielä lasketa.</li>
+    </ul>
+
+    <h2>Mitä ei lasketa</h2>
+    <ul>
+      <li>Julkisten palvelujen muutokset ja palvelumaksut (esim. sote-asiakasmaksut), koska niiden vaikutus riippuu palvelujen käytöstä.</li>
+      <li>Yrittäjien verotus, osinkojen erityissäännöt, eläketulojen verotus, metsäverotus ja kotitalousvähennys. Ne mainitaan kunkin puolueen kohdalla, jos puolue esittää niihin muutoksia.</li>
+      <li>Kaupunkikohtaiset maksut kuten ruuhkamaksut.</li>
+    </ul>
+
+    <h2>Avoimuus</h2>
+    <p>Kaikki koodi, säännöt, puolueiden mallit, lähdeasiakirjat ja testit ovat julkisessa repossa: <a href="https://github.com/Iisakkahkonen/mita-jaa-kateen">github.com/Iisakkahkonen/mita-jaa-kateen</a>. Jokainen muutos kirjataan <a href="muutokset.html">muutoslokiin</a>. Virheistä voi ilmoittaa repon issueissa.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Tekijä Iisak Kähkönen. Ei puoluekytköstä, ei puoluerahoitusta. Koodi MIT, data CC BY 4.0.</p>
+    </div>
+  </footer>
+</body>
+</html>

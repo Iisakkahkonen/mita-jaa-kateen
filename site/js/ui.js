@@ -1,0 +1,165 @@
+// Small DOM and formatting helpers. Text always goes in as text nodes, never as HTML.
+
+export function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v === null || v === undefined || v === false) continue;
+    node.setAttribute(k, v === true ? '' : String(v));
+  }
+  for (const c of children.flat()) {
+    if (c === null || c === undefined || c === '') continue;
+    node.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  }
+  return node;
+}
+
+const whole = new Intl.NumberFormat('fi-FI', { maximumFractionDigits: 0 });
+const percent = new Intl.NumberFormat('fi-FI', { maximumFractionDigits: 2 });
+
+/** Signed euros: "+1 234 €", "−56 €", "0 €". */
+export function eur(x) {
+  const r = Math.round(x);
+  if (r === 0) return '0 €';
+  return `${r > 0 ? '+' : '−'}${whole.format(Math.abs(r))} €`;
+}
+
+/** Unsigned euros: "1 234 €". */
+export function eurPlain(x) {
+  return `${whole.format(Math.round(x))} €`;
+}
+
+export function pct(fraction) {
+  return `${percent.format(fraction * 100)} %`;
+}
+
+// Names for parameters and result lines, as shown to people.
+export const LABELS = {
+  stateTax: 'Valtion tulovero',
+  municipalTax: 'Kunnallisvero',
+  churchTax: 'Kirkollisvero',
+  medicalCare: 'Sairaanhoitomaksu',
+  dailyAllowance: 'Päivärahamaksu',
+  pension: 'Työeläkemaksu',
+  unemployment: 'Työttömyysvakuutusmaksu',
+  yleTax: 'Yleisradiovero',
+  alandMediaFee: 'Ahvenanmaan mediamaksu',
+  capitalTax: 'Pääomatulovero',
+  stateScale: 'Valtion tuloveroasteikko',
+  incomeAcquisitionDeduction: 'Tulonhankkimisvähennys',
+  commutingDeduction: 'Matkakuluvähennys',
+  unemploymentFundFeeDeduction: 'Työttömyyskassan jäsenmaksun vähennys',
+  unionFeeDeduction: 'Ammattiliiton jäsenmaksun vähennys',
+  bikeBenefitTaxFree: 'Työsuhdepolkupyöräedun verovapaus',
+  employeePensionRate: 'Palkansaajan työeläkemaksu',
+  employeeUnemploymentRate: 'Palkansaajan työttömyysvakuutusmaksu',
+  dailyAllowanceContribution: 'Sairausvakuutuksen päivärahamaksu',
+  medicalCareContribution: 'Sairausvakuutuksen sairaanhoitomaksu',
+  basicDeduction: 'Perusvähennys',
+  workIncomeDeduction: 'Työtulovähennys',
+  alandStateRateReduction: 'Ahvenanmaan valtionveron alennus',
+  alandBasicDeduction: 'Ahvenanmaan perusvähennys',
+  capitalIncomeTax: 'Pääomatulovero',
+  ageLimits: 'Ikärajat',
+  municipalRate: 'Kunnan tuloveroprosentti',
+  churchRate: 'Seurakunnan tuloveroprosentti',
+  vatRates: 'Arvonlisäverokannat',
+  vatGroupRates: 'Tuoteryhmien arvonlisäverokannat',
+  priceChanges: 'Valmisteverojen hintavaikutus',
+  fuelExcise: 'Polttoaineen valmistevero',
+  fuelPumpPrice: 'Polttoaineen pumppuhinta (jakeluvelvoite)',
+  fuel: 'Polttoaine',
+  food: 'Ruoka ja alkoholittomat juomat',
+  restaurants: 'Ravintolat ja kahvilat',
+  accommodation: 'Majoitus',
+  medicines: 'Lääkkeet',
+  cultureSport: 'Kulttuuri-, liikunta- ja virkistyspalvelut',
+  books: 'Kirjat',
+  publicTransport: 'Joukkoliikenne',
+  taxi: 'Taksi',
+  otherPassengerTransport: 'Kotimaan lennot ja laivat',
+  repairs: 'Vaatteiden ja kenkien korjaus',
+  beer: 'Olut',
+  hygieneProducts: 'Kuukautissuojat, inkontinenssisuojat ja vaipat',
+  otherGeneral: 'Muut yleisen verokannan ostokset',
+};
+
+/** A list of cited sources: title, publisher, where in the document, and the quoted wording. */
+export function sourceList(list, ctx) {
+  return el('ul', { class: 'sources' }, ...list.map((s) => {
+    const meta = ctx.sources[s.id];
+    return el('li', {},
+      meta ? el('a', { href: meta.url, rel: 'noopener noreferrer' }, meta.title) : s.id,
+      meta?.publisher ? el('span', { class: 'muted' }, ` · ${meta.publisher}`) : null,
+      s.locator ? el('div', { class: 'muted small' }, s.locator) : null,
+      s.excerpt ? el('blockquote', {}, s.excerpt) : null);
+  }));
+}
+
+/** Explains one baseline parameter: its value, unit, source and notes. */
+export function paramInfo(key, result, ctx) {
+  const box = el('div', { class: 'param' }, el('h5', {}, LABELS[key] ?? key));
+  if (key === 'municipalRate' || key === 'churchRate') {
+    const value = key === 'municipalRate' ? result.municipality.municipalRate : result.person.churchRate;
+    box.append(el('p', {}, `${result.municipality.name}: ${pct(value)}`), sourceList([{ ...ctx.municipalities.source, excerpt: '' }], ctx));
+    return box;
+  }
+  const entry = ctx.files.incomeTax.params[key] ?? ctx.files.consumption.params[key];
+  if (!entry) return box;
+  box.append(formatValue(key, entry.value));
+  box.append(sourceList([entry.source], ctx));
+  if (entry.note) box.append(el('p', { class: 'small' }, entry.note));
+  return box;
+}
+
+// Names for the fields inside parameter values.
+const FIELD_LABELS = {
+  from: 'alkaen', to: 'asti', rate: 'prosentti', taxAtFrom: 'vero alarajan kohdalla', max: 'enimmäismäärä',
+  perChild: 'lapsikorotus', phaseOut: 'pieneneminen', ageRaises: 'ikäkorotukset', fromAge: 'ikä vähintään',
+  toAge: 'ikä alle', amount: 'korotus', longTermUnemployedRaise: 'korotus pitkäaikaistyöttömyyden jälkeen',
+  selfShare: 'omavastuu', perKmOwnCar: 'oma auto, €/km', deductible: 'vähennyskelpoinen', multiplier: 'kerroin',
+  threshold: 'tuloraja', upperRate: 'korotettu prosentti', method: 'laskutapa', general: 'yleinen kanta',
+  reduced: 'alennettu kanta', petrol: 'bensiini', diesel: 'diesel', surchargeRate: 'lisäprosentti',
+  phaseOutRate: 'pienenemisprosentti', taxYear: 'verovuosi',
+};
+const PERCENT_FIELDS = new Set(['rate', 'upperRate', 'general', 'reduced', 'surchargeRate', 'phaseOutRate']);
+const PERCENT_PARAMS = new Set(['employeePensionRate', 'employeeUnemploymentRate', 'vatGroupRates', 'priceChanges', 'alandStateRateReduction']);
+const METHODS = { flat: '30 % / 34 % (pääomatuloveroasteikko)', earnedScale: 'valtion ansiotuloasteikko ja kunnallisvero' };
+const num = new Intl.NumberFormat('fi-FI', { maximumFractionDigits: 3 });
+
+function formatScalar(v, asPercent) {
+  if (v === null) return '—';
+  if (typeof v === 'boolean') return v ? 'kyllä' : 'ei';
+  if (typeof v === 'string') return METHODS[v] ?? v;
+  if (asPercent) return pct(v);
+  return num.format(v);
+}
+
+/** Readable rendering of a parameter value; `only` limits an object to the given fields. */
+export function formatValue(param, value, only) {
+  if (param === 'stateScale' && Array.isArray(value)) {
+    return el('table', { class: 'scale' },
+      el('tr', {}, el('th', {}, 'Tulo alkaen €'), el('th', {}, 'Vero alarajalla €'), el('th', {}, '%')),
+      ...value.map((b) => el('tr', {}, el('td', {}, num.format(b.from)), el('td', {}, num.format(b.taxAtFrom)), el('td', {}, pct(b.rate)))));
+  }
+  if (param === 'phaseOut' && value && !Array.isArray(value)) {
+    return el('span', {}, `${num.format(value.from)}–${value.to === null ? '' : `${num.format(value.to)} `}€: ${pct(value.rate)}`);
+  }
+  if (param === 'ageRaises' && value && !Array.isArray(value)) {
+    const ages = value.toAge === null ? `${value.fromAge} v. täyttäneet` : `${value.fromAge}–${value.toAge - 1} v.`;
+    return el('span', {}, `${ages}: +${num.format(value.amount)} €`);
+  }
+  const percentParam = PERCENT_PARAMS.has(param);
+  if (value === null || typeof value !== 'object') return el('span', {}, formatScalar(value, percentParam));
+  if (Array.isArray(value)) {
+    if (!value.length) return el('span', {}, 'ei mitään');
+    return el('ul', { class: 'values' }, ...value.map((item) => el('li', {}, formatValue(param, item))));
+  }
+  const keys = Object.keys(value).filter((k) => !only || only.includes(k));
+  if (!keys.length) return el('span', {}, 'ei poikkeuksia');
+  return el('ul', { class: 'values' }, ...keys.map((k) => {
+    const v = value[k];
+    const label = FIELD_LABELS[k] ?? LABELS[k] ?? k;
+    if (v && typeof v === 'object') return el('li', {}, `${label}: `, formatValue(k, v));
+    return el('li', {}, `${label}: ${formatScalar(v, percentParam || PERCENT_FIELDS.has(k))}`);
+  }));
+}

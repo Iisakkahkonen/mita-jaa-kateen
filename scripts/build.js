@@ -9,8 +9,13 @@ await rm(OUT, { recursive: true, force: true });
 await mkdir(OUT, { recursive: true });
 
 // Web root first, then the mounted folders on top of it.
-for (const { prefix, dir } of [...MOUNTS].reverse()) {
+for (const { prefix, dir, only } of [...MOUNTS].reverse()) {
   const target = path.join(OUT, prefix);
+  if (only) {
+    await mkdir(target, { recursive: true });
+    for (const file of only) await cp(path.join(dir, file), path.join(target, file));
+    continue;
+  }
   await cp(dir, target, {
     recursive: true,
     filter: (src) => !path.basename(src).startsWith('.git') && path.basename(src) !== 'README.md',

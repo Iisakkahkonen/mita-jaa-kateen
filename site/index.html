@@ -15,6 +15,8 @@
     <div class="wrap">
       <a class="brand" href="./">Mitä jää käteen</a>
       <nav aria-label="Sivuston osiot">
+        <a href="menetelma.html">Menetelmä</a>
+        <a href="muutokset.html">Muutosloki</a>
         <a href="tietosuoja.html">Tietosuoja</a>
         <a href="https://github.com/Iisakkahkonen/mita-jaa-kateen">Lähdekoodi</a>
       </nav>
@@ -24,36 +26,99 @@
   <main class="wrap">
     <section class="intro">
       <h1>Paljonko sinulle jää käteen eri puolueiden malleilla?</h1>
-      <p>Kerro muutama asia tilanteestasi. Näet euroina vuodessa, miten nykyinen laki ja kunkin puolueen malli vaikuttaisivat sinuun.</p>
+      <p>Kerro muutama asia tilanteestasi. Näet euroina vuodessa, miten kunkin puolueen vaihtoehtobudjetti muuttaisi sitä, mitä sinulle jää käteen vuoden 2027 lakiin verrattuna.</p>
       <p class="privacy-note">Mikään kirjoittamasi ei lähde selaimestasi. <a href="tietosuoja.html">Lue lisää</a> tai <a href="https://github.com/Iisakkahkonen/mita-jaa-kateen">tarkista koodi</a>.</p>
     </section>
 
-    <form id="quick-form" class="card" novalidate>
-      <h2>Pikalaskenta</h2>
+    <form id="form" class="card" novalidate>
+      <h2>Perustiedot</h2>
 
-      <label for="income">Bruttotulot työstä, € vuodessa</label>
-      <input id="income" name="income" type="number" inputmode="numeric" min="0" step="100" placeholder="esim. 40000" required>
+      <label for="wage">Bruttotulot työstä, € vuodessa</label>
+      <input id="wage" name="wage" type="number" inputmode="numeric" min="0" step="100" placeholder="esim. 40000" required>
+      <p class="hint">Palkka ennen veroja, mukaan lukien verotettavat luontoisedut (puhelin, auto, lounas). Työsuhdepolkupyörä kysytään erikseen.</p>
 
       <label for="municipality">Kotikunta</label>
       <select id="municipality" name="municipality" required>
         <option value="">Valitse kunta</option>
       </select>
 
+      <label for="church">Kirkkoon kuuluminen</label>
+      <select id="church" name="church">
+        <option value="none">En kuulu kirkkoon</option>
+        <option value="lutheran">Evankelis-luterilainen kirkko</option>
+        <option value="orthodox">Ortodoksinen kirkko</option>
+      </select>
+
       <fieldset>
-        <legend>Ajatko autoa?</legend>
+        <legend>Ajatko polttomoottori- tai hybridiautoa?</legend>
         <label class="inline"><input type="radio" name="drives" value="yes"> Kyllä</label>
         <label class="inline"><input type="radio" name="drives" value="no" checked> En</label>
       </fieldset>
 
-      <button type="submit">Laske</button>
+      <details id="more" class="more">
+        <summary>Tarkenna laskelmaa (vapaaehtoinen)</summary>
+        <p class="hint">Jokaisella kentällä on oletus. Tyhjä kenttä tarkoittaa oletusta, joka näkyy harmaana.</p>
+
+        <h3>Sinusta</h3>
+        <label for="birthYear">Syntymävuosi</label>
+        <input id="birthYear" name="birthYear" type="number" inputmode="numeric" min="1920" max="2012" step="1" placeholder="esim. 1990">
+        <p class="hint">Vaikuttaa työtulovähennyksen ikäkorotuksiin ja siihen, mitkä maksut peritään. Tyhjänä laskuri olettaa työikäisen aikuisen.</p>
+
+        <label for="children">Alaikäisten lasten määrä, joiden huoltaja olet</label>
+        <input id="children" name="children" type="number" inputmode="numeric" min="0" max="15" step="1" placeholder="0">
+        <label class="inline check"><input id="singleParent" name="singleParent" type="checkbox"> Olen lasten ainoa huoltaja</label>
+
+        <h3>Työ</h3>
+        <label for="commuteKm">Työmatkat omalla autolla, km vuodessa</label>
+        <input id="commuteKm" name="commuteKm" type="number" inputmode="numeric" min="0" step="100" placeholder="0">
+        <p class="hint">Edestakaiset matkat kodin ja työpaikan välillä yhteensä, jos oma auto on verotuksessa halvin kulkuneuvo. Esim. 20 km suuntaansa, 220 päivää: 8 800 km.</p>
+
+        <label for="unionFee">Ammattiliiton jäsenmaksu, € vuodessa</label>
+        <input id="unionFee" name="unionFee" type="number" inputmode="numeric" min="0" step="10" placeholder="0">
+        <label for="unemploymentFundFee">Työttömyyskassan jäsenmaksu, € vuodessa</label>
+        <input id="unemploymentFundFee" name="unemploymentFundFee" type="number" inputmode="numeric" min="0" step="10" placeholder="0">
+        <p class="hint">Jos maksat liitolle ja kassalle yhden maksun, liitto kertoo kassan osuuden vuosi-ilmoituksessa.</p>
+
+        <label for="bikeBenefit">Työsuhdepolkupyöräedun arvo, € vuodessa</label>
+        <input id="bikeBenefit" name="bikeBenefit" type="number" inputmode="numeric" min="0" step="10" placeholder="0">
+
+        <label class="inline check"><input id="longTermUnemployedStartingWork" name="longTermUnemployedStartingWork" type="checkbox"> Aloitan vuonna 2027 työn oltuani sitä ennen vähintään 12 kuukautta yhtäjaksoisesti työttömänä työnhakijana</label>
+
+        <h3>Pääomatulot</h3>
+        <label for="capitalIncome">Pääomatulot, € vuodessa</label>
+        <input id="capitalIncome" name="capitalIncome" type="number" inputmode="numeric" min="0" step="100" placeholder="0">
+        <p class="hint">Esim. korot, vuokratulot ja luovutusvoitot vähennysten jälkeen. Osinkojen erityissääntöjä ei lasketa.</p>
+
+        <h3>Auto</h3>
+        <label for="fuelType">Käyttövoima</label>
+        <select id="fuelType" name="fuelType">
+          <option value="petrol">Bensiini</option>
+          <option value="diesel">Diesel</option>
+          <option value="hybrid">Bensiinihybridi</option>
+        </select>
+        <label for="fuelLitres">Polttoainetta, litraa kuukaudessa</label>
+        <input id="fuelLitres" name="fuelLitres" type="number" inputmode="numeric" min="0" step="1">
+        <p class="hint">Oletus on autollisten kotitalouksien keskiarvo kulutustutkimuksesta. Hybridille kannattaa syöttää oma kulutus.</p>
+
+        <h3>Ostokset, € kuukaudessa</h3>
+        <p class="hint">Oletukset ovat Tilastokeskuksen kulutustutkimuksesta tulotasosi ja perheesi koon mukaan, nykyhinnoin.</p>
+        <div id="spending-fields"></div>
+      </details>
+
+      <label class="inline check remember"><input id="remember" type="checkbox"> Muista tiedot tällä laitteella</label>
+      <div class="actions">
+        <button type="submit">Laske</button>
+        <button type="button" id="forget" class="secondary" hidden>Unohda tietoni</button>
+      </div>
+      <p id="form-error" class="error" role="alert" hidden></p>
     </form>
 
-    <section id="result" class="card" aria-live="polite" hidden></section>
+    <section id="result" aria-live="polite" hidden></section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
-      <p>Vertailuvuosi 2027. Malli on staattinen: se ei arvioi käyttäytymis-, kasvu- tai työllisyysvaikutuksia.</p>
+      <p>Vertailuvuosi 2027. Malli on staattinen: se ei arvioi käyttäytymis-, kasvu- tai työllisyysvaikutuksia. <a href="menetelma.html">Menetelmä</a>.</p>
       <p>Tekijä Iisak Kähkönen. Ei puoluekytköstä, ei puoluerahoitusta. Koodi MIT, data CC BY 4.0.</p>
     </div>
   </footer>

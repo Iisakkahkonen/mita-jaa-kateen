@@ -21,8 +21,9 @@ const TYPES = {
 };
 
 function resolve(urlPath) {
-  for (const { prefix, dir } of MOUNTS) {
+  for (const { prefix, dir, only } of MOUNTS) {
     if (!urlPath.startsWith(prefix)) continue;
+    if (only && !only.includes(urlPath.slice(prefix.length))) return null;
     const file = path.join(dir, urlPath.slice(prefix.length));
     // Never serve anything outside the mounted folder.
     if (file !== dir && !file.startsWith(dir + path.sep)) return null;
