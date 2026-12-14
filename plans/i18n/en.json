@@ -1,0 +1,658 @@
+{
+  "keskusta": {
+    "src": "9f069c2e601e",
+    "party": "Centre Party of Finland",
+    "document": "The Centre Party’s alternative to the 2027 budget (in Finnish)",
+    "measures": {
+      "commuting": {
+        "src": "8df1abfdc8a2",
+        "title": "Commuting deduction: deductible down to €750, maximum up to €8,400, own car +2 cents/km",
+        "note": "Interpretation: the 2027 comparison level of €0.28/km already includes the ordinary annual adjustment, so the raised amount is €0.30/km. The deductible and the maximum are exact in the budget."
+      }
+    },
+    "notCalculable": [
+      {
+        "src": "5abb4e39559b",
+        "title": "Restoring protected earnings in unemployment benefits",
+        "amount": "−€50 million",
+        "reason": "The party does not say how large the protected amount would be: \"the level and conditions must be fitted to this funding\"."
+      },
+      {
+        "src": "0cb7a53d3029",
+        "title": "Lower electricity tax for households, funded by a higher electricity tax on data centres",
+        "amount": "net effect €0",
+        "reason": "The size of the cut (cents per kilowatt hour) is not given."
+      },
+      {
+        "src": "a6b84a57ddac",
+        "title": "Pension accrual removed from earnings-related unemployment benefit; unemployment insurance contributions fall and tax on earned income rises accordingly",
+        "amount": "+€650 million",
+        "reason": "The budget does not say how the lower contributions are split between employees and employers, or which tax is used to raise tax on earned income."
+      },
+      {
+        "src": "abffb9835b4f",
+        "title": "More effective taxation of alcohol sold at a distance",
+        "amount": "+€150 million",
+        "reason": "An enforcement measure; its effect on an individual buyer’s prices cannot be calculated."
+      }
+    ],
+    "companyLevel": [
+      {
+        "src": "4bf014d005fd",
+        "title": "The cut in corporate income tax is cancelled",
+        "amount": "+€850 million"
+      },
+      {
+        "src": "57e9b39356c7",
+        "title": "Tax on investment returns of labour market organisations and other large non-profit organisations",
+        "amount": "+€100 million"
+      },
+      {
+        "src": "78a9f8bd71aa",
+        "title": "Property tax exemption for farm and forestry production buildings, a larger energy tax refund, and support for hiring the first employee",
+        "amount": "−€85 million"
+      }
+    ],
+    "outOfScope": [
+      {
+        "src": "fcdd3934a384",
+        "title": "Further increases in social and health care client fees are cancelled",
+        "amount": "−€80 million",
+        "reason": "Fees for services depend on how much services are used; the calculator does not estimate them."
+      }
+    ]
+  },
+  "liike-nyt": {
+    "src": "b802d16cf35f",
+    "party": "Movement Now",
+    "document": "Alternative budget 2027 (in Finnish)",
+    "measures": {
+      "tyottomyysturva-suojaosa-500": {
+        "src": "979bfa1564a9",
+        "title": "Protected earnings in unemployment benefits restored at €500 a month",
+        "note": "The first €500 a month of pay earned during unemployment does not reduce Kela’s unemployment benefit (yleistuki). The party notes that the reform covers both Kela’s benefit and earnings-related allowance (the calculator does not include earnings-related allowance)."
+      }
+    },
+    "notCalculable": [],
+    "companyLevel": [
+      {
+        "src": "1b7d9c9d56fa",
+        "title": "The cut in corporate income tax is cancelled (20%) and a 15% rate for profits that are invested",
+        "amount": "+€400 million net"
+      },
+      {
+        "src": "f6e11e1a648f",
+        "title": "No corporate income tax for new companies in their first three financial periods",
+        "amount": "−€50 million"
+      },
+      {
+        "src": "9bc96dfef91e",
+        "title": "VAT registration threshold for small businesses raised from €20,000 to €40,000",
+        "amount": "−€85 million"
+      },
+      {
+        "src": "e4d0c28dd298",
+        "title": "A 20% tax on investment income of non-profit organisations",
+        "amount": "+€400 million"
+      },
+      {
+        "src": "3f0bde6339fb",
+        "title": "Reform of business subsidies and tax subsidies for business",
+        "amount": "+€300 million"
+      }
+    ],
+    "outOfScope": [
+      {
+        "src": "277e7c5e8e84",
+        "title": "Phased reduction of new entrepreneurs’ YEL pension contributions (0% / 50% / 75%)",
+        "amount": "−€30 million",
+        "reason": "The calculator does not include entrepreneurs’ YEL pension insurance contributions."
+      }
+    ]
+  },
+  "sdp": {
+    "src": "9508234b6527",
+    "party": "Social Democratic Party of Finland",
+    "document": "SDP’s alternative budget 2027 (in Finnish)",
+    "measures": {
+      "state-scale": {
+        "src": "ddfc740ea659",
+        "title": "State income tax scale: rates −0.07 percentage points up to €90,000, 39.50% above that (solidarity tax)",
+        "note": "The alternative budget gives the size of the tax cut (€100 million) but not how it is done. The scale is from the SDP’s dissenting opinion, which carries out both the cut and the solidarity tax."
+      },
+      "union-fees": {
+        "src": "aa9a4ef32796",
+        "title": "Trade union fees deductible again",
+        "note": "Restoring means the rule in force before 2026."
+      },
+      "work-income-deduction-raises": {
+        "src": "496757a45d12",
+        "title": "Higher tax credit for work income for young people, people over 65 and people starting work after long-term unemployment",
+        "note": "The alternative budget does not give the size of the increases; they are from the legal text of the SDP’s dissenting opinion."
+      },
+      "commuting": {
+        "src": "bf7b3c3ba1bb",
+        "title": "Deduction for commuting costs: deductible down to €750, maximum up to €8,400, own car €0.30/km",
+        "note": "The SDP’s dissenting opinion (VaVM 28/2026 p. 34) would raise the amount per kilometre by €0.03 to €0.31. The alternative budget is the primary source, so €0.30 is used."
+      },
+      "tyottomyysturva-suojaosa": {
+        "src": "58383a4ca8d5",
+        "title": "€300 protected earnings in unemployment benefits",
+        "note": "€300 a month of pay earned during unemployment does not reduce the benefit; half of the part above that reduces it."
+      },
+      "asumistuki-suojaosa": {
+        "src": "5b016ac85583",
+        "title": "€200 protected earnings in general housing allowance",
+        "note": "Interpreted like the earned income deduction in force before 2024: €200 a month is deducted from pay before income affects the allowance."
+      },
+      "household-deduction": {
+        "src": "84305979bd43",
+        "title": "Tax credit for household expenses: deductible down to €100, 60% for care and nursing work",
+        "note": "Interpretation: the SDP gives the deductible (€100) and the rates for work bought from a company (40%) and for care and nursing work (60%), but no new maximum; the calculator keeps the 2027 maximum (€2,100)."
+      }
+    },
+    "notCalculable": [
+      {
+        "src": "8ce44d5722d3",
+        "title": "Compensating in earned income tax for the cost effect of the adult education allowance and the shorter employment condition",
+        "amount": "−€100 million",
+        "reason": "The budget does not say which tax is used for the compensation."
+      },
+      {
+        "src": "31b0f32aeca2",
+        "title": "Temporary mortgage interest deduction for first-time home buyers",
+        "amount": "−€15 million",
+        "reason": "The size, duration or conditions of the deduction are not given."
+      },
+      {
+        "src": "40796600eaf7",
+        "title": "Registration requirement for alcohol sold at a distance",
+        "amount": "+€200 million",
+        "reason": "An enforcement measure; its effect on an individual buyer’s prices cannot be calculated."
+      },
+      {
+        "src": "35554c3dc8c2",
+        "title": "Employment condition for unemployment benefits back to 6 months",
+        "amount": "−€14 million",
+        "reason": "The employment condition affects when unemployment benefits can be received, not the year’s amount under the calculator’s assumptions."
+      },
+      {
+        "src": "67e6e25e1717",
+        "title": "Everyday pain points (measures to ease everyday costs)",
+        "amount": "−€25 million",
+        "reason": "The budget gives only a total, no specific tax rates or benefit conditions."
+      }
+    ],
+    "companyLevel": [
+      {
+        "src": "47ba49818d48",
+        "title": "Corporate income tax stays at 20% (the government would cut it to 18%)",
+        "amount": "+€841 million"
+      },
+      {
+        "src": "93275c9ab706",
+        "title": "Other changes to business taxation (entrepreneur deduction, R&D deduction, VAT registration threshold, tax credit for the first employee)",
+        "amount": "−€80 million in total"
+      },
+      {
+        "src": "62b80b97e1af",
+        "title": "5% withholding tax for tax-exempt organisations, land use change fee, and removal of the lower tax rate on peat",
+        "amount": "+€180 million"
+      }
+    ],
+    "outOfScope": [
+      {
+        "src": "5c8850e84cc3",
+        "title": "Change to the dividend tax relief of unlisted companies",
+        "amount": "+€304 million",
+        "reason": "Concerns shareholder-entrepreneurs and owners of unlisted companies; the calculator does not separate dividends."
+      },
+      {
+        "src": "ca1aba1282a9",
+        "title": "Changes to forest taxation (forest gift deduction, forest deduction, estates)",
+        "amount": "+€70 million",
+        "reason": "Concerns forest owners; the calculator does not ask about forest income."
+      },
+      {
+        "src": "1e037c805dd7",
+        "title": "Tax deduction for donations to environmental and nature conservation organisations",
+        "amount": "−€3 million",
+        "reason": "The calculator does not ask about donations."
+      },
+      {
+        "src": "730786ad98a1",
+        "title": "Child home care allowance limited to children under 24 months and sibling supplements removed",
+        "amount": "+€120 million",
+        "reason": "Child home care allowance is not in the first version of the calculator."
+      },
+      {
+        "src": "23fc2872b242",
+        "title": "Wider use of partial sickness allowance",
+        "amount": "+€60 million",
+        "reason": "The calculator does not include sickness allowance."
+      },
+      {
+        "src": "8ffc6923b80d",
+        "title": "More reasonable social and health care client fees and smaller Kela reimbursements for doctors’ fees",
+        "amount": "−€88 million and +€150 million",
+        "reason": "Fees and reimbursements depend on how much services are used; the calculator does not estimate them."
+      }
+    ]
+  },
+  "vasemmistoliitto": {
+    "src": "e23de5c280c2",
+    "party": "Left Alliance",
+    "document": "The Left Alliance’s alternative budget 2027 (in Finnish)",
+    "measures": {
+      "state-scale": {
+        "src": "76e1b1b93ba5",
+        "title": "State income tax scale: new top bracket from €85,800 (45.55%) and a higher third bracket"
+      },
+      "work-income-deduction": {
+        "src": "cab312c8c177",
+        "title": "The tax credit for work income starts to shrink from €24,250 and shrinks faster at high incomes",
+        "note": "According to the table, the credit shrinks by 2.22% of net earned income above €24,250 up to €42,550, and by 4.84% of the part above that, until the credit is zero."
+      },
+      "capital-income-on-scale": {
+        "src": "aaf8fef014a1",
+        "title": "Capital income taxed on the state income tax scale and with municipal tax",
+        "note": "Interpretation: tax on capital income is calculated with the Left Alliance’s state income tax scale and the home municipality’s tax rate separately from earned income, without the deductions for earned income, church tax or the medical care contribution. The budget does not give these details."
+      },
+      "commuting": {
+        "src": "ee3f8be6b59a",
+        "title": "Commuting deduction: deductible down to €750, maximum up to €8,400"
+      },
+      "union-fees": {
+        "src": "f2b476646231",
+        "title": "Trade union fees deductible at double the amount"
+      },
+      "bike-benefit": {
+        "src": "67d20011d5b7",
+        "title": "Employer bicycle benefit tax-free again up to €1,200",
+        "note": "Cancelling the removal restores the rule in force before 2026."
+      },
+      "kiky-contributions": {
+        "src": "8d555fc617cb",
+        "title": "The “kiky” contributions moved back to employers: employee unemployment insurance contribution −0.31 and pension contribution −1.2 percentage points",
+        "note": "The comparison level contributions are 0.74% and 7.30% (Tax Administration withholding decision 2027). The rise in employers’ contributions does not show in a person’s result."
+      },
+      "vat-general": {
+        "src": "8d078c739e59",
+        "title": "Standard VAT rate back to 24%",
+        "note": "The rate was raised from 24% to 25.5% on 1 September 2024 (vero.fi, summary of VAT rate changes)."
+      },
+      "vat-ten-percent": {
+        "src": "876eb170eb78",
+        "title": "Medicines, accommodation, sports, cultural and recreation services and passenger transport back to the 10% rate"
+      },
+      "vat-hygiene": {
+        "src": "dca9c4706942",
+        "title": "Menstrual and incontinence products and nappies to the 10% rate"
+      },
+      "vat-books": {
+        "src": "dc90e5d0267f",
+        "title": "No VAT on books"
+      },
+      "beer-tax": {
+        "src": "6b1a7e019715",
+        "title": "The cut in beer tax is cancelled",
+        "note": "Interpretation: cancelling the cut raises the price of beer by as much as the cut lowered it, i.e. 1 / (1 − 0.015) − 1 ≈ 1.52%. The price effect is the government proposal’s estimate from 2023."
+      },
+      "distribution-obligation": {
+        "src": "58b87edfaa74",
+        "title": "The cuts to the biofuel distribution obligation are cancelled (fuel becomes more expensive)",
+        "note": "The price effect is the government proposal’s estimate for 2027: diesel 1.885 − 1.814 = €0.071/l and petrol 1.899 − 1.828 = €0.071/l. The proposal itself calls the estimate uncertain."
+      },
+      "indeksijaadytys-peruminen": {
+        "src": "cdeeb9e7fe6f",
+        "title": "The 2024–2027 index freezes of benefits are cancelled",
+        "note": "Cancelling the freeze means that benefits and amounts are adjusted with the 2027 national pension index of 1983 instead of the pre-freeze index of 1805: multiplier 1983 / 1805 = 1.098615. It applies to the daily amount and child increases of the unemployment benefit (yleistuki), the study grant and guardian’s increase, and the amounts in general housing allowance. Maximum housing costs in housing allowance are tied to the October cost-of-living index, so their multiplier is the ratio of the October 2026 and October 2022 index values, 2412 / 2211 = 1.090909. Child benefit is not tied to an index. The calculator does not include housing allowance for pensioners, the minimum sickness allowance or child home care allowance, which the freeze also affects."
+      },
+      "asumistuki-korvausaste": {
+        "src": "353072457d0d",
+        "title": "Compensation rate of general housing allowance back to 80%",
+        "note": "Since 2024 the allowance has been 70% of the difference between accepted housing costs and the basic deductible; before that it was 80%."
+      },
+      "asumistuki-ansiotulovahennys": {
+        "src": "5239f7dc5b91",
+        "title": "The €300 earned income deduction in housing allowance is restored",
+        "note": "€300 a month is deducted from pay before income affects the allowance. The calculator uses the year’s average monthly pay, as Kela does with average income."
+      },
+      "asumistuki-omavastuukaava": {
+        "src": "9d9e59d62101",
+        "title": "Formula for the basic deductible in housing allowance back to the 2023 version",
+        "note": "Before 2024 the basic deductible was 42% of income above 555 + 92 × adults + 205 × children euros at the level in the law. At the (frozen) 2023 level the threshold is 667 + 111 × adults + 246 × children, the same formula still used on Åland."
+      },
+      "asumistuki-helsinki": {
+        "src": "a124b18c6a70",
+        "title": "Helsinki back as its own municipality group in housing allowance",
+        "note": "Maximum housing costs in Helsinki at the 2023 level: €582 a month for one person is from HE 74/2023. The other sizes are calculated from the law’s original euro amounts (938/2014, section 10: €735, €937 and €1,095, and €137 for each additional person) with the same ratio by which the law’s figures for the Espoo, Kauniainen and Vantaa group were raised: €582, €841, €1,073 and €1,253 a month and €156 per additional person. The figures may differ by one euro from Kela’s rounding."
+      },
+      "asumistuki-omistusasunnot": {
+        "src": "441302c59860",
+        "title": "General housing allowance back for owner-occupied homes",
+        "note": "In a housing company flat, the maintenance charge and separately paid water and heating were accepted up to 30% of maximum housing costs, and 73% of mortgage interest up to 70% of maximum housing costs. In a detached house, maintenance costs were fixed euro amounts by household size; the calculator has converted them to the 2023 level as an estimate (see benefits.json)."
+      },
+      "asumistuki-varallisuus": {
+        "src": "fb738f07d679",
+        "title": "The asset test in general housing allowance is removed",
+        "note": "Since 2025, 20% of net assets above €10,000 has counted as income, and with assets of €50,000 or more there is no allowance."
+      },
+      "asumistuki-kuusi-kaupunkia": {
+        "src": "c776b1436aa7",
+        "title": "Kajaani, Kouvola, Lappeenranta, Mikkeli, Pori and Vaasa back in the cities’ municipality group",
+        "note": "Moving them to a lower municipality group in 2025 lowered the maximum accepted housing costs in these municipalities."
+      },
+      "opiskelijat-yleiselle-asumistuelle": {
+        "src": "07f9cda78b28",
+        "title": "Students back under general housing allowance",
+        "note": "Before 1 August 2025, students received general housing allowance all year round, and the study grant counted as income. The housing supplement replaced it only for months of study."
+      },
+      "tyottomyysturva-suojaosa-500": {
+        "src": "5080679782b5",
+        "title": "Protected earnings in unemployment benefits restored and raised to €500 a month",
+        "note": "€500 a month of pay earned during unemployment does not reduce the benefit; half of the part above that reduces it. Before 1 April 2024 the protected amount was €300 a month."
+      },
+      "tyottomyysturva-lapsikorotukset": {
+        "src": "e96e3ccc5783",
+        "title": "Child increases in unemployment benefits are restored",
+        "note": "Child increases at the 2023 level (without the temporary 2023 increase), 21.5 days a month. The increase is paid for children under 18; the calculator uses the number of children in the form. If the index freeze is also cancelled, the increases are adjusted with the same multiplier."
+      },
+      "opintoraha-50": {
+        "src": "3a2b07d02378",
+        "title": "Study grant raised by €50 a month",
+        "note": "The party: a flat euro increase is added to the index-adjusted study grant."
+      },
+      "toimeentulotuki-perusosa": {
+        "src": "917254b39460",
+        "title": "The cut in the basic amounts of social assistance is cancelled",
+        "note": "Restores the basic amount in section 9 of the Social Assistance Act as it was before HE 116/2025 (€463.77 × 1983 / 1508 = €609.85 a month for a person living alone, single parent +14% = €695.23 a month, living with parents 73% = €445.19 a month; children’s shares 70/65/60% and 63/58/53%)."
+      },
+      "toimeentulotuki-ansiotulovahennys": {
+        "src": "676e4b2315ad",
+        "title": "The €150 earned income deduction in social assistance is restored",
+        "note": "Restores the €150 a month earned income deduction under section 11 of the Social Assistance Act also for people aged 18 or over: up to €150 a month of net pay is not counted."
+      },
+      "toimeentulotuki-lapsilisa": {
+        "src": "d4ad564fc54c",
+        "title": "Child benefit becomes exempt income in social assistance",
+        "note": "Child benefit no longer counts as income in basic social assistance, so the family keeps the full child benefit."
+      },
+      "household-deduction": {
+        "src": "4835c3a3e9b9",
+        "title": "The temporary increase in the tax credit for household expenses is cancelled (35%, at most €1,600)",
+        "note": "Cancels the temporary increase for 2026–2027 in HE 113/2026: the rate for work bought from a company goes back from 40% to 35%, and the maximum from €2,100 to €1,600 (the deductible stays at €150)."
+      }
+    },
+    "notCalculable": [
+      {
+        "src": "376b8ea0b660",
+        "title": "The general unemployment benefit (yleistuki) is cancelled and the basic unemployment allowance and labour market subsidy return",
+        "amount": "−€3 million",
+        "reason": "The effect depends on work history: whether a person would return to the basic unemployment allowance or the means-tested labour market subsidy. In the calculator the difference would show only if capital income is above €311 a month."
+      },
+      {
+        "src": "dd7e920b1ee3",
+        "title": "Other 2024–2025 changes to unemployment benefits are cancelled",
+        "amount": "−€121 million in total",
+        "reason": "The employment condition, waiting days and the timing of holiday compensation affect when benefits can be received, not the year’s amount under the calculator’s assumptions. The increased amounts relate to taking part in services."
+      }
+    ],
+    "companyLevel": [
+      {
+        "src": "d055a52d4747",
+        "title": "Employers’ social insurance contributions rise when the “kiky” contributions are moved back",
+        "amount": "+€972 million (employer contributions)"
+      },
+      {
+        "src": "d488aa15a76c",
+        "title": "The increase in the entrepreneur deduction is cancelled",
+        "amount": "+€13 million"
+      }
+    ],
+    "outOfScope": [
+      {
+        "src": "edfe73a7858d",
+        "title": "Dividends from unlisted companies taxed like those from listed companies (85% of the dividend as capital income)",
+        "amount": "+€550 million",
+        "reason": "Concerns shareholder-entrepreneurs and owners of unlisted companies; the calculator does not separate dividends."
+      },
+      {
+        "src": "44b5cc524148",
+        "title": "Income threshold of the additional tax on pension income from €60,000 to €47,000",
+        "reason": "Pension income is not calculated yet."
+      },
+      {
+        "src": "4b834b3992cb",
+        "title": "The duration steps of earnings-related unemployment allowance are cancelled",
+        "amount": "−€149 million",
+        "reason": "Earnings-related unemployment allowance is not in the calculator."
+      },
+      {
+        "src": "af0412d270c2",
+        "title": "Changes to housing allowance for pensioners, sickness allowance, rehabilitation allowance, informal care support and child home care allowance",
+        "amount": "about −€200 million in total",
+        "reason": "These benefits are not in the calculator."
+      }
+    ]
+  },
+  "vihreat": {
+    "src": "d3f876febeef",
+    "party": "Green League",
+    "document": "The Greens’ alternative budget 2027 (in Finnish)",
+    "measures": {
+      "state-scale": {
+        "src": "96184e1bb048",
+        "title": "State income tax scale: higher taxes on income above €52,100, new brackets from €88,200 and €150,000",
+        "note": "The alternative budget gives neither the scale nor a euro amount. The scale is from the Greens’ dissenting opinion. The dissenting opinion removes the comparison level’s bracket limits of €41,400 and €53,800 and uses a limit of €52,100 instead."
+      },
+      "work-income-deduction": {
+        "src": "06778a601c47",
+        "title": "Tax credit for work income: maximum up to €3,925, shrinks faster from middle incomes",
+        "note": "The legal text can be read in two ways. Here the last sentence is read as an exception: for the part above €42,550 the credit shrinks by 3.6% (instead of 2.22%), and the shrinking does not stop at €58,250. The structure matches the Left Alliance’s plan, which has the same €42,550 limit and 2.22%. The other possible reading is that the 3.6% comes on top of the 2.22%; it would reduce the credit more for incomes of €42,550–58,250."
+      },
+      "union-fees": {
+        "src": "90eb06db7e08",
+        "title": "Trade union fees deductible again",
+        "note": "Restoring means the rule in force before 2026 (HE 98/2025 p. 7)."
+      },
+      "bike-benefit": {
+        "src": "778a016dd974",
+        "title": "Employer bicycle benefit tax-free again up to €1,200"
+      },
+      "vat-ten-percent": {
+        "src": "57241dacd056",
+        "title": "Medicines, cultural and sports services, menstrual and incontinence products, nappies and repair services to the 10% rate",
+        "note": "Interpretation: repair services are taken to mean repair of clothes and shoes, which the Household Budget Survey lists separately. Other repairs (e.g. bicycles, household appliances) are not separate in the survey, so they are not calculated."
+      },
+      "vat-fourteen": {
+        "src": "045a4d125ed9",
+        "title": "Reduced VAT rate back to 14% (food, restaurants, accommodation, taxis)",
+        "note": "Interpretation: as the rate is already 13.5%, keeping it at 14% means a return to 14% for everything in the reduced rate that the Greens do not move elsewhere."
+      },
+      "vat-books": {
+        "src": "dc90e5d0267f",
+        "title": "No VAT on books"
+      },
+      "vat-public-transport": {
+        "src": "f60078e622ca",
+        "title": "No VAT on public transport",
+        "note": "Interpretation: public transport means trains, metro, trams and buses. Taxis, domestic flights and ferries stay at the reduced rate."
+      },
+      "fuel-tax": {
+        "src": "326270271a4e",
+        "title": "The tax cuts on transport fuels are cancelled (petrol +2.7 cents/l, diesel +2.4 cents/l before VAT)",
+        "note": "Interpretation: the government’s tax cut on transport fuels is HE 132/2025 (a lower carbon dioxide tax base in two steps in 2026 and 2027). Its revenue effect at the 2027 level is €96 million, while the Greens’ figure is €233 million. The rest cannot be assigned to any particular tax, so it is not calculated."
+      },
+      "distribution-obligation": {
+        "src": "d933e874480a",
+        "title": "The biofuel distribution obligation is raised (fuel becomes more expensive)",
+        "note": "Interpretation: the Greens do not give the level. Their estimate of −€55 million is the same as the Left Alliance’s estimate for cancelling the government’s changes to the distribution obligation, so a return to the earlier law is assumed. The price effect is the government proposal’s estimate: €0.071/l."
+      },
+      "indeksijaadytys-peruminen": {
+        "src": "cc47a13b2d3f",
+        "title": "The index freezes of benefits are cancelled",
+        "note": "Cancelling the freeze means that benefits and amounts are adjusted with the 2027 national pension index of 1983 instead of the pre-freeze index of 1805: multiplier 1983 / 1805 = 1.098615. It applies to the daily amount and child increases of the unemployment benefit (yleistuki), the study grant and guardian’s increase, and the amounts in general housing allowance. Maximum housing costs in housing allowance are tied to the October cost-of-living index, so their multiplier is the ratio of the October 2026 and October 2022 index values, 2412 / 2211 = 1.090909. Child benefit is not tied to an index. The calculator does not include housing allowance for pensioners, the minimum sickness allowance or child home care allowance, which the freeze also affects. The Greens’ budget sets aside €151 million for cancelling the freezes and \"other cuts to social security\", less than the Left Alliance’s estimate for cancelling the freeze alone (€361 million). The dissenting opinion, however, says directly that the freezes are cancelled, so the calculator applies the full cancellation."
+      },
+      "asumistuki-leikkausten-peruminen": {
+        "src": "0415e45f6bd7",
+        "title": "The 2024 and 2025 cuts to general housing allowance are cancelled",
+        "note": "Neither the budget nor the dissenting opinion lists the cuts. The calculator takes them to be the same as the 2024 and 2025 changes listed by the Left Alliance (HE 74/2023 and HE 126/2024): an 80% compensation rate, the €300 earned income deduction, the 2023 formula for the basic deductible, Helsinki as its own municipality group, allowance for owner-occupied homes, removal of the asset test, and the six cities back in the cities’ municipality group. Bringing students back is a separate measure. The Left Alliance estimates these changes at about €320 million in total; the Greens set aside €342 million. Maximum housing costs in Helsinki at the 2023 level: €582 a month for one person is from HE 74/2023. The other sizes are calculated from the law’s original euro amounts (938/2014, section 10: €735, €937 and €1,095, and €137 for each additional person) with the same ratio by which the law’s figures for the Espoo, Kauniainen and Vantaa group were raised: €582, €841, €1,073 and €1,253 a month and €156 per additional person. The figures may differ by one euro from Kela’s rounding."
+      },
+      "opiskelijat-yleiselle-asumistuelle": {
+        "src": "07f9cda78b28",
+        "title": "Students back under general housing allowance",
+        "note": "Before 1 August 2025, students received general housing allowance all year round, and the study grant counted as income. The housing supplement replaced it only for months of study."
+      },
+      "tyottomyysturva-suojaosa": {
+        "src": "837ebba55d3b",
+        "title": "The €300 protected earnings in unemployment benefits are restored",
+        "note": "Restoring is interpreted as the €300 a month protected amount in force before 1 April 2024. The combined cost of €129 million for protected earnings and child increases matches the Left Alliance’s estimate for restoring them (€56 + €72 million)."
+      },
+      "tyottomyysturva-lapsikorotukset": {
+        "src": "69b82c5fd37c",
+        "title": "Child increases in unemployment benefits are restored",
+        "note": "Restoring is interpreted as child increases at the 2023 level without the temporary 2023 increase. If the index freeze is also cancelled, the increases are adjusted with the same multiplier."
+      },
+      "toimeentulotuki-leikkausten-peruminen": {
+        "src": "7ed73d524779",
+        "title": "The cuts to social assistance are cancelled (basic amount and the €150 earned income deduction)",
+        "note": "The €46 million set aside matches exactly the cancellation of the cut in the basic amount (€28 million) and of the removal of the €150 a month earned income deduction (€18 million) in the government’s social assistance reform (HE 116/2025), which the Greens also name in their dissenting opinion (VaVM 39/2026, Vastalause 3 /vihr, pp. 226–227). The basic amount for a person living alone returns to €609.85 a month (€463.77 × 1983 / 1508) and for a single parent to €695.23 a month."
+      },
+      "toimeentulotuki-lapsilisa": {
+        "src": "d4ad564fc54c",
+        "title": "Child benefit becomes exempt income in social assistance",
+        "note": "Child benefit no longer counts as income in basic social assistance, so the family keeps the full child benefit."
+      },
+      "household-deduction": {
+        "src": "89ff8e1a256f",
+        "title": "The temporary increase in the tax credit for household expenses is cancelled (35%, at most €1,600)",
+        "note": "Cancels the temporary increase for 2026–2027 in HE 113/2026 (+€77 million): the rate for work bought from a company goes back from 40% to 35%, and the maximum from €2,100 to €1,600 (the deductible stays at €150)."
+      }
+    },
+    "notCalculable": [
+      {
+        "src": "5c35832bf4d2",
+        "title": "Larger single-parent supplement to child benefit",
+        "amount": "€58 million",
+        "reason": "The budget and the dissenting opinion give only a total, not the size of the increase."
+      },
+      {
+        "src": "547a3e129239",
+        "title": "Raising and developing the study grant",
+        "amount": "€38.5 million",
+        "reason": "The budget and the dissenting opinion give only a total, not the size of the increase."
+      },
+      {
+        "src": "ddda8002f35f",
+        "title": "Index increase of energy tax and tying it to an index",
+        "amount": "+€150 million",
+        "reason": "The tax rates to be raised and the size of the increase are not given."
+      },
+      {
+        "src": "7e3826a7b61f",
+        "title": "A fair aviation tax",
+        "amount": "+€250 million",
+        "reason": "The amount of tax per flight is not given."
+      },
+      {
+        "src": "ab9a2dc87724",
+        "title": "Cancelling the tax relief for high-emission cars",
+        "amount": "+€80 million",
+        "reason": "The calculator does not ask about vehicle tax yet, and the budget does not say which relief is meant."
+      },
+      {
+        "src": "717ff30a5ef3",
+        "title": "A tax on cheap disposable goods and lower VAT on recycling services",
+        "reason": "The target of the tax and the tax rates are not given; the change is budget-neutral."
+      },
+      {
+        "src": "2de35ae60b7a",
+        "title": "Introducing congestion charges",
+        "reason": "The level and areas of the charges are not given, and the first version of the calculator does not cover city-specific charges."
+      },
+      {
+        "src": "eefce3152ccb",
+        "title": "Energy money and leasing support for electric cars",
+        "amount": "€20 million",
+        "reason": "Who would get the support, and how much, is not given."
+      },
+      {
+        "src": "1d988fabd48a",
+        "title": "The general unemployment benefit (yleistuki) reform is cancelled",
+        "reason": "The effect depends on work history: whether a person would return to the basic unemployment allowance or the means-tested labour market subsidy. In the calculator the difference would show only if capital income is above €311 a month."
+      },
+      {
+        "src": "7b761886fb62",
+        "title": "Taxing health harms",
+        "amount": "+€200 million",
+        "reason": "The products to be taxed and the tax rates are not given."
+      },
+      {
+        "src": "52eef597165f",
+        "title": "Tackling avoidance of alcohol taxes",
+        "amount": "+€100 million",
+        "reason": "An enforcement measure; its effect on an individual buyer’s prices cannot be calculated."
+      }
+    ],
+    "companyLevel": [
+      {
+        "src": "8b281d65e7f5",
+        "title": "The cut in corporate income tax is cancelled",
+        "amount": "+€841 million"
+      },
+      {
+        "src": "0ffc3534daf6",
+        "title": "Environmental and natural resource taxes on companies (fuel for machinery, wood burning, peat, mining tax, mining waste tax, land use change fee, extraction tax, packaging tax, waste tax, water abstraction tax)",
+        "amount": "about +€1,000 million in total"
+      },
+      {
+        "src": "d9a085cd8d7c",
+        "title": "VAT threshold for minor business activity raised to €30,000",
+        "amount": "−€35 million"
+      },
+      {
+        "src": "d488aa15a76c",
+        "title": "The increase in the entrepreneur deduction is cancelled",
+        "amount": "+€13 million"
+      }
+    ],
+    "outOfScope": [
+      {
+        "src": "ccf9a551a9c4",
+        "title": "Income threshold of the additional tax on pension income to €47,000",
+        "reason": "Pension income is not calculated yet."
+      },
+      {
+        "src": "8fd1bf124f7a",
+        "title": "Reform of dividend taxation of unlisted companies",
+        "amount": "+€304 million",
+        "reason": "Concerns shareholder-entrepreneurs and owners of unlisted companies; the calculator does not separate dividends."
+      },
+      {
+        "src": "7ac7a51d9232",
+        "title": "A tax on insurance wrappers to prevent tax avoidance",
+        "amount": "+€100 million",
+        "reason": "The calculator does not separate investment insurance or insurance wrappers."
+      },
+      {
+        "src": "4146c7c79ceb",
+        "title": "Narrower forest deduction and removal of the forest gift deduction",
+        "amount": "+€61 million",
+        "reason": "Concerns forest owners; the calculator does not ask about forest income."
+      },
+      {
+        "src": "84e9d339c130",
+        "title": "Wider tax deductibility of donations",
+        "amount": "−€20 million",
+        "reason": "The calculator does not ask about donations."
+      },
+      {
+        "src": "c2b39c838fc5",
+        "title": "Cancelling the rise in health care client fees and changes to Kela reimbursements",
+        "amount": "€240 million, €21 million and −€73 million",
+        "reason": "Fees and reimbursements depend on how much services are used; the calculator does not estimate them."
+      }
+    ]
+  }
+}

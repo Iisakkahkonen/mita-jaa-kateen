@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <title>Dataskydd – Mitä jää käteen</title>
+  <meta name="description" content="Kalkylatorn Mitä jää käteen körs helt i din webbläsare och skickar inte uppgifterna du anger någonstans.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="sv_FI">
+  <meta property="og:title" content="Dataskydd – Mitä jää käteen">
+  <meta property="og:description" content="Kalkylatorn Mitä jää käteen körs helt i din webbläsare och skickar inte uppgifterna du anger någonstans.">
+  <link rel="alternate" hreflang="fi" href="../tietosuoja.html">
+  <link rel="alternate" hreflang="sv" href="dataskydd.html">
+  <link rel="alternate" hreflang="en" href="../en/privacy.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="module" src="../js/sw-register.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Hoppa till innehållet</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">€</span><span>Mitä jää käteen</span></a>
+      <nav class="lang-switch" aria-label="Kieli – Språk – Language">
+        <a href="../tietosuoja.html" lang="fi" hreflang="fi">Suomi</a>
+        <a href="dataskydd.html" lang="sv" hreflang="sv" aria-current="true">Svenska</a>
+        <a href="../en/privacy.html" lang="en" hreflang="en">English</a>
+      </nav>
+    </div>
+    <div class="wrap">
+      <nav class="site-nav" aria-label="Webbplatsens delar">
+        <a href="metod.html">Metod</a>
+        <a href="andringar.html">Ändringslogg</a>
+        <a href="dataskydd.html" aria-current="page">Dataskydd</a>
+        <a href="https://github.com/Iisakkahkonen/mita-jaa-kateen">Källkod</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap prose" tabindex="-1">
+    <h1>Dataskydd</h1>
+    <p class="lead">Inget du skriver lämnar din webbläsare.</p>
+
+    <h2>Vad det betyder i praktiken</h2>
+    <ul>
+      <li><strong>Allt räknas ut på din enhet.</strong> Webbplatsen har ingen server som tar emot dina uppgifter. Beräkningen görs i din webbläsare med JavaScript.</li>
+      <li><strong>Ingen databas, inga användarkonton.</strong> Vi sparar ingenting, eftersom vi inte får något.</li>
+      <li><strong>Ingen analys, inga kakor.</strong> Vi följer inte besök och använder inga reklam- eller statistikverktyg.</li>
+      <li><strong>Inga tredje parter.</strong> Alla skript, stilar och typsnitt kommer från den här webbplatsen. Sidans säkerhetsinställning (Content Security Policy) hindrar webbläsaren från att ladda något från andra ställen.</li>
+      <li><strong>Fungerar utan nätförbindelse.</strong> När sidan har laddats en gång kan du koppla bort nätet och ändå räkna. Det visar också att inget skickas någonstans.</li>
+    </ul>
+
+    <h2>Spara uppgifter</h2>
+    <p>Om du vill kan du spara uppgifterna du angett i den här webbläsarens eget minne, så att du inte behöver skriva dem på nytt. Det är alltid frivilligt, och uppgifterna kan raderas med ett klick. Inte heller då lämnar uppgifterna din enhet.</p>
+    <p>Språkvalet sparas ingenstans. Språket syns bara i sidans adress (t.ex. <code>/sv/</code> eller <code>/en/</code>).</p>
+
+    <h2>Dela</h2>
+    <p>Bilden som delas visar bara eurobelopp, aldrig uppgifterna du angett.</p>
+
+    <h2>Webbplatsens drift</h2>
+    <p>Webbplatsen är statisk och drivs på GitHub Pages. GitHub kan som tjänsteleverantör registrera tekniska uppgifter, såsom IP-adressen, när sidan laddas, som vilken webbserver som helst. Uppgifterna du anger går aldrig via GitHub.</p>
+
+    <h2>Kontrollera själv</h2>
+    <p>Hela källkoden är öppen: <a href="https://github.com/Iisakkahkonen/mita-jaa-kateen">github.com/Iisakkahkonen/mita-jaa-kateen</a>. På fliken Nätverk i webbläsarens utvecklarverktyg ser du att sidan inte skickar uppgifter någonstans.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Gjord av Iisak Kähkönen. Inga partiband, ingen partifinansiering. Kod MIT, data CC BY 4.0.</p>
+    </div>
+  </footer>
+</body>
+</html>

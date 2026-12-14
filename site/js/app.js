@@ -1,45 +1,116 @@
 // Entry point for the main page. Everything here runs in the browser only;
 // nothing the user types is sent anywhere. Data files are read from this same site.
+// The language only changes what is shown; the calculation is the same in every language.
 import './sw-register.js';
 import { BASELINE_YEAR, calculate } from '../engine/index.js';
 import { values } from '../engine/params.js';
 import { vatRate } from '../engine/consumption.js';
-import { el, eur, eurPlain, pct, sourceList, paramInfo, formatValue, LABELS } from './ui.js';
+import { PAGES, lang, setLang, t, richParts, langDir } from './i18n.js';
+import { el, eur, eurPlain, money, pct, sourceList, paramInfo, formatValue, label, inLang, richNodes } from './ui.js';
+import {
+  loadTranslations, planText, partyName, paramNote, spendingLabel,
+  initMunicipalities, muniDisplay, muniLookup, muniSearch,
+} from './content.js';
 import { renderShareImage } from './share.js';
 
 const STORAGE_KEY = 'mjk-inputs';
 const form = document.getElementById('form');
 const result = document.getElementById('result');
+const statusLine = document.getElementById('status');
 const formError = document.getElementById('form-error');
 const remember = document.getElementById('remember');
 const forget = document.getElementById('forget');
+
+const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const getJson = (path) => fetch(new URL(path, import.meta.url)).then((r) => {
   if (!r.ok) throw new Error(`${path}: ${r.status}`);
   return r.json();
 });
 
-const [incomeTaxFile, consumptionFile, benefitsFile, spending, municipalities, toimeentulotukiHousing, manifest, planIndex] = await Promise.all([
-  getJson(`../data/${BASELINE_YEAR}/income-tax.json`),
-  getJson(`../data/${BASELINE_YEAR}/consumption.json`),
-  getJson(`../data/${BASELINE_YEAR}/benefits.json`),
-  getJson(`../data/${BASELINE_YEAR}/spending.json`),
-  getJson(`../data/${BASELINE_YEAR}/municipalities.json`),
-  getJson(`../data/${BASELINE_YEAR}/toimeentulotuki-housing.json`),
-  getJson('../sources/manifest.json'),
-  getJson('../plans/index.json'),
-]);
+let loaded;
+try {
+  loaded = await Promise.all([
+    getJson(`../data/${BASELINE_YEAR}/income-tax.json`),
+    getJson(`../data/${BASELINE_YEAR}/consumption.json`),
+    getJson(`../data/${BASELINE_YEAR}/benefits.json`),
+    getJson(`../data/${BASELINE_YEAR}/spending.json`),
+    getJson(`../data/${BASELINE_YEAR}/municipalities.json`),
+    getJson(`../data/${BASELINE_YEAR}/toimeentulotuki-housing.json`),
+    getJson('../sources/manifest.json'),
+    getJson('../plans/index.json'),
+    loadTranslations(getJson, BASELINE_YEAR),
+  ]);
+} catch (error) {
+  formError.hidden = false;
+  formError.textContent = t('err.load');
+  throw error;
+}
+const [incomeTaxFile, consumptionFile, benefitsFile, spending, municipalities, toimeentulotukiHousing, manifest, planIndex] = loaded;
 const plans = await Promise.all(planIndex.map((id) => getJson(`../plans/${id}.json`)));
 const model = { files: { incomeTax: incomeTaxFile, consumption: consumptionFile, benefits: benefitsFile }, spending, municipalities, toimeentulotukiHousing, plans };
 const sources = Object.fromEntries(manifest.sources.map((s) => [s.id, s]));
-const ctx = { sources, files: model.files, municipalities, toimeentulotukiHousing };
+const ctx = { sources, files: model.files, municipalities, toimeentulotukiHousing, paramNote, muniName: muniDisplay };
+initMunicipalities(municipalities.municipalities);
 
-// --- Form setup -------------------------------------------------------------
+// --- Static text and language switching --------------------------------------------
+// The Swedish and English pages are generated from the Finnish one (scripts/i18n-pages.js),
+// so they load already translated. Switching language here re-applies the same texts in
+// place, so nothing typed is lost, and updates the address to the other language's page.
+
+const siteRoot = new URL('../', import.meta.url);
+const pageUrl = (path) => new URL(path, siteRoot).href;
+
+function applyStaticText() {
+  const l = lang();
+  document.documentElement.lang = l;
+  for (const node of document.querySelectorAll('[data-i18n]')) node.textContent = t(node.dataset.i18n);
+  for (const node of document.querySelectorAll('[data-i18n-rich]')) {
+    node.replaceChildren(...richNodes(richParts(t(node.dataset.i18nRich)), (href) => (href.startsWith('page:') ? pageUrl(PAGES[href.slice(5)][l]) : href)));
+  }
+  for (const node of document.querySelectorAll('[data-i18n-attr]')) {
+    for (const pair of node.dataset.i18nAttr.split(';')) {
+      const [attr, key] = pair.split(':');
+      node.setAttribute(attr, t(key));
+    }
+  }
+  for (const node of document.querySelectorAll('a[data-page]')) node.href = pageUrl(PAGES[node.dataset.page][l]);
+  for (const node of document.querySelectorAll('a[data-lang-link]')) {
+    if (node.dataset.langLink === l) node.setAttribute('aria-current', 'true');
+    else node.removeAttribute('aria-current');
+  }
+  for (const node of document.querySelectorAll('[data-lang-link]')) node.href = pageUrl(langDir(node.dataset.langLink));
+  for (const [id, g] of Object.entries(spending.groups)) {
+    const labelNode = document.querySelector(`label[for="spend-${id}"]`);
+    if (labelNode) labelNode.textContent = spendingLabel(id, g.label);
+  }
+}
+
+function switchLanguage(next) {
+  if (next === lang()) return;
+  const fiMuni = muniLookup(muniInput.value);
+  setLang(next);
+  applyStaticText();
+  if (fiMuni) muniInput.value = muniDisplay(fiMuni);
+  if (formError.textContent && !formError.hidden) runValidation();
+  if (!result.hidden && lastRun) render(lastRun.input, lastRun.result, { focus: false });
+  history.replaceState(null, '', pageUrl(langDir(next)) + location.hash);
+  statusLine.textContent = t('lang.switched');
+}
+
+for (const link of document.querySelectorAll('.lang-switch a[data-lang-link]')) {
+  link.addEventListener('click', (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    switchLanguage(link.dataset.langLink);
+    link.focus();
+  });
+}
+
+// --- Municipality combobox --------------------------------------------------------------
 
 const muniInput = document.getElementById('municipality');
 const muniList = document.getElementById('municipality-list');
-const muniNames = [...municipalities.municipalities].map((m) => m.name).sort((a, b) => a.localeCompare(b, 'fi'));
-const muniByLower = new Map(muniNames.map((n) => [n.toLowerCase(), n]));
 
 let muniMatches = [];
 let muniActive = -1;
@@ -51,29 +122,25 @@ function closeMuniList() {
   muniActive = -1;
 }
 
-function selectMuni(name) {
-  muniInput.value = name;
+function selectMuni(fiName) {
+  muniInput.value = muniDisplay(fiName);
   closeMuniList();
+  clearFieldError(muniInput);
   updatePlaceholders();
 }
 
 function renderMuniList(query) {
-  const q = query.trim().toLowerCase();
-  const starts = q ? muniNames.filter((n) => n.toLowerCase().startsWith(q)) : muniNames;
-  const contains = q ? muniNames.filter((n) => !n.toLowerCase().startsWith(q) && n.toLowerCase().includes(q)) : [];
-  muniMatches = [...starts, ...contains].slice(0, 40);
+  muniMatches = muniSearch(query);
   muniActive = muniMatches.length === 1 ? 0 : -1;
   muniList.replaceChildren();
   if (!muniMatches.length) {
-    muniList.append(el('li', { class: 'empty', role: 'option', 'aria-disabled': 'true' }, 'Ei osumia'));
+    muniList.append(el('li', { class: 'empty', role: 'option', 'aria-disabled': 'true', 'aria-selected': 'false' }, t('municipality.noMatches')));
   } else {
-    muniMatches.forEach((name, i) => {
-      const opt = el('li', {
-        id: `muni-opt-${i}`,
-        role: 'option',
-        'aria-selected': i === muniActive ? 'true' : 'false',
-      }, name);
-      opt.addEventListener('mousedown', (e) => { e.preventDefault(); selectMuni(name); });
+    muniMatches.forEach((m, i) => {
+      const opt = el('li', { id: `muni-opt-${i}`, role: 'option', 'aria-selected': i === muniActive ? 'true' : 'false' },
+        m.shown,
+        m.viaAlias && m.alias ? el('span', { class: 'alias' }, ` (${m.alias})`) : null);
+      opt.addEventListener('mousedown', (e) => { e.preventDefault(); selectMuni(m.fi); });
       muniList.append(opt);
     });
   }
@@ -97,8 +164,8 @@ function highlightMuni(idx) {
 muniInput.addEventListener('focus', () => renderMuniList(muniInput.value));
 muniInput.addEventListener('input', () => renderMuniList(muniInput.value));
 muniInput.addEventListener('blur', () => {
-  const exact = muniByLower.get(muniInput.value.trim().toLowerCase());
-  if (exact) muniInput.value = exact;
+  const exact = muniLookup(muniInput.value);
+  if (exact) muniInput.value = muniDisplay(exact);
   closeMuniList();
 });
 muniInput.addEventListener('keydown', (e) => {
@@ -112,7 +179,7 @@ muniInput.addEventListener('keydown', (e) => {
     highlightMuni(muniActive <= 0 ? muniMatches.length - 1 : muniActive - 1);
   } else if (e.key === 'Enter' && !muniList.hidden && muniActive >= 0) {
     e.preventDefault();
-    selectMuni(muniMatches[muniActive]);
+    selectMuni(muniMatches[muniActive].fi);
   } else if (e.key === 'Escape' && !muniList.hidden) {
     e.preventDefault();
     closeMuniList();
@@ -122,11 +189,12 @@ muniInput.addEventListener('keydown', (e) => {
 const spendingFields = document.getElementById('spending-fields');
 for (const [id, g] of Object.entries(spending.groups)) {
   const inputId = `spend-${id}`;
-  spendingFields.append(
-    el('label', { for: inputId }, g.label),
-    el('input', { id: inputId, name: inputId, type: 'number', inputmode: 'numeric', min: '0', step: '1', 'data-group': id }),
-  );
+  spendingFields.append(el('div', { class: 'field' },
+    el('label', { for: inputId }, spendingLabel(id, g.label)),
+    el('input', { id: inputId, name: inputId, type: 'number', inputmode: 'numeric', min: '0', step: '1', 'data-group': id })));
 }
+
+// --- Reading and checking the form -------------------------------------------------------
 
 function readForm() {
   const data = new FormData(form);
@@ -137,7 +205,7 @@ function readForm() {
   const rawMuni = (data.get('municipality') || '').trim();
   const input = {
     wage: num('wage') ?? 0,
-    municipality: muniByLower.get(rawMuni.toLowerCase()) ?? rawMuni,
+    municipality: muniLookup(rawMuni) ?? rawMuni,
     church: data.get('church') || 'none',
     drives: data.get('drives') === 'yes',
     birthYear: num('birthYear') || undefined,
@@ -177,36 +245,62 @@ function readForm() {
   return input;
 }
 
+/** The first problem with the input, as { field, key }, or null. */
 function validate(input) {
-  if (!(input.wage >= 0) || form.wage.value === '') return 'Syötä bruttotulosi työstä (voi olla 0).';
-  if (!input.municipality) return 'Valitse kotikunta.';
-  if (!muniByLower.has(input.municipality.toLowerCase())) return 'Valitse kotikunta luettelosta (esim. Helsinki).';
-  if (input.birthYear && (input.birthYear < 1900 || input.birthYear > BASELINE_YEAR)) return 'Tarkista syntymävuosi.';
-  for (const [name, label] of [['unemployedMonths', 'Työttömyyskuukausia'], ['studyMonths', 'Opiskelukuukausia']]) {
+  if (!(input.wage >= 0) || form.wage.value === '') return { field: 'wage', key: 'err.wage' };
+  if (!input.municipality) return { field: 'municipality', key: 'err.municipality' };
+  if (!muniLookup(input.municipality)) return { field: 'municipality', key: 'err.municipalityList' };
+  if (input.birthYear && (input.birthYear < 1900 || input.birthYear > BASELINE_YEAR)) return { field: 'birthYear', key: 'err.birthYear' };
+  for (const name of ['unemployedMonths', 'studyMonths']) {
     const v = input[name];
-    if (!(v >= 0 && v <= 12 && Number.isInteger(v))) return `${label} voi olla 0–12.`;
+    if (!(v >= 0 && v <= 12 && Number.isInteger(v))) return { field: name, key: `err.${name}` };
   }
-  if (input.unemployedMonths + input.studyMonths > 12) return 'Työttömyys- ja opiskelukuukausia voi olla yhteensä enintään 12.';
-  if (input.childrenUnder3 > input.children) return 'Alle 3-vuotiaita lapsia ei voi olla enemmän kuin lapsia.';
-  if (input.childrenUnder3 + input.children10to17 > input.children) return 'Alle 3-vuotiaiden ja 10–17-vuotiaiden lasten yhteenlaskettu määrä ei voi ylittää lasten kokonaismäärää.';
-  if (input.wageWhileUnemployed !== null && input.wageWhileUnemployed > input.wage) return 'Työttömyyskuukausina ansaittu palkka on osa bruttotuloistasi työstä, joten se ei voi olla niitä suurempi.';
+  if (input.unemployedMonths + input.studyMonths > 12) return { field: 'unemployedMonths', key: 'err.monthsTotal' };
+  if (input.childrenUnder3 > input.children) return { field: 'childrenUnder3', key: 'err.under3' };
+  if (input.childrenUnder3 + input.children10to17 > input.children) return { field: 'children10to17', key: 'err.childAges' };
+  if (input.wageWhileUnemployed !== null && input.wageWhileUnemployed > input.wage) return { field: 'wageWhileUnemployed', key: 'err.wageWhileUnemployed' };
   return null;
 }
 
-// Shows the defaults the calculation would use as placeholders, so a person sees
-// what they are overriding.
+function clearFieldError(field) {
+  if (field.getAttribute('aria-invalid') !== 'true') return;
+  field.removeAttribute('aria-invalid');
+  const ids = (field.getAttribute('aria-describedby') || '').split(' ').filter((id) => id && id !== 'form-error');
+  if (ids.length) field.setAttribute('aria-describedby', ids.join(' '));
+  else field.removeAttribute('aria-describedby');
+}
+
+/** Shows the first problem, if any, next to the submit button and on the field. Returns it. */
+function runValidation({ focus = false } = {}) {
+  for (const f of form.querySelectorAll('[aria-invalid="true"]')) clearFieldError(f);
+  const problem = validate(readForm());
+  formError.hidden = !problem;
+  formError.textContent = problem ? t(problem.key) : '';
+  if (problem) {
+    const field = form.elements[problem.field];
+    // A field inside the closed "Tarkenna" section must be visible before it can take focus.
+    if (field.closest('details') && !field.closest('details').open) field.closest('details').open = true;
+    field.setAttribute('aria-invalid', 'true');
+    const ids = (field.getAttribute('aria-describedby') || '').split(' ').filter(Boolean);
+    if (!ids.includes('form-error')) field.setAttribute('aria-describedby', [...ids, 'form-error'].join(' '));
+    if (focus) field.focus();
+  }
+  return problem;
+}
+
 // Shows only the fields that apply to the chosen situation.
 function updateVisibility() {
   const type = form.housingType.value;
   for (const box of form.querySelectorAll('[data-show]')) box.hidden = !box.dataset.show.split(' ').includes(type);
-  const unemployed = Number(form.unemployedMonths.value) > 0;
-  form.querySelector('[data-show-unemployed]').hidden = !unemployed;
-  form.querySelector('[data-show-heating]').hidden = !form.heatingSeparate.checked;
   const months = Number(form.unemployedMonths.value);
+  form.querySelector('[data-show-unemployed]').hidden = !(months > 0);
+  form.querySelector('[data-show-heating]').hidden = !form.heatingSeparate.checked;
   const wage = Number(form.wage.value) || 0;
   form.wageWhileUnemployed.placeholder = String(months === 12 ? wage : 0);
 }
 
+// Shows the defaults the calculation would use as placeholders, so a person sees
+// what they are overriding.
 function updatePlaceholders() {
   updateVisibility();
   const input = readForm();
@@ -214,14 +308,13 @@ function updatePlaceholders() {
   try {
     const { household } = calculate({ ...input, drives: true, spending: {} }, { ...model, plans: [] });
     for (const [id, v] of Object.entries(household.defaults)) {
-      const field = document.getElementById(`spend-${id}`);
-      field.placeholder = String(Math.round(v / 12));
+      document.getElementById(`spend-${id}`).placeholder = String(Math.round(v / 12));
     }
     document.getElementById('fuelLitres').placeholder = String(Math.round((household.fuel?.litres ?? 0) / 12));
   } catch { /* incomplete input: keep old placeholders */ }
 }
 
-// --- Saving inputs (opt-in) ---------------------------------------------------
+// --- Saving inputs (opt-in) ---------------------------------------------------------------
 
 function saveInputs() {
   if (!remember.checked) return;
@@ -232,6 +325,8 @@ function saveInputs() {
     else if (f.type === 'radio') { if (f.checked) saved[f.name] = f.value; }
     else saved[f.name] = f.value;
   }
+  // Always store the Finnish municipality name, so saved data works in every language.
+  if (saved.municipality) saved.municipality = muniLookup(saved.municipality) ?? saved.municipality;
   localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
   forget.hidden = false;
 }
@@ -246,6 +341,8 @@ function restoreInputs() {
     else if (f.type === 'radio') f.checked = saved[f.name] === f.value;
     else f.value = saved[f.name];
   }
+  const fiMuni = muniLookup(muniInput.value);
+  if (fiMuni) muniInput.value = muniDisplay(fiMuni);
   remember.checked = true;
   forget.hidden = false;
 }
@@ -258,23 +355,13 @@ forget.addEventListener('click', () => {
   updatePlaceholders();
   result.hidden = true;
   result.replaceChildren();
+  lastRun = null;
+  statusLine.textContent = t('forgotten');
+  remember.focus();
 });
-remember.addEventListener('change', () => { if (!remember.checked) forget.click(); });
+remember.addEventListener('change', () => { if (!remember.checked && !forget.hidden) forget.click(); });
 
-// --- Results --------------------------------------------------------------------
-
-const CATEGORY_LABELS = {
-  incomeTax: 'Tuloverot ja maksut',
-  benefits: 'Etuudet',
-  vat: 'Arvonlisävero',
-  fuelAndExcise: 'Polttoaineet ja valmisteverot',
-  other: 'Muut',
-};
-
-const CONFIDENCE = {
-  exact: { label: 'Tarkka', title: 'Luku on suoraan puolueen asiakirjasta.' },
-  interpreted: { label: 'Tulkittu', title: 'Puolueen asiakirja jättää yksityiskohtia auki; tulkinta on selitetty.' },
-};
+// --- Results ------------------------------------------------------------------------------
 
 function changedParams(measure) {
   const out = [];
@@ -291,110 +378,132 @@ function changedParams(measure) {
   return out;
 }
 
-function measureDetail(planFile, m) {
+/** A piece of translated text, marked with its language if it fell back to Finnish. */
+const text = (tag, attrs, tr) => inLang(tr.lang, el(tag, attrs, tr.text));
+
+function measureDetail(planFile, m, year) {
   const measure = planFile.measures.find((x) => x.id === m.id);
+  const tr = planText(planFile).measure(m.id);
   const box = el('div', { class: 'detail' });
-  if (measure.note) box.append(el('p', {}, measure.note));
-  box.append(el('h5', {}, 'Lähteet'), sourceList(measure.sources, ctx));
+  if (tr.note) box.append(text('p', {}, tr.note));
+  box.append(el('h4', {}, t('detail.sources')), sourceList(measure.sources, ctx));
   const params = changedParams(measure);
   if (params.length) {
-    box.append(el('h5', {}, 'Muutetut parametrit'));
+    box.append(el('h4', {}, t('detail.params')));
     for (const p of params) {
       box.append(
-        el('p', { class: 'param-name' }, LABELS[p.key] ?? p.key),
+        el('p', { class: 'param-name' }, label(p.key)),
         el('div', { class: 'param-compare' },
-          el('div', {}, el('span', { class: 'muted' }, 'Vuoden 2027 laki'), formatValue(p.key, p.base, p.value)),
-          el('div', {}, el('span', { class: 'muted' }, 'Malli'), formatValue(p.key, p.value))),
+          el('div', {}, el('span', { class: 'compare-label' }, t('detail.law', { year })), formatValue(p.key, p.base, p.value)),
+          el('div', {}, el('span', { class: 'compare-label' }, t('detail.model')), formatValue(p.key, p.value))),
       );
     }
   }
   if (m.lines.length) {
-    box.append(el('h5', {}, 'Vaikutus sinuun'));
-    box.append(el('ul', { class: 'lines' }, ...m.lines.map((l) => el('li', {}, `${LABELS[l.key] ?? l.key}: ${eur(l.amount)}`))));
+    box.append(el('h4', {}, t('detail.impact')));
+    box.append(el('ul', { class: 'lines' }, ...m.lines.map((l) => el('li', {}, `${label(l.key)}: ${eur(l.amount)}`))));
   }
   return box;
 }
 
-function toggleButton(label, makeDetail) {
-  const button = el('button', { type: 'button', class: 'link', 'aria-expanded': 'false' }, label);
+let detailSeq = 0;
+/**
+ * A button that shows or hides a detail box right after itself (or after its table
+ * row). The box is built when first opened. `name` says what the details are about, for
+ * screen readers.
+ */
+function toggleButton(buttonLabel, name, makeDetail, wrap = (d) => d) {
+  const id = `detail-${++detailSeq}`;
+  const button = el('button', { type: 'button', class: 'link toggle', 'aria-expanded': 'false', 'aria-controls': id, 'aria-label': t('toggle.for', { label: buttonLabel, item: name }) }, buttonLabel);
   let detail = null;
   button.addEventListener('click', () => {
     const open = button.getAttribute('aria-expanded') === 'true';
-    if (open) { detail?.remove(); detail = null; } else { detail = makeDetail(); button.closest('li, tr, div').after(detail); }
+    if (open) {
+      detail?.remove();
+      detail = null;
+    } else {
+      const inner = makeDetail();
+      inner.id = id;
+      detail = wrap(inner);
+      // Table rows get their detail as the next row; elsewhere it follows the button.
+      const row = button.closest('tr');
+      if (row) row.after(detail);
+      else button.after(detail);
+    }
     button.setAttribute('aria-expanded', String(!open));
   });
   return button;
 }
 
-function notCountedList(title, items) {
+function notCountedList(planFile, kind, title) {
+  const items = planFile[kind] ?? [];
   if (!items.length) return null;
+  const tr = planText(planFile);
   return el('div', { class: 'not-counted-group' },
-    el('h5', {}, title),
-    el('ul', {}, ...items.map((item) => el('li', {},
-      el('span', { class: 'nc-title' }, item.title),
-      item.amount ? el('span', { class: 'muted' }, ` (${item.amount})`) : null,
-      item.reason ? el('p', { class: 'muted small' }, item.reason) : null,
-      el('details', { class: 'src' }, el('summary', {}, 'Lähde'), sourceList(item.sources, ctx)),
-    ))));
+    el('h4', {}, title),
+    el('ul', {}, ...items.map((item, i) => {
+      const it = tr.item(kind, i);
+      return el('li', {},
+        text('span', { class: 'nc-title' }, it.title),
+        it.amount ? el('span', { class: 'muted' }, ' (', text('span', {}, it.amount), ')') : null,
+        it.reason ? text('p', { class: 'muted small' }, it.reason) : null,
+        el('details', { class: 'src' }, el('summary', {}, t('source.summary')), sourceList(item.sources, ctx)));
+    })));
 }
 
-function planCard(planResult) {
+const CATEGORIES = ['incomeTax', 'benefits', 'vat', 'fuelAndExcise', 'other'];
+const signClass = (x) => (x > 0.5 ? 'up' : x < -0.5 ? 'down' : 'zero');
+
+function planCard(planResult, year) {
   const planFile = plans.find((p) => p.id === planResult.id);
-  const card = el('article', { class: 'card plan' });
+  const tr = planText(planFile);
+  const headingId = `plan-${planResult.id}-title`;
+  const card = el('article', { class: 'card plan', id: `plan-${planResult.id}`, 'aria-labelledby': headingId, tabindex: '-1' });
+  const docSource = sources[planResult.document.source];
   card.append(
-    el('h3', {}, planResult.party),
-    el('p', { class: 'muted small' }, `${planResult.document.title} · `, sourceLink(planResult.document.source)),
-    el('p', { class: `big ${planResult.total > 0.5 ? 'up' : planResult.total < -0.5 ? 'down' : ''}` }, `${eur(planResult.total)} vuodessa`),
+    text('h3', { id: headingId }, tr.party),
+    el('p', { class: 'plan-doc muted small' }, `${t('plan.document')}: `,
+      docSource ? inLang(tr.document.lang, el('a', { href: docSource.url, rel: 'noopener noreferrer' }, tr.document.text)) : text('span', {}, tr.document)),
+    el('p', { class: `big ${signClass(planResult.total)}` }, t('perYear', { amount: eur(planResult.total) })),
   );
 
-  const table = el('table', { class: 'categories' });
-  for (const [cat, amount] of Object.entries(planResult.byCategory)) {
-    if (cat === 'other' && !amount) continue;
-    table.append(el('tr', {}, el('th', { scope: 'row' }, CATEGORY_LABELS[cat]), el('td', {}, eur(amount))));
-  }
+  const table = el('table', { class: 'categories' },
+    el('caption', { class: 'visually-hidden' }, `${tr.party.text}: ${t('summary.change')}`),
+    el('tbody', {}, ...CATEGORIES
+      .filter((cat) => !(cat === 'other' && !planResult.byCategory[cat]))
+      .map((cat) => el('tr', {}, el('th', { scope: 'row' }, t(`cat.${cat}`)), el('td', {}, eur(planResult.byCategory[cat] ?? 0))))));
   card.append(table);
 
   const affecting = planResult.measures.filter((m) => Math.abs(m.total) >= 0.5);
   const list = el('ul', { class: 'measures' });
   for (const m of planResult.measures) {
-    const conf = CONFIDENCE[m.confidence];
+    const mt = tr.measure(m.id);
     list.append(el('li', { class: Math.abs(m.total) < 0.5 ? 'zero' : '' },
       el('div', { class: 'measure-row' },
-        el('span', { class: 'measure-title' }, m.title, ' ', el('span', { class: `badge ${m.confidence}`, title: conf.title }, conf.label)),
+        el('span', { class: 'measure-title' }, text('span', {}, mt.title), ' ',
+          el('span', { class: `badge ${m.confidence}`, title: t(`conf.${m.confidence}.title`) }, t(`conf.${m.confidence}`))),
         el('span', { class: 'measure-amount' }, eur(m.total))),
-      toggleButton('Näytä lähde ja laskenta', () => measureDetail(planFile, m))));
+      toggleButton(t('toggle.measure'), mt.title.text, () => measureDetail(planFile, m, year))));
   }
   if (Math.abs(planResult.interaction) >= 0.5) {
     list.append(el('li', {}, el('div', { class: 'measure-row' },
-      el('span', { class: 'measure-title' }, 'Toimien yhteisvaikutus', el('p', { class: 'muted small' }, 'Toimet vaikuttavat toisiinsa (esim. verovähennys muuttuu veroprosentin mukana, ja korkeampi asumis- tai yleistuki vähentää toimeentulotukea). Tämä on kokonaisuuden ja yksittäisten toimien summan erotus.')),
+      el('span', { class: 'measure-title' }, t('plan.interaction'), el('p', { class: 'muted small' }, t('plan.interactionText'))),
       el('span', { class: 'measure-amount' }, eur(planResult.interaction)))));
   }
   card.append(el('details', { class: 'measures-box' },
-    el('summary', {}, `Laskelman toimet (${affecting.length} vaikuttaa sinuun, yhteensä ${planResult.measures.length})`), list));
+    el('summary', {}, t('plan.measures', { affecting: affecting.length, total: planResult.measures.length })), list));
 
   const groups = [
-    notCountedList('Ei laskettavissa: toimesta puuttuu taso tai veroaste', planResult.notCalculable),
-    notCountedList('Yrityksiin kohdistuvat verot (eivät näy henkilön tuloksessa)', planResult.companyLevel),
-    notCountedList('Laskurin ulkopuolella', planResult.outOfScope),
+    notCountedList(planFile, 'notCalculable', t('plan.notCalculable')),
+    notCountedList(planFile, 'companyLevel', t('plan.companyLevel')),
+    notCountedList(planFile, 'outOfScope', t('plan.outOfScope')),
   ].filter(Boolean);
   const count = planResult.notCalculable.length + planResult.companyLevel.length + planResult.outOfScope.length;
-  if (count) card.append(el('details', { class: 'not-counted' }, el('summary', {}, `Mallissa, mutta ei mukana luvussa (${count})`), ...groups));
+  if (count) card.append(el('details', { class: 'not-counted' }, el('summary', {}, t('plan.notCounted', { count })), ...groups));
   return card;
 }
 
-function sourceLink(id) {
-  const s = sources[id];
-  return s ? el('a', { href: s.url, rel: 'noopener noreferrer' }, 'Lähde') : '';
-}
-
-const money = (x) => `${new Intl.NumberFormat('fi-FI', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(x)} €`;
-
-const ASUMISTUKI_ZERO = {
-  housing: 'Asumismuodollasi ei saa yleistä asumistukea.',
-  owner: 'Vuoden 2027 laissa omistusasunnosta ei saa yleistä asumistukea.',
-  student: 'Opiskelija, jolla on opintotukikuukausia, saa asumislisää eikä yleistä asumistukea, ei myöskään kesällä.',
-  assets: 'Vähintään 50 000 euron varallisuudella ei saa yleistä asumistukea.',
-};
+const ASUMISTUKI_ZERO = ['housing', 'owner', 'student', 'assets'];
 
 // How each benefit line was calculated, in the person's own numbers.
 function benefitExplanation(key, r) {
@@ -403,117 +512,156 @@ function benefitExplanation(key, r) {
   const steps = [];
   if (key === 'yleistuki') {
     const y = d.yleistuki;
-    steps.push(`Täysi yleistuki ${money(y.full)} kuukaudessa (päiväraha × 21,5 päivää${r.situation.children ? ', lapsikorotukset mukaan lukien' : ''}).`);
-    if (y.meansCut) steps.push(`Pääomatulot ylittävät 311 €/kk: vähennys ${money(y.meansCut)} kuukaudessa.`);
-    if (y.adjustCut) steps.push(`Työttömyysaikainen palkka: puolet siitä vähentää tukea, ${money(y.adjustCut)} kuukaudessa.`);
-    steps.push(`Tuki ${money(y.monthly)} × ${y.months} kk = ${money(y.amount)}. Tuki on veronalaista tuloa.`);
-    box.append(el('ul', { class: 'lines' }, ...steps.map((x) => el('li', {}, x))), paramInfo('yleistuki', r, ctx));
+    steps.push(t('yt.full', { amount: money(y.full), children: r.situation.children > 0 }));
+    if (y.meansCut) steps.push(t('yt.means', { amount: money(y.meansCut) }));
+    if (y.adjustCut) steps.push(t('yt.adjust', { amount: money(y.adjustCut) }));
+    steps.push(t('yt.total', { monthly: money(y.monthly), months: y.months, amount: money(y.amount) }));
   } else if (key === 'opintoraha' || key === 'asumislisa') {
     const o = d.opintotuki;
-    if (o.cancelled) steps.push(`Vuositulosi ylittävät ${o.studyMonths} tukikuukauden tulorajan, joten laskuri jättää ${o.cancelled} kuukautta nostamatta (Kela perisi ne muuten takaisin).`);
-    if (key === 'opintoraha') {
-      steps.push(`Opintoraha ${money(o.monthlyOpintoraha)} × ${o.months} kk${o.guardian ? ` ja huoltajakorotus yhteensä ${money(o.guardian)}` : ''}. Opintoraha on veronalaista tuloa.`);
-    } else {
-      steps.push(`Asumislisä on 80 % vuokrasta kunnan enimmäismäärään asti: ${money(o.monthlyAsumislisa)} × ${o.months} kk. Asumislisä on verotonta.`);
-    }
-    box.append(el('ul', { class: 'lines' }, ...steps.map((x) => el('li', {}, x))), paramInfo('opintotuki', r, ctx));
+    if (o.cancelled) steps.push(t('ot.cancelled', { months: o.studyMonths, cancelled: o.cancelled }));
+    if (key === 'opintoraha') steps.push(t('ot.opintoraha', { monthly: money(o.monthlyOpintoraha), months: o.months, guardian: o.guardian ? money(o.guardian) : null }));
+    else steps.push(t('ot.asumislisa', { monthly: money(o.monthlyAsumislisa), months: o.months }));
   } else if (key === 'asumistuki') {
     const a = d.asumistuki;
-    steps.push(`Tuloina otetaan huomioon ${eurPlain(a.income)} kuukaudessa (palkka, pääomatulot ja veronalaiset etuudet vuoden keskiarvona${r.situation.assets > 10000 ? ', varallisuuden osuus mukaan lukien' : ''}).`);
-    steps.push(`Hyväksyttävät asumismenot ${money(a.accepted)} kuukaudessa (kuntasi ja ruokakuntasi enimmäismäärä ${eurPlain(a.maxCost)}).`);
-    steps.push(`Perusomavastuu ${money(a.ownShare)} kuukaudessa.`);
-    steps.push(`Tuki ${money(a.monthly)} kuukaudessa × ${a.months} kk = ${money(a.amount)}. Asumistuki on verotonta.`);
-    box.append(el('ul', { class: 'lines' }, ...steps.map((x) => el('li', {}, x))), paramInfo('asumistuki', r, ctx));
+    steps.push(t('at.income', { amount: eurPlain(a.income), assets: r.situation.assets > 10000 }));
+    steps.push(t('at.accepted', { amount: money(a.accepted), max: eurPlain(a.maxCost) }));
+    steps.push(t('at.ownShare', { amount: money(a.ownShare) }));
+    steps.push(t('at.total', { monthly: money(a.monthly), months: a.months, amount: money(a.amount) }));
   } else if (key === 'lapsilisa') {
-    box.append(el('p', {}, `Lapsilisä ${money(d.lapsilisa.monthly)} kuukaudessa × 12. Lapsilisä on verotonta.`), paramInfo('lapsilisa', r, ctx));
+    steps.push(t('ll.total', { monthly: money(d.lapsilisa.monthly) }));
   } else if (key === 'toimeentulotuki') {
     const tt = d.toimeentulotuki;
-    steps.push(`Perusosa ${money(tt.basicAmount)} kuukaudessa ja hyväksyttävät asumismenot ${money(tt.acceptedHousing)} kuukaudessa (${r.municipality.name}, kuntakohtainen raja ${eurPlain(tt.maxHousing)}/kk${tt.housingCapped ? ', rajattu kuntarajaan' : ''}${tt.water ? `, lisäksi vesimaksu ${money(tt.water)}/kk` : ''}) = menot yhteensä ${money(tt.expenses)} kuukaudessa.`);
-    steps.push(`Huomioitavat nettotulot ${money(tt.income)} kuukaudessa (nettopalkka, pääomatulot ja ensisijaiset etuudet vuoden keskiarvona${tt.studentLoan ? `, lisäksi opintolaina ${money(tt.studentLoan)}/kk` : ''}${tt.earnedDeduction ? `, ansiotulovähennys −${money(tt.earnedDeduction)}/kk` : ''}).`);
-    if (tt.assetsDeducted) steps.push(`Käytettävissä olevat talletukset ja sijoitukset vähentävät vuotuista tukea ${money(tt.assetsDeducted)}.`);
-    steps.push(`Perustoimeentulotuki noin ${money(tt.monthly)} kuukaudessa = ${money(tt.amount)} vuodessa. Tuki on verotonta. Laskuri ei kysy erillisiä sähkö-, kotivakuutus- tai terveydenhuoltolaskuja.`);
-    box.append(el('ul', { class: 'lines' }, ...steps.map((x) => el('li', {}, x))), paramInfo('toimeentulotuki', r, ctx));
+    steps.push(t('tt.expenses', {
+      basic: money(tt.basicAmount), housing: money(tt.acceptedHousing), name: muniDisplay(r.municipality.name),
+      max: eurPlain(tt.maxHousing), capped: tt.housingCapped, water: tt.water ? money(tt.water) : null, expenses: money(tt.expenses),
+    }));
+    steps.push(t('tt.income', { income: money(tt.income), loan: tt.studentLoan ? money(tt.studentLoan) : null, deduction: tt.earnedDeduction ? money(tt.earnedDeduction) : null }));
+    if (tt.assetsDeducted) steps.push(t('tt.assets', { amount: money(tt.assetsDeducted) }));
+    steps.push(t('tt.total', { monthly: money(tt.monthly), amount: money(tt.amount) }));
   }
+  const paramKey = { opintoraha: 'opintotuki', asumislisa: 'opintotuki' }[key] ?? key;
+  box.append(steps.length > 1 ? el('ul', { class: 'lines' }, ...steps.map((x) => el('li', {}, x))) : el('p', {}, steps[0]), paramInfo(paramKey, r, ctx));
   return box;
 }
 
-function benefitsTable(r) {
+const detailRow = (inner) => el('tr', { class: 'detail-row' }, el('td', { colspan: '3' }, inner));
+
+function linesTable(caption, lines, total, makeToggle) {
+  return el('div', { class: 'table-scroll' }, el('table', { class: 'baseline-lines' },
+    el('caption', { class: 'visually-hidden' }, caption),
+    el('thead', { class: 'visually-hidden' }, el('tr', {},
+      el('th', { scope: 'col' }, t('base.item')), el('th', { scope: 'col' }, t('base.amount')), el('th', { scope: 'col' }, t('base.more')))),
+    el('tbody', {},
+      ...lines.map((line) => el('tr', {},
+        el('th', { scope: 'row' }, label(line.key)),
+        el('td', {}, eurPlain(line.amount)),
+        el('td', { class: 'toggle-cell' }, makeToggle(line)))),
+      el('tr', { class: 'total' }, el('th', { scope: 'row' }, t('base.total')), el('td', {}, eurPlain(total)), el('td')))));
+}
+
+function benefitsBox(r) {
   const ben = r.baseline.benefits;
   const lines = ben.lines.filter((l) => l.amount);
   const box = el('div', {});
   if (lines.length) {
-    const table = el('table', { class: 'baseline-lines' });
-    for (const line of lines) {
-      const row = el('tr', {}, el('th', { scope: 'row' }, LABELS[line.key]), el('td', {}, eurPlain(line.amount)));
-      row.append(el('td', {}, toggleButton('Laskenta ja lähde', () => el('tr', {}, el('td', { colspan: '3' }, benefitExplanation(line.key, r))))));
-      table.append(row);
-    }
-    table.append(el('tr', { class: 'total' }, el('th', { scope: 'row' }, 'Yhteensä'), el('td', {}, eurPlain(ben.total)), el('td')));
-    box.append(table);
+    box.append(linesTable(t('base.benefits', { amount: eurPlain(ben.total) }), lines, ben.total,
+      (line) => toggleButton(t('toggle.benefit'), label(line.key), () => benefitExplanation(line.key, r), detailRow)));
   }
-  const reason = ASUMISTUKI_ZERO[ben.detail.asumistuki.reason];
-  if (reason && r.situation.housing.type !== 'none') box.append(el('p', { class: 'muted small' }, reason));
-  if (ben.detail.toimeentulotuki?.reason === 'aland') {
-    box.append(el('p', { class: 'muted small' }, 'Ahvenanmaalla on oma toimeentulotukilainsäädäntö, joten valtakunnallista perustoimeentulotukea ei lasketa.'));
-  }
-  box.append(el('p', { class: 'muted small' }, 'Laskuri olettaa, että asut yksin tai lastesi kanssa. Puolison, kämppisten tai vanhempien tuloja ei lasketa, joten jos asut heidän kanssaan, asumistuki, yleistuki ja toimeentulotuki voivat olla todellisuudessa pienempiä.'));
+  const reason = ben.detail.asumistuki.reason;
+  if (ASUMISTUKI_ZERO.includes(reason) && r.situation.housing.type !== 'none') box.append(el('p', { class: 'muted small' }, t(`asumistukiZero.${reason}`)));
+  if (ben.detail.toimeentulotuki?.reason === 'aland') box.append(el('p', { class: 'muted small' }, t('base.aland')));
+  box.append(el('p', { class: 'muted small' }, t('base.household')));
   return box;
 }
 
 function baselineSection(r) {
-  const section = el('section', { class: 'card baseline' });
+  const section = el('section', { class: 'card baseline', 'aria-labelledby': 'baseline-title' });
   const tax = r.baseline.incomeTax;
+  const amount = eurPlain(r.baseline.netIncome);
   section.append(
-    el('h2', {}, `Vuoden ${r.year} lailla`),
-    el('p', { class: 'lead' }, r.baseline.benefits.total
-      ? `Kun etuudet lasketaan mukaan ja tuloverot ja maksut vähennetään, sinulle jää noin ${eurPlain(r.baseline.netIncome)} vuodessa.`
-      : `Tuloverojen ja maksujen jälkeen sinulle jää noin ${eurPlain(r.baseline.netIncome)} vuodessa.`),
+    el('h2', { id: 'baseline-title', tabindex: '-1' }, t('base.title', { year: r.year })),
+    el('p', { class: 'lead' }, r.baseline.benefits.total ? t('base.leadWithBenefits', { amount }) : t('base.lead', { amount })),
   );
   section.append(el('details', {}, el('summary', {}, r.baseline.benefits.total
-    ? `Kelan etuudet: ${eurPlain(r.baseline.benefits.total)} vuodessa`
-    : 'Kelan etuudet: ei laskettuja etuuksia'), benefitsTable(r)));
-  const table = el('table', { class: 'baseline-lines' });
-  for (const line of tax.lines) {
-    if (!line.amount) continue;
-    const row = el('tr', {}, el('th', { scope: 'row' }, LABELS[line.key] ?? line.key), el('td', {}, eurPlain(line.amount)));
-    row.append(el('td', {}, toggleButton('Lähde', () => {
+    ? t('base.benefits', { amount: eurPlain(r.baseline.benefits.total) })
+    : t('base.noBenefits')), benefitsBox(r)));
+  const taxLines = tax.lines.filter((l) => l.amount);
+  section.append(el('details', {}, el('summary', {}, t('base.taxes', { amount: eurPlain(tax.total) })),
+    linesTable(t('base.taxes', { amount: eurPlain(tax.total) }), taxLines, tax.total, (line) => toggleButton(t('toggle.tax'), label(line.key), () => {
       const box = el('div', { class: 'detail' });
       for (const key of line.params) box.append(paramInfo(key, r, ctx));
-      return el('tr', {}, el('td', { colspan: '3' }, box));
-    })));
-    table.append(row);
-  }
-  table.append(el('tr', { class: 'total' }, el('th', { scope: 'row' }, 'Yhteensä'), el('td', {}, eurPlain(tax.total)), el('td')));
-  section.append(el('details', {}, el('summary', {}, 'Näin verot muodostuvat'), table,
-    tax.detail.householdDeduction
-      ? el('p', { class: 'muted small' }, `Kotitalousvähennys vähentää veroja enintään ${money(tax.detail.householdDeduction)} vuodessa (TVL 127 c §).`)
-      : null,
-    el('p', { class: 'muted small' }, `Kunnallisvero ${pct(r.municipality.municipalRate)} (${r.municipality.name})${r.person.churchRate ? `, kirkollisvero ${pct(r.person.churchRate)}` : ''}.`)));
-  const vat = r.baseline.consumption.vat;
-  section.append(el('p', {}, `Arvonlisäveroa maksat ostoksissasi arviolta ${eurPlain(vat)} vuodessa niissä tuoteryhmissä, joihin jokin puolue esittää muutoksia${r.household.fuel ? ' (polttoaine mukaan lukien)' : ''}.`));
+      return box;
+    }, detailRow)),
+    tax.detail.householdDeduction ? el('p', { class: 'muted small' }, t('base.householdDeduction', { amount: money(tax.detail.householdDeduction) })) : null,
+    el('p', { class: 'muted small' }, t('base.rates', {
+      rate: pct(r.municipality.municipalRate), name: muniDisplay(r.municipality.name), church: r.person.churchRate ? pct(r.person.churchRate) : null,
+    }))));
+  section.append(el('p', {}, t('base.vat', { amount: eurPlain(r.baseline.consumption.vat), fuel: Boolean(r.household.fuel) })));
   return section;
 }
 
-function shareCard(r) {
-  const card = el('section', { class: 'card share-card' },
-    el('h3', {}, 'Jaa tulos'),
-    el('p', { class: 'muted small' }, 'Jaettava kuva näyttää vain euromääräiset muutokset puolueittain — ei koskaan syöttämiäsi tietoja.'),
+/** Plans in alphabetical order of their name in the current language. */
+function sortedPlans(r) {
+  const collator = new Intl.Collator(lang());
+  return [...r.plans].sort((a, b) => collator.compare(
+    partyName(plans.find((p) => p.id === a.id)),
+    partyName(plans.find((p) => p.id === b.id))));
+}
+
+function summarySection(r, ordered) {
+  const rows = ordered.map((p) => {
+    const name = partyName(plans.find((x) => x.id === p.id));
+    return el('tr', {},
+      el('th', { scope: 'row' }, el('a', { href: `#plan-${p.id}`, class: 'jump' }, name)),
+      el('td', { class: signClass(p.total) }, eur(p.total)));
+  });
+  rows.push(el('tr', { class: 'gov' }, el('th', { scope: 'row' }, el('a', { href: '#plan-government', class: 'jump' }, t('gov.summaryName'))), el('td', {}, eur(0))));
+  const section = el('section', { class: 'card summary', 'aria-labelledby': 'summary-title' },
+    el('h2', { id: 'summary-title' }, t('summary.title')),
+    el('div', { class: 'table-scroll' }, el('table', { class: 'summary-table' },
+      el('caption', {}, t('summary.caption', { year: r.year })),
+      el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, t('summary.party')), el('th', { scope: 'col' }, t('summary.change')))),
+      el('tbody', {}, ...rows))),
+    el('p', { class: 'muted small' }, t('plans.legend')));
+  // In-page links move focus to the card, so keyboard and screen reader users land there too.
+  for (const a of section.querySelectorAll('a.jump')) {
+    a.addEventListener('click', (event) => {
+      const target = document.getElementById(a.getAttribute('href').slice(1));
+      if (!target) return;
+      event.preventDefault();
+      target.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
+      target.focus({ preventScroll: true });
+    });
+  }
+  return section;
+}
+
+function shareCard(r, ordered) {
+  const rows = [
+    ...ordered.map((p) => ({ name: partyName(plans.find((x) => x.id === p.id)), amount: eur(p.total) })),
+    { name: t('gov.summaryName'), amount: eur(0) },
+  ];
+  const card = el('section', { class: 'card share-card', 'aria-labelledby': 'share-title' },
+    el('h2', { id: 'share-title' }, t('share.title')),
+    el('p', { class: 'muted small' }, t('share.text')),
   );
-  const button = el('button', { type: 'button', class: 'secondary' }, 'Luo jaettava kuva');
+  const button = el('button', { type: 'button', class: 'secondary' }, t('share.button'));
   const box = el('div', { class: 'share-box', hidden: true });
   button.addEventListener('click', () => {
-    const dataUrl = renderShareImage(r);
-    const img = el('img', { src: dataUrl, alt: 'Jaettava tuloskuva: puolueiden mallien vaikutus euroina vuodessa', class: 'share-preview' });
-    const download = el('a', { href: dataUrl, download: `mita-jaa-kateen-${r.year}.png`, class: 'button-link' }, 'Lataa kuva (PNG)');
+    const dataUrl = renderShareImage({ year: r.year, rows });
+    const img = el('img', { src: dataUrl, alt: t('share.alt', { rows: rows.map((x) => `${x.name} ${x.amount}`).join(', ') }), class: 'share-preview' });
+    const download = el('a', { href: dataUrl, download: `mita-jaa-kateen-${r.year}-${lang()}.png`, class: 'button-link' }, t('share.download'));
     box.replaceChildren(img, el('div', { class: 'actions' }, download));
     box.hidden = false;
     button.hidden = true;
+    download.focus();
   });
   card.append(button, box);
   return card;
 }
 
-function exportCard(input, r) {
+function exportCard(input, r, ordered) {
+  // The export always uses Finnish names, so files from any language compare directly.
   const payload = {
     year: r.year,
     input,
@@ -540,18 +688,18 @@ function exportCard(input, r) {
   };
   const json = JSON.stringify(payload, null, 2);
 
-  const copyBtn = el('button', { type: 'button', class: 'secondary' }, 'Kopioi JSON');
-  const status = el('span', { class: 'muted small', 'aria-live': 'polite' });
+  const copyBtn = el('button', { type: 'button', class: 'secondary' }, t('export.copy'));
+  const status = el('span', { class: 'muted small', role: 'status' });
   copyBtn.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(json);
-      status.textContent = 'Kopioitu leikepöydälle.';
+      status.textContent = t('export.copied');
     } catch {
-      status.textContent = 'Kopiointi epäonnistui — voit kopioida alla olevasta laatikosta.';
+      status.textContent = t('export.copyFailed');
     }
   });
 
-  const dlBtn = el('button', { type: 'button', class: 'secondary' }, 'Lataa JSON');
+  const dlBtn = el('button', { type: 'button', class: 'secondary' }, t('export.download'));
   dlBtn.addEventListener('click', () => {
     const blob = new Blob([json], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -562,47 +710,61 @@ function exportCard(input, r) {
 
   return el('section', { class: 'card export-card' },
     el('details', {},
-      el('summary', {}, 'Vie laskelma testausta varten (JSON)'),
-      el('p', { class: 'muted small' }, 'Sisältää syöttämäsi tiedot sekä laskelman tulokset. Mitään ei lähetetä minnekään — tiedot pysyvät vain omalla laitteellasi.'),
+      el('summary', {}, t('export.summary')),
+      el('p', { class: 'muted small' }, t('export.text')),
       el('div', { class: 'actions' }, copyBtn, dlBtn, status),
-      el('pre', { class: 'json-out' }, json),
+      inLang('fi', el('pre', { class: 'json-out', tabindex: '0', 'aria-label': t('export.label') }, json)),
     ));
 }
 
-function render(input, r) {
-  const intro = el('section', { class: 'card' },
-    el('h2', {}, 'Puolueiden mallit'),
-    el('p', {}, `Luku kertoo, paljonko enemmän (+) tai vähemmän (−) sinulle jäisi käteen vuodessa kunkin puolueen vaihtoehtobudjetilla kuin vuoden ${r.year} lailla. Puolueet ovat aakkosjärjestyksessä.`),
-    el('p', { class: 'muted small' }, 'Etuuksista mukana ovat yleistuki, yleinen asumistuki, opintoraha ja opintotuen asumislisä, lapsilisä sekä perustoimeentulotuki. Ansiosidonnainen työttömyysturva ja eläkkeet eivät ole mukana.'),
-    el('p', { class: 'muted small' }, 'Malli on staattinen: verojen muutoksen oletetaan siirtyvän hintoihin täysimääräisesti, ja ostosten määrän oletetaan pysyvän ennallaan.'),
+let lastRun = null;
+
+function render(input, r, { focus = true } = {}) {
+  lastRun = { input, result: r };
+  const ordered = sortedPlans(r);
+  const intro = el('section', { class: 'plans-intro', 'aria-labelledby': 'plans-title' },
+    el('h2', { id: 'plans-title' }, t('plans.title')),
+    el('p', {}, t('plans.explain', { year: r.year })),
+    el('p', { class: 'muted small' }, t('plans.benefitsScope')),
+    el('p', { class: 'muted small' }, t('plans.static')),
   );
-  const government = el('article', { class: 'card plan' },
-    el('h3', {}, 'Hallituspuolueet'),
-    el('p', { class: 'big' }, `${eur(0)} vuodessa`),
-    el('p', { class: 'muted small' }, `Hallituksen talousarvioesitys ${r.year} on laskelman vertailutaso, joten muutos siihen on nolla. Oppositiopuolueiden vaihtoehtobudjetit on laadittu samaa talousarviota vastaan.`));
-  const cards = [...r.plans].sort((a, b) => a.party.localeCompare(b.party, 'fi')).map(planCard);
-  result.replaceChildren(baselineSection(r), intro, ...cards, government, shareCard(r), exportCard(input, r));
+  const government = el('article', { class: 'card plan', id: 'plan-government', 'aria-labelledby': 'plan-government-title', tabindex: '-1' },
+    el('h3', { id: 'plan-government-title' }, t('gov.title')),
+    el('p', { class: 'big zero' }, t('perYear', { amount: eur(0) })),
+    el('p', { class: 'muted small' }, t('gov.text', { year: r.year })));
+  const cards = ordered.map((p) => planCard(p, r.year));
+  result.replaceChildren(
+    baselineSection(r),
+    summarySection(r, ordered),
+    intro, ...cards, government,
+    shareCard(r, ordered),
+    exportCard(input, r, ordered));
   result.hidden = false;
+  if (focus) {
+    statusLine.textContent = t('status.done', { count: ordered.length });
+    const heading = document.getElementById('baseline-title');
+    heading.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
+    heading.focus({ preventScroll: true });
+  }
 }
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
+  if (runValidation({ focus: true })) return;
   const input = readForm();
-  const problem = validate(input);
-  formError.hidden = !problem;
-  formError.textContent = problem ?? '';
-  if (problem) return;
   saveInputs();
   try {
     render(input, calculate(input, model));
-    result.scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (error) {
     formError.hidden = false;
-    formError.textContent = `Laskenta epäonnistui: ${error.message}`;
+    formError.textContent = t('err.calc', { message: error.message });
   }
 });
 
-form.addEventListener('input', updatePlaceholders);
+form.addEventListener('input', (event) => {
+  if (event.target.getAttribute?.('aria-invalid') === 'true') clearFieldError(event.target);
+  updatePlaceholders();
+});
 form.addEventListener('change', updatePlaceholders);
 
 restoreInputs();

@@ -5,21 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
   <title>Muutosloki – Mitä jää käteen</title>
   <meta name="description" content="Julkinen muutosloki Mitä jää käteen -laskurin sääntöihin ja puolueiden malleihin.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fi_FI">
   <meta property="og:title" content="Muutosloki – Mitä jää käteen">
   <meta property="og:description" content="Julkinen muutosloki Mitä jää käteen -laskurin sääntöihin ja puolueiden malleihin.">
+  <link rel="alternate" hreflang="fi" href="muutokset.html">
+  <link rel="alternate" hreflang="sv" href="sv/andringar.html">
+  <link rel="alternate" hreflang="en" href="en/changelog.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/changelog.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Siirry sisältöön</a>
   <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">€</span><span>Mitä jää käteen</span></a>
+      <nav class="lang-switch" aria-label="Kieli – Språk – Language">
+        <a href="muutokset.html" lang="fi" hreflang="fi" aria-current="true">Suomi</a>
+        <a href="sv/andringar.html" lang="sv" hreflang="sv">Svenska</a>
+        <a href="en/changelog.html" lang="en" hreflang="en">English</a>
+      </nav>
+    </div>
     <div class="wrap">
-      <a class="brand" href="./">Mitä jää käteen</a>
-      <nav aria-label="Sivuston osiot">
+      <nav class="site-nav" aria-label="Sivuston osiot">
         <a href="menetelma.html">Menetelmä</a>
         <a href="muutokset.html" aria-current="page">Muutosloki</a>
         <a href="tietosuoja.html">Tietosuoja</a>
@@ -28,7 +40,7 @@
     </div>
   </header>
 
-  <main class="wrap prose">
+  <main id="main" class="wrap prose" tabindex="-1">
     <div id="changelog"><p class="muted">Ladataan muutoslokia…</p></div>
     <p class="muted small">Sama loki on repossa tiedostossa <a href="https://github.com/Iisakkahkonen/mita-jaa-kateen/blob/main/CHANGELOG.md">CHANGELOG.md</a>, ja jokainen muutos näkyy myös <a href="https://github.com/Iisakkahkonen/mita-jaa-kateen/commits/main">versiohistoriassa</a>.</p>
   </main>

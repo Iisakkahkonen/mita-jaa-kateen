@@ -5,194 +5,260 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>Mitä jää käteen</title>
-  <meta name="description" content="Näe euroina vuodessa, mitä kunkin puolueen malli tarkoittaisi juuri sinulle. Kaikki lasketaan selaimessasi.">
+  <meta name="color-scheme" content="light dark">
+  <title data-i18n="meta.title">Mitä jää käteen</title>
+  <meta name="description" data-i18n-attr="content:meta.description" content="Näe euroina vuodessa, mitä kunkin puolueen malli tarkoittaisi juuri sinulle. Kaikki lasketaan selaimessasi.">
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="fi_FI">
-  <meta property="og:title" content="Mitä jää käteen – Puolueiden 2027 vaihtoehtobudjetit euroina">
-  <meta property="og:description" content="Näe euroina vuodessa, miten kunkin puolueen vuoden 2027 vaihtoehtobudjetti muuttaisi tulojasi, etuuksiasi ja kulutusverojasi. Kaikki lasketaan selaimessasi.">
+  <meta property="og:locale" data-i18n-attr="content:meta.ogLocale" content="fi_FI">
+  <meta property="og:title" data-i18n-attr="content:meta.ogTitle" content="Mitä jää käteen – Puolueiden 2027 vaihtoehtobudjetit euroina">
+  <meta property="og:description" data-i18n-attr="content:meta.ogDescription" content="Näe euroina vuodessa, miten kunkin puolueen vuoden 2027 vaihtoehtobudjetti muuttaisi tulojasi, etuuksiasi ja kulutusverojasi. Kaikki lasketaan selaimessasi.">
+  <link rel="alternate" hreflang="fi" href="./" data-lang-link="fi">
+  <link rel="alternate" hreflang="sv" href="sv/" data-lang-link="sv">
+  <link rel="alternate" hreflang="en" href="en/" data-lang-link="en">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main" data-i18n="skip">Siirry sisältöön</a>
   <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./" data-page="home"><span class="brand-mark" aria-hidden="true">€</span><span data-i18n="brand">Mitä jää käteen</span></a>
+      <nav class="lang-switch" aria-label="Kieli – Språk – Language">
+        <a href="./" data-lang-link="fi" lang="fi" hreflang="fi" aria-current="true">Suomi</a>
+        <a href="sv/" data-lang-link="sv" lang="sv" hreflang="sv">Svenska</a>
+        <a href="en/" data-lang-link="en" lang="en" hreflang="en">English</a>
+      </nav>
+    </div>
     <div class="wrap">
-      <a class="brand" href="./">Mitä jää käteen</a>
-      <nav aria-label="Sivuston osiot">
-        <a href="menetelma.html">Menetelmä</a>
-        <a href="muutokset.html">Muutosloki</a>
-        <a href="tietosuoja.html">Tietosuoja</a>
-        <a href="https://github.com/Iisakkahkonen/mita-jaa-kateen">Lähdekoodi</a>
+      <nav class="site-nav" data-i18n-attr="aria-label:nav.label" aria-label="Sivuston osiot">
+        <a href="menetelma.html" data-page="methodology" data-i18n="nav.methodology">Menetelmä</a>
+        <a href="muutokset.html" data-page="changelog" data-i18n="nav.changelog">Muutosloki</a>
+        <a href="tietosuoja.html" data-page="privacy" data-i18n="nav.privacy">Tietosuoja</a>
+        <a href="https://github.com/Iisakkahkonen/mita-jaa-kateen" data-i18n="nav.source">Lähdekoodi</a>
       </nav>
     </div>
   </header>
 
-  <main class="wrap">
-    <section class="intro">
-      <h1>Paljonko sinulle jää käteen eri puolueiden malleilla?</h1>
-      <p>Kerro muutama asia tilanteestasi. Näet euroina vuodessa, miten kunkin puolueen vaihtoehtobudjetti muuttaisi sitä, mitä sinulle jää käteen vuoden 2027 lakiin verrattuna.</p>
-      <p class="privacy-note">Mikään kirjoittamasi ei lähde selaimestasi. <a href="tietosuoja.html">Lue lisää</a> tai <a href="https://github.com/Iisakkahkonen/mita-jaa-kateen">tarkista koodi</a>.</p>
+  <main id="main" class="wrap" tabindex="-1">
+    <section class="intro" aria-labelledby="intro-title">
+      <h1 id="intro-title" data-i18n="intro.title">Paljonko sinulle jää käteen eri puolueiden malleilla?</h1>
+      <p class="intro-lead" data-i18n="intro.lead">Kerro muutama asia tilanteestasi. Näet euroina vuodessa, miten kunkin oppositiopuolueen vaihtoehtobudjetti muuttaisi sitä, mitä sinulle jää käteen, verrattuna vuoden 2027 lakiin.</p>
+      <p class="privacy-note" data-i18n-rich="intro.privacy">Mikään kirjoittamasi ei lähde selaimestasi. <a href="tietosuoja.html">Lue lisää</a> tai <a href="https://github.com/Iisakkahkonen/mita-jaa-kateen">tarkista koodi</a>.</p>
     </section>
 
-    <form id="form" class="card" novalidate>
-      <h2>Perustiedot</h2>
+    <form id="form" class="card form" novalidate aria-labelledby="form-title">
+      <h2 id="form-title" data-i18n="form.title">Perustiedot</h2>
+      <p class="hint" data-i18n="form.required">Pakolliset tiedot ovat bruttotulot ja kotikunta. Muissa kentissä on oletus.</p>
 
-      <label for="wage">Bruttotulot työstä, € vuodessa</label>
-      <input id="wage" name="wage" type="number" inputmode="numeric" min="0" step="100" placeholder="esim. 40000" required>
-      <p class="hint">Palkka ennen veroja, mukaan lukien verotettavat luontoisedut (puhelin, auto, lounas). Työsuhdepolkupyörä kysytään erikseen.</p>
-
-      <label for="municipality">Kotikunta</label>
-      <div class="combobox">
-        <input id="municipality" name="municipality" type="text" autocomplete="off"
-          role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="municipality-list"
-          placeholder="Kirjoita kunta, esim. Helsinki" required>
-        <ul id="municipality-list" class="combobox-list" role="listbox" hidden></ul>
+      <div class="field">
+        <label for="wage" data-i18n="wage.label">Bruttotulot työstä, € vuodessa</label>
+        <input id="wage" name="wage" type="number" inputmode="numeric" min="0" step="100" data-i18n-attr="placeholder:wage.placeholder" placeholder="esim. 40000" required aria-describedby="wage-hint">
+        <p class="hint" id="wage-hint" data-i18n="wage.hint">Palkka ennen veroja, mukaan lukien verotettavat luontoisedut (esim. puhelin-, auto- ja lounasetu). Työsuhdepolkupyörä kysytään erikseen.</p>
       </div>
 
-      <label for="church">Kirkkoon kuuluminen</label>
-      <select id="church" name="church">
-        <option value="none">En kuulu kirkkoon</option>
-        <option value="lutheran">Evankelis-luterilainen kirkko</option>
-        <option value="orthodox">Ortodoksinen kirkko</option>
-      </select>
-
-      <label for="housingType">Asuminen</label>
-      <select id="housingType" name="housingType">
-        <option value="rent">Vuokra-asunnossa</option>
-        <option value="rightOfOccupancy">Asumisoikeusasunnossa</option>
-        <option value="ownerShare">Omistusasunnossa (asunto-osakeyhtiö)</option>
-        <option value="ownerHouse">Omistamassani omakotitalossa</option>
-        <option value="none">Muu (esim. vanhempien luona)</option>
-      </select>
-      <div data-show="rent rightOfOccupancy">
-        <label for="rent">Vuokra tai käyttövastike, € kuukaudessa</label>
-        <input id="rent" name="rent" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
-        <p class="hint">Oma osuutesi, jos jaat asunnon muiden kuin perheesi kanssa. Ilman vuokraa asumistukea ja toimeentulotuen asumismenoja ei voi laskea.</p>
+      <div class="field">
+        <label for="municipality" data-i18n="municipality.label">Kotikunta</label>
+        <div class="combobox">
+          <input id="municipality" name="municipality" type="text" autocomplete="off" spellcheck="false"
+            role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="municipality-list"
+            data-i18n-attr="placeholder:municipality.placeholder" placeholder="Kirjoita kunta, esim. Helsinki" required aria-describedby="municipality-hint">
+          <ul id="municipality-list" class="combobox-list" role="listbox" data-i18n-attr="aria-label:municipality.listLabel" aria-label="Kunnat" hidden></ul>
+        </div>
+        <p class="hint" id="municipality-hint" data-i18n="municipality.hint">Kotikunta ratkaisee kunnallisveron ja asumistuen kuntaryhmän. Voit kirjoittaa nimen suomeksi tai ruotsiksi. Valitse nuolinäppäimillä ja Enterillä.</p>
       </div>
-      <div data-show="ownerShare">
-        <label for="maintenance">Hoitovastike, € kuukaudessa</label>
+
+      <div class="field">
+        <label for="church" data-i18n="church.label">Kirkkoon kuuluminen</label>
+        <select id="church" name="church">
+          <option value="none" data-i18n="church.none">En kuulu kirkkoon</option>
+          <option value="lutheran" data-i18n="church.lutheran">Evankelis-luterilainen kirkko</option>
+          <option value="orthodox" data-i18n="church.orthodox">Ortodoksinen kirkko</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="housingType" data-i18n="housing.label">Asuminen</label>
+        <select id="housingType" name="housingType">
+          <option value="rent" data-i18n="housing.rent">Vuokra-asunnossa</option>
+          <option value="rightOfOccupancy" data-i18n="housing.rightOfOccupancy">Asumisoikeusasunnossa</option>
+          <option value="ownerShare" data-i18n="housing.ownerShare">Omistusasunnossa (asunto-osakeyhtiö)</option>
+          <option value="ownerHouse" data-i18n="housing.ownerHouse">Omistamassani omakotitalossa</option>
+          <option value="none" data-i18n="housing.none">Muu (esim. vanhempien luona)</option>
+        </select>
+      </div>
+      <div class="field" data-show="rent rightOfOccupancy">
+        <label for="rent" data-i18n="rent.label">Vuokra tai käyttövastike, € kuukaudessa</label>
+        <input id="rent" name="rent" type="number" inputmode="numeric" min="0" step="1" placeholder="0" aria-describedby="rent-hint">
+        <p class="hint" id="rent-hint" data-i18n="rent.hint">Oma osuutesi, jos jaat asunnon muiden kuin perheesi kanssa. Ilman vuokraa asumistukea ja toimeentulotuen asumismenoja ei voi laskea.</p>
+      </div>
+      <div class="field" data-show="ownerShare">
+        <label for="maintenance" data-i18n="maintenance.label">Hoitovastike, € kuukaudessa</label>
         <input id="maintenance" name="maintenance" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
       </div>
-      <div data-show="ownerShare ownerHouse">
-        <label for="loanInterest">Asuntolainan korot, € kuukaudessa</label>
-        <input id="loanInterest" name="loanInterest" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
-        <p class="hint">Vuoden 2027 laissa omistusasunnosta ei saa yleistä asumistukea, mutta korot ja hoitovastike vaikuttavat toimeentulotukeen ja osan puolueista asumistukimalleihin.</p>
+      <div class="field" data-show="ownerShare ownerHouse">
+        <label for="loanInterest" data-i18n="loanInterest.label">Asuntolainan korot, € kuukaudessa</label>
+        <input id="loanInterest" name="loanInterest" type="number" inputmode="numeric" min="0" step="1" placeholder="0" aria-describedby="loanInterest-hint">
+        <p class="hint" id="loanInterest-hint" data-i18n="loanInterest.hint">Vuoden 2027 laissa omistusasunnosta ei saa yleistä asumistukea. Korot ja hoitovastike vaikuttavat kuitenkin toimeentulotukeen ja joidenkin puolueiden asumistukimalleihin.</p>
       </div>
 
-      <label for="unemployedMonths">Työttömänä vuonna 2027, kuukautta</label>
-      <input id="unemployedMonths" name="unemployedMonths" type="number" inputmode="numeric" min="0" max="12" step="1" placeholder="0">
-      <p class="hint">Kelan yleistuella. Ansiosidonnaista päivärahaa laskuri ei laske.</p>
+      <div class="field">
+        <label for="unemployedMonths" data-i18n="unemployedMonths.label">Työttömänä vuonna 2027, kuukautta</label>
+        <input id="unemployedMonths" name="unemployedMonths" type="number" inputmode="numeric" min="0" max="12" step="1" placeholder="0" aria-describedby="unemployedMonths-hint">
+        <p class="hint" id="unemployedMonths-hint" data-i18n="unemployedMonths.hint">Kelan yleistuella. Laskuri ei laske ansiosidonnaista päivärahaa.</p>
+      </div>
 
-      <label for="studyMonths">Opiskelen korkeakoulussa opintotuella vuonna 2027, kuukautta</label>
-      <input id="studyMonths" name="studyMonths" type="number" inputmode="numeric" min="0" max="12" step="1" placeholder="0">
-      <p class="hint">Jos opintotukikuukautesi ovat loppuneet, jätä 0: silloin lasketaan yleinen asumistuki.</p>
+      <div class="field">
+        <label for="studyMonths" data-i18n="studyMonths.label">Opiskelen korkeakoulussa opintotuella vuonna 2027, kuukautta</label>
+        <input id="studyMonths" name="studyMonths" type="number" inputmode="numeric" min="0" max="12" step="1" placeholder="0" aria-describedby="studyMonths-hint">
+        <p class="hint" id="studyMonths-hint" data-i18n="studyMonths.hint">Jos opintotukikuukautesi ovat loppuneet, jätä 0. Silloin laskuri laskee yleisen asumistuen.</p>
+      </div>
 
-      <fieldset>
-        <legend>Ajatko polttomoottori- tai hybridiautoa?</legend>
-        <label class="inline"><input type="radio" name="drives" value="yes"> Kyllä</label>
-        <label class="inline"><input type="radio" name="drives" value="no" checked> En</label>
+      <fieldset class="field">
+        <legend data-i18n="drives.legend">Ajatko bensiini-, diesel- tai hybridiautoa?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="drives" value="yes"> <span data-i18n="drives.yes">Kyllä</span></label>
+          <label class="choice"><input type="radio" name="drives" value="no" checked> <span data-i18n="drives.no">En</span></label>
+        </div>
       </fieldset>
 
       <details id="more" class="more">
-        <summary>Tarkenna laskelmaa (vapaaehtoinen)</summary>
-        <p class="hint">Jokaisella kentällä on oletus. Tyhjä kenttä tarkoittaa oletusta, joka näkyy harmaana.</p>
+        <summary data-i18n="more.summary">Tarkenna laskelmaa (vapaaehtoinen)</summary>
+        <p class="hint" data-i18n="more.hint">Jokaisella kentällä on oletus. Jos jätät kentän tyhjäksi, laskuri käyttää harmaana näkyvää oletusta.</p>
 
-        <h3>Sinusta</h3>
-        <label for="birthYear">Syntymävuosi</label>
-        <input id="birthYear" name="birthYear" type="number" inputmode="numeric" min="1920" max="2012" step="1" placeholder="esim. 1990">
-        <p class="hint">Vaikuttaa työtulovähennyksen ikäkorotuksiin ja siihen, mitkä maksut peritään. Tyhjänä laskuri olettaa työikäisen aikuisen.</p>
-
-        <label for="children">Alaikäisten lasten määrä, joiden huoltaja olet</label>
-        <input id="children" name="children" type="number" inputmode="numeric" min="0" max="15" step="1" placeholder="0">
-        <label for="childrenUnder3">Joista alle 3-vuotiaita vuonna 2027</label>
-        <input id="childrenUnder3" name="childrenUnder3" type="number" inputmode="numeric" min="0" max="15" step="1" placeholder="0">
-        <label for="children10to17">Joista 10–17-vuotiaita vuonna 2027</label>
-        <input id="children10to17" name="children10to17" type="number" inputmode="numeric" min="0" max="15" step="1" placeholder="0">
-        <p class="hint">Vaikuttaa perustoimeentulotuen lasten perusosiin. Muut lapset lasketaan alle 10-vuotiaina.</p>
-        <label class="inline check"><input id="singleParent" name="singleParent" type="checkbox"> Olen lasten ainoa huoltaja</label>
-        <p class="hint">Laskuri olettaa, että lapset asuvat kanssasi ja että asut ilman puolisoa. Puolison tuloja ei lasketa.</p>
-
-        <h3>Työ</h3>
-        <label for="commuteKm">Työmatkat omalla autolla, km vuodessa</label>
-        <input id="commuteKm" name="commuteKm" type="number" inputmode="numeric" min="0" step="100" placeholder="0">
-        <p class="hint">Edestakaiset matkat kodin ja työpaikan välillä yhteensä, jos oma auto on verotuksessa halvin kulkuneuvo. Esim. 20 km suuntaansa, 220 päivää: 8 800 km.</p>
-
-        <label for="unionFee">Ammattiliiton jäsenmaksu, € vuodessa</label>
-        <input id="unionFee" name="unionFee" type="number" inputmode="numeric" min="0" step="10" placeholder="0">
-        <label for="unemploymentFundFee">Työttömyyskassan jäsenmaksu, € vuodessa</label>
-        <input id="unemploymentFundFee" name="unemploymentFundFee" type="number" inputmode="numeric" min="0" step="10" placeholder="0">
-        <p class="hint">Jos maksat liitolle ja kassalle yhden maksun, liitto kertoo kassan osuuden vuosi-ilmoituksessa.</p>
-
-        <div data-show-unemployed>
-          <label for="wageWhileUnemployed">Työttömyyskuukausina ansaittu palkka, € yhteensä</label>
-          <input id="wageWhileUnemployed" name="wageWhileUnemployed" type="number" inputmode="numeric" min="0" step="10">
-          <p class="hint">Osa bruttotuloistasi työstä. Oletus: koko palkka, jos olet työtön koko vuoden, muuten ei mitään.</p>
+        <h3 data-i18n="more.about">Sinusta</h3>
+        <div class="field">
+          <label for="birthYear" data-i18n="birthYear.label">Syntymävuosi</label>
+          <input id="birthYear" name="birthYear" type="number" inputmode="numeric" min="1920" max="2012" step="1" data-i18n-attr="placeholder:birthYear.placeholder" placeholder="esim. 1990" aria-describedby="birthYear-hint">
+          <p class="hint" id="birthYear-hint" data-i18n="birthYear.hint">Vaikuttaa työtulovähennyksen ikäkorotuksiin ja siihen, mitkä maksut peritään. Jos jätät kentän tyhjäksi, laskuri olettaa työikäisen aikuisen.</p>
         </div>
 
-        <label for="bikeBenefit">Työsuhdepolkupyöräedun arvo, € vuodessa</label>
-        <input id="bikeBenefit" name="bikeBenefit" type="number" inputmode="numeric" min="0" step="10" placeholder="0">
+        <div class="field">
+          <label for="children" data-i18n="children.label">Alaikäisten lasten määrä, joiden huoltaja olet</label>
+          <input id="children" name="children" type="number" inputmode="numeric" min="0" max="15" step="1" placeholder="0">
+        </div>
+        <div class="field">
+          <label for="childrenUnder3" data-i18n="childrenUnder3.label">Joista alle 3-vuotiaita vuonna 2027</label>
+          <input id="childrenUnder3" name="childrenUnder3" type="number" inputmode="numeric" min="0" max="15" step="1" placeholder="0">
+        </div>
+        <div class="field">
+          <label for="children10to17" data-i18n="children10to17.label">Joista 10–17-vuotiaita vuonna 2027</label>
+          <input id="children10to17" name="children10to17" type="number" inputmode="numeric" min="0" max="15" step="1" placeholder="0" aria-describedby="children10to17-hint">
+          <p class="hint" id="children10to17-hint" data-i18n="children10to17.hint">Vaikuttaa perustoimeentulotuen lasten perusosiin. Muut lapset lasketaan alle 10-vuotiaiksi.</p>
+        </div>
+        <div class="field">
+          <label class="check"><input id="singleParent" name="singleParent" type="checkbox" aria-describedby="singleParent-hint"> <span data-i18n="singleParent.label">Olen lasten ainoa huoltaja</span></label>
+          <p class="hint" id="singleParent-hint" data-i18n="singleParent.hint">Laskuri olettaa, että lapset asuvat kanssasi ja että asut ilman puolisoa. Puolison tuloja ei lasketa.</p>
+        </div>
 
-        <label class="inline check"><input id="longTermUnemployedStartingWork" name="longTermUnemployedStartingWork" type="checkbox"> Aloitan vuonna 2027 työn oltuani sitä ennen vähintään 12 kuukautta yhtäjaksoisesti työttömänä työnhakijana</label>
+        <h3 data-i18n="more.work">Työ</h3>
+        <div class="field">
+          <label for="commuteKm" data-i18n="commuteKm.label">Työmatkat omalla autolla, km vuodessa</label>
+          <input id="commuteKm" name="commuteKm" type="number" inputmode="numeric" min="0" step="100" placeholder="0" aria-describedby="commuteKm-hint">
+          <p class="hint" id="commuteKm-hint" data-i18n="commuteKm.hint">Kodin ja työpaikan väliset matkat edestakaisin yhteensä, jos oma auto on verotuksessa halvin kulkuneuvo. Esimerkiksi 20 km suuntaansa 220 päivänä on 8 800 km.</p>
+        </div>
 
-        <h3>Pääomatulot</h3>
-        <label for="capitalIncome">Pääomatulot, € vuodessa</label>
-        <input id="capitalIncome" name="capitalIncome" type="number" inputmode="numeric" min="0" step="100" placeholder="0">
-        <p class="hint">Esim. korot, vuokratulot ja luovutusvoitot vähennysten jälkeen. Osinkojen erityissääntöjä ei lasketa.</p>
+        <div class="field">
+          <label for="unionFee" data-i18n="unionFee.label">Ammattiliiton jäsenmaksu, € vuodessa</label>
+          <input id="unionFee" name="unionFee" type="number" inputmode="numeric" min="0" step="10" placeholder="0">
+        </div>
+        <div class="field">
+          <label for="unemploymentFundFee" data-i18n="unemploymentFundFee.label">Työttömyyskassan jäsenmaksu, € vuodessa</label>
+          <input id="unemploymentFundFee" name="unemploymentFundFee" type="number" inputmode="numeric" min="0" step="10" placeholder="0" aria-describedby="unemploymentFundFee-hint">
+          <p class="hint" id="unemploymentFundFee-hint" data-i18n="unemploymentFundFee.hint">Jos maksat liitolle ja kassalle yhden maksun, liitto kertoo kassan osuuden vuosi-ilmoituksessa.</p>
+        </div>
 
-        <h3>Kotitalousvähennys</h3>
-        <label for="householdWork">Yritykseltä ostettu kotitalous- ja remonttityö, työn osuus € vuodessa</label>
-        <input id="householdWork" name="householdWork" type="number" inputmode="numeric" min="0" step="100" placeholder="0">
-        <label for="householdCareWork">Yritykseltä ostettu hoiva- ja hoitotyö, työn osuus € vuodessa</label>
-        <input id="householdCareWork" name="householdCareWork" type="number" inputmode="numeric" min="0" step="100" placeholder="0">
-        <p class="hint">Työn arvonlisäverollinen osuus yrityksen laskusta (ei tarvikkeita tai matkakuluja). Vuonna 2027 vähennys on 40 %, omavastuu 150 € ja enimmäismäärä 2 100 €. Osa puolueista muuttaisi omavastuuta, prosentteja tai enimmäismäärää.</p>
+        <div class="field" data-show-unemployed>
+          <label for="wageWhileUnemployed" data-i18n="wageWhileUnemployed.label">Työttömyyskuukausina ansaittu palkka, € yhteensä</label>
+          <input id="wageWhileUnemployed" name="wageWhileUnemployed" type="number" inputmode="numeric" min="0" step="10" aria-describedby="wageWhileUnemployed-hint">
+          <p class="hint" id="wageWhileUnemployed-hint" data-i18n="wageWhileUnemployed.hint">Osa bruttotuloistasi työstä. Oletus: koko palkka, jos olet työttömänä koko vuoden, muuten 0.</p>
+        </div>
 
-        <h3>Asumismenot ja varallisuus</h3>
-        <label class="inline check"><input id="waterSeparate" name="waterSeparate" type="checkbox"> Maksan vesimaksun vuokran tai vastikkeen lisäksi</label>
-        <label class="inline check"><input id="heatingSeparate" name="heatingSeparate" type="checkbox"> Maksan lämmityksen itse</label>
-        <div data-show-heating>
-          <label for="heatingRegion">Alue (lämmityskulujen normi)</label>
+        <div class="field">
+          <label for="bikeBenefit" data-i18n="bikeBenefit.label">Työsuhdepolkupyöräedun arvo, € vuodessa</label>
+          <input id="bikeBenefit" name="bikeBenefit" type="number" inputmode="numeric" min="0" step="10" placeholder="0">
+        </div>
+
+        <div class="field">
+          <label class="check"><input id="longTermUnemployedStartingWork" name="longTermUnemployedStartingWork" type="checkbox"> <span data-i18n="longTermUnemployed.label">Aloitan vuonna 2027 työn oltuani sitä ennen vähintään 12 kuukautta yhtäjaksoisesti työttömänä työnhakijana</span></label>
+        </div>
+
+        <h3 data-i18n="more.capital">Pääomatulot</h3>
+        <div class="field">
+          <label for="capitalIncome" data-i18n="capitalIncome.label">Pääomatulot, € vuodessa</label>
+          <input id="capitalIncome" name="capitalIncome" type="number" inputmode="numeric" min="0" step="100" placeholder="0" aria-describedby="capitalIncome-hint">
+          <p class="hint" id="capitalIncome-hint" data-i18n="capitalIncome.hint">Esimerkiksi korot, vuokratulot ja luovutusvoitot vähennysten jälkeen. Osinkojen erityissääntöjä ei lasketa.</p>
+        </div>
+
+        <h3 data-i18n="more.householdDeduction">Kotitalousvähennys</h3>
+        <div class="field">
+          <label for="householdWork" data-i18n="householdWork.label">Yritykseltä ostettu kotitalous- ja remonttityö, työn osuus € vuodessa</label>
+          <input id="householdWork" name="householdWork" type="number" inputmode="numeric" min="0" step="100" placeholder="0" aria-describedby="householdWork-hint">
+        </div>
+        <div class="field">
+          <label for="householdCareWork" data-i18n="householdCareWork.label">Yritykseltä ostettu hoiva- ja hoitotyö, työn osuus € vuodessa</label>
+          <input id="householdCareWork" name="householdCareWork" type="number" inputmode="numeric" min="0" step="100" placeholder="0" aria-describedby="householdWork-hint">
+          <p class="hint" id="householdWork-hint" data-i18n="householdWork.hint">Työn osuus yrityksen laskusta arvonlisäveroineen, ilman tarvikkeita ja matkakuluja. Vuonna 2027 vähennys on 40 %, omavastuu 150 € ja enimmäismäärä 2 100 €. Osa puolueista muuttaisi näitä.</p>
+        </div>
+
+        <h3 data-i18n="more.housingCosts">Asumismenot ja varallisuus</h3>
+        <div class="field">
+          <label class="check"><input id="waterSeparate" name="waterSeparate" type="checkbox"> <span data-i18n="waterSeparate.label">Maksan vesimaksun vuokran tai vastikkeen lisäksi</span></label>
+          <label class="check"><input id="heatingSeparate" name="heatingSeparate" type="checkbox"> <span data-i18n="heatingSeparate.label">Maksan lämmityksen itse</span></label>
+        </div>
+        <div class="field" data-show-heating>
+          <label for="heatingRegion" data-i18n="heatingRegion.label">Alue (lämmityskulujen normi)</label>
           <select id="heatingRegion" name="heatingRegion">
-            <option value="base">Muu Suomi</option>
-            <option value="east">Etelä-Savo, Pohjois-Savo tai Pohjois-Karjala</option>
-            <option value="north">Pohjois-Pohjanmaa, Kainuu tai Lappi</option>
+            <option value="base" data-i18n="heatingRegion.base">Muu Suomi</option>
+            <option value="east" data-i18n="heatingRegion.east">Etelä-Savo, Pohjois-Savo tai Pohjois-Karjala</option>
+            <option value="north" data-i18n="heatingRegion.north">Pohjois-Pohjanmaa, Kainuu tai Lappi</option>
           </select>
         </div>
-        <label for="assets">Talletukset ja sijoitukset, € yhteensä</label>
-        <input id="assets" name="assets" type="number" inputmode="numeric" min="0" step="100" placeholder="0">
-        <p class="hint">Asumistuessa yli 10 000 euron nettovarallisuudesta 20 % lasketaan vuodessa tuloksi, ja 50 000 eurosta alkaen tukea ei saa. Perustoimeentulotuessa käytettävissä olevat talletukset ja sijoitukset vähentävät tukea euro eurosta. Asuntoa, jossa asut, ei lasketa.</p>
+        <div class="field">
+          <label for="assets" data-i18n="assets.label">Talletukset ja sijoitukset, € yhteensä</label>
+          <input id="assets" name="assets" type="number" inputmode="numeric" min="0" step="100" placeholder="0" aria-describedby="assets-hint">
+          <p class="hint" id="assets-hint" data-i18n="assets.hint">Asumistuessa 20 % yli 10 000 euron nettovarallisuudesta lasketaan vuosittain tuloksi, ja jos varallisuutta on vähintään 50 000 euroa, tukea ei saa. Perustoimeentulotuessa käytettävissä olevat talletukset ja sijoitukset vähentävät tukea euro eurosta. Asuntoa, jossa asut, ei lasketa.</p>
+        </div>
 
-        <h3>Auto</h3>
-        <label for="fuelType">Käyttövoima</label>
-        <select id="fuelType" name="fuelType">
-          <option value="petrol">Bensiini</option>
-          <option value="diesel">Diesel</option>
-          <option value="hybrid">Bensiinihybridi</option>
-        </select>
-        <label for="fuelLitres">Polttoainetta, litraa kuukaudessa</label>
-        <input id="fuelLitres" name="fuelLitres" type="number" inputmode="numeric" min="0" step="1">
-        <p class="hint">Oletus on autollisten kotitalouksien keskiarvo kulutustutkimuksesta. Hybridille kannattaa syöttää oma kulutus.</p>
+        <h3 data-i18n="more.car">Auto</h3>
+        <div class="field">
+          <label for="fuelType" data-i18n="fuelType.label">Käyttövoima</label>
+          <select id="fuelType" name="fuelType">
+            <option value="petrol" data-i18n="fuelType.petrol">Bensiini</option>
+            <option value="diesel" data-i18n="fuelType.diesel">Diesel</option>
+            <option value="hybrid" data-i18n="fuelType.hybrid">Bensiinihybridi</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fuelLitres" data-i18n="fuelLitres.label">Polttoainetta, litraa kuukaudessa</label>
+          <input id="fuelLitres" name="fuelLitres" type="number" inputmode="numeric" min="0" step="1" aria-describedby="fuelLitres-hint">
+          <p class="hint" id="fuelLitres-hint" data-i18n="fuelLitres.hint">Oletus on autollisten kotitalouksien keskiarvo kulutustutkimuksesta. Jos ajat hybridillä, syötä oma kulutuksesi.</p>
+        </div>
 
-        <h3>Ostokset, € kuukaudessa</h3>
-        <p class="hint">Oletukset ovat Tilastokeskuksen kulutustutkimuksesta tulotasosi ja perheesi koon mukaan, nykyhinnoin.</p>
-        <div id="spending-fields"></div>
+        <h3 data-i18n="more.spending">Ostokset, € kuukaudessa</h3>
+        <p class="hint" data-i18n="more.spendingHint">Oletukset tulevat Tilastokeskuksen kulutustutkimuksesta tulotasosi ja perheesi koon mukaan, nykyhintoihin korotettuina.</p>
+        <div id="spending-fields" class="spending-grid"></div>
       </details>
 
-      <label class="inline check remember"><input id="remember" type="checkbox"> Muista tiedot tällä laitteella</label>
+      <div class="field remember">
+        <label class="check"><input id="remember" type="checkbox" aria-describedby="remember-hint"> <span data-i18n="remember.label">Muista tiedot tällä laitteella</span></label>
+        <p class="hint" id="remember-hint" data-i18n="remember.hint">Tiedot tallennetaan vain tämän selaimen muistiin. Voit poistaa ne milloin tahansa.</p>
+      </div>
       <div class="actions">
-        <button type="submit">Laske</button>
-        <button type="button" id="forget" class="secondary" hidden>Unohda tietoni</button>
+        <button type="submit" data-i18n="submit">Laske</button>
+        <button type="button" id="forget" class="secondary" data-i18n="forget" hidden>Unohda tietoni</button>
       </div>
       <p id="form-error" class="error" role="alert" hidden></p>
     </form>
 
-    <section id="result" aria-live="polite" hidden></section>
+    <p id="status" class="visually-hidden" role="status"></p>
+    <div id="result" hidden></div>
   </main>
 
   <footer class="site-footer">
     <div class="wrap">
-      <p>Vertailuvuosi 2027. Malli on staattinen: se ei arvioi käyttäytymis-, kasvu- tai työllisyysvaikutuksia. <a href="menetelma.html">Menetelmä</a>.</p>
-      <p>Tekijä Iisak Kähkönen. Ei puoluekytköstä, ei puoluerahoitusta. Koodi MIT, data CC BY 4.0.</p>
+      <p data-i18n-rich="footer.model">Vertailuvuosi 2027. Malli on staattinen: se ei arvioi käyttäytymis-, kasvu- tai työllisyysvaikutuksia. <a href="menetelma.html">Menetelmä</a>.</p>
+      <p data-i18n="footer.author">Tekijä Iisak Kähkönen. Ei puoluekytköstä, ei puoluerahoitusta. Koodi MIT, data CC BY 4.0.</p>
     </div>
   </footer>
 </body>

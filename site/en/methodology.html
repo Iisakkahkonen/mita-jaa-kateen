@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <title>Methodology – Mitä jää käteen</title>
+  <meta name="description" content="How the Mitä jää käteen calculator calculates taxes, benefits and consumption taxes against the 2027 comparison level.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Methodology – Mitä jää käteen">
+  <meta property="og:description" content="How the Mitä jää käteen calculator calculates taxes, benefits and consumption taxes against the 2027 comparison level.">
+  <link rel="alternate" hreflang="fi" href="../menetelma.html">
+  <link rel="alternate" hreflang="sv" href="../sv/metod.html">
+  <link rel="alternate" hreflang="en" href="methodology.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="module" src="../js/sw-register.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">€</span><span>Mitä jää käteen</span></a>
+      <nav class="lang-switch" aria-label="Kieli – Språk – Language">
+        <a href="../menetelma.html" lang="fi" hreflang="fi">Suomi</a>
+        <a href="../sv/metod.html" lang="sv" hreflang="sv">Svenska</a>
+        <a href="methodology.html" lang="en" hreflang="en" aria-current="true">English</a>
+      </nav>
+    </div>
+    <div class="wrap">
+      <nav class="site-nav" aria-label="Site sections">
+        <a href="methodology.html" aria-current="page">Methodology</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="https://github.com/Iisakkahkonen/mita-jaa-kateen">Source code</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap prose" tabindex="-1">
+    <h1>Methodology</h1>
+    <p class="lead">The calculator shows how much more or less you would keep each year under each party’s plan than under the law for 2027. Every party is calculated with the same rules and assumptions.</p>
+
+    <h2>Comparison level</h2>
+    <p>The comparison level is the law for 2027: the government’s budget and its tax decisions as approved by Parliament. The opposition parties’ alternative budgets were written against this same budget, so each plan is described as changes to it. The result covers one year, 2027.</p>
+    <p>Here the government parties’ plan is the comparison level, so their change is €0.</p>
+
+    <h2>Where the parties’ measures come from</h2>
+    <ul>
+      <li><strong>The primary source is the party’s alternative budget.</strong> If the budget states a measure exactly (e.g. a tax rate or a euro amount), it is labelled <em>exact</em>.</li>
+      <li><strong>Gaps are filled from the party’s own documents.</strong> If the budget gives only the direction of a measure or a total, the details are taken from the party’s dissenting opinion in the Finance Committee report (VaVM 28/2026 for tax laws, VaVM 39/2026 for the budget and benefits) or from its election programme. The measure is then labelled <em>interpreted</em>, and the interpretation is explained.</li>
+      <li><strong>Vague measures are not guessed.</strong> If there is only a euro amount without a tax rate or level, the measure is shown under “In the plan but not in the figure”.</li>
+      <li><strong>Taxes on companies</strong> (e.g. corporate income tax) are listed separately and do not show in a person’s result, because there is no agreement on who ends up paying them.</li>
+      <li>Every measure is in a readable file (<a href="https://github.com/Iisakkahkonen/mita-jaa-kateen/tree/main/plans">plans/</a>) with the source document, page number and a quote. All source documents are stored in the repository with checksums.</li>
+    </ul>
+
+    <h2>Labels</h2>
+    <ul>
+      <li><strong>Exact:</strong> the figure is taken directly from the party’s document.</li>
+      <li><strong>Interpreted:</strong> the document leaves details open. The interpretation and its reasoning are shown with the measure behind the <em>Source and calculation</em> button.</li>
+      <li>Every euro has a rule and a source behind it: in the result you can open the calculation of every measure, benefit and tax, the changed parameters and a word-for-word quote from the source.</li>
+      <li>The parties are always shown in alphabetical order, with no colours or logos. The calculator makes no recommendations.</li>
+    </ul>
+
+    <h2>What is calculated</h2>
+    <ul>
+      <li><strong>Taxes and contributions on earned income:</strong> state income tax, municipal and church tax, health insurance contributions, employee pension and unemployment insurance contributions, Yle tax and the main deductions (deduction for the production of income, commuting costs, basic deduction, tax credit for work income and for household expenses, trade union and unemployment fund fees). The calculation follows the Tax Administration’s withholding decision for 2027 and has been tested against the tax rates published by the Ministry of Finance in HE 174/2026.</li>
+      <li><strong>Capital income tax</strong>, simplified: one total of capital income.</li>
+      <li><strong>Value added tax</strong> in the product groups where at least one party proposes changes.</li>
+      <li><strong>Fuel and excise duties</strong> where a party changes them (fuel tax and the biofuel distribution obligation, beer).</li>
+      <li><strong>Kela benefits:</strong> the unemployment benefit (yleistuki, Kela’s unemployment support), general housing allowance, study grant and guardian’s increase, the student housing supplement, child benefit and basic social assistance. The calculation has been tested against Kela’s published examples and income limits. Taxable benefits (unemployment benefit, study grant) are included in taxation. A student with months of student aid left gets the housing supplement; otherwise general housing allowance is used. The months are assumed to fall in the spring and autumn terms. Basic social assistance is calculated as last-resort support after primary benefits and taxes, with each municipality’s 2027 housing cost limits (VNA 765/2026); for a student, an €850 a month student loan counts as income in months of student aid, available assets reduce the year’s support euro for euro, and separate electricity, home insurance or healthcare bills are not asked. Åland has its own social assistance law, so national basic social assistance is not calculated there.</li>
+    </ul>
+
+    <h2>Assumptions</h2>
+    <ul>
+      <li><strong>Static model.</strong> The calculator does not estimate the changes in behaviour, economic growth or employment that the parties themselves claim for their measures.</li>
+      <li><strong>Full price effect.</strong> Changes in VAT and excise duties are assumed to pass fully into consumer prices, and the amount people buy is assumed not to change.</li>
+      <li><strong>Spending defaults</strong> come from Statistics Finland’s Household Budget Survey 2022. Spending per consumption unit is interpolated between income quintiles according to your disposable income and raised to current prices with the consumer price index for each product group. Children count as 0.3 consumption units on the modified OECD scale. You can replace every default with your own figure.</li>
+      <li><strong>The fuel default</strong> is the average for households with a car: fuel spending in the survey converted to litres and divided by the share of households with a car.</li>
+      <li><strong>Age limits</strong> are rounded to the whole year: if you reach an age limit during 2027, the contribution is assumed to apply for the whole year.</li>
+      <li><strong>For benefits, the household is you and your children.</strong> The income of a partner, flatmates or parents is not included, so the result is not exact if you live with them. Earnings-related unemployment allowance is not calculated yet.</li>
+      <li><strong>One adult.</strong> The first version calculates the situation of one adult, including children. A partner, shared household income or day care fees are not calculated yet.</li>
+    </ul>
+
+    <h2>What is not calculated</h2>
+    <ul>
+      <li>Changes to public services and service fees (e.g. social and health care client fees), because their effect depends on how much services are used.</li>
+      <li>Taxation of entrepreneurs and YEL contributions, special rules for dividends, taxation of pension income and forest taxation. They are listed for each party if the party proposes changes to them.</li>
+      <li>City-specific charges such as congestion charges.</li>
+    </ul>
+
+    <h2>Languages</h2>
+    <p>The calculator is in Finnish, Swedish and English. The calculation is exactly the same in every language: the language changes only the text. The source documents are in Finnish, so quotes from sources are always shown in the original language. The names of the parties’ measures and the calculator’s explanations are translated, and each translation is tied to the Finnish text with a checksum: if the Finnish text changes, the tests require the translation to be checked. The changelog is kept in Finnish.</p>
+
+    <h2>Openness</h2>
+    <p>All code, rules, party plans, source documents and tests are in a public repository: <a href="https://github.com/Iisakkahkonen/mita-jaa-kateen">github.com/Iisakkahkonen/mita-jaa-kateen</a>. Every change is recorded in the <a href="changelog.html">changelog</a>. Errors can be reported as issues in the repository.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Made by Iisak Kähkönen. No party affiliation, no party funding. Code MIT, data CC BY 4.0.</p>
+    </div>
+  </footer>
+</body>
+</html>

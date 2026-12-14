@@ -1,4 +1,5 @@
 // Small DOM and formatting helpers. Text always goes in as text nodes, never as HTML.
+import { lang, locale, t, tmap } from './i18n.js';
 
 export function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
@@ -13,104 +14,73 @@ export function el(tag, attrs = {}, ...children) {
   return node;
 }
 
-const whole = new Intl.NumberFormat('fi-FI', { maximumFractionDigits: 0 });
-const percent = new Intl.NumberFormat('fi-FI', { maximumFractionDigits: 2 });
+const formatters = new Map();
+function nf(key, options) {
+  const id = `${locale()}|${key}`;
+  if (!formatters.has(id)) formatters.set(id, new Intl.NumberFormat(locale(), options));
+  return formatters.get(id);
+}
+// Intl uses a hyphen-minus in some locales; show a true minus sign everywhere.
+const minus = (s) => s.replace(/-/g, '−');
 
-/** Signed euros: "+1 234 €", "−56 €", "0 €". */
+/** Signed whole euros: "+1 234 €", "−56 €", "0 €" (English: "+€1,234"). */
 export function eur(x) {
   const r = Math.round(x);
-  if (r === 0) return '0 €';
-  return `${r > 0 ? '+' : '−'}${whole.format(Math.abs(r))} €`;
+  return minus(nf('eur-signed', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0, maximumFractionDigits: 0, signDisplay: 'exceptZero' })
+    .format(r === 0 ? 0 : r));
 }
 
-/** Unsigned euros: "1 234 €". */
+/** Unsigned whole euros: "1 234 €". */
 export function eurPlain(x) {
-  return `${whole.format(Math.round(x))} €`;
+  return minus(nf('eur', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(Math.round(x)));
+}
+
+/** Euros with cents: "1 234,56 €". */
+export function money(x) {
+  return minus(nf('eur2', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(x));
 }
 
 export function pct(fraction) {
-  return `${percent.format(fraction * 100)} %`;
+  // Finnish and Swedish put a space before the per cent sign; English does not.
+  return `${minus(nf('pct', { maximumFractionDigits: 2 }).format(fraction * 100))}${lang() === 'en' ? '' : '\u00a0'}%`;
 }
 
-// Names for parameters and result lines, as shown to people.
-export const LABELS = {
-  stateTax: 'Valtion tulovero',
-  municipalTax: 'Kunnallisvero',
-  churchTax: 'Kirkollisvero',
-  medicalCare: 'Sairaanhoitomaksu',
-  dailyAllowance: 'Päivärahamaksu',
-  pension: 'Työeläkemaksu',
-  unemployment: 'Työttömyysvakuutusmaksu',
-  yleTax: 'Yleisradiovero',
-  alandMediaFee: 'Ahvenanmaan mediamaksu',
-  capitalTax: 'Pääomatulovero',
-  stateScale: 'Valtion tuloveroasteikko',
-  incomeAcquisitionDeduction: 'Tulonhankkimisvähennys',
-  commutingDeduction: 'Matkakuluvähennys',
-  unemploymentFundFeeDeduction: 'Työttömyyskassan jäsenmaksun vähennys',
-  unionFeeDeduction: 'Ammattiliiton jäsenmaksun vähennys',
-  bikeBenefitTaxFree: 'Työsuhdepolkupyöräedun verovapaus',
-  employeePensionRate: 'Palkansaajan työeläkemaksu',
-  employeeUnemploymentRate: 'Palkansaajan työttömyysvakuutusmaksu',
-  dailyAllowanceContribution: 'Sairausvakuutuksen päivärahamaksu',
-  medicalCareContribution: 'Sairausvakuutuksen sairaanhoitomaksu',
-  basicDeduction: 'Perusvähennys',
-  workIncomeDeduction: 'Työtulovähennys',
-  householdDeduction: 'Kotitalousvähennys',
-  alandStateRateReduction: 'Ahvenanmaan valtionveron alennus',
-  alandBasicDeduction: 'Ahvenanmaan perusvähennys',
-  capitalIncomeTax: 'Pääomatulovero',
-  ageLimits: 'Ikärajat',
-  municipalRate: 'Kunnan tuloveroprosentti',
-  churchRate: 'Seurakunnan tuloveroprosentti',
-  vatRates: 'Arvonlisäverokannat',
-  vatGroupRates: 'Tuoteryhmien arvonlisäverokannat',
-  priceChanges: 'Valmisteverojen hintavaikutus',
-  fuelExcise: 'Polttoaineen valmistevero',
-  fuelPumpPrice: 'Polttoaineen pumppuhinta (jakeluvelvoite)',
-  fuel: 'Polttoaine',
-  food: 'Ruoka ja alkoholittomat juomat',
-  restaurants: 'Ravintolat ja kahvilat',
-  accommodation: 'Majoitus',
-  medicines: 'Lääkkeet',
-  cultureSport: 'Kulttuuri-, liikunta- ja virkistyspalvelut',
-  books: 'Kirjat',
-  publicTransport: 'Joukkoliikenne',
-  taxi: 'Taksi',
-  otherPassengerTransport: 'Kotimaan lennot ja laivat',
-  repairs: 'Vaatteiden ja kenkien korjaus',
-  beer: 'Olut',
-  hygieneProducts: 'Kuukautissuojat, inkontinenssisuojat ja vaipat',
-  otherGeneral: 'Muut yleisen verokannan ostokset',
-  // Benefits: result lines and parameters.
-  yleistuki: 'Yleistuki (työttömyys)',
-  opintoraha: 'Opintoraha',
-  asumislisa: 'Opintotuen asumislisä',
-  asumistuki: 'Yleinen asumistuki',
-  lapsilisa: 'Lapsilisä',
-  toimeentulotuki: 'Perustoimeentulotuki',
-  opintotuki: 'Opintotuki',
-  indexFactors: 'Indeksitarkistus',
-};
+/** A plain number in the current language's format. */
+export function num(x) {
+  return minus(nf('num', { maximumFractionDigits: 3 }).format(x));
+}
+
+/** Name of a result line or parameter, as shown to people. */
+export const label = (key) => tmap('labels', key) ?? key;
+
+/** Marks a node's language when it differs from the page language (e.g. Finnish quotes). */
+export function inLang(docLang, node) {
+  if (docLang && docLang !== lang()) node.setAttribute('lang', docLang);
+  return node;
+}
 
 /** A list of cited sources: title, publisher, where in the document, and the quoted wording. */
 export function sourceList(list, ctx) {
   return el('ul', { class: 'sources' }, ...list.map((s) => {
     const meta = ctx.sources[s.id];
+    // Source documents are in Finnish unless the manifest says otherwise.
+    const docLang = meta?.lang ?? 'fi';
     return el('li', {},
-      meta ? el('a', { href: meta.url, rel: 'noopener noreferrer' }, meta.title) : s.id,
-      meta?.publisher ? el('span', { class: 'muted' }, ` · ${meta.publisher}`) : null,
-      s.locator ? el('div', { class: 'muted small' }, s.locator) : null,
-      s.excerpt ? el('blockquote', {}, s.excerpt) : null);
+      meta ? inLang(docLang, el('a', { href: meta.url, rel: 'noopener noreferrer' }, meta.title)) : s.id,
+      meta?.publisher ? el('span', { class: 'muted' }, ' · ', inLang(docLang, el('span', {}, meta.publisher))) : null,
+      s.locator ? inLang(docLang, el('div', { class: 'muted small' }, s.locator)) : null,
+      s.excerpt ? el('figure', { class: 'quote' },
+        inLang(docLang, el('blockquote', {}, s.excerpt)),
+        docLang !== lang() ? el('figcaption', { class: 'muted small' }, t('source.original')) : null) : null);
   }));
 }
 
 /** Explains one baseline parameter: its value, unit, source and notes. */
 export function paramInfo(key, result, ctx) {
-  const box = el('div', { class: 'param' }, el('h5', {}, LABELS[key] ?? key));
+  const box = el('div', { class: 'param' }, el('h4', {}, label(key)));
   if (key === 'municipalRate' || key === 'churchRate') {
     const value = key === 'municipalRate' ? result.municipality.municipalRate : result.person.churchRate;
-    box.append(el('p', {}, `${result.municipality.name}: ${pct(value)}`), sourceList([{ ...ctx.municipalities.source, excerpt: '' }], ctx));
+    box.append(el('p', {}, `${ctx.muniName(result.municipality.name)}: ${pct(value)}`), sourceList([{ ...ctx.municipalities.source, excerpt: '' }], ctx));
     return box;
   }
   const entry = ctx.files.incomeTax.params[key] ?? ctx.files.consumption.params[key] ?? ctx.files.benefits.params[key];
@@ -121,77 +91,23 @@ export function paramInfo(key, result, ctx) {
     srcs.push({ ...ctx.toimeentulotukiHousing.source, excerpt: '' });
   }
   box.append(sourceList(srcs, ctx));
-  if (entry.note) box.append(el('p', { class: 'small' }, entry.note));
+  const note = ctx.paramNote(key, entry.note);
+  if (note) box.append(el('p', { class: 'small' }, note));
   return box;
 }
 
-// Names for the fields inside parameter values.
-const FIELD_LABELS = {
-  from: 'alkaen', to: 'asti', rate: 'prosentti', taxAtFrom: 'vero alarajan kohdalla', max: 'enimmäismäärä',
-  perChild: 'lapsikorotus', phaseOut: 'pieneneminen', ageRaises: 'ikäkorotukset', fromAge: 'ikä vähintään',
-  toAge: 'ikä alle', amount: 'korotus', longTermUnemployedRaise: 'korotus pitkäaikaistyöttömyyden jälkeen',
-  selfShare: 'omavastuu', perKmOwnCar: 'oma auto, €/km', deductible: 'vähennyskelpoinen', multiplier: 'kerroin', careRate: 'hoiva- ja hoitotyö, prosentti',
-  threshold: 'tuloraja', upperRate: 'korotettu prosentti', method: 'laskutapa', general: 'yleinen kanta',
-  reduced: 'alennettu kanta', petrol: 'bensiini', diesel: 'diesel', surchargeRate: 'lisäprosentti',
-  phaseOutRate: 'pienenemisprosentti', taxYear: 'verovuosi',
-  untilAgeByBirthYear: 'yläikäraja syntymävuoden mukaan', bornUpTo: 'syntynyt viimeistään', age: 'ikä enintään',
-  // Benefits
-  nationalPension: 'kansaneläkeindeksiin sidotut määrät, kerroin', housingCosts: 'enimmäisasumismenot, kerroin',
-  dailyAmount: 'päiväraha, €', daysPerMonth: 'maksupäiviä kuukaudessa', adjustmentRate: 'palkasta vähennetään tuesta',
-  protectedEarnings: 'suojaosa, €/kk', meansTest: 'tarveharkinta (muut tulot)', childIncrease: 'lapsikorotus, €/päivä',
-  one: '1 lapsi', two: '2 lasta', threeOrMore: '3 lasta tai enemmän', ageFrom: 'ikä vähintään', ageTo: 'ikä enintään',
-  ownShare: 'perusomavastuu', base: 'tuloraja, €/kk', perAdult: 'lisäys aikuista kohden, €', minimum: 'jätetään huomiotta, jos alle €',
-  earnedIncomeDeduction: 'ansiotulovähennys palkasta, €/kk', minimumPayment: 'pienin maksettava tuki, €/kk',
-  maxCosts: 'enimmäisasumismenot, €/kk', byPersons: 'henkilömäärän mukaan (1, 2, 3, 4)', perExtraPerson: 'jokaista seuraavaa henkilöä kohden',
-  capital: 'pääkaupunkiseutu', helsinki: 'Helsinki', cities: 'muut suuret kaupungit', other: 'muut kunnat',
-  municipalityGroups: 'kuntaryhmät', water: 'vesinormi', perPerson: 'henkilöä kohden, €/kk', heating: 'lämmitysnormi',
-  first: 'ensimmäinen henkilö, €/kk', east: 'Itä-Suomi', north: 'Pohjois-Suomi',
-  assetTest: 'varallisuusharkinta', enabled: 'käytössä', thresholdOneAdult: 'varallisuusraja yksin asuvalle, €', cutoff: 'tukea ei saa, kun varallisuus vähintään €',
-  owners: 'omistusasunnot', eligible: 'tukeen oikeutettu', interestShare: 'asuntolainan koroista hyväksytään',
-  shareMaintenanceCapShare: 'hoitomenot enintään osuus enimmäismenoista', financingCapShare: 'rahoitusmenot enintään osuus enimmäismenoista',
-  houseMaintenance: 'omakotitalon hoitomenot', studentsEligible: 'opiskelijat yleisen asumistuen piirissä', aland: 'Ahvenanmaa',
-  opintorahaAddition: 'tasokorotus, €/kk', guardianIncrease: 'huoltajakorotus, €/kk',
-  guardianPerExtraChild: 'huoltajakorotus jokaisesta seuraavasta lapsesta, €/kk', guardianPerExtraChildFromMonth: 'alkaen kuukaudesta',
-  asumislisa: 'asumislisä', incomeLimits: 'vuositulorajat', perSupportMonth: 'tukikuukautta kohden, €', perOtherMonth: 'muuta kuukautta kohden, €',
-  tolerance: 'ylitysvara, €', byOrder: 'lapsen järjestyksen mukaan, €/kk', under3Supplement: 'alle 3-vuotiaan korotus, €/kk',
-  singleParentSupplement: 'yksinhuoltajakorotus, €/kk', opintoraha: 'opintoraha, €/kk',
-  basicAmounts: 'perusosat, €/kk', single: 'yksin asuva', singleParent: 'yksinhuoltaja',
-  adultWithParents: 'vanhempansa luona asuva 18 v. täyttänyt',
-  child10to17: '10–17-v. lapsi (1., 2., 3.+)', childUnder10: 'alle 10-v. lapsi (1., 2., 3.+)',
-  lapsilisaExempt: 'lapsilisä etuoikeutettua tuloa (ei vähennä tukea)',
-  waterMaxPerPerson: 'vesimaksun enimmäismäärä henkilöä kohden, €/kk',
-  studentLoanPerMonth: 'tulona huomioitava opintolaina opintotukikuukausina, €/kk',
-};
-// Field names whose meaning depends on the parameter they belong to.
-const FIELD_LABELS_IN = {
-  ownShare: { rate: 'osuus tulorajan ylittävistä tuloista', perChild: 'lisäys lasta kohden, €' },
-  meansTest: { threshold: 'tuloraja, €/kk', rate: 'tulorajan ylittävästä osasta vähennetään' },
-  assetTest: { rate: 'rajan ylittävästä varallisuudesta tuloksi vuodessa' },
-  asumistuki: { rate: 'korvausaste' },
-  asumislisa: { rate: 'osuus vuokrasta', municipalityGroups: 'kuntaryhmät' },
-  aland: { rate: 'korvausaste' },
-  heating: { base: 'Muu Suomi' },
-  unemployment: { toAge: 'ikä enintään' },
-  dailyAllowance: { toAge: 'ikä enintään' },
-  alandMediaFee: { amount: 'määrä, €' },
-  toimeentulotuki: { earnedIncomeDeduction: 'ansiotulovähennys nettopalkasta, €/kk' },
-  householdDeduction: { rate: 'tavanomainen kotitalous- ja remonttityö', careRate: 'hoiva- ja hoitotyö', max: 'enimmäismäärä, €/v', selfShare: 'omavastuu, €/v' },
-};
 const PERCENT_FIELDS = new Set(['rate', 'careRate', 'upperRate', 'general', 'reduced', 'surchargeRate', 'phaseOutRate', 'adjustmentRate', 'interestShare', 'shareMaintenanceCapShare', 'financingCapShare']);
 const PERCENT_PARAMS = new Set(['employeePensionRate', 'employeeUnemploymentRate', 'vatGroupRates', 'priceChanges', 'alandStateRateReduction']);
-const METHODS = { flat: '30 % / 34 % (pääomatuloveroasteikko)', earnedScale: 'valtion ansiotuloasteikko ja kunnallisvero' };
-const num = new Intl.NumberFormat('fi-FI', { maximumFractionDigits: 3 });
-const dec2 = new Intl.NumberFormat('fi-FI', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 function formatScalar(v, asPercent) {
   if (v === null) return '—';
-  if (typeof v === 'boolean') return v ? 'kyllä' : 'ei';
-  if (typeof v === 'string') return METHODS[v] ?? v;
+  if (typeof v === 'boolean') return v ? t('value.yes') : t('value.no');
+  if (typeof v === 'string') return tmap('methods', v) ?? v;
   if (asPercent) return pct(v);
   if (typeof v === 'number' && !Number.isInteger(v) && Math.abs(v * 100 - Math.round(v * 100)) < 1e-9) {
-    return dec2.format(v);
+    return minus(nf('dec2', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(v));
   }
-  return num.format(v);
+  return num(v);
 }
 
 const isPlain = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
@@ -202,35 +118,48 @@ const isPlain = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
  */
 export function formatValue(param, value, shape) {
   if (param === 'stateScale' && Array.isArray(value)) {
-    return el('table', { class: 'scale' },
-      el('tr', {}, el('th', {}, 'Tulo alkaen €'), el('th', {}, 'Vero alarajalla €'), el('th', {}, '%')),
-      ...value.map((b) => el('tr', {}, el('td', {}, num.format(b.from)), el('td', {}, num.format(b.taxAtFrom)), el('td', {}, pct(b.rate)))));
+    return el('div', { class: 'table-scroll' }, el('table', { class: 'scale' },
+      el('caption', { class: 'visually-hidden' }, t('scale.caption')),
+      el('thead', {}, el('tr', {},
+        el('th', { scope: 'col' }, t('scale.from')),
+        el('th', { scope: 'col' }, t('scale.taxAtFrom')),
+        el('th', { scope: 'col' }, t('scale.rate')))),
+      el('tbody', {}, ...value.map((b) => el('tr', {}, el('td', {}, num(b.from)), el('td', {}, num(b.taxAtFrom)), el('td', {}, pct(b.rate)))))));
   }
   if (param === 'phaseOut' && value && !Array.isArray(value)) {
-    return el('span', {}, `${num.format(value.from)}–${value.to === null ? '' : `${num.format(value.to)} `}€: ${pct(value.rate)}`);
+    return el('span', {}, `${num(value.from)}–${value.to === null ? '' : `${num(value.to)} `}€: ${pct(value.rate)}`);
   }
   if (param === 'ageRaises' && value && !Array.isArray(value)) {
-    const ages = value.toAge === null ? `${value.fromAge} v. täyttäneet` : `${value.fromAge}–${value.toAge - 1} v.`;
-    return el('span', {}, `${ages}: +${num.format(value.amount)} €`);
+    const ages = value.toAge === null
+      ? t('ageRaises.over', { from: value.fromAge })
+      : t('ageRaises.range', { from: value.fromAge, to: value.toAge - 1 });
+    return el('span', {}, `${ages}: +${num(value.amount)} €`);
   }
   if (param === 'untilAgeByBirthYear' && value && !Array.isArray(value)) {
-    const born = value.bornUpTo === null ? 'myöhemmin syntyneet' : `–${value.bornUpTo} syntyneet`;
-    return el('span', {}, `${born}: ${value.age} v. asti`);
+    const born = value.bornUpTo === null ? t('untilAge.later') : t('untilAge.bornUpTo', { year: value.bornUpTo });
+    return el('span', {}, t('untilAge.until', { born, age: value.age }));
   }
   const percentParam = PERCENT_PARAMS.has(param);
   if (value === null || typeof value !== 'object') return el('span', {}, formatScalar(value, percentParam));
   if (Array.isArray(value)) {
-    if (!value.length) return el('span', {}, 'ei mitään');
+    if (!value.length) return el('span', {}, t('value.none'));
     if (value.every((v) => typeof v !== 'object')) return el('span', {}, value.map((v) => formatScalar(v, percentParam)).join('; '));
     return el('ul', { class: 'values' }, ...value.map((item) => el('li', {}, formatValue(param, item))));
   }
   const keys = Object.keys(value).filter((k) => !isPlain(shape) || k in shape);
-  if (!keys.length) return el('span', {}, 'ei poikkeuksia');
+  if (!keys.length) return el('span', {}, t('value.noExceptions'));
   return el('ul', { class: 'values' }, ...keys.map((k) => {
     const v = value[k];
-    const label = FIELD_LABELS_IN[param]?.[k] ?? FIELD_LABELS[k] ?? LABELS[k] ?? k;
-    if (v && typeof v === 'object') return el('li', {}, `${label}: `, formatValue(k, v, isPlain(shape) ? shape[k] : undefined));
-    if (k === 'taxYear') return el('li', {}, `${label}: ${v}`);
-    return el('li', {}, `${label}: ${formatScalar(v, percentParam || PERCENT_FIELDS.has(k))}`);
+    const name = tmap('fieldLabelsIn', param)?.[k] ?? tmap('fieldLabels', k) ?? tmap('labels', k) ?? k;
+    if (v && typeof v === 'object') return el('li', {}, `${name}: `, formatValue(k, v, isPlain(shape) ? shape[k] : undefined));
+    if (k === 'taxYear') return el('li', {}, `${name}: ${v}`);
+    return el('li', {}, `${name}: ${formatScalar(v, percentParam || PERCENT_FIELDS.has(k))}`);
   }));
+}
+
+// --- Static page text -------------------------------------------------------------
+
+/** Builds DOM nodes from translated text with [link](target) markup. */
+export function richNodes(parts, resolve) {
+  return parts.map((p) => (typeof p === 'string' ? p : el('a', { href: resolve(p.href) }, p.text)));
 }

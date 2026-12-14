@@ -1,8 +1,19 @@
 // Service worker: network first, cache as fallback, same-origin only.
 // Keeps the site usable offline after one visit, and never touches other hosts.
-const CACHE = 'mjk-v1';
+// The pages of every language are cached on install, so switching language works offline too.
+const CACHE = 'mjk-v2';
+const PRECACHE = [
+  './', 'menetelma.html', 'muutokset.html', 'tietosuoja.html',
+  'sv/', 'sv/metod.html', 'sv/andringar.html', 'sv/dataskydd.html',
+  'en/', 'en/methodology.html', 'en/changelog.html', 'en/privacy.html',
+  'css/style.css', 'favicon.svg',
+];
 
-self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('install', (event) => {
+  self.skipWaiting();
+  // Best effort: a page that fails to download is simply cached on first visit instead.
+  event.waitUntil(caches.open(CACHE).then((cache) => Promise.all(PRECACHE.map((path) => cache.add(path).catch(() => {})))));
+});
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <title>Privacy – Mitä jää käteen</title>
+  <meta name="description" content="The Mitä jää käteen calculator runs entirely in your browser and sends nothing you type anywhere.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Privacy – Mitä jää käteen">
+  <meta property="og:description" content="The Mitä jää käteen calculator runs entirely in your browser and sends nothing you type anywhere.">
+  <link rel="alternate" hreflang="fi" href="../tietosuoja.html">
+  <link rel="alternate" hreflang="sv" href="../sv/dataskydd.html">
+  <link rel="alternate" hreflang="en" href="privacy.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="module" src="../js/sw-register.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">€</span><span>Mitä jää käteen</span></a>
+      <nav class="lang-switch" aria-label="Kieli – Språk – Language">
+        <a href="../tietosuoja.html" lang="fi" hreflang="fi">Suomi</a>
+        <a href="../sv/dataskydd.html" lang="sv" hreflang="sv">Svenska</a>
+        <a href="privacy.html" lang="en" hreflang="en" aria-current="true">English</a>
+      </nav>
+    </div>
+    <div class="wrap">
+      <nav class="site-nav" aria-label="Site sections">
+        <a href="methodology.html">Methodology</a>
+        <a href="changelog.html">Changelog</a>
+        <a href="privacy.html" aria-current="page">Privacy</a>
+        <a href="https://github.com/Iisakkahkonen/mita-jaa-kateen">Source code</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap prose" tabindex="-1">
+    <h1>Privacy</h1>
+    <p class="lead">Nothing you type leaves your browser.</p>
+
+    <h2>What this means in practice</h2>
+    <ul>
+      <li><strong>Everything is calculated on your device.</strong> The site has no server that would receive your data. The calculation runs in your browser with JavaScript.</li>
+      <li><strong>No database, no user accounts.</strong> We store nothing, because we receive nothing.</li>
+      <li><strong>No analytics, no cookies.</strong> We do not track visits or use advertising or statistics tools.</li>
+      <li><strong>No third parties.</strong> All scripts, styles and fonts come from this same site. The page’s security setting (Content Security Policy) stops the browser from loading anything from elsewhere.</li>
+      <li><strong>Works offline.</strong> Once the page has loaded, you can disconnect from the network and still calculate. This also shows that nothing is sent anywhere.</li>
+    </ul>
+
+    <h2>Saving</h2>
+    <p>If you want, you can save your answers in this browser’s own memory so that you do not need to type them again. This is always optional, and the data can be deleted with one click. Even then, the data does not leave your device.</p>
+    <p>Your choice of language is not stored anywhere. The language shows only in the page address (e.g. <code>/sv/</code> or <code>/en/</code>).</p>
+
+    <h2>Sharing</h2>
+    <p>The share image shows only euro amounts, never what you typed.</p>
+
+    <h2>Hosting</h2>
+    <p>The site is static and hosted on GitHub Pages. As the service provider, GitHub may log technical data, such as the IP address, when the page is loaded, like any web server. What you type never passes through GitHub.</p>
+
+    <h2>Check for yourself</h2>
+    <p>All the source code is open: <a href="https://github.com/Iisakkahkonen/mita-jaa-kateen">github.com/Iisakkahkonen/mita-jaa-kateen</a>. In the Network tab of your browser’s developer tools you can see that the page sends no data anywhere.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Made by Iisak Kähkönen. No party affiliation, no party funding. Code MIT, data CC BY 4.0.</p>
+    </div>
+  </footer>
+</body>
+</html>

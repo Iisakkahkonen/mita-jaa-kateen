@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <title>Metod – Mitä jää käteen</title>
+  <meta name="description" content="Hur kalkylatorn Mitä jää käteen räknar ut skatter, förmåner och konsumtionsskatter mot jämförelsenivån 2027.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="sv_FI">
+  <meta property="og:title" content="Metod – Mitä jää käteen">
+  <meta property="og:description" content="Hur kalkylatorn Mitä jää käteen räknar ut skatter, förmåner och konsumtionsskatter mot jämförelsenivån 2027.">
+  <link rel="alternate" hreflang="fi" href="../menetelma.html">
+  <link rel="alternate" hreflang="sv" href="metod.html">
+  <link rel="alternate" hreflang="en" href="../en/methodology.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="module" src="../js/sw-register.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Hoppa till innehållet</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">€</span><span>Mitä jää käteen</span></a>
+      <nav class="lang-switch" aria-label="Kieli – Språk – Language">
+        <a href="../menetelma.html" lang="fi" hreflang="fi">Suomi</a>
+        <a href="metod.html" lang="sv" hreflang="sv" aria-current="true">Svenska</a>
+        <a href="../en/methodology.html" lang="en" hreflang="en">English</a>
+      </nav>
+    </div>
+    <div class="wrap">
+      <nav class="site-nav" aria-label="Webbplatsens delar">
+        <a href="metod.html" aria-current="page">Metod</a>
+        <a href="andringar.html">Ändringslogg</a>
+        <a href="dataskydd.html">Dataskydd</a>
+        <a href="https://github.com/Iisakkahkonen/mita-jaa-kateen">Källkod</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap prose" tabindex="-1">
+    <h1>Metod</h1>
+    <p class="lead">Kalkylatorn visar hur mycket mer eller mindre du skulle ha kvar i handen per år med varje partis modell än med lagen för 2027. Alla partier räknas med samma regler och antaganden.</p>
+
+    <h2>Jämförelsenivå</h2>
+    <p>Jämförelsenivån är lagen för 2027: regeringens budget och dess skattebeslut så som riksdagen godkänner dem. Oppositionspartiernas alternativa budgetar har gjorts upp mot samma budget, så varje modell beskrivs som ändringar i den. Resultatet gäller ett år, 2027.</p>
+    <p>Regeringspartiernas modell är här jämförelsenivån, så deras förändring är 0 €.</p>
+
+    <h2>Var partiernas åtgärder kommer ifrån</h2>
+    <ul>
+      <li><strong>Den primära källan är partiets alternativa budget.</strong> Om budgeten anger åtgärden exakt (t.ex. en skattesats eller ett eurobelopp) märks den som <em>exakt</em>.</li>
+      <li><strong>Luckor fylls i med partiets egna dokument.</strong> Om budgeten bara anger åtgärdens riktning eller totalbelopp hämtas genomförandet ur partiets reservation till finansutskottets betänkande (för skattelagarna FiUB 28/2026, för budgeten och förmånerna FiUB 39/2026) eller ur valprogrammet. Då märks åtgärden som <em>tolkad</em>, och tolkningen förklaras.</li>
+      <li><strong>Vaga åtgärder gissas inte.</strong> Om det bara finns ett eurobelopp utan skattesats eller nivå visas åtgärden under ”I modellen men inte med i siffran”.</li>
+      <li><strong>Skatter som riktas mot företag</strong> (t.ex. samfundsskatt) listas separat och syns inte i personens resultat, eftersom det inte finns enighet om vem som till slut betalar dem.</li>
+      <li>Varje åtgärd finns i en läsbar fil (<a href="https://github.com/Iisakkahkonen/mita-jaa-kateen/tree/main/plans">plans/</a>) med källdokument, sidnummer och citat. Alla källdokument har sparats i repot med kontrollsummor.</li>
+    </ul>
+
+    <h2>Märkningar</h2>
+    <ul>
+      <li><strong>Exakt:</strong> siffran kommer direkt från partiets dokument.</li>
+      <li><strong>Tolkad:</strong> dokumentet lämnar detaljer öppna. Tolkningen och motiveringen finns vid åtgärden bakom knappen <em>Källa och beräkning</em>.</li>
+      <li>Bakom varje euro finns en regel och en källa: i resultatet kan du öppna beräkningen för varje åtgärd, förmån och skatt, de ändrade parametrarna och ett ordagrant citat ur källan.</li>
+      <li>Partierna visas alltid i alfabetisk ordning, utan färger eller logotyper. Kalkylatorn ger inga rekommendationer.</li>
+    </ul>
+
+    <h2>Vad som räknas ut</h2>
+    <ul>
+      <li><strong>Skatter och avgifter på förvärvsinkomster:</strong> statlig inkomstskatt, kommunal- och kyrkoskatt, sjukförsäkringspremier, arbetspensions- och arbetslöshetsförsäkringspremie, rundradioskatt samt de viktigaste avdragen (avdrag för inkomstens förvärvande, resekostnader, grundavdrag, arbetsinkomstavdrag och hushållsavdrag, medlemsavgifter till fackförbund och kassa). Beräkningen följer Skatteförvaltningens beslut om förskottsinnehållning för 2027 och har testats mot de skattegrader som finansministeriet publicerat i RP 174/2026.</li>
+      <li><strong>Skatt på kapitalinkomst</strong> förenklad: en summa kapitalinkomster.</li>
+      <li><strong>Mervärdesskatt</strong> i de produktgrupper där något parti föreslår ändringar.</li>
+      <li><strong>Bränslen och punktskatter</strong> i den mån något parti ändrar dem (bränsleskatt och distributionsskyldighet, öl).</li>
+      <li><strong>FPA:s förmåner:</strong> allmänt stöd (FPA:s arbetslöshetsskydd), allmänt bostadsbidrag, studiepenning och försörjartillägg, studiestödets bostadstillägg, barnbidrag samt grundläggande utkomststöd. Beräkningen har testats mot FPA:s publicerade exempel och inkomstgränser. Skattepliktiga förmåner (allmänt stöd, studiepenning) räknas med i beskattningen. För en studerande som har stödmånader kvar räknas bostadstillägg, annars allmänt bostadsbidrag. Månaderna antas infalla under vår- och hösttermin. Det grundläggande utkomststödet räknas som sista utväg efter primära förmåner och skatter, med de kommunvisa gränserna för boendeutgifter 2027 (VNA 765/2026); för en studerande räknas studielånet 850 €/mån. som inkomst under stödmånaderna, tillgänglig förmögenhet minskar årets stöd euro för euro, och kalkylatorn frågar inte om separata räkningar för el, hemförsäkring eller hälsovård. Åland har en egen lagstiftning om utkomststöd, så det rikstäckande grundläggande utkomststödet räknas inte ut där.</li>
+    </ul>
+
+    <h2>Antaganden</h2>
+    <ul>
+      <li><strong>Statisk modell.</strong> Kalkylatorn uppskattar inte de förändringar i beteende, ekonomisk tillväxt eller sysselsättning som partierna själva anger för sina åtgärder.</li>
+      <li><strong>Full prisverkan.</strong> Ändringar i mervärdesskatt och punktskatter antas övergå fullt ut i konsumentpriserna, och mängden inköp antas vara oförändrad.</li>
+      <li><strong>Konsumtionsantagandena</strong> kommer från Statistikcentralens konsumtionsundersökning 2022. Utgifterna per konsumtionsenhet interpoleras mellan inkomstfemtedelarna enligt dina disponibla inkomster och räknas upp till dagens priser med konsumentprisindexet per produktgrupp. Barn räknas med OECD:s modifierade skala som 0,3 konsumtionsenheter. Du kan ersätta varje antagande med en egen siffra.</li>
+      <li><strong>Bränsleantagandet</strong> är medeltalet för hushåll med bil: konsumtionsundersökningens bränsleutgifter omräknade till liter och delade med andelen hushåll med bil.</li>
+      <li><strong>Åldersgränser</strong> avrundas till hela året: om du når en åldersgräns under 2027 antas avgiften gälla hela året.</li>
+      <li><strong>I förmånerna består hushållet av dig och dina barn.</strong> Inkomster för en partner, rumskamrater eller föräldrar räknas inte med, så resultatet är inte exakt om du bor med dem. Inkomstrelaterat arbetslöshetsskydd räknas inte ut ännu.</li>
+      <li><strong>En vuxen.</strong> Den första versionen räknar ut situationen för en vuxen, barn medräknade. Partner, hushållets gemensamma inkomster eller dagvårdsavgifter räknas inte ut ännu.</li>
+    </ul>
+
+    <h2>Vad som inte räknas ut</h2>
+    <ul>
+      <li>Ändringar i offentliga tjänster och avgifter för tjänster (t.ex. klientavgifter inom social- och hälsovården), eftersom effekten beror på hur mycket tjänsterna används.</li>
+      <li>Beskattning av företagare och FöPL-avgifter, särskilda regler för dividender, beskattning av pensionsinkomster och skogsbeskattning. De nämns för varje parti om partiet föreslår ändringar i dem.</li>
+      <li>Stadsspecifika avgifter som trängselavgifter.</li>
+    </ul>
+
+    <h2>Språk</h2>
+    <p>Kalkylatorn finns på finska, svenska och engelska. Beräkningen är exakt densamma på alla språk: språket ändrar bara texterna. Källdokumenten är på finska, så citaten ur källorna visas alltid på originalspråket. Namnen på partiernas åtgärder och kalkylatorns förklaringar är översatta, och varje översättning är kopplad till den finska texten med en kontrollsumma: om den finska texten ändras kräver testerna att översättningen kontrolleras. Ändringsloggen förs på finska.</p>
+
+    <h2>Öppenhet</h2>
+    <p>All kod, alla regler, partiernas modeller, källdokument och tester finns i ett offentligt repo: <a href="https://github.com/Iisakkahkonen/mita-jaa-kateen">github.com/Iisakkahkonen/mita-jaa-kateen</a>. Varje ändring förs in i <a href="andringar.html">ändringsloggen</a>. Fel kan anmälas som issues i repot.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Gjord av Iisak Kähkönen. Inga partiband, ingen partifinansiering. Kod MIT, data CC BY 4.0.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,126 @@
+{
+  "params": {
+    "stateScale": {
+      "src": "125e1aa2e04b",
+      "note": "Finansutskottets betänkande FiUB 28/2026 godkänner lagen oförändrad."
+    },
+    "unemploymentFundFeeDeduction": {
+      "src": "407800280ea8",
+      "note": "Avdrag till fullt belopp: RP 98/2025 s. 7, 2.2 (citerad på finska i källan): avgifterna får dras av till fullt belopp, så det avdrag för inkomstens förvärvande på 750 euro som beviljas automatiskt från löneinkomst begränsar inte rätten att dra av dem."
+    },
+    "unionFeeDeduction": {
+      "src": "a318623169b1",
+      "note": "Avdragsrätten slopades från början av 2026. Innan dess drogs medlemsavgifterna av till fullt belopp utöver avdraget för inkomstens förvärvande (s. 7, 2.2)."
+    },
+    "bikeBenefitTaxFree": {
+      "src": "f3983ad156eb",
+      "note": "För förmåner som avtalats före 24.4.2025 fortsätter den gamla skattefriheten på 1 200 euro till avtalsperiodens slut (högst fem år). Kalkylatorn antar en ny förmån. Den gamla regeln: s. 11, 2.4 (citerad på finska i källan): en cykelförmån till ett värde av högst 1 200 euro är skattefri inkomst."
+    },
+    "ageLimits": {
+      "src": "f5d292d3e860",
+      "note": "För den som når en åldersgräns under året räknas avgifterna i beslutet månad för månad. Kalkylatorn avrundar till hela året: avgiften tas ut för hela året om åldern under året ligger inom gränserna."
+    },
+    "householdDeduction": {
+      "src": "f74bc3aa8c64",
+      "note": "Självrisken är 150 €/år (vero-kotitalousvahennys-maara). Kalkylatorn behandlar vanligt hushålls-, underhålls-, ombyggnads- samt omsorgs- och vårdarbete som köpts av ett företag; den frågar inte om det separata förhöjda avdraget för att avstå från oljeuppvärmning (60 %, högst 3 500 €) eller om att anställa en egen arbetstagare. Enligt 127 c § i inkomstskattelagen görs avdraget i första hand från den statliga inkomstskatten (i förhållande till skatterna på förvärvs- och kapitalinkomst) och för den överskjutande delen från kommunalskatten, sjukvårdspremien och kyrkoskatten."
+    },
+    "indexFactors": {
+      "src": "ffb22b4ab2a3",
+      "note": "Enligt lagen för 2027 är indexjusteringarna frysta, så koefficienterna är 1. I kalkylatorn gäller koefficienten dagpenningen och barnförhöjningarna i det allmänna stödet, studiepenningen och försörjartillägget, beloppen i det allmänna bostadsbidraget (inkomstgränserna för grundsjälvrisken, vatten- och uppvärmningsnormerna, skötselutgifterna för ägarbostäder) och de maximala boendeutgifterna."
+    },
+    "yleistuki": {
+      "src": "7e514af136e1",
+      "note": "Beloppet 37,21 €/dag: FPA:s eurobelopp 1.1.2027 (kela-euromaarat-2027, s. 2). Månadsbeloppet räknas med 21,5 utbetalningsdagar (FPA: i genomsnitt 800,02 €/mån., kela-yleistuki-tulot). Löneinkomster under arbetslösheten jämkas: hälften av lönen minskar stödet, och det skyddade beloppet på 300 euro slopades 1.4.2024 (RP 112/2025 s. 14). Barnförhöjningarna i arbetslöshetsförmånerna slopades samma dag (samma avsnitt). I kalkylatorn räknas kapitalinkomster som inkomst i behovsprövningen; barnbidrag och bostadsbidrag är inte inkomst (16 §). Åldersgräns 18–64 år: kela-yleistuki-tulot."
+    },
+    "asumistuki": {
+      "src": "39114ce35f3c",
+      "note": "FPA: det allmänna bostadsbidraget ändras inte 2027 (kela-muutokset-2027). Bidrag under 15 euro betalas inte: FPA:s inkomstgränser (t.ex. en ensamboende i Helsingfors 1 844 €/mån.) motsvarar ett bidrag på 15 euro. En grundsjälvrisk under 10 euro beaktas inte (RP 74/2023, 16 §). Uppvärmningsnorm: Östra Finland = Södra Savolax, Norra Savolax och Norra Karelen; Norra Finland = Norra Österbotten, Kajanaland och Lappland. Allmänt bostadsbidrag betalas inte för ägarbostäder (RP 74/2023); värdena för ägarbostäder är 2023 års regler för de modeller som skulle återinföra bidraget. Skötselutgifterna för egnahemshus har omvandlats från lagens eurobelopp 89, 107, 135, 159 och 49 (938/2014, 9 §) med samma koefficient som grundsjälvriskens gräns 555 → 667, så de är uppskattningar. En studerande som har rätt till bostadstillägg kan inte få allmänt bostadsbidrag, inte heller på sommaren (RP 160/2024, motiveringen till 8 §)."
+    },
+    "opintotuki": {
+      "src": "d582f561f1bf",
+      "note": "Kalkylatorn antar en högskolestuderande som bor självständigt och har fyllt 18 år. Bostadstillägget är 80 % av hyran, på boendeutgifter på högst 370, 310 eller 270 €/mån. beroende på kommun; kommungrupperna är desamma som i det allmänna bostadsbidraget (kela-asumislisa); vatten- och uppvärmningskostnader godtas inte. De årliga inkomstgränserna är 1 118 € per stödmånad och 3 355 € per månad utan stöd, och en överskridning på högst 374 € tillåts (kela-opintotuki-tulorajat). Den nya lagen om studieförmåner träder i kraft 1.8.2027 och ändrar inte studiepenningen eller de egna inkomstgränserna; från 1.10.2027 får försörjartillägget 30 €/mån. för varje ytterligare barn (RP 177/2026, s. 38 och 23 §)."
+    },
+    "lapsilisa": {
+      "src": "c1296564f74a",
+      "note": "Tillägget för barn under 3 år är 26 €/mån. i varje ordning (t.ex. 120,88 − 94,88). Barnbidrag betalas för barn under 17 år. Barnbidraget är skattefritt och påverkar inte bostadsbidraget eller det allmänna stödet."
+    },
+    "toimeentulotuki": {
+      "src": "35177e5bb3b5",
+      "note": "Grunddelarna i det grundläggande utkomststödet är bundna till folkpensionsindexet och frystes inte genom RP 75/2023, så indexFactors påverkar dem inte. Enligt lagen för 2027 har förvärvsinkomstavdraget på 150 €/mån. för personer som fyllt 18 år slopats (RP 116/2025, 11 §) och barnbidraget räknas som inkomst. De kommunvisa gränserna för boendeutgifter kommer från statsrådets förordning VNA 765/2026 (data/2027/toimeentulotuki-housing.json); en separat vattenavgift godtas dessutom med högst 30 €/mån. per person (kela-toimeentulotuki-mihin-menoihin). För en studerande som fyllt 18 år räknas studielånet 850 €/mån. som inkomst under stödmånaderna (kela-toimeentulotuki-ensisijaiset-tuet; FiUB 39/2026 s. 205). Åland har en egen lagstiftning om utkomststöd."
+    },
+    "vatRates": {
+      "src": "93339923850d",
+      "note": "Inga ändringar i momssatserna har beslutats för 2027: Skattebetalarnas sammanställning av ändringarna i den indirekta beskattningen 2027 (veronmaksajat-valillinen-2027) listar inga."
+    },
+    "vatGroupRates": {
+      "src": "4794a8d993a3",
+      "note": "På jämförelsenivån har varje produktgrupp antingen den allmänna eller den nedsatta skattesatsen. Modellerna kan flytta en grupp till en annan skattesats."
+    },
+    "priceChanges": {
+      "src": "b0a1e87724cd",
+      "note": "Jämförelsenivåns höjningar för 2027 ingår redan i konsumtionsantagandet, som bygger på dagens priser; modellernas ändringar räknas utöver detta."
+    },
+    "fuelExcise": {
+      "src": "c513f2d5964f",
+      "note": "Noll på jämförelsenivån: lagen för 2027 är utgångspunkten, och modellerna beskriver ändringar i den."
+    },
+    "fuelPumpPrice": {
+      "src": "b02b49edc0a9",
+      "note": "Jämförelsenivån är distributionsskyldigheten enligt regeringsprogrammet, så ändringen är noll."
+    }
+  },
+  "spending": {
+    "food": {
+      "src": "d86128c6399b",
+      "label": "Livsmedel och alkoholfria drycker"
+    },
+    "restaurants": {
+      "src": "38abdcc98952",
+      "label": "Restauranger, kaféer och personalrestauranger"
+    },
+    "accommodation": {
+      "src": "593c08a847f2",
+      "label": "Inkvartering"
+    },
+    "medicines": {
+      "src": "1d35676ac3a9",
+      "label": "Läkemedel"
+    },
+    "cultureSport": {
+      "src": "5c2ccf15f7bd",
+      "label": "Kultur-, idrotts- och rekreationstjänster"
+    },
+    "books": {
+      "src": "c5f651e33245",
+      "label": "Böcker"
+    },
+    "publicTransport": {
+      "src": "bf3414122809",
+      "label": "Kollektivtrafik (tåg, spårvagn, metro, buss)"
+    },
+    "taxi": {
+      "src": "fb65b06ea095",
+      "label": "Taxi"
+    },
+    "otherPassengerTransport": {
+      "src": "7852d37ecce1",
+      "label": "Inrikesflyg och färjor"
+    },
+    "repairs": {
+      "src": "b16c32b9cea5",
+      "label": "Reparation av kläder och skor"
+    },
+    "beer": {
+      "src": "c2ee8362211f",
+      "label": "Öl"
+    },
+    "hygieneProducts": {
+      "src": "ff8e757c3da8",
+      "label": "Mensskydd, inkontinensskydd och barnblöjor"
+    },
+    "otherGeneral": {
+      "src": "505127e7a1f1",
+      "label": "Övriga inköp med allmän skattesats"
+    }
+  }
+}

@@ -5,21 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
   <title>Menetelmä – Mitä jää käteen</title>
   <meta name="description" content="Miten Mitä jää käteen -laskuri laskee verot, etuudet ja kulutusverot vuoden 2027 vertailutasoa vasten.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fi_FI">
   <meta property="og:title" content="Menetelmä – Mitä jää käteen">
   <meta property="og:description" content="Miten Mitä jää käteen -laskuri laskee verot, etuudet ja kulutusverot vuoden 2027 vertailutasoa vasten.">
+  <link rel="alternate" hreflang="fi" href="menetelma.html">
+  <link rel="alternate" hreflang="sv" href="sv/metod.html">
+  <link rel="alternate" hreflang="en" href="en/methodology.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/sw-register.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Siirry sisältöön</a>
   <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">€</span><span>Mitä jää käteen</span></a>
+      <nav class="lang-switch" aria-label="Kieli – Språk – Language">
+        <a href="menetelma.html" lang="fi" hreflang="fi" aria-current="true">Suomi</a>
+        <a href="sv/metod.html" lang="sv" hreflang="sv">Svenska</a>
+        <a href="en/methodology.html" lang="en" hreflang="en">English</a>
+      </nav>
+    </div>
     <div class="wrap">
-      <a class="brand" href="./">Mitä jää käteen</a>
-      <nav aria-label="Sivuston osiot">
+      <nav class="site-nav" aria-label="Sivuston osiot">
         <a href="menetelma.html" aria-current="page">Menetelmä</a>
         <a href="muutokset.html">Muutosloki</a>
         <a href="tietosuoja.html">Tietosuoja</a>
@@ -28,7 +40,7 @@
     </div>
   </header>
 
-  <main class="wrap prose">
+  <main id="main" class="wrap prose" tabindex="-1">
     <h1>Menetelmä</h1>
     <p class="lead">Laskuri näyttää, paljonko enemmän tai vähemmän sinulle jäisi käteen vuodessa kunkin puolueen mallilla kuin vuoden 2027 lailla. Kaikki puolueet lasketaan samoilla säännöillä ja oletuksilla.</p>
 
@@ -43,6 +55,14 @@
       <li><strong>Epämääräisiä toimia ei arvata.</strong> Jos toimesta on vain euromäärä ilman veroastetta tai tasoa, se näytetään kohdassa ”Mallissa, mutta ei mukana luvussa”.</li>
       <li><strong>Yrityksiin kohdistuvat verot</strong> (esim. yhteisövero) listataan erikseen eivätkä näy henkilön tuloksessa, koska ei ole yksimielisyyttä siitä, kuka ne lopulta maksaa.</li>
       <li>Jokainen toimi on luettavassa tiedostossa (<a href="https://github.com/Iisakkahkonen/mita-jaa-kateen/tree/main/plans">plans/</a>) lähdeasiakirjan, sivunumeron ja lainauksen kera. Kaikki lähdeasiakirjat on tallennettu repoon tarkistussummineen.</li>
+    </ul>
+
+    <h2>Merkinnät</h2>
+    <ul>
+      <li><strong>Tarkka:</strong> luku on suoraan puolueen asiakirjasta.</li>
+      <li><strong>Tulkittu:</strong> asiakirja jättää yksityiskohtia auki. Tulkinta ja sen perustelu näkyvät toimen kohdalla painikkeen <em>Lähde ja laskenta</em> takana.</li>
+      <li>Jokaisen euron takana on sääntö ja lähde: tuloksessa voit avata jokaisen toimen, etuuden ja veron laskennan, muutetut parametrit ja lähteen sanatarkan lainauksen.</li>
+      <li>Puolueet näytetään aina aakkosjärjestyksessä, eikä niillä ole värejä tai logoja. Laskuri ei anna suosituksia.</li>
     </ul>
 
     <h2>Mitä lasketaan</h2>
@@ -71,6 +91,9 @@
       <li>Yrittäjien verotus ja YEL-maksut, osinkojen erityissäännöt, eläketulojen verotus ja metsäverotus. Ne mainitaan kunkin puolueen kohdalla, jos puolue esittää niihin muutoksia.</li>
       <li>Kaupunkikohtaiset maksut kuten ruuhkamaksut.</li>
     </ul>
+
+    <h2>Kielet</h2>
+    <p>Laskuri on suomeksi, ruotsiksi ja englanniksi. Laskenta on kaikilla kielillä täsmälleen sama: kieli muuttaa vain tekstejä. Lähdeasiakirjat ovat suomeksi, joten lähteiden lainaukset näytetään aina alkuperäiskielellä. Puolueiden toimien nimet ja laskurin selitykset on käännetty, ja jokainen käännös on sidottu suomenkieliseen tekstiin tarkistussummalla: jos suomenkielinen teksti muuttuu, testit vaativat käännöksen tarkistamista. Muutosloki pidetään suomeksi.</p>
 
     <h2>Avoimuus</h2>
     <p>Kaikki koodi, säännöt, puolueiden mallit, lähdeasiakirjat ja testit ovat julkisessa repossa: <a href="https://github.com/Iisakkahkonen/mita-jaa-kateen">github.com/Iisakkahkonen/mita-jaa-kateen</a>. Jokainen muutos kirjataan <a href="muutokset.html">muutoslokiin</a>. Virheistä voi ilmoittaa repon issueissa.</p>

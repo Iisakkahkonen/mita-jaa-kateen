@@ -1,0 +1,658 @@
+{
+  "keskusta": {
+    "src": "9f069c2e601e",
+    "party": "Centern i Finland",
+    "document": "Centerns alternativ till budgeten för 2027 (på finska)",
+    "measures": {
+      "commuting": {
+        "src": "8df1abfdc8a2",
+        "title": "Avdrag för arbetsresor: självrisken sänks till 750 €, maximibeloppet höjs till 8 400 €, egen bil +2 cent/km",
+        "note": "Tolkning: jämförelsenivåns 0,28 €/km för 2027 innehåller redan den vanliga justeringen, så det höjda beloppet är 0,30 €/km. Självrisken och maximibeloppet är exakta i budgeten."
+      }
+    },
+    "notCalculable": [
+      {
+        "src": "5abb4e39559b",
+        "title": "Det skyddade beloppet i arbetslöshetsskyddet återinförs",
+        "amount": "−50 milj. €",
+        "reason": "Partiet anger inte hur stort det skyddade beloppet är: \"nivån och villkoren ska anpassas till denna finansiering\"."
+      },
+      {
+        "src": "0cb7a53d3029",
+        "title": "Lägre elskatt för hushåll, finansierad med högre elskatt för datacenter",
+        "amount": "nettoeffekt 0 €",
+        "reason": "Sänkningens storlek (cent per kilowattimme) anges inte."
+      },
+      {
+        "src": "a6b84a57ddac",
+        "title": "Pensionsintjäningen under inkomstrelaterat arbetslöshetsskydd slopas; arbetslöshetsförsäkringspremierna sjunker och beskattningen av förvärvsinkomst skärps i motsvarande grad",
+        "amount": "+650 milj. €",
+        "reason": "Budgeten anger inte hur sänkningen av premierna fördelas mellan arbetstagare och arbetsgivare eller med vilken skatt beskattningen av förvärvsinkomst skärps."
+      },
+      {
+        "src": "abffb9835b4f",
+        "title": "Effektivare beskattning av distansförsäljning av alkohol",
+        "amount": "+150 milj. €",
+        "reason": "En tillsynsåtgärd; effekten på en enskild köpares priser kan inte räknas ut."
+      }
+    ],
+    "companyLevel": [
+      {
+        "src": "4bf014d005fd",
+        "title": "Sänkningen av samfundsskatten återkallas",
+        "amount": "+850 milj. €"
+      },
+      {
+        "src": "57e9b39356c7",
+        "title": "Beskattning av placeringsavkastning för arbetsmarknadsorganisationer och andra stora allmännyttiga aktörer",
+        "amount": "+100 milj. €"
+      },
+      {
+        "src": "78a9f8bd71aa",
+        "title": "Fastighetsskattefrihet för jord- och skogsbrukets produktionsbyggnader och höjd energiskatteåterbäring; stöd för att anställa den första arbetstagaren",
+        "amount": "−85 milj. €"
+      }
+    ],
+    "outOfScope": [
+      {
+        "src": "fcdd3934a384",
+        "title": "De ytterligare höjningarna av klientavgifterna inom social- och hälsovården återkallas",
+        "amount": "−80 milj. €",
+        "reason": "Avgifterna för tjänster beror på hur mycket tjänsterna används; kalkylatorn uppskattar dem inte."
+      }
+    ]
+  },
+  "liike-nyt": {
+    "src": "b802d16cf35f",
+    "party": "Rörelse Nu",
+    "document": "Alternativ budget 2027 (på finska)",
+    "measures": {
+      "tyottomyysturva-suojaosa-500": {
+        "src": "979bfa1564a9",
+        "title": "Det skyddade beloppet i arbetslöshetsskyddet återinförs med 500 euro per månad",
+        "note": "De första 500 €/mån. av lönen under arbetslösheten minskar inte FPA:s allmänna stöd. Partiet nämner särskilt att reformen gäller både FPA:s allmänna stöd och den inkomstrelaterade dagpenningen (kalkylatorn räknar inte ut inkomstrelaterad dagpenning)."
+      }
+    },
+    "notCalculable": [],
+    "companyLevel": [
+      {
+        "src": "1b7d9c9d56fa",
+        "title": "Sänkningen av samfundsskatten återkallas (20 %) och en skattesats på 15 % för investerade vinster",
+        "amount": "+400 milj. € netto"
+      },
+      {
+        "src": "f6e11e1a648f",
+        "title": "Samfundsskattefrihet för nya företag under de tre första räkenskapsperioderna",
+        "amount": "−50 milj. €"
+      },
+      {
+        "src": "9bc96dfef91e",
+        "title": "Den nedre gränsen för små företags momsskyldighet höjs från 20 000 euro till 40 000 euro",
+        "amount": "−85 milj. €"
+      },
+      {
+        "src": "e4d0c28dd298",
+        "title": "En skatt på 20 procent på allmännyttiga samfunds placeringsinkomster",
+        "amount": "+400 milj. €"
+      },
+      {
+        "src": "3f0bde6339fb",
+        "title": "Reform av företagsstöden och skattestöden för företagsverksamhet",
+        "amount": "+300 milj. €"
+      }
+    ],
+    "outOfScope": [
+      {
+        "src": "277e7c5e8e84",
+        "title": "Stegvis lättnad i nya företagares FöPL-avgifter (0 % / 50 % / 75 %)",
+        "amount": "−30 milj. €",
+        "reason": "Kalkylatorn räknar inte ut företagares FöPL-försäkringsavgifter."
+      }
+    ]
+  },
+  "sdp": {
+    "src": "9508234b6527",
+    "party": "Finlands Socialdemokratiska Parti",
+    "document": "SDP:s alternativa budget 2027 (på finska)",
+    "measures": {
+      "state-scale": {
+        "src": "ddfc740ea659",
+        "title": "Statens inkomstskatteskala: skattesatserna −0,07 procentenheter upp till 90 000 euro, därefter 39,50 % (solidaritetsskatt)",
+        "note": "Den alternativa budgeten anger lättnadens belopp (100 milj. €) men inte hur den genomförs. Skalan kommer från SDP:s reservation, som genomför både lättnaden och solidaritetsskatten."
+      },
+      "union-fees": {
+        "src": "aa9a4ef32796",
+        "title": "Medlemsavgiften till fackförbund blir åter avdragsgill",
+        "note": "Återinförandet avser den regel som gällde före 2026."
+      },
+      "work-income-deduction-raises": {
+        "src": "496757a45d12",
+        "title": "Förhöjt arbetsinkomstavdrag för unga, personer över 65 år och personer som får arbete efter långtidsarbetslöshet",
+        "note": "Den alternativa budgeten anger inte förhöjningarnas storlek; de kommer från lagtexten i SDP:s reservation."
+      },
+      "commuting": {
+        "src": "bf7b3c3ba1bb",
+        "title": "Avdrag för resekostnader: självrisken sänks till 750 €, maximibeloppet höjs till 8 400 €, egen bil 0,30 €/km",
+        "note": "SDP:s reservation (FiUB 28/2026 s. 34) skulle höja kilometerbeloppet med 0,03 euro till 0,31 euro. Den alternativa budgeten är den primära källan, så 0,30 euro används."
+      },
+      "tyottomyysturva-suojaosa": {
+        "src": "58383a4ca8d5",
+        "title": "Ett skyddat belopp på 300 euro i arbetslöshetsskyddet",
+        "note": "300 €/mån. av lönen under arbetslösheten minskar inte stödet; hälften av den del som överstiger beloppet minskar stödet."
+      },
+      "asumistuki-suojaosa": {
+        "src": "5b016ac85583",
+        "title": "Ett skyddat belopp på 200 euro i det allmänna bostadsbidraget",
+        "note": "Tolkas på samma sätt som det förvärvsinkomstavdrag som gällde före 2024: 200 €/mån. dras av från löneinkomsterna innan inkomsterna påverkar bidraget."
+      },
+      "household-deduction": {
+        "src": "84305979bd43",
+        "title": "Hushållsavdrag: självrisken sänks till 100 €, 60 procent för omsorgs- och vårdarbete",
+        "note": "Tolkning: SDP anger självrisken (100 €) och avdragsprocenten för arbete som köpts av ett företag (40 %) och för omsorgs- och vårdarbete (60 %), men nämner inget nytt maximibelopp; kalkylatorn behåller maximibeloppet för 2027 (2 100 €)."
+      }
+    },
+    "notCalculable": [
+      {
+        "src": "8ce44d5722d3",
+        "title": "Gottgörelse i beskattningen av förvärvsinkomst för avgiftseffekten av vuxenutbildningsstödet och det förkortade arbetsvillkoret",
+        "amount": "−100 milj. €",
+        "reason": "Budgeten anger inte med vilken skatt gottgörelsen görs."
+      },
+      {
+        "src": "31b0f32aeca2",
+        "title": "Tidsbegränsat ränteavdrag på bostadslån för förstagångsköpare",
+        "amount": "−15 milj. €",
+        "reason": "Avdragets storlek, längd eller villkor anges inte."
+      },
+      {
+        "src": "40796600eaf7",
+        "title": "Registreringsskyldighet för distansförsäljning av alkohol",
+        "amount": "+200 milj. €",
+        "reason": "En tillsynsåtgärd; effekten på en enskild köpares priser kan inte räknas ut."
+      },
+      {
+        "src": "35554c3dc8c2",
+        "title": "Arbetsvillkoret i arbetslöshetsskyddet tillbaka till 6 månader",
+        "amount": "−14 milj. €",
+        "reason": "Arbetsvillkoret påverkar när man får arbetslöshetsskydd, inte årets stödbelopp med kalkylatorns antaganden."
+      },
+      {
+        "src": "67e6e25e1717",
+        "title": "Vardagens smärtpunkter (åtgärder som lättar vardagens kostnader)",
+        "amount": "−25 milj. €",
+        "reason": "Budgeten anger bara summan, inga konkreta skattesatser eller förmånsvillkor."
+      }
+    ],
+    "companyLevel": [
+      {
+        "src": "47ba49818d48",
+        "title": "Samfundsskattesatsen stannar på 20 procent (regeringen skulle sänka den till 18 procent)",
+        "amount": "+841 milj. €"
+      },
+      {
+        "src": "93275c9ab706",
+        "title": "Övriga ändringar i företagsbeskattningen (företagaravdrag, FoU-avdrag, nedre gränsen för momsskyldighet, skattegottgörelse för den första arbetstagaren)",
+        "amount": "sammanlagt −80 milj. €"
+      },
+      {
+        "src": "62b80b97e1af",
+        "title": "Källskatt på 5 procent för skattefria samfund, avgift för ändrad markanvändning och slopad lägre skattesats för torv",
+        "amount": "+180 milj. €"
+      }
+    ],
+    "outOfScope": [
+      {
+        "src": "5c8850e84cc3",
+        "title": "Ändring av skattelättnaden för dividender från onoterade aktiebolag",
+        "amount": "+304 milj. €",
+        "reason": "Gäller delägarföretagare och ägare av onoterade bolag; kalkylatorn specificerar inte dividender."
+      },
+      {
+        "src": "ca1aba1282a9",
+        "title": "Ändringar i skogsbeskattningen (skogsgåvoavdrag, skogsavdrag, dödsbon)",
+        "amount": "+70 milj. €",
+        "reason": "Gäller skogsägare; kalkylatorn frågar inte om skogsinkomster."
+      },
+      {
+        "src": "1e037c805dd7",
+        "title": "Avdrag för donationer till miljö- och naturskyddsorganisationer",
+        "amount": "−3 milj. €",
+        "reason": "Kalkylatorn frågar inte om donationer."
+      },
+      {
+        "src": "730786ad98a1",
+        "title": "Hemvårdsstödet begränsas till barn under 24 månader och syskontilläggen slopas",
+        "amount": "+120 milj. €",
+        "reason": "Hemvårdsstödet ingår inte i kalkylatorns första version."
+      },
+      {
+        "src": "23fc2872b242",
+        "title": "Bredare användning av partiell sjukdagpenning",
+        "amount": "+60 milj. €",
+        "reason": "Kalkylatorn räknar inte ut sjukdagpenning."
+      },
+      {
+        "src": "8ffc6923b80d",
+        "title": "Skäligare klientavgifter inom social- och hälsovården och lägre FPA-ersättningar för läkararvoden",
+        "amount": "−88 milj. € och +150 milj. €",
+        "reason": "Avgifter och ersättningar beror på hur mycket tjänsterna används; kalkylatorn uppskattar dem inte."
+      }
+    ]
+  },
+  "vasemmistoliitto": {
+    "src": "e23de5c280c2",
+    "party": "Vänsterförbundet",
+    "document": "Vänsterförbundets alternativa budget 2027 (på finska)",
+    "measures": {
+      "state-scale": {
+        "src": "76e1b1b93ba5",
+        "title": "Statens inkomstskatteskala: ett nytt högsta skikt från 85 800 euro (45,55 %) och ett högre tredje skikt"
+      },
+      "work-income-deduction": {
+        "src": "cab312c8c177",
+        "title": "Arbetsinkomstavdraget minskar redan från inkomster på 24 250 euro och snabbare vid stora inkomster",
+        "note": "Enligt tabellen minskar avdraget med 2,22 % av den del av den rena förvärvsinkomsten som överstiger 24 250 euro upp till 42 550 euro och med 4,84 % av den del som överstiger detta, tills avdraget är noll."
+      },
+      "capital-income-on-scale": {
+        "src": "aaf8fef014a1",
+        "title": "Kapitalinkomster beskattas enligt statens inkomstskatteskala och med kommunalskatt",
+        "note": "Tolkning: på kapitalinkomsten räknas skatt enligt Vänsterförbundets statliga inkomstskatteskala och hemkommunens kommunalskatt separat från förvärvsinkomsterna, utan förvärvsinkomstavdragen, kyrkoskatt eller sjukvårdspremie. Budgeten anger inte dessa detaljer."
+      },
+      "commuting": {
+        "src": "ee3f8be6b59a",
+        "title": "Avdrag för arbetsresor: självrisken sänks till 750 €, maximibeloppet höjs till 8 400 €"
+      },
+      "union-fees": {
+        "src": "f2b476646231",
+        "title": "Medlemsavgiften till fackförbund blir avdragsgill till dubbelt belopp"
+      },
+      "bike-benefit": {
+        "src": "67d20011d5b7",
+        "title": "Arbetscykelförmånen blir åter skattefri upp till 1 200 euro",
+        "note": "Att återkalla slopandet återinför den regel som gällde före 2026."
+      },
+      "kiky-contributions": {
+        "src": "8d555fc617cb",
+        "title": "Konkurrenskraftsavtalets avgifter tillbaka till arbetsgivarna: löntagarens arbetslöshetsförsäkringspremie −0,31 och pensionsavgift −1,2 procentenheter",
+        "note": "Jämförelsenivåns avgifter är 0,74 % och 7,30 % (Skatteförvaltningens beslut om förskottsinnehållning 2027). Höjningen av arbetsgivarens avgifter syns inte i personens resultat."
+      },
+      "vat-general": {
+        "src": "8d078c739e59",
+        "title": "Den allmänna momssatsen tillbaka till 24 procent",
+        "note": "Höjningen från 24 % till 25,5 % skedde 1.9.2024 (vero.fi, sammanfattning av ändringarna i momssatserna)."
+      },
+      "vat-ten-percent": {
+        "src": "876eb170eb78",
+        "title": "Läkemedel, inkvartering, idrotts-, kultur- och rekreationstjänster samt persontransporter tillbaka till skattesatsen 10 procent"
+      },
+      "vat-hygiene": {
+        "src": "dca9c4706942",
+        "title": "Mensskydd, inkontinensskydd och blöjor till skattesatsen 10 procent"
+      },
+      "vat-books": {
+        "src": "dc90e5d0267f",
+        "title": "Ingen moms på böcker"
+      },
+      "beer-tax": {
+        "src": "6b1a7e019715",
+        "title": "Sänkningen av ölskatten återkallas",
+        "note": "Tolkning: att återkalla sänkningen höjer priset på öl lika mycket som sänkningen sänkte det, alltså 1 / (1 − 0,015) − 1 ≈ 1,52 %. Prisverkan är regeringspropositionens uppskattning från 2023."
+      },
+      "distribution-obligation": {
+        "src": "58b87edfaa74",
+        "title": "Sänkningarna av distributionsskyldigheten återkallas (bränslet blir dyrare)",
+        "note": "Prisverkan är regeringspropositionens uppskattning för 2027: diesel 1,885 − 1,814 = 0,071 €/l och bensin 1,899 − 1,828 = 0,071 €/l. Propositionen konstaterar själv att uppskattningen är osäker."
+      },
+      "indeksijaadytys-peruminen": {
+        "src": "cdeeb9e7fe6f",
+        "title": "Indexfrysningarna av förmåner 2024–2027 återkallas",
+        "note": "Att återkalla frysningen innebär att förmåner och belopp justeras med folkpensionsindexet för 2027, 1983, och inte med poängtalet före frysningen, 1805: koefficient 1983 / 1805 = 1,098615. Det gäller dagpenningen och barnförhöjningarna i det allmänna stödet, studiepenningen och försörjartillägget samt beloppen i det allmänna bostadsbidraget. De maximala boendeutgifterna i bostadsbidraget är bundna till levnadskostnadsindexet för oktober, så deras koefficient är förhållandet mellan poängtalen för oktober 2026 och oktober 2022, 2412 / 2211 = 1,090909. Barnbidraget är inte indexbundet. Kalkylatorn räknar inte ut bostadsbidrag för pensionstagare, minimibeloppet av sjukdagpenning eller hemvårdsstöd, som frysningen också gäller."
+      },
+      "asumistuki-korvausaste": {
+        "src": "353072457d0d",
+        "title": "Ersättningsgraden i det allmänna bostadsbidraget tillbaka till 80 procent",
+        "note": "Sedan 2024 har bidraget varit 70 % av skillnaden mellan de godtagbara boendeutgifterna och grundsjälvrisken, innan dess 80 %."
+      },
+      "asumistuki-ansiotulovahennys": {
+        "src": "5239f7dc5b91",
+        "title": "Bostadsbidragets förvärvsinkomstavdrag på 300 euro återinförs",
+        "note": "300 €/mån. dras av från löneinkomsterna innan inkomsterna påverkar bidraget. Kalkylatorn använder årets genomsnittliga månadslön, som FPA gör med genomsnittsinkomst."
+      },
+      "asumistuki-omavastuukaava": {
+        "src": "9d9e59d62101",
+        "title": "Formeln för bostadsbidragets grundsjälvrisk enligt 2023",
+        "note": "Före 2024 var grundsjälvrisken 42 % av den del av inkomsterna som överstiger 555 + 92 × vuxna + 205 × barn euro i lagens nivå. På 2023 års (frysta) nivå är gränsen 667 + 111 × vuxna + 246 × barn, samma formel som fortfarande används på Åland."
+      },
+      "asumistuki-helsinki": {
+        "src": "a124b18c6a70",
+        "title": "Helsingfors tillbaka som en egen kommungrupp i bostadsbidraget",
+        "note": "De maximala boendeutgifterna i Helsingfors på 2023 års nivå: 582 €/mån. för en person kommer från RP 74/2023. De övriga storlekarna har räknats från lagens ursprungliga eurobelopp (938/2014, 10 §: 735, 937 och 1 095 € samt 137 € för varje ytterligare person) med samma förhållande som lagens siffror för gruppen Esbo, Grankulla och Vanda har höjts med: 582, 841, 1 073, 1 253 €/mån. och 156 € per ytterligare person. Siffrorna kan avvika med en euro från FPA:s avrundning."
+      },
+      "asumistuki-omistusasunnot": {
+        "src": "441302c59860",
+        "title": "Allmänt bostadsbidrag tillbaka för ägarbostäder",
+        "note": "I en aktiebostad godtogs vederlaget och separat betalda vatten- och uppvärmningskostnader till högst 30 % av de maximala boendeutgifterna och 73 % av räntorna på bostadslånet till högst 70 % av de maximala boendeutgifterna. I ett egnahemshus var skötselutgifterna fasta eurobelopp enligt hushållets storlek; kalkylatorn har omvandlat dem till 2023 års nivå som en uppskattning (se benefits.json)."
+      },
+      "asumistuki-varallisuus": {
+        "src": "fb738f07d679",
+        "title": "Förmögenhetsprövningen i det allmänna bostadsbidraget slopas",
+        "note": "Sedan 2025 har 20 % av nettoförmögenheten över 10 000 euro räknats som inkomst, och med en förmögenhet på minst 50 000 euro får man inget bidrag."
+      },
+      "asumistuki-kuusi-kaupunkia": {
+        "src": "c776b1436aa7",
+        "title": "Kajana, Kouvola, Villmanstrand, S:t Michel, Björneborg och Vasa tillbaka till städernas kommungrupp",
+        "note": "Flytten till en lägre kommungrupp 2025 sänkte de maximala godtagbara boendeutgifterna i dessa kommuner."
+      },
+      "opiskelijat-yleiselle-asumistuelle": {
+        "src": "07f9cda78b28",
+        "title": "Studerande tillbaka till det allmänna bostadsbidraget",
+        "note": "Före 1.8.2025 fick studerande allmänt bostadsbidrag året runt, och studiepenningen räknades som inkomst. Bostadstillägget ersatte det bara för studiemånaderna."
+      },
+      "tyottomyysturva-suojaosa-500": {
+        "src": "5080679782b5",
+        "title": "Det skyddade beloppet i arbetslöshetsskyddet återinförs och höjs till 500 euro per månad",
+        "note": "500 €/mån. av lönen under arbetslösheten minskar inte stödet; hälften av den del som överstiger beloppet minskar stödet. Före 1.4.2024 var det skyddade beloppet 300 €/mån."
+      },
+      "tyottomyysturva-lapsikorotukset": {
+        "src": "e96e3ccc5783",
+        "title": "Barnförhöjningarna i arbetslöshetsförmånerna återinförs",
+        "note": "Barnförhöjningar på 2023 års nivå (utan den tillfälliga förhöjningen 2023), 21,5 dagar per månad. Barnförhöjning betalas för barn under 18 år; kalkylatorn använder antalet barn i formuläret. Om även indexfrysningen återkallas, justeras förhöjningarna med samma koefficient."
+      },
+      "opintoraha-50": {
+        "src": "3a2b07d02378",
+        "title": "Studiepenningen höjs med 50 euro per månad",
+        "note": "Partiet: en nivåförhöjning i euro läggs till det indexjusterade beloppet av studiepenningen."
+      },
+      "toimeentulotuki-perusosa": {
+        "src": "917254b39460",
+        "title": "Sänkningen av grunddelarna i utkomststödet återkallas",
+        "note": "Återinför grunddelen i 9 § i lagen om utkomststöd som den var före RP 116/2025 (463,77 € × 1983 / 1508 = 609,85 €/mån. för en ensamboende, ensamförsörjare +14 % = 695,23 €/mån., hos föräldrarna 73 % = 445,19 €/mån.; barnens andelar 70/65/60 % och 63/58/53 %)."
+      },
+      "toimeentulotuki-ansiotulovahennys": {
+        "src": "676e4b2315ad",
+        "title": "Utkomststödets förvärvsinkomstavdrag på 150 euro återinförs",
+        "note": "Återinför förvärvsinkomstavdraget på 150 €/mån. enligt 11 § i lagen om utkomststöd även för personer som fyllt 18 år: högst 150 €/mån. av nettolönen beaktas inte."
+      },
+      "toimeentulotuki-lapsilisa": {
+        "src": "d4ad564fc54c",
+        "title": "Barnbidraget blir förtursinkomst i utkomststödet",
+        "note": "Barnbidraget räknas inte längre som inkomst i det grundläggande utkomststödet, så hela barnbidraget stannar hos familjen."
+      },
+      "household-deduction": {
+        "src": "4835c3a3e9b9",
+        "title": "Den tillfälliga höjningen av hushållsavdraget återkallas (35 %, högst 1 600 €)",
+        "note": "Återkallar den tillfälliga höjningen för 2026–2027 i RP 113/2026: avdragsprocenten för arbete som köpts av ett företag går tillbaka från 40 procent till 35 procent och maximibeloppet från 2 100 euro till 1 600 euro (självrisken stannar på 150 euro)."
+      }
+    },
+    "notCalculable": [
+      {
+        "src": "376b8ea0b660",
+        "title": "Det allmänna stödet återkallas och man återgår till grunddagpenning och arbetsmarknadsstöd",
+        "amount": "−3 milj. €",
+        "reason": "Effekten beror på arbetshistorien: om man skulle återgå till grunddagpenning eller till det behovsprövade arbetsmarknadsstödet. I kalkylatorn skulle skillnaden synas bara om kapitalinkomsterna överstiger 311 €/mån."
+      },
+      {
+        "src": "dd7e920b1ee3",
+        "title": "Övriga ändringar i arbetslöshetsskyddet 2024–2025 återkallas",
+        "amount": "sammanlagt −121 milj. €",
+        "reason": "Arbetsvillkoret, självrisktiden och periodiseringen av semesterersättningar påverkar när man får stöd, inte årets stödbelopp med kalkylatorns antaganden. Förhöjningsdelarna gäller deltagande i tjänster."
+      }
+    ],
+    "companyLevel": [
+      {
+        "src": "d055a52d4747",
+        "title": "Arbetsgivarnas socialförsäkringsavgifter stiger när konkurrenskraftsavtalets avgifter flyttas tillbaka",
+        "amount": "+972 milj. € (arbetsgivarens avgifter)"
+      },
+      {
+        "src": "d488aa15a76c",
+        "title": "Höjningen av företagaravdraget återkallas",
+        "amount": "+13 milj. €"
+      }
+    ],
+    "outOfScope": [
+      {
+        "src": "edfe73a7858d",
+        "title": "Beskattningen av dividender från onoterade bolag förenhetligas med noterade bolag (85 % av dividenden kapitalinkomst)",
+        "amount": "+550 milj. €",
+        "reason": "Gäller delägarföretagare och ägare av onoterade bolag; kalkylatorn specificerar inte dividender."
+      },
+      {
+        "src": "44b5cc524148",
+        "title": "Inkomstgränsen för tilläggsskatten på pensionsinkomst från 60 000 euro till 47 000 euro",
+        "reason": "Pensionsinkomster räknas inte ut ännu."
+      },
+      {
+        "src": "4b834b3992cb",
+        "title": "Stegringen av det inkomstrelaterade arbetslöshetsskyddet återkallas",
+        "amount": "−149 milj. €",
+        "reason": "Det inkomstrelaterade arbetslöshetsskyddet ingår inte i kalkylatorn."
+      },
+      {
+        "src": "af0412d270c2",
+        "title": "Ändringar i bostadsbidraget för pensionstagare, sjukdagpenningen, rehabiliteringspenningen, stödet för närståendevård och hemvårdsstödet",
+        "amount": "sammanlagt cirka −200 milj. €",
+        "reason": "Förmånerna ingår inte i kalkylatorn."
+      }
+    ]
+  },
+  "vihreat": {
+    "src": "d3f876febeef",
+    "party": "Gröna förbundet",
+    "document": "De grönas alternativa budget 2027 (på finska)",
+    "measures": {
+      "state-scale": {
+        "src": "96184e1bb048",
+        "title": "Statens inkomstskatteskala: högre skatt på inkomster över 52 100 euro, nya skikt från 88 200 och 150 000 euro",
+        "note": "Den alternativa budgeten anger varken skalan eller ett eurobelopp. Skalan kommer från De grönas reservation. Reservationen slopar jämförelsenivåns skiktgränser 41 400 euro och 53 800 euro och använder i stället gränsen 52 100 euro."
+      },
+      "work-income-deduction": {
+        "src": "06778a601c47",
+        "title": "Arbetsinkomstavdrag: maximibeloppet höjs till 3 925 €, minskar snabbare från medelstora inkomster",
+        "note": "Lagtexten kan tolkas på två sätt. Här läses den sista meningen som ett undantag: för den del som överstiger 42 550 euro minskar avdraget med 3,6 % (i stället för 2,22 %), och minskningen upphör inte vid 58 250 euro. Strukturen motsvarar Vänsterförbundets modell, som har samma gräns på 42 550 euro och 2,22 %. En annan möjlig läsning är att 3,6 % tillkommer utöver 2,22 %; den skulle minska avdraget mer vid inkomster på 42 550–58 250 euro."
+      },
+      "union-fees": {
+        "src": "90eb06db7e08",
+        "title": "Medlemsavgiften till fackförbund blir åter avdragsgill",
+        "note": "Återinförandet avser den regel som gällde före 2026 (RP 98/2025 s. 7)."
+      },
+      "bike-benefit": {
+        "src": "778a016dd974",
+        "title": "Arbetscykelförmånen blir åter skattefri upp till 1 200 euro"
+      },
+      "vat-ten-percent": {
+        "src": "57241dacd056",
+        "title": "Läkemedel, kultur- och idrottstjänster, mensskydd och inkontinensskydd, blöjor samt reparationstjänster till skattesatsen 10 procent",
+        "note": "Tolkning: med reparationstjänster avses reparation av kläder och skor, som konsumtionsundersökningen specificerar. Övriga reparationer (t.ex. cyklar, hushållsapparater) finns inte separat i undersökningen och räknas därför inte."
+      },
+      "vat-fourteen": {
+        "src": "045a4d125ed9",
+        "title": "Den nedsatta momssatsen tillbaka till 14 procent (livsmedel, restauranger, inkvartering, taxi)",
+        "note": "Tolkning: eftersom skattesatsen redan är 13,5 % innebär det att behålla den på 14 % en återgång till 14 % för allt som har den nedsatta skattesatsen och som De gröna inte flyttar någon annanstans."
+      },
+      "vat-books": {
+        "src": "dc90e5d0267f",
+        "title": "Ingen moms på böcker"
+      },
+      "vat-public-transport": {
+        "src": "f60078e622ca",
+        "title": "Ingen moms på kollektivtrafik",
+        "note": "Tolkning: med kollektivtrafik avses tåg, metro, spårvagn och buss. Taxi, inrikesflyg och färjor stannar på den nedsatta skattesatsen."
+      },
+      "fuel-tax": {
+        "src": "326270271a4e",
+        "title": "Skattesänkningarna på trafikbränslen återkallas (bensin +2,7 cent/l, diesel +2,4 cent/l före moms)",
+        "note": "Tolkning: regeringens skattesänkning på trafikbränslen är RP 132/2025 (sänkt grund för koldioxidskatten i två steg 2026 och 2027). Dess intäktseffekt på 2027 års nivå är 96 milj. €, medan De grönas siffra är 233 milj. €. Resten kan inte hänföras till någon viss skatt och räknas därför inte."
+      },
+      "distribution-obligation": {
+        "src": "d933e874480a",
+        "title": "Distributionsskyldigheten höjs (bränslet blir dyrare)",
+        "note": "Tolkning: De gröna anger inte nivån. Partiets uppskattning på −55 milj. € är densamma som Vänsterförbundets uppskattning för att återkalla regeringens ändringar av distributionsskyldigheten, så en återgång till den tidigare lagens nivå antas. Prisverkan är regeringspropositionens uppskattning: 0,071 €/l."
+      },
+      "indeksijaadytys-peruminen": {
+        "src": "cc47a13b2d3f",
+        "title": "Indexfrysningarna av förmåner återkallas",
+        "note": "Att återkalla frysningen innebär att förmåner och belopp justeras med folkpensionsindexet för 2027, 1983, och inte med poängtalet före frysningen, 1805: koefficient 1983 / 1805 = 1,098615. Det gäller dagpenningen och barnförhöjningarna i det allmänna stödet, studiepenningen och försörjartillägget samt beloppen i det allmänna bostadsbidraget. De maximala boendeutgifterna i bostadsbidraget är bundna till levnadskostnadsindexet för oktober, så deras koefficient är förhållandet mellan poängtalen för oktober 2026 och oktober 2022, 2412 / 2211 = 1,090909. Barnbidraget är inte indexbundet. Kalkylatorn räknar inte ut bostadsbidrag för pensionstagare, minimibeloppet av sjukdagpenning eller hemvårdsstöd, som frysningen också gäller. I De grönas budget har 151 milj. euro reserverats för att återkalla frysningarna och \"andra försämringar av den sociala tryggheten\", mindre än Vänsterförbundets uppskattning för enbart återkallandet av frysningen (361 milj. €). Reservationen säger ändå direkt att frysningarna återkallas, så kalkylatorn tillämpar ett fullt återkallande."
+      },
+      "asumistuki-leikkausten-peruminen": {
+        "src": "0415e45f6bd7",
+        "title": "Nedskärningarna i det allmänna bostadsbidraget 2024 och 2025 återkallas",
+        "note": "Varken budgeten eller reservationen räknar upp nedskärningarna. Kalkylatorn tolkar dem som samma ändringar 2024 och 2025 som Vänsterförbundet räknar upp (RP 74/2023 och RP 126/2024): ersättningsgrad 80 %, förvärvsinkomstavdrag på 300 euro, formeln för grundsjälvrisken från 2023, Helsingfors som egen kommungrupp, bidrag för ägarbostäder, slopad förmögenhetsprövning och de sex städerna tillbaka till städernas kommungrupp. Att studerande återförs är en egen åtgärd. Vänsterförbundets uppskattning för dessa ändringar är sammanlagt cirka 320 milj. euro, De grönas reservation 342 milj. euro. De maximala boendeutgifterna i Helsingfors på 2023 års nivå: 582 €/mån. för en person kommer från RP 74/2023. De övriga storlekarna har räknats från lagens ursprungliga eurobelopp (938/2014, 10 §: 735, 937 och 1 095 € samt 137 € för varje ytterligare person) med samma förhållande som lagens siffror för gruppen Esbo, Grankulla och Vanda har höjts med: 582, 841, 1 073, 1 253 €/mån. och 156 € per ytterligare person. Siffrorna kan avvika med en euro från FPA:s avrundning."
+      },
+      "opiskelijat-yleiselle-asumistuelle": {
+        "src": "07f9cda78b28",
+        "title": "Studerande tillbaka till det allmänna bostadsbidraget",
+        "note": "Före 1.8.2025 fick studerande allmänt bostadsbidrag året runt, och studiepenningen räknades som inkomst. Bostadstillägget ersatte det bara för studiemånaderna."
+      },
+      "tyottomyysturva-suojaosa": {
+        "src": "837ebba55d3b",
+        "title": "Det skyddade beloppet på 300 euro i arbetslöshetsskyddet återinförs",
+        "note": "Återinförandet tolkas som det skyddade beloppet på 300 euro per månad som gällde före 1.4.2024. Det gemensamma priset på 129 milj. euro för skyddade belopp och barnförhöjningar motsvarar Vänsterförbundets uppskattning för att återinföra dem (56 + 72 milj. €)."
+      },
+      "tyottomyysturva-lapsikorotukset": {
+        "src": "69b82c5fd37c",
+        "title": "Barnförhöjningarna i arbetslöshetsförmånerna återinförs",
+        "note": "Återinförandet tolkas som barnförhöjningar på 2023 års nivå utan den tillfälliga förhöjningen 2023. Om även indexfrysningen återkallas, justeras förhöjningarna med samma koefficient."
+      },
+      "toimeentulotuki-leikkausten-peruminen": {
+        "src": "7ed73d524779",
+        "title": "Nedskärningarna i utkomststödet återkallas (grunddel och förvärvsinkomstavdraget på 150 euro)",
+        "note": "Reservationen på 46 milj. euro motsvarar exakt återkallandet av sänkningen av grunddelen (28 milj. €) och slopandet av förvärvsinkomstavdraget på 150 €/mån. (18 milj. €) i regeringens reform av utkomststödet (RP 116/2025), som De gröna också nämner i sin reservation (FiUB 39/2026, reservation 3 /gröna, s. 226–227). Grunddelen för en ensamboende återgår till 609,85 euro/mån. (463,77 € × 1983 / 1508) och för en ensamförsörjare till 695,23 euro/mån."
+      },
+      "toimeentulotuki-lapsilisa": {
+        "src": "d4ad564fc54c",
+        "title": "Barnbidraget blir förtursinkomst i utkomststödet",
+        "note": "Barnbidraget räknas inte längre som inkomst i det grundläggande utkomststödet, så hela barnbidraget stannar hos familjen."
+      },
+      "household-deduction": {
+        "src": "89ff8e1a256f",
+        "title": "Den tillfälliga höjningen av hushållsavdraget återkallas (35 %, högst 1 600 €)",
+        "note": "Återkallar den tillfälliga höjningen för 2026–2027 i RP 113/2026 (+77 milj. €): avdragsprocenten för arbete som köpts av ett företag går tillbaka från 40 procent till 35 procent och maximibeloppet från 2 100 euro till 1 600 euro (självrisken stannar på 150 euro)."
+      }
+    },
+    "notCalculable": [
+      {
+        "src": "5c35832bf4d2",
+        "title": "Höjning av ensamförsörjartillägget till barnbidraget",
+        "amount": "58 milj. €",
+        "reason": "Budgeten och reservationen anger bara summan, inte höjningens storlek."
+      },
+      {
+        "src": "547a3e129239",
+        "title": "Höjning och utveckling av studiepenningen",
+        "amount": "38,5 milj. €",
+        "reason": "Budgeten och reservationen anger bara summan, inte höjningens storlek."
+      },
+      {
+        "src": "ddda8002f35f",
+        "title": "Indexhöjning av energiskatten och indexbindning",
+        "amount": "+150 milj. €",
+        "reason": "Vilka skattesatser som höjs och höjningens storlek anges inte."
+      },
+      {
+        "src": "7e3826a7b61f",
+        "title": "En rättvis flygskatt",
+        "amount": "+250 milj. €",
+        "reason": "Skattens belopp per flygning anges inte."
+      },
+      {
+        "src": "ab9a2dc87724",
+        "title": "Skattelättnaden för bilar med höga utsläpp återkallas",
+        "amount": "+80 milj. €",
+        "reason": "Kalkylatorn frågar ännu inte om fordonsskatt, och budgeten anger inte vilken lättnad som avses."
+      },
+      {
+        "src": "717ff30a5ef3",
+        "title": "Skatt på skräphandel och sänkt moms på återvinningstjänster",
+        "reason": "Skattens objekt och skattesatserna anges inte; genomförandet är budgetneutralt."
+      },
+      {
+        "src": "2de35ae60b7a",
+        "title": "Trängselavgifter införs",
+        "reason": "Avgifternas nivå eller områden anges inte, och kalkylatorns första version behandlar inte stadsspecifika avgifter."
+      },
+      {
+        "src": "eefce3152ccb",
+        "title": "Energipengar och leasingstöd för elbilar",
+        "amount": "20 milj. €",
+        "reason": "Vem som får stödet och hur mycket anges inte."
+      },
+      {
+        "src": "1d988fabd48a",
+        "title": "Reformen av det allmänna stödet återkallas",
+        "reason": "Effekten beror på arbetshistorien: om man skulle återgå till grunddagpenning eller till det behovsprövade arbetsmarknadsstödet. I kalkylatorn skulle skillnaden synas bara om kapitalinkomsterna överstiger 311 €/mån."
+      },
+      {
+        "src": "7b761886fb62",
+        "title": "Beskattning av hälsoskador",
+        "amount": "+200 milj. €",
+        "reason": "Vilka produkter som beskattas och skattesatserna anges inte."
+      },
+      {
+        "src": "52eef597165f",
+        "title": "Åtgärder mot undvikande av alkoholskatter",
+        "amount": "+100 milj. €",
+        "reason": "En tillsynsåtgärd; effekten på en enskild köpares priser kan inte räknas ut."
+      }
+    ],
+    "companyLevel": [
+      {
+        "src": "8b281d65e7f5",
+        "title": "Lättnaden i samfundsskatten återkallas",
+        "amount": "+841 milj. €"
+      },
+      {
+        "src": "0ffc3534daf6",
+        "title": "Miljö- och naturresursskatter för företag (bränsle för arbetsmaskiner, vedeldning, torv, gruvskatt, gruvavfallsskatt, avgift för ändrad markanvändning, marksubstansskatt, förpackningsskatt, avfallsskatt, vattenuttagsskatt)",
+        "amount": "sammanlagt cirka +1 000 milj. €"
+      },
+      {
+        "src": "d9a085cd8d7c",
+        "title": "Den nedre gränsen för momsskyldighet för verksamhet i liten skala höjs till 30 000 euro",
+        "amount": "−35 milj. €"
+      },
+      {
+        "src": "d488aa15a76c",
+        "title": "Höjningen av företagaravdraget återkallas",
+        "amount": "+13 milj. €"
+      }
+    ],
+    "outOfScope": [
+      {
+        "src": "ccf9a551a9c4",
+        "title": "Inkomstgränsen för tilläggsskatten på pensionsinkomst till 47 000 euro",
+        "reason": "Pensionsinkomster räknas inte ut ännu."
+      },
+      {
+        "src": "8fd1bf124f7a",
+        "title": "Reform av dividendbeskattningen för onoterade bolag",
+        "amount": "+304 milj. €",
+        "reason": "Gäller delägarföretagare och ägare av onoterade bolag; kalkylatorn specificerar inte dividender."
+      },
+      {
+        "src": "7ac7a51d9232",
+        "title": "Skatt på försäkringsskal för att förhindra skatteflykt",
+        "amount": "+100 milj. €",
+        "reason": "Kalkylatorn specificerar inte placeringsförsäkringar eller försäkringsskal."
+      },
+      {
+        "src": "4146c7c79ceb",
+        "title": "Skogsavdraget begränsas och skogsgåvoavdraget slopas",
+        "amount": "+61 milj. €",
+        "reason": "Gäller skogsägare; kalkylatorn frågar inte om skogsinkomster."
+      },
+      {
+        "src": "84e9d339c130",
+        "title": "Utvidgad avdragsrätt för donationer",
+        "amount": "−20 milj. €",
+        "reason": "Kalkylatorn frågar inte om donationer."
+      },
+      {
+        "src": "c2b39c838fc5",
+        "title": "Höjningen av klientavgifterna inom hälso- och sjukvården återkallas och ändringar i FPA-ersättningarna",
+        "amount": "240 milj. €, 21 milj. € och −73 milj. €",
+        "reason": "Avgifter och ersättningar beror på hur mycket tjänsterna används; kalkylatorn uppskattar dem inte."
+      }
+    ]
+  }
+}
