@@ -65,6 +65,7 @@ All 5 parliamentary opposition groups are encoded and audited against their prim
   - `opintotuki` (`opintoraha`, guardian increase + Oct 2027 extra-child supplement, `asumislisä`, annual income limits)
   - `asumistuki` (municipality groups, own-share formula, water/heating norms, asset test, owner-occupier rules, student eligibility, Åland rules)
   - `lapsilisa` (order, under-3, single-parent)
+  - **Eligibility across the year** (checked against current Finlex consolidated texts, sources `finlex-*`): input `study` = `none | allYear | untilSpring | fromAutumn` (+ `aidMonths`, null = 9/5/4). `studyPlan()` in `engine/benefits.js` gives student months and aid months. No yleistuki in student months incl. the summer between terms (TTL 2:10 §); no asumistuki while entitled to asumislisä incl. that summer (asumistukilaki 8 §); 7 omavastuu days + 21-week odotusaika (no degree, no työssäoloehto; assumed full) when the spell starts in the year, nothing when unemployed all 12 months (yleistukilaki 12, 14 §); housing type `parents` → 35 % yleistuki / parental income limit (18 §), opintoraha 43,15 / 90,85–204,42 (opintotukilaki 11 §), adultWithParents perusosa; payments < ½ daily not paid (24 §). Older inputs with `studyMonths` still work (≤5 → untilSpring, else allYear). Not modelled: TTL 10 a § work-during-studies exception, shortened odotusaika from earlier work weeks.
   - **`perustoimeentulotuki`** (post-tax net income, 2027 basic amounts with oldest-first child age split `children10to17`, all 292 mainland municipal housing ceilings extracted from `VNA 765/2026` via `scripts/extract/toimeentulotuki-housing.js`, +30 €/person separate water, 850 €/mo student loan during study months, liquid assets deduction, Åland excluded, automatic euro-for-euro offset with primary benefits).
 - **UI & UX** (`site/`):
   - Searchable, keyboard-accessible `kotikunta` combobox (replaces 308-item `<select>`).
@@ -92,6 +93,8 @@ All 5 parliamentary opposition groups are encoded and audited against their prim
 - `tests/`: `a11y.test.js`, `benefits.test.js`, `consumption.test.js`, `engine.test.js`, `i18n.test.js`, `income-tax.test.js`, `plans.test.js`, `privacy.test.js`, `sources.test.js`
 
 ## Next steps — v2 candidates (ask owner or pick highest impact)
+
+0. **Monthly toimeentulotuki**: it is still computed as a yearly pool (income and expenses × 12). Real decisions are monthly, so someone with low income only in some months (e.g. graduating in spring, then on 35 % yleistuki at their parents') can be owed toimeentulotuki that the yearly pool hides. Needs a per-month benefit calendar.
 
 *Remember: do NOT start party review emails or launch steps until the owner asks.*
 

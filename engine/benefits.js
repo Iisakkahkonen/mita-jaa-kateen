@@ -7,31 +7,58 @@
 //   capitalIncome        €/yr
 //   age                  age reached during the year, or undefined
 //   children, childrenUnder3, children10to17, singleParent
-//   unemployedMonths     months on yleistuki (0–12)
+//   study                'none' | 'allYear' | 'untilSpring' | 'fromAutumn' (higher-education studies)
+//   aidMonths            opintotuki months available in the year (null = all term months; 0 = used up)
+//   unemployedMonths     months as an unemployed job seeker outside studies (0–12)
 //   wageWhileUnemployed  wages earned during those months, €
-//   studyMonths          months of full-time study with opintotuki rights (0–12)
-//   housing: { type: 'rent' | 'rightOfOccupancy' | 'ownerShare' | 'ownerHouse' | 'none',
+//   noDegree             no vocational or higher-education degree (yleistuki waiting period)
+//   workCondition        the work condition of the unemployment security act is met
+//   parentsIncome        parents' combined gross income €/yr, or null if not given
+//   parentsChildren      parents' other minor children living in the same household
+//   housing: { type: 'rent' | 'rightOfOccupancy' | 'ownerShare' | 'ownerHouse' | 'parents' | 'none',
 //              rent, waterSeparate, heatingSeparate, heatingRegion ('base' | 'east' | 'north'),
 //              maintenance, loanInterest }   (€/month; rent is your own share)
 //   assets               deposits and investments counted in the housing allowance and toimeentulotuki, €
 //   municipality         name;  aland  boolean
+//   studyMonths          older input: n months of study (≤ 5 = graduating in spring, more = all year)
 
 const pos = (x) => Math.max(0, Number(x) || 0);
 const cents = (x) => Math.round(x * 100) / 100;
 const euros = (x) => Math.round(x);
+const range = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
 
-// Study months are assumed to fall in this order: spring term, autumn term, then summer.
+// Study-aid months are used in this order: spring term, autumn term, then summer.
 const STUDY_ORDER = [1, 2, 3, 4, 5, 9, 10, 11, 12, 6, 7, 8];
 
-/** The calendar months (1–12) of the first n study months. */
+/** The calendar months (1–12) of the first n study months of a year of study. */
 export function studyCalendar(n) {
   return STUDY_ORDER.slice(0, Math.min(12, Math.max(0, Math.round(n)))).sort((a, b) => a - b);
 }
 
-/** Months a student is outside the general housing allowance: the study period, including a summer between terms. */
-function studentExcludedMonths(studyMonths) {
-  const m = Math.min(12, Math.max(0, Math.round(studyMonths)));
-  return m <= 5 ? m : Math.min(12, m + 3);
+/**
+ * The year's study pattern: the months the person is a full-time student, the months
+ * they can draw opintotuki in, and in which order.
+ */
+export function studyPlan(s, autumnFrom = 9) {
+  let pattern = s.study;
+  let aid = s.aidMonths;
+  if (!pattern) {
+    // Older input: a plain number of study months.
+    const n = Math.min(12, Math.round(pos(s.studyMonths)));
+    pattern = n === 0 ? 'none' : n <= 5 ? 'untilSpring' : 'allYear';
+    aid = n;
+  }
+  const plans = {
+    none: { student: [], terms: [] },
+    allYear: { student: range(1, 12), terms: STUDY_ORDER },
+    untilSpring: { student: range(1, 5), terms: range(1, 5) },
+    fromAutumn: { student: range(autumnFrom, 12), terms: range(autumnFrom, 12) },
+  };
+  const plan = plans[pattern] ?? plans.none;
+  const standard = pattern === 'allYear' ? 9 : plan.terms.length;
+  const available = aid === null || aid === undefined || aid === '' ? standard : Math.round(pos(aid));
+  const aidCalendar = plan.terms.slice(0, Math.min(available, plan.terms.length)).sort((a, b) => a - b);
+  return { pattern: plans[pattern] ? pattern : 'none', studentMonths: plan.student, aidCalendar };
 }
 
 /** Housing allowance municipality group: 'aland', a named group, or 'other'. */
@@ -48,14 +75,22 @@ function bySize(table, persons, factor = 1) {
 
 // ---------------------------------------------------------------------------------
 
-/** Yleistuki for the unemployed months, €/yr. */
+/**
+ * Yleistuki for the unemployed months, €/yr. A full-time student has no right to it,
+ * also not in the summer between terms (työttömyysturvalaki 2 luku 10 §).
+ */
 export function yleistuki(p, s) {
   const y = p.yleistuki;
-  const months = Math.min(12, pos(s.unemployedMonths));
-  if (!months) return { amount: 0, months: 0, monthly: 0 };
-  if (s.age !== undefined && (s.age < y.ageFrom || s.age > y.ageTo)) {
-    return { amount: 0, months, monthly: 0, note: 'age' };
-  }
+  const e = p.yleistukiEligibility;
+  const plan = studyPlan(s, p.studentUnemployment.autumnTermFromMonth);
+  const available = p.studentUnemployment.blocked ? 12 - plan.studentMonths.length : 12;
+  const asked = Math.min(12, Math.round(pos(s.unemployedMonths)));
+  const months = Math.min(asked, available);
+  const blockedMonths = asked - months;
+  const zero = (note) => ({ amount: 0, months, monthly: 0, paidMonths: 0, unpaidDays: 0, blockedMonths, note });
+  if (!months) return zero(blockedMonths ? 'student' : undefined);
+  if (s.age !== undefined && (s.age < y.ageFrom || s.age > y.ageTo)) return zero('age');
+
   const k = p.indexFactors.nationalPension;
   const daily = cents(y.dailyAmount * k);
   const c = s.children;
@@ -64,34 +99,88 @@ export function yleistuki(p, s) {
   // Means test: income other than wages over the threshold, in whole euros a month (17 §).
   const other = Math.floor(pos(s.capitalIncome) / 12);
   const meansCut = y.meansTest.rate * pos(other - y.meansTest.threshold);
+  const base = pos(full - meansCut);
+  // Living with parents without the work condition: 35 %, unless the parents' income is low (18 §).
+  let parentCut = 0;
+  let partial = false;
+  if (s.housing?.type === 'parents' && !s.workCondition) {
+    const pr = e.parents;
+    const limit = pr.incomeLimit + pr.perChild * Math.floor(pos(s.parentsChildren));
+    const given = s.parentsIncome !== null && s.parentsIncome !== undefined && s.parentsIncome !== '';
+    const parentsMonthly = given ? Math.floor(pos(s.parentsIncome) / 12) : Infinity;
+    const floor = pr.floorShare * base;
+    const reduced = Math.max(floor, base - pr.rate * pos(parentsMonthly - limit));
+    parentCut = base - reduced;
+    partial = reduced === floor && parentCut > 0;
+  }
   // Adjustment: part of the wages earned while unemployed, above the protected amount.
   const wageMonth = pos(s.wageWhileUnemployed) / months;
   const adjustCut = y.adjustmentRate * pos(wageMonth - y.protectedEarnings);
-  const monthly = cents(pos(full - meansCut - adjustCut));
-  return { amount: cents(monthly * months), months, monthly, full: cents(full), meansCut: cents(meansCut), adjustCut: cents(adjustCut) };
+  let monthly = cents(pos(base - parentCut - adjustCut));
+  // A monthly payment under half the daily basic amount is not paid (24 §).
+  const belowMinimum = monthly > 0 && monthly < e.minimumPaymentShareOfDaily * daily;
+  if (belowMinimum) monthly = 0;
+
+  // Unpaid days at the start of a spell beginning in the year: 7 deductible days (14 §),
+  // and without a degree or the work condition a 21-week waiting period first (12 §).
+  // Unemployed all year: the spell is taken to continue from the year before.
+  const continues = months === 12;
+  const waiting = !continues && Boolean(s.noDegree) && !s.workCondition && plan.pattern !== 'untilSpring';
+  const unpaidDays = continues ? 0 : e.deductibleDays + (waiting ? e.waitingWeeks * e.daysPerWeek : 0);
+  const paidMonths = Math.max(0, months - unpaidDays / y.daysPerMonth);
+  return {
+    amount: cents(monthly * paidMonths),
+    months,
+    paidMonths: Math.round(paidMonths * 100) / 100,
+    unpaidDays: Math.min(unpaidDays, Math.round(months * y.daysPerMonth)),
+    waiting,
+    blockedMonths,
+    monthly,
+    full: cents(full),
+    meansCut: cents(meansCut),
+    parentCut: cents(parentCut),
+    partial,
+    adjustCut: cents(adjustCut),
+    belowMinimum,
+  };
+}
+
+/** Monthly opintoraha of a student living with their parents (opintotukilaki 11 §), before indexing. */
+function opintorahaWithParents(w, age, parentsIncome) {
+  const young = age !== undefined && age < 20;
+  const base = young ? w.under20 : w.from20;
+  const raise = young ? w.raiseUnder20 : w.raiseFrom20;
+  if (parentsIncome === null || parentsIncome === undefined || parentsIncome === '') return base;
+  const inc = pos(parentsIncome);
+  if (inc > w.parentIncomeCutoff) return base;
+  const steps = Math.floor(pos(inc - w.parentIncomeLimit) / w.parentIncomeStep);
+  return base + cents(raise * Math.max(0, 1 - w.stepCut * steps));
 }
 
 /** Opintoraha, guardian's increase and asumislisä, €/yr. */
 export function opintotuki(p, s, group) {
   const o = p.opintotuki;
-  const studyMonths = Math.min(12, pos(s.studyMonths));
-  if (!studyMonths) return { opintoraha: 0, guardian: 0, asumislisa: 0, months: 0, studyMonths: 0, cancelled: 0 };
+  const plan = studyPlan(s, p.studentUnemployment.autumnTermFromMonth);
+  const aidMonths = plan.aidCalendar.length;
+  if (!aidMonths) return { opintoraha: 0, guardian: 0, asumislisa: 0, months: 0, studyMonths: 0, cancelled: 0, pattern: plan.pattern };
   // Annual income limit: fewer support months give a higher limit (Kela, vuositulorajat).
   const income = pos(s.wage) + pos(s.capitalIncome);
   const l = o.incomeLimits;
   const room = 12 * l.perOtherMonth + l.tolerance - income;
-  const allowed = Math.max(0, Math.min(studyMonths, Math.floor(room / (l.perOtherMonth - l.perSupportMonth))));
-  const months = studyCalendar(studyMonths).slice(0, allowed);
+  const allowed = Math.max(0, Math.min(aidMonths, Math.floor(room / (l.perOtherMonth - l.perSupportMonth))));
+  const months = plan.aidCalendar.slice(0, allowed);
 
   const k = p.indexFactors.nationalPension;
-  const raha = cents(o.opintoraha * k) + o.opintorahaAddition;
+  const h = s.housing;
+  const withParents = h.type === 'parents' && s.children === 0;
+  const perMonth = withParents ? opintorahaWithParents(p.opintorahaWithParents, s.age, s.parentsIncome) : o.opintoraha;
+  const raha = cents(perMonth * k) + o.opintorahaAddition;
   const guardianBase = s.children > 0 ? cents(o.guardianIncrease * k) : 0;
   let guardian = 0;
   for (const month of months) {
     guardian += guardianBase + (s.children > 1 && month >= o.guardianPerExtraChildFromMonth ? o.guardianPerExtraChild * (s.children - 1) : 0);
   }
-  // Asumislisä: rent only, not for a student living with their child (they get the general allowance).
-  const h = s.housing;
+  // Asumislisä: rent only; not for a student living with their parent or their child (14 §).
   let lisa = 0;
   if (o.asumislisa.enabled && s.children === 0 && (h.type === 'rent' || h.type === 'rightOfOccupancy')) {
     const cap = o.asumislisa.maxCosts[group] ?? o.asumislisa.maxCosts.other;
@@ -102,11 +191,29 @@ export function opintotuki(p, s, group) {
     guardian: cents(guardian),
     asumislisa: cents(lisa * months.length),
     months: months.length,
-    studyMonths,
-    cancelled: studyMonths - months.length,
+    studyMonths: aidMonths,
+    cancelled: aidMonths - months.length,
     monthlyOpintoraha: raha,
     monthlyAsumislisa: lisa,
+    withParents,
+    pattern: plan.pattern,
   };
+}
+
+/**
+ * Months a student is outside the general housing allowance: while entitled to asumislisä
+ * (a renter without children who still has study-aid months), including the summer
+ * between terms and months whose aid is cancelled for income (laki yleisestä asumistuesta 8 §).
+ */
+export function studentExcludedMonths(p, s) {
+  if (p.asumistuki.studentsEligible || !p.studentHousing.asumislisaExcludesAsumistuki) return 0;
+  const h = s.housing;
+  const entitled = p.opintotuki.asumislisa.enabled && s.children === 0 && (h.type === 'rent' || h.type === 'rightOfOccupancy');
+  if (!entitled) return 0;
+  const plan = studyPlan(s, p.studentUnemployment.autumnTermFromMonth);
+  if (!plan.aidCalendar.length) return 0;
+  const last = Math.max(...plan.aidCalendar);
+  return plan.studentMonths.filter((m) => m <= last).length;
 }
 
 /** Accepted monthly housing costs before the maximum. */
@@ -138,11 +245,10 @@ export function asumistuki(p, s, group, monthlyIncome, wageMonthly) {
   const a = p.asumistuki;
   const h = s.housing;
   const none = (reason) => ({ amount: 0, months: 0, monthly: 0, reason });
-  if (h.type === 'none') return none('housing');
+  if (h.type === 'none' || h.type === 'parents') return none('housing');
   if ((h.type === 'ownerShare' || h.type === 'ownerHouse') && !a.owners.eligible) return none('owner');
 
-  const eligibleMonths = a.studentsEligible || s.studyMonths <= 0 || s.children > 0
-    ? 12 : 12 - studentExcludedMonths(s.studyMonths);
+  const eligibleMonths = 12 - studentExcludedMonths(p, s);
   if (!eligibleMonths) return none('student');
 
   const k = p.indexFactors.nationalPension;
@@ -203,7 +309,7 @@ export function toimeentulotuki(p, s, housingLimits, primaryBenefits, tax) {
 
   // Adult basic amount + children ordered oldest-first (10–17 first, then under 10).
   const adultBasic = s.singleParent ? b.singleParent
-    : (s.housing.type === 'none' && s.children === 0) ? b.adultWithParents
+    : (s.housing.type === 'parents' && s.children === 0) ? b.adultWithParents
       : b.single;
   const olderCount = Math.min(s.children, Math.floor(pos(s.children10to17)));
   let childBasic = 0;
@@ -224,7 +330,7 @@ export function toimeentulotuki(p, s, housingLimits, primaryBenefits, tax) {
   else if (h.type === 'ownerShare') rawCapped = pos(h.maintenance) + pos(h.loanInterest) + heating;
   else if (h.type === 'ownerHouse') rawCapped = bySize(a.owners.houseMaintenance, persons, 1) + pos(h.loanInterest);
   const cappedHousing = Math.min(rawCapped, maxHousing);
-  const water = h.type !== 'none' && h.waterSeparate ? t.waterMaxPerPerson * persons : 0;
+  const water = h.type !== 'none' && h.type !== 'parents' && h.waterSeparate ? t.waterMaxPerPerson * persons : 0;
   const acceptedHousing = cents(cappedHousing + water);
   const expenses = cents(basicAmount + acceptedHousing);
 

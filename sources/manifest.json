@@ -684,6 +684,38 @@
       "url": "https://www.vero.fi/henkiloasiakkaat/vahennykset/kotitalousvahennys/kotitalousvahennyksen-maara/",
       "format": "html",
       "used_for": "Baseline: 2027 kotitalousvähennys percentages, maximums and self-share"
+    },
+    {
+      "id": "finlex-yleistukilaki-48-2026",
+      "title": "Yleistukilaki (48/2026), ajantasainen teksti (ELI ajantasa 2026-06-26)",
+      "publisher": "Finlex / Oikeusministeriö",
+      "url": "https://www.finlex.fi/fi/lainsaadanto/2026/48",
+      "format": "html",
+      "used_for": "Baseline: yleistuki eligibility (age, waiting period, deductible days, living with parents, minimum payment)"
+    },
+    {
+      "id": "finlex-tyottomyysturvalaki-1290-2002",
+      "title": "Työttömyysturvalaki (1290/2002), ajantasainen teksti (ELI ajantasa 2026-07-09)",
+      "publisher": "Finlex / Oikeusministeriö",
+      "url": "https://www.finlex.fi/fi/lainsaadanto/2002/1290",
+      "format": "html",
+      "used_for": "Baseline: full-time students have no right to unemployment benefit, including breaks between terms (2 luku 10 §, 11 §); work condition (5 luku 3–4 §)"
+    },
+    {
+      "id": "finlex-asumistukilaki-938-2014",
+      "title": "Laki yleisestä asumistuesta (938/2014), ajantasainen teksti (ELI ajantasa 2026-06-26)",
+      "publisher": "Finlex / Oikeusministeriö",
+      "url": "https://www.finlex.fi/fi/lainsaadanto/2014/938",
+      "format": "html",
+      "used_for": "Baseline: no general housing allowance for a student entitled to asumislisä (8 §)"
+    },
+    {
+      "id": "finlex-opintotukilaki-65-1994",
+      "title": "Opintotukilaki (65/1994), ajantasainen teksti (ELI ajantasa 2026-06-26)",
+      "publisher": "Finlex / Oikeusministeriö",
+      "url": "https://www.finlex.fi/fi/lainsaadanto/1994/65",
+      "format": "html",
+      "used_for": "Baseline: who is entitled to asumislisä (14 §); opintoraha when living with parents (11 §)"
     }
   ]
 }

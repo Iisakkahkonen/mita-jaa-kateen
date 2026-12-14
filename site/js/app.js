@@ -6,7 +6,7 @@ import { BASELINE_YEAR, calculate } from '../engine/index.js';
 import { values } from '../engine/params.js';
 import { vatRate } from '../engine/consumption.js';
 import { PAGES, lang, setLang, t, richParts, langDir } from './i18n.js';
-import { el, eur, eurPlain, money, pct, sourceList, paramInfo, formatValue, label, inLang, richNodes } from './ui.js';
+import { el, eur, eurPlain, money, decimal, pct, sourceList, paramInfo, formatValue, label, inLang, richNodes } from './ui.js';
 import {
   loadTranslations, planText, partyName, paramNote, spendingLabel,
   initMunicipalities, muniDisplay, muniLookup, muniSearch,
@@ -223,7 +223,12 @@ function readForm() {
     children10to17: num('children10to17') ?? 0,
     unemployedMonths: num('unemployedMonths') ?? 0,
     wageWhileUnemployed: num('wageWhileUnemployed'),
-    studyMonths: num('studyMonths') ?? 0,
+    study: data.get('study') || 'none',
+    aidMonths: num('aidMonths'),
+    noDegree: data.get('noDegree') === 'on',
+    workCondition: data.get('workCondition') === 'on',
+    parentsIncome: num('parentsIncome'),
+    parentsChildren: num('parentsChildren') ?? 0,
     housing: {
       type: data.get('housingType') || 'rent',
       rent: num('rent') ?? 0,
@@ -245,17 +250,25 @@ function readForm() {
   return input;
 }
 
-/** The first problem with the input, as { field, key }, or null. */
+// Months outside full-time study, when unemployment benefit is possible (työttömyysturvalaki 2 luku 10 §).
+const FREE_MONTHS = { none: 12, allYear: 0, untilSpring: 7, fromAutumn: 8 };
+// Study-aid months a student would normally use in the year.
+const AID_MONTHS = { allYear: 9, untilSpring: 5, fromAutumn: 4 };
+const freeMonths = (study) => FREE_MONTHS[study] ?? 12;
+
+/** The first problem with the input, as { field, key, params }, or null. */
 function validate(input) {
   if (!(input.wage >= 0) || form.wage.value === '') return { field: 'wage', key: 'err.wage' };
   if (!input.municipality) return { field: 'municipality', key: 'err.municipality' };
   if (!muniLookup(input.municipality)) return { field: 'municipality', key: 'err.municipalityList' };
   if (input.birthYear && (input.birthYear < 1900 || input.birthYear > BASELINE_YEAR)) return { field: 'birthYear', key: 'err.birthYear' };
-  for (const name of ['unemployedMonths', 'studyMonths']) {
-    const v = input[name];
-    if (!(v >= 0 && v <= 12 && Number.isInteger(v))) return { field: name, key: `err.${name}` };
-  }
-  if (input.unemployedMonths + input.studyMonths > 12) return { field: 'unemployedMonths', key: 'err.monthsTotal' };
+  const free = freeMonths(input.study);
+  const u = input.unemployedMonths;
+  if (!(u >= 0 && u <= 12 && Number.isInteger(u))) return { field: 'unemployedMonths', key: 'err.unemployedMonths' };
+  if (u > free) return { field: 'unemployedMonths', key: 'err.unemployedStudy', params: { max: free } };
+  if (input.aidMonths !== null && !(input.aidMonths >= 0 && input.aidMonths <= 12 && Number.isInteger(input.aidMonths))) return { field: 'aidMonths', key: 'err.aidMonths' };
+  if (input.parentsIncome !== null && !(input.parentsIncome >= 0)) return { field: 'parentsIncome', key: 'err.parentsIncome' };
+  if (!(input.parentsChildren >= 0 && Number.isInteger(input.parentsChildren))) return { field: 'parentsChildren', key: 'err.parentsChildren' };
   if (input.childrenUnder3 > input.children) return { field: 'childrenUnder3', key: 'err.under3' };
   if (input.childrenUnder3 + input.children10to17 > input.children) return { field: 'children10to17', key: 'err.childAges' };
   if (input.wageWhileUnemployed !== null && input.wageWhileUnemployed > input.wage) return { field: 'wageWhileUnemployed', key: 'err.wageWhileUnemployed' };
@@ -275,7 +288,7 @@ function runValidation({ focus = false } = {}) {
   for (const f of form.querySelectorAll('[aria-invalid="true"]')) clearFieldError(f);
   const problem = validate(readForm());
   formError.hidden = !problem;
-  formError.textContent = problem ? t(problem.key) : '';
+  formError.textContent = problem ? t(problem.key, problem.params) : '';
   if (problem) {
     const field = form.elements[problem.field];
     // A field inside the closed "Tarkenna" section must be visible before it can take focus.
@@ -293,7 +306,18 @@ function updateVisibility() {
   const type = form.housingType.value;
   for (const box of form.querySelectorAll('[data-show]')) box.hidden = !box.dataset.show.split(' ').includes(type);
   const months = Number(form.unemployedMonths.value);
+  const study = form.study.value;
   form.querySelector('[data-show-unemployed]').hidden = !(months > 0);
+  form.querySelector('[data-show-study]').hidden = study === 'none';
+  form.aidMonths.placeholder = String(AID_MONTHS[study] ?? '');
+  form.unemployedMonths.max = String(freeMonths(study));
+  // The waiting period only matters when a spell starts during the year, for someone without a degree.
+  const spellStarts = months > 0 && months < 12;
+  const noDegreeShown = spellStarts && study !== 'untilSpring' && study !== 'allYear';
+  form.querySelector('[data-show-no-degree]').hidden = !noDegreeShown;
+  const parentsUnemployed = type === 'parents' && months > 0;
+  form.querySelector('[data-show-work-condition]').hidden = !((noDegreeShown && form.noDegree.checked) || parentsUnemployed);
+  form.querySelector('[data-show-parents-children]').hidden = !(parentsUnemployed && !form.workCondition.checked);
   form.querySelector('[data-show-heating]').hidden = !form.heatingSeparate.checked;
   const wage = Number(form.wage.value) || 0;
   form.wageWhileUnemployed.placeholder = String(months === 12 ? wage : 0);
@@ -335,6 +359,9 @@ function restoreInputs() {
   let saved;
   try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch { saved = null; }
   if (!saved) return;
+  // Inputs saved before the study question: a number of study months.
+  if (!('study' in saved) && Number(saved.studyMonths) > 0) saved.study = Number(saved.studyMonths) <= 5 ? 'untilSpring' : 'allYear';
+  if (saved.housingType === 'none' && !('study' in saved)) saved.housingType = 'parents';
   for (const f of form.elements) {
     if (!f.name || !(f.name in saved)) continue;
     if (f.type === 'checkbox') f.checked = saved[f.name];
@@ -516,16 +543,22 @@ function benefitExplanation(key, r) {
   const d = r.baseline.benefits.detail;
   const box = el('div', { class: 'detail' });
   const steps = [];
+  const extra = [];
   if (key === 'yleistuki') {
     const y = d.yleistuki;
     steps.push(t('yt.full', { amount: money(y.full), children: r.situation.children > 0 }));
     if (y.meansCut) steps.push(t('yt.means', { amount: money(y.meansCut) }));
+    if (y.parentCut) steps.push(t('yt.parents', { amount: money(y.parentCut), partial: y.partial }));
     if (y.adjustCut) steps.push(t('yt.adjust', { amount: money(y.adjustCut) }));
-    steps.push(t('yt.total', { monthly: money(y.monthly), months: y.months, amount: money(y.amount) }));
+    if (y.unpaidDays) steps.push(t('yt.unpaid', { days: y.unpaidDays, waiting: y.waiting }));
+    steps.push(t('yt.total', { monthly: money(y.monthly), months: decimal(y.paidMonths), amount: money(y.amount) }));
+    extra.push('yleistukiEligibility');
+    if (y.blockedMonths || (r.situation.study ?? 'none') !== 'none') extra.push('studentUnemployment');
   } else if (key === 'opintoraha' || key === 'asumislisa') {
     const o = d.opintotuki;
     if (o.cancelled) steps.push(t('ot.cancelled', { months: o.studyMonths, cancelled: o.cancelled }));
     if (key === 'opintoraha') steps.push(t('ot.opintoraha', { monthly: money(o.monthlyOpintoraha), months: o.months, guardian: o.guardian ? money(o.guardian) : null }));
+    if (key === 'opintoraha' && o.withParents) { steps.push(t('ot.withParents')); extra.push('opintorahaWithParents'); }
     else steps.push(t('ot.asumislisa', { monthly: money(o.monthlyAsumislisa), months: o.months }));
   } else if (key === 'asumistuki') {
     const a = d.asumistuki;
@@ -533,6 +566,7 @@ function benefitExplanation(key, r) {
     steps.push(t('at.accepted', { amount: money(a.accepted), max: eurPlain(a.maxCost) }));
     steps.push(t('at.ownShare', { amount: money(a.ownShare) }));
     steps.push(t('at.total', { monthly: money(a.monthly), months: a.months, amount: money(a.amount) }));
+    if (a.months < 12) { steps.push(t('at.studentMonths', { months: 12 - a.months })); extra.push('studentHousing'); }
   } else if (key === 'lapsilisa') {
     steps.push(t('ll.total', { monthly: money(d.lapsilisa.monthly) }));
   } else if (key === 'toimeentulotuki') {
@@ -546,7 +580,7 @@ function benefitExplanation(key, r) {
     steps.push(t('tt.total', { monthly: money(tt.monthly), amount: money(tt.amount) }));
   }
   const paramKey = { opintoraha: 'opintotuki', asumislisa: 'opintotuki' }[key] ?? key;
-  box.append(steps.length > 1 ? el('ul', { class: 'lines' }, ...steps.map((x) => el('li', {}, x))) : el('p', {}, steps[0]), paramInfo(paramKey, r, ctx));
+  box.append(steps.length > 1 ? el('ul', { class: 'lines' }, ...steps.map((x) => el('li', {}, x))) : el('p', {}, steps[0]), paramInfo(paramKey, r, ctx), ...extra.map((k) => paramInfo(k, r, ctx)));
   return box;
 }
 
@@ -573,8 +607,11 @@ function benefitsBox(r) {
     box.append(linesTable(t('base.benefits', { amount: eurPlain(ben.total) }), lines, ben.total,
       (line) => toggleButton(t('toggle.benefit'), label(line.key), () => benefitExplanation(line.key, r), detailRow)));
   }
+  const yt = ben.detail.yleistuki;
+  if (yt.blockedMonths) box.append(el('p', { class: 'muted small' }, t('yleistukiZero.student', { months: yt.blockedMonths })));
+  if (yt.belowMinimum) box.append(el('p', { class: 'muted small' }, t('yleistukiZero.minimum')));
   const reason = ben.detail.asumistuki.reason;
-  if (ASUMISTUKI_ZERO.includes(reason) && r.situation.housing.type !== 'none') box.append(el('p', { class: 'muted small' }, t(`asumistukiZero.${reason}`)));
+  if (ASUMISTUKI_ZERO.includes(reason) && !['none', 'parents'].includes(r.situation.housing.type)) box.append(el('p', { class: 'muted small' }, t(`asumistukiZero.${reason}`)));
   if (ben.detail.toimeentulotuki?.reason === 'aland') box.append(el('p', { class: 'muted small' }, t('base.aland')));
   box.append(el('p', { class: 'muted small' }, t('base.household')));
   return box;

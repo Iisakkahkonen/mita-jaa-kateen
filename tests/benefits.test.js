@@ -182,7 +182,7 @@ test('toimeentulotuki: municipal housing cap (VNA 765/2026) and separate water (
 });
 
 test('toimeentulotuki: living with parents uses adultWithParents basic amount and 0 housing', () => {
-  const s = person({ municipality: 'Tampere', housing: { ...person().housing, type: 'none' } });
+  const s = person({ municipality: 'Tampere', housing: { ...person().housing, type: 'parents' } });
   const tt = toimeentulotuki(p, s, limits, benefits(p, s), { total: 0, lines: [] });
   near(tt.basicAmount, 431.84);
   assert.equal(tt.acceptedHousing, 0);
@@ -261,4 +261,99 @@ test('toimeentulotuki: earned income deduction (150 €/kk), lapsilisä exemptio
   assert.ok(atChange > 500);
   near(ttChange, -atChange, 0.05);
   near(r.plans[0].byCategory.benefits, 0, 0.05);
+});
+
+// --- Study and unemployment across the year (työttömyysturvalaki 2 luku 10 §, yleistukilaki
+// 12, 14, 18 ja 24 §, laki yleisestä asumistuesta 8 §, opintotukilaki 11 ja 14 §) ---------------
+
+const renter = (over = {}) => person({ municipality: 'Tampere', housing: { ...person().housing, rent: 450 }, ...over });
+const parentsHome = (over = {}) => person({ housing: { ...person().housing, type: 'parents' }, ...over });
+
+test('student all year: no yleistuki in the summer, and no general housing allowance at all', () => {
+  const b = benefits(p, renter({ study: 'allYear', aidMonths: null, unemployedMonths: 3 }));
+  assert.equal(b.detail.yleistuki.amount, 0);
+  assert.equal(b.detail.yleistuki.blockedMonths, 3);
+  assert.equal(b.detail.opintotuki.months, 9);
+  assert.equal(b.detail.asumistuki.amount, 0);
+  assert.equal(b.detail.asumistuki.reason, 'student');
+});
+
+test('student all year with study-aid months used up: general housing allowance all year, still no yleistuki', () => {
+  const b = benefits(p, renter({ study: 'allYear', aidMonths: 0, unemployedMonths: 3 }));
+  assert.equal(b.detail.opintotuki.months, 0);
+  assert.equal(b.detail.asumistuki.months, 12);
+  assert.equal(b.detail.yleistuki.amount, 0);
+});
+
+test('study-aid months running out in March: general housing allowance from April', () => {
+  const b = benefits(p, renter({ study: 'allYear', aidMonths: 3 }));
+  assert.equal(b.detail.opintotuki.months, 3);
+  assert.equal(b.detail.asumistuki.months, 9);
+});
+
+test('graduating in spring, then unemployed: yleistuki without waiting period, 7 deductible days', () => {
+  const b = benefits(p, renter({ study: 'untilSpring', aidMonths: null, unemployedMonths: 7, noDegree: true }));
+  const y = b.detail.yleistuki;
+  assert.equal(y.waiting, false);
+  assert.equal(y.unpaidDays, 7);
+  near(y.amount, 800.02 * (7 - 7 / 21.5), 0.02);
+  assert.equal(b.detail.opintotuki.months, 5);
+  assert.equal(b.detail.asumistuki.months, 7);
+});
+
+test('graduating in spring cannot be unemployed for more than the 7 months after', () => {
+  const y = yleistuki(p, renter({ study: 'untilSpring', unemployedMonths: 9 }));
+  assert.equal(y.months, 7);
+  assert.equal(y.blockedMonths, 2);
+});
+
+test('starting in autumn without a degree: 21-week waiting period and 7 deductible days first', () => {
+  const b = benefits(p, renter({ study: 'fromAutumn', aidMonths: null, unemployedMonths: 8, noDegree: true }));
+  const y = b.detail.yleistuki;
+  assert.equal(y.waiting, true);
+  assert.equal(y.unpaidDays, 21 * 5 + 7);
+  near(y.amount, 800.02 * (8 - 112 / 21.5), 0.02);
+  assert.equal(b.detail.opintotuki.months, 4);
+  assert.equal(b.detail.asumistuki.months, 8);
+});
+
+test('the work condition removes the waiting period; a degree does too', () => {
+  const met = yleistuki(p, renter({ unemployedMonths: 6, noDegree: true, workCondition: true }));
+  assert.equal(met.waiting, false);
+  const degree = yleistuki(p, renter({ unemployedMonths: 6, noDegree: false }));
+  assert.equal(degree.unpaidDays, 7);
+});
+
+test('unemployed all year: the spell continues from the year before, nothing unpaid', () => {
+  const y = yleistuki(p, renter({ unemployedMonths: 12, noDegree: true }));
+  assert.equal(y.unpaidDays, 0);
+  near(y.amount, 800.02 * 12);
+});
+
+test('living with parents without the work condition: 35 % unless parents report income under the limit (Kela)', () => {
+  const full = 800.02;
+  near(yleistuki(p, parentsHome({ unemployedMonths: 12 })).monthly, 0.35 * full, 0.02);
+  near(yleistuki(p, parentsHome({ unemployedMonths: 12, parentsIncome: 2500 * 12 })).monthly, full);
+  near(yleistuki(p, parentsHome({ unemployedMonths: 12, parentsIncome: 2606 * 12, parentsChildren: 1 })).monthly, full);
+  // Kela: with no other children the tuki falls to 35 % at 3 540 €/kk.
+  near(yleistuki(p, parentsHome({ unemployedMonths: 12, parentsIncome: 3540 * 12 })).monthly, 0.35 * full, 0.02);
+  near(yleistuki(p, parentsHome({ unemployedMonths: 12, parentsIncome: 3000 * 12 })).monthly, full - 250);
+  near(yleistuki(p, parentsHome({ unemployedMonths: 12, workCondition: true })).monthly, full);
+});
+
+test('a monthly yleistuki under half the daily amount is not paid', () => {
+  const y = yleistuki(p, renter({ unemployedMonths: 12, capitalIncome: 12 * (311 + 2 * 790) }));
+  assert.equal(y.monthly, 0);
+  assert.equal(y.belowMinimum, true);
+});
+
+test('opintoraha living with parents: 43,15 € under 20, 90,85–204,42 € from 20 by parents\' income', () => {
+  const ot = (over) => opintotuki(p, parentsHome({ study: 'allYear', ...over }), 'other');
+  near(ot({ age: 19 }).monthlyOpintoraha, 43.15);
+  near(ot({ age: 22 }).monthlyOpintoraha, 90.85);
+  near(ot({ age: 22, parentsIncome: 20000 }).monthlyOpintoraha, 204.42);
+  near(ot({ age: 22, parentsIncome: 21800 + 2180 }).monthlyOpintoraha, 90.85 + 102.21);
+  near(ot({ age: 22, parentsIncome: 41101 }).monthlyOpintoraha, 90.85);
+  assert.equal(ot({ age: 22 }).asumislisa, 0);
+  assert.equal(benefits(p, parentsHome({ study: 'allYear' })).detail.asumistuki.amount, 0);
 });

@@ -41,6 +41,40 @@
       },
       "note": "Määrä 37,21 e/pv: Kelan euromäärät 1.1.2027 (kela-euromaarat-2027, s. 2). Kuukausimäärä on 21,5 maksupäivää (Kela: keskimäärin 800,02 e/kk, kela-yleistuki-tulot). Työttömyysaikaiset palkkatulot soviteltaisiin: puolet palkasta vähentää tukea, ja 300 euron suojaosa poistui 1.4.2024 (HE 112/2025 s. 14). Työttömyysetuuksien lapsikorotukset poistuivat samana päivänä (sama kohta). Tarveharkinnan tuloihin lasketaan laskurissa pääomatulot; lapsilisä ja asumistuki eivät ole tuloa (16 §). Ikäraja 18–64 vuotta: kela-yleistuki-tulot."
     },
+    "yleistukiEligibility": {
+      "value": {
+        "waitingWeeks": 21,
+        "daysPerWeek": 5,
+        "deductibleDays": 7,
+        "minimumPaymentShareOfDaily": 0.5,
+        "parents": {
+          "floorShare": 0.35,
+          "incomeLimit": 2500,
+          "perChild": 106,
+          "rate": 0.5
+        }
+      },
+      "unit": "mixed",
+      "source": {
+        "id": "finlex-yleistukilaki-48-2026",
+        "locator": "12 §, 14 §, 18 § ja 24 §",
+        "excerpt": "Yleistukea maksetaan 21 viikon odotusajan jälkeen. ... Odotusaikaa ei aseteta, jos: 1) henkilö on suorittanut peruskoulun tai lukion jälkeisen tutkintoon johtavan, ammatillisia valmiuksia antavan koulutuksen ... yhteensä seitsemää täyttä työpäivää vastaavan ajan enintään kahdeksan peräkkäisen kalenteriviikon aikana (omavastuuaika). ... Yleistuki on 35 prosenttia 15–17 §:ssä säädetyn mukaisesti lasketusta yleistuesta, jos työnhakija asuu vanhempiensa taloudessa eikä hän ole täyttänyt työttömyysturvalaissa tarkoitettua työssäoloehtoa. ... Jos henkilölle yleistukena kuukaudelta maksettava erä olisi pienempi kuin 50 prosenttia työttömyysturvalaissa tarkoitetusta ansiopäivärahan perusosasta, ei yleistukea makseta."
+      },
+      "note": "Odotusaika (21 viikkoa = 105 maksupäivää) koskee työnhakijaa, jolla ei ole ammatillista eikä korkeakoulututkintoa. Sitä lyhentävät täydet työviikot, jotka luetaan työssäoloehtoon, ja viikot, joilta on saanut työttömyysetuutta kahden edellisen vuoden aikana (12 §). Laskuri ei tiedä näitä viikkoja: se olettaa odotusajan täydeksi, ellei työssäoloehto ole täyttynyt, joten tulos on silloin pienin mahdollinen. Omavastuuaika on 7 työpäivää työttömyyden alussa (14 §); laskuri olettaa koko vuoden työttömän jatkavan vuodelta 2026, jolloin odotus- ja omavastuuaika ovat jo kuluneet. Vanhempien luona asuvan, työssäoloehtoa täyttämättömän tuki on 35 %, ellei vanhempien tulot ole enintään 2 500 e/kk (+106 e jokaista vanhempien huollettavana olevaa samassa taloudessa asuvaa alaikäistä kohden); tulorajan ylittävästä osasta puolet vähentää tukea, mutta vähintään 35 % maksetaan (18 §, kela-yleistuki-tulot). Alle 50 % päivärahan perusosasta jäävää kuukausierää ei makseta (24 §). Alle 25-vuotiaan koulutusta vailla olevan velvollisuus hakea koulutukseen (työttömyysturvalaki 2 luku 13 §) oletetaan täytetyksi."
+    },
+    "studentUnemployment": {
+      "value": {
+        "blocked": true,
+        "autumnTermFromMonth": 9
+      },
+      "unit": "rule",
+      "source": {
+        "id": "finlex-tyottomyysturvalaki-1290-2002",
+        "locator": "2 luku 10 § ja 11 §",
+        "excerpt": "Päätoimisella opiskelijalla ei ole oikeutta työttömyysetuuteen. Rajoitus koskee myös päätoimisen opiskelun lomajaksoja. ... opintoja, joiden tavoitteena on ammattikorkeakoulututkinnon tai ylemmän ammattikorkeakoulututkinnon suorittaminen; ... Päätoimisesti opiskelleen henkilön opiskelua pidetään päätoimisena siihen saakka, kun hän on päättänyt opintonsa."
+      },
+      "note": "Yleistukilaki (7 §) soveltaa näitä työttömyysturvalain säännöksiä yleistukeen. Korkeakouluopiskelija ei siis saa yleistukea opintojensa aikana eikä lukukausien välisenä kesänä, jos opinnot jatkuvat syksyllä. Laskuri olettaa kevätlukukauden tammi–toukokuuksi ja syyslukukauden alkavan syyskuussa (työttömyysturvalaki 2 luku 13 §: syyslukukauden katsotaan alkavan 1. syyskuuta). Poikkeuksia (esim. vähintään kuuden kuukauden vakiintunut työssäolo opintojen aikana, 10 a §) laskuri ei käsittele."
+    },
     "asumistuki": {
       "value": {
         "rate": 0.7,
@@ -183,6 +217,18 @@
       },
       "note": "Kela: yleiseen asumistukeen ei tule muutoksia vuonna 2027 (kela-muutokset-2027). Alle 15 euron tukea ei makseta: Kelan tulorajat (esim. yksin asuva Helsingissä 1 844 e/kk) vastaavat 15 euron tukea. Alle 10 euron perusomavastuuta ei oteta huomioon (HE 74/2023, 16 §). Lämmitysnormi: Itä-Suomi = Etelä-Savo, Pohjois-Savo ja Pohjois-Karjala, Pohjois-Suomi = Pohjois-Pohjanmaa, Kainuu ja Lappi. Omistusasuntoon ei makseta yleistä asumistukea (HE 74/2023); omistusasuntojen arvot ovat vuoden 2023 sääntöjä niitä malleja varten, jotka palauttaisivat tuen. Omakotitalon hoitomenot on muunnettu lain euromääristä 89, 107, 135, 159 ja 49 (938/2014, 9 §) samalla kertoimella kuin perusomavastuun 555 → 667, joten ne ovat arvioita. Opiskelija, jolla on oikeus asumislisään, ei voi saada yleistä asumistukea, ei myöskään kesällä (HE 160/2024, 8 §:n perustelut)."
     },
+    "studentHousing": {
+      "value": {
+        "asumislisaExcludesAsumistuki": true
+      },
+      "unit": "rule",
+      "source": {
+        "id": "finlex-asumistukilaki-938-2014",
+        "locator": "8 § 2 mom. 1 kohta",
+        "excerpt": "Tämän lain mukaista asumistukea ei myönnetä: 1) opiskelijalle, joka opintotukilain 14 §:n mukaan on oikeutettu asumislisään"
+      },
+      "note": "Asumislisään on oikeutettu vuokra- tai asumisoikeusasunnossa asuva opiskelija, joka ei asu vanhempansa luona eikä oman tai puolisonsa lapsen kanssa (opintotukilaki 14 §). Kela: jos opinnot jatkuvat loma-ajan jälkeen, kesältä ei saa asumislisää eikä yleistä asumistukea; ei myöskään kuukausilta, joiden opintotuen perii tulojen vuoksi. Yleistä asumistukea voi saada, kun opintotukikuukaudet on käytetty loppuun tai opinnot ovat päättyneet (kela-asumislisa)."
+    },
     "opintotuki": {
       "value": {
         "opintoraha": 279.38,
@@ -246,6 +292,25 @@
         "excerpt": "279,38 e/kk ... Jos olet alle 18-vuotiaan lapsen huoltaja, voit saada opintorahan huoltajakorotuksen, joka on 141,63 e/kk."
       },
       "note": "Laskuri olettaa itsenäisesti asuvan, vähintään 18-vuotiaan korkeakouluopiskelijan. Asumislisä on 80 % vuokrasta, enintään 370, 310 tai 270 e/kk asumismenoista kunnan mukaan; kuntaryhmät ovat samat kuin yleisessä asumistuessa (kela-asumislisa); vesi- ja lämmityskuluja ei hyväksytä. Vuositulorajat 1 118 e/tukikuukausi ja 3 355 e/tuettomat kuukaudet, ylitys enintään 374 e sallitaan (kela-opintotuki-tulorajat). Uusi opintoetuuslaki tulee voimaan 1.8.2027, eikä se muuta opintorahaa tai omia tulorajoja; huoltajakorotukseen tulee 1.10.2027 alkaen 30 e/kk kustakin muusta lapsesta (HE 177/2026, s. 38 ja 23 §)."
+    },
+    "opintorahaWithParents": {
+      "value": {
+        "under20": 43.15,
+        "from20": 90.85,
+        "raiseUnder20": 65.87,
+        "raiseFrom20": 113.57,
+        "parentIncomeLimit": 21800,
+        "parentIncomeStep": 2180,
+        "stepCut": 0.1,
+        "parentIncomeCutoff": 41100
+      },
+      "unit": "€/kk, €/v",
+      "source": {
+        "id": "finlex-opintotukilaki-65-1994",
+        "locator": "11 §",
+        "excerpt": "vanhempansa luona asuvalle opiskelijalle 38,66 euroa, kun opiskelija on alle 20-vuotias, sekä 81,39 euroa, kun opiskelija on täyttänyt 20 vuotta; ... Jos opiskelijan vanhempien veronalaisten ansio- ja pääomatulojen yhteismäärä on enintään 21 800 euroa vuodessa, korotetaan 1 momentissa säädettyä opintorahan määrää seuraavasti: 1) 38,66 euron opintorahaa enintään 59,01 eurolla; 2) 81,39 euron opintorahaa enintään 101,74 eurolla; ... Edellä 2 momentissa säädetty korotus pienenee jokaista tulorajan ylittävää täyttä 2 180:tä euroa kohden 10 prosenttiyksikköä. Korotusta ei makseta, jos 2 momentissa tarkoitettujen tulojen yhteismäärä ylittää 41 100 euroa."
+      },
+      "note": "Lain euromäärät tarkistetaan kansaneläkeindeksillä (11 § 8 mom.). Vuoden 2027 tasossa ne ovat 43,15 ja 90,85 e/kk (HE 177/2026, taulukko 2; kela-opintoraha-maara: vanhempien luona asuvan opintoraha 43,15–204,42 e/kk). Korotukset 65,87 ja 113,57 e/kk on laskettu samalla kertoimella kuin 279,38 / 250,28 (204,42 − 90,85 = 113,57). Vanhempien tulorajoja ei tarkisteta ennen vuotta 2028 (HE 177/2026, 89 §). Lasta huoltava opiskelija saa itsenäisesti asuvan opintorahan ja huoltajakorotuksen."
     },
     "lapsilisa": {
       "value": {

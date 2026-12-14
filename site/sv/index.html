@@ -85,13 +85,23 @@
           <option value="rightOfOccupancy" data-i18n="housing.rightOfOccupancy">Bostadsrättsbostad</option>
           <option value="ownerShare" data-i18n="housing.ownerShare">Ägarbostad (bostadsaktiebolag)</option>
           <option value="ownerHouse" data-i18n="housing.ownerHouse">Egnahemshus som jag äger</option>
-          <option value="none" data-i18n="housing.none">Annat (t.ex. hos föräldrarna)</option>
+          <option value="parents" data-i18n="housing.parents">Hos mina föräldrar</option>
+          <option value="none" data-i18n="housing.none">Annat</option>
         </select>
       </div>
       <div class="field" data-show="rent rightOfOccupancy">
         <label for="rent" data-i18n="rent.label">Hyra eller bruksvederlag, € per månad</label>
         <input id="rent" name="rent" type="number" inputmode="numeric" min="0" step="1" placeholder="0" aria-describedby="rent-hint">
         <p class="hint" id="rent-hint" data-i18n="rent.hint">Din egen andel om du delar bostaden med andra än din familj. Utan hyra kan bostadsbidraget och boendeutgifterna i utkomststödet inte räknas ut.</p>
+      </div>
+      <div class="field" data-show="parents">
+        <label for="parentsIncome" data-i18n="parentsIncome.label">Dina föräldrars inkomster sammanlagt, € per år (frivilligt)</label>
+        <input id="parentsIncome" name="parentsIncome" type="number" inputmode="numeric" min="0" step="100" aria-describedby="parentsIncome-hint">
+        <p class="hint" id="parentsIncome-hint" data-i18n="parentsIncome.hint">Bruttoinkomster före skatt. De påverkar studiepenningen och det allmänna stödet för den som bor hos föräldrarna. Om fältet är tomt använder kalkylatorn det lägsta stödet, så som FPA gör när inkomsterna inte anmäls.</p>
+      </div>
+      <div class="field" data-show-parents-children hidden>
+        <label for="parentsChildren" data-i18n="parentsChildren.label">Dina föräldrars minderåriga barn i samma hushåll</label>
+        <input id="parentsChildren" name="parentsChildren" type="number" inputmode="numeric" min="0" max="15" step="1" placeholder="0">
       </div>
       <div class="field" data-show="ownerShare">
         <label for="maintenance" data-i18n="maintenance.label">Skötselvederlag, € per månad</label>
@@ -104,15 +114,33 @@
       </div>
 
       <div class="field">
-        <label for="unemployedMonths" data-i18n="unemployedMonths.label">Arbetslös år 2027, månader</label>
-        <input id="unemployedMonths" name="unemployedMonths" type="number" inputmode="numeric" min="0" max="12" step="1" placeholder="0" aria-describedby="unemployedMonths-hint">
-        <p class="hint" id="unemployedMonths-hint" data-i18n="unemployedMonths.hint">Med FPA:s allmänna stöd. Kalkylatorn räknar inte ut inkomstrelaterad dagpenning.</p>
+        <label for="study" data-i18n="study.label">Studerar du vid högskola år 2027?</label>
+        <select id="study" name="study" aria-describedby="study-hint">
+          <option value="none" data-i18n="study.none">Nej</option>
+          <option value="allYear" data-i18n="study.allYear">Ja, hela året (studierna fortsätter på hösten)</option>
+          <option value="untilSpring" data-i18n="study.untilSpring">På våren, sedan utexamineras jag eller slutar</option>
+          <option value="fromAutumn" data-i18n="study.fromAutumn">Jag börjar studera på hösten</option>
+        </select>
+        <p class="hint" id="study-hint" data-i18n="study.hint">Vårterminen är januari–maj och höstterminen september–december.</p>
+      </div>
+      <div class="field" data-show-study hidden>
+        <label for="aidMonths" data-i18n="aidMonths.label">Stödmånader som du kan använda år 2027</label>
+        <input id="aidMonths" name="aidMonths" type="number" inputmode="numeric" min="0" max="12" step="1" aria-describedby="aidMonths-hint">
+        <p class="hint" id="aidMonths-hint" data-i18n="aidMonths.hint">Om dina stödmånader har tagit slut, skriv 0. Då får du allmänt bostadsbidrag i stället för bostadstillägg.</p>
       </div>
 
       <div class="field">
-        <label for="studyMonths" data-i18n="studyMonths.label">Studerar vid högskola med studiestöd år 2027, månader</label>
-        <input id="studyMonths" name="studyMonths" type="number" inputmode="numeric" min="0" max="12" step="1" placeholder="0" aria-describedby="studyMonths-hint">
-        <p class="hint" id="studyMonths-hint" data-i18n="studyMonths.hint">Om dina stödmånader har tagit slut, skriv 0. Då räknar kalkylatorn ut allmänt bostadsbidrag.</p>
+        <label for="unemployedMonths" data-i18n="unemployedMonths.label">Arbetslös år 2027, månader</label>
+        <input id="unemployedMonths" name="unemployedMonths" type="number" inputmode="numeric" min="0" max="12" step="1" placeholder="0" aria-describedby="unemployedMonths-hint">
+        <p class="hint" id="unemployedMonths-hint" data-i18n="unemployedMonths.hint">Med FPA:s allmänna stöd. En heltidsstuderande får det inte under studierna och inte heller under sommaren mellan terminerna. Kalkylatorn räknar inte ut inkomstrelaterad dagpenning.</p>
+      </div>
+      <div class="field" data-show-no-degree hidden>
+        <label class="check"><input id="noDegree" name="noDegree" type="checkbox" aria-describedby="noDegree-hint"> <span data-i18n="noDegree.label">Jag har varken en yrkesinriktad examen eller en högskoleexamen</span></label>
+        <p class="hint" id="noDegree-hint" data-i18n="noDegree.hint">Utan examen har det allmänna stödet en väntetid på högst 21 veckor. Gymnasiet är inte en yrkesinriktad examen.</p>
+      </div>
+      <div class="field" data-show-work-condition hidden>
+        <label class="check"><input id="workCondition" name="workCondition" type="checkbox" aria-describedby="workCondition-hint"> <span data-i18n="workCondition.label">Jag har arbetat minst 12 månader under de senaste 28 månaderna</span></label>
+        <p class="hint" id="workCondition-hint" data-i18n="workCondition.hint">Arbetsvillkoret: en månad räknas när lönen var minst 930 €. Då blir det ingen väntetid, och föräldrarnas inkomster begränsar inte det allmänna stödet.</p>
       </div>
 
       <fieldset class="field">

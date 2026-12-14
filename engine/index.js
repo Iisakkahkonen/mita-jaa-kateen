@@ -95,9 +95,13 @@ export function resolveInput(input, model) {
     singleParent: Boolean(input.singleParent) && children > 0,
     unemployedMonths,
     wageWhileUnemployed,
-    studyMonths: months(input.studyMonths),
+    ...studyInput(input),
+    noDegree: Boolean(input.noDegree),
+    workCondition: Boolean(input.workCondition),
+    parentsIncome: input.parentsIncome === null || input.parentsIncome === undefined || input.parentsIncome === '' ? null : pos(input.parentsIncome),
+    parentsChildren: Math.floor(pos(input.parentsChildren)),
     housing: {
-      type: ['rent', 'rightOfOccupancy', 'ownerShare', 'ownerHouse', 'none'].includes(h.type) ? h.type : 'none',
+      type: ['rent', 'rightOfOccupancy', 'ownerShare', 'ownerHouse', 'parents', 'none'].includes(h.type) ? h.type : 'none',
       rent: pos(h.rent),
       waterSeparate: Boolean(h.waterSeparate),
       heatingSeparate: Boolean(h.heatingSeparate),
@@ -113,6 +117,18 @@ export function resolveInput(input, model) {
   // the scale; the calculator asks only for the number of children and uses 0.3.
   const consumptionUnits = 1 + 0.3 * children;
   return { person, muni, consumptionUnits, situation };
+}
+
+const STUDY_PATTERNS = ['none', 'allYear', 'untilSpring', 'fromAutumn'];
+
+// The study pattern; an input with only a number of study months keeps that meaning.
+function studyInput(input) {
+  if (STUDY_PATTERNS.includes(input.study)) {
+    const aid = input.aidMonths;
+    const aidMonths = aid === null || aid === undefined || aid === '' ? null : Math.min(12, Math.max(0, Math.round(Number(aid) || 0)));
+    return { study: input.study, aidMonths };
+  }
+  return { studyMonths: Math.min(12, Math.max(0, Math.round(Number(input.studyMonths) || 0))) };
 }
 
 // Primary benefits first (gross income only), then tax, then last-resort toimeentulotuki (net income).

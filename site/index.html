@@ -84,13 +84,23 @@
           <option value="rightOfOccupancy" data-i18n="housing.rightOfOccupancy">Asumisoikeusasunnossa</option>
           <option value="ownerShare" data-i18n="housing.ownerShare">Omistusasunnossa (asunto-osakeyhtiö)</option>
           <option value="ownerHouse" data-i18n="housing.ownerHouse">Omistamassani omakotitalossa</option>
-          <option value="none" data-i18n="housing.none">Muu (esim. vanhempien luona)</option>
+          <option value="parents" data-i18n="housing.parents">Vanhempieni luona</option>
+          <option value="none" data-i18n="housing.none">Muu</option>
         </select>
       </div>
       <div class="field" data-show="rent rightOfOccupancy">
         <label for="rent" data-i18n="rent.label">Vuokra tai käyttövastike, € kuukaudessa</label>
         <input id="rent" name="rent" type="number" inputmode="numeric" min="0" step="1" placeholder="0" aria-describedby="rent-hint">
         <p class="hint" id="rent-hint" data-i18n="rent.hint">Oma osuutesi, jos jaat asunnon muiden kuin perheesi kanssa. Ilman vuokraa asumistukea ja toimeentulotuen asumismenoja ei voi laskea.</p>
+      </div>
+      <div class="field" data-show="parents">
+        <label for="parentsIncome" data-i18n="parentsIncome.label">Vanhempiesi tulot yhteensä, € vuodessa (vapaaehtoinen)</label>
+        <input id="parentsIncome" name="parentsIncome" type="number" inputmode="numeric" min="0" step="100" aria-describedby="parentsIncome-hint">
+        <p class="hint" id="parentsIncome-hint" data-i18n="parentsIncome.hint">Bruttotulot ennen veroja. Vaikuttavat vanhempien luona asuvan opintorahaan ja yleistukeen. Tyhjänä laskuri käyttää pienintä tukea, kuten Kela, kun tuloja ei ilmoiteta.</p>
+      </div>
+      <div class="field" data-show-parents-children hidden>
+        <label for="parentsChildren" data-i18n="parentsChildren.label">Vanhempiesi alaikäiset lapset samassa taloudessa</label>
+        <input id="parentsChildren" name="parentsChildren" type="number" inputmode="numeric" min="0" max="15" step="1" placeholder="0">
       </div>
       <div class="field" data-show="ownerShare">
         <label for="maintenance" data-i18n="maintenance.label">Hoitovastike, € kuukaudessa</label>
@@ -103,15 +113,33 @@
       </div>
 
       <div class="field">
-        <label for="unemployedMonths" data-i18n="unemployedMonths.label">Työttömänä vuonna 2027, kuukautta</label>
-        <input id="unemployedMonths" name="unemployedMonths" type="number" inputmode="numeric" min="0" max="12" step="1" placeholder="0" aria-describedby="unemployedMonths-hint">
-        <p class="hint" id="unemployedMonths-hint" data-i18n="unemployedMonths.hint">Kelan yleistuella. Laskuri ei laske ansiosidonnaista päivärahaa.</p>
+        <label for="study" data-i18n="study.label">Opiskeletko korkeakoulussa vuonna 2027?</label>
+        <select id="study" name="study" aria-describedby="study-hint">
+          <option value="none" data-i18n="study.none">En</option>
+          <option value="allYear" data-i18n="study.allYear">Kyllä, koko vuoden (opinnot jatkuvat syksyllä)</option>
+          <option value="untilSpring" data-i18n="study.untilSpring">Keväällä, sitten valmistun tai lopetan</option>
+          <option value="fromAutumn" data-i18n="study.fromAutumn">Aloitan opinnot syksyllä</option>
+        </select>
+        <p class="hint" id="study-hint" data-i18n="study.hint">Kevätlukukausi on tammi–toukokuu ja syyslukukausi syys–joulukuu.</p>
+      </div>
+      <div class="field" data-show-study hidden>
+        <label for="aidMonths" data-i18n="aidMonths.label">Opintotukikuukausia käytettävissäsi vuonna 2027</label>
+        <input id="aidMonths" name="aidMonths" type="number" inputmode="numeric" min="0" max="12" step="1" aria-describedby="aidMonths-hint">
+        <p class="hint" id="aidMonths-hint" data-i18n="aidMonths.hint">Jos tukikuukautesi ovat loppuneet, kirjoita 0. Silloin saat yleistä asumistukea asumislisän sijaan.</p>
       </div>
 
       <div class="field">
-        <label for="studyMonths" data-i18n="studyMonths.label">Opiskelen korkeakoulussa opintotuella vuonna 2027, kuukautta</label>
-        <input id="studyMonths" name="studyMonths" type="number" inputmode="numeric" min="0" max="12" step="1" placeholder="0" aria-describedby="studyMonths-hint">
-        <p class="hint" id="studyMonths-hint" data-i18n="studyMonths.hint">Jos opintotukikuukautesi ovat loppuneet, jätä 0. Silloin laskuri laskee yleisen asumistuen.</p>
+        <label for="unemployedMonths" data-i18n="unemployedMonths.label">Työttömänä vuonna 2027, kuukautta</label>
+        <input id="unemployedMonths" name="unemployedMonths" type="number" inputmode="numeric" min="0" max="12" step="1" placeholder="0" aria-describedby="unemployedMonths-hint">
+        <p class="hint" id="unemployedMonths-hint" data-i18n="unemployedMonths.hint">Kelan yleistuella. Päätoiminen opiskelija ei saa sitä opintojen aikana eikä lukukausien välisenä kesänä. Laskuri ei laske ansiosidonnaista päivärahaa.</p>
+      </div>
+      <div class="field" data-show-no-degree hidden>
+        <label class="check"><input id="noDegree" name="noDegree" type="checkbox" aria-describedby="noDegree-hint"> <span data-i18n="noDegree.label">Minulla ei ole ammatillista tutkintoa eikä korkeakoulututkintoa</span></label>
+        <p class="hint" id="noDegree-hint" data-i18n="noDegree.hint">Ilman tutkintoa yleistukeen tulee enintään 21 viikon odotusaika. Lukio ei ole ammatillinen tutkinto.</p>
+      </div>
+      <div class="field" data-show-work-condition hidden>
+        <label class="check"><input id="workCondition" name="workCondition" type="checkbox" aria-describedby="workCondition-hint"> <span data-i18n="workCondition.label">Olen ollut töissä vähintään 12 kuukautta viimeisten 28 kuukauden aikana</span></label>
+        <p class="hint" id="workCondition-hint" data-i18n="workCondition.hint">Työssäoloehto: kuukausi lasketaan, kun palkka oli vähintään 930 €. Silloin odotusaikaa ei tule, eivätkä vanhempien tulot rajoita yleistukea.</p>
       </div>
 
       <fieldset class="field">

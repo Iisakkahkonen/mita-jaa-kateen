@@ -35,6 +35,11 @@ export function eurPlain(x) {
   return minus(nf('eur', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(Math.round(x)));
 }
 
+/** A number with up to two decimals: "6,67". */
+export function decimal(x) {
+  return minus(nf('dec2', { maximumFractionDigits: 2 }).format(x));
+}
+
 /** Euros with cents: "1 234,56 €". */
 export function money(x) {
   return minus(nf('eur2', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(x));
@@ -96,7 +101,7 @@ export function paramInfo(key, result, ctx) {
   return box;
 }
 
-const PERCENT_FIELDS = new Set(['rate', 'careRate', 'upperRate', 'general', 'reduced', 'surchargeRate', 'phaseOutRate', 'adjustmentRate', 'interestShare', 'shareMaintenanceCapShare', 'financingCapShare']);
+const PERCENT_FIELDS = new Set(['rate', 'careRate', 'upperRate', 'general', 'reduced', 'surchargeRate', 'phaseOutRate', 'adjustmentRate', 'interestShare', 'shareMaintenanceCapShare', 'financingCapShare', 'floorShare', 'minimumPaymentShareOfDaily', 'stepCut']);
 const PERCENT_PARAMS = new Set(['employeePensionRate', 'employeeUnemploymentRate', 'vatGroupRates', 'priceChanges', 'alandStateRateReduction']);
 
 function formatScalar(v, asPercent) {

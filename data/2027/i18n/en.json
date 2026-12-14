@@ -67,6 +67,22 @@
     "fuelPumpPrice": {
       "src": "b02b49edc0a9",
       "note": "The comparison level is the distribution obligation in the government programme, so the change is zero."
+    },
+    "yleistukiEligibility": {
+      "src": "89e6418ab0f9",
+      "note": "The waiting period (21 weeks = 105 payment days) applies to a job seeker with no vocational or higher-education degree. It is shortened by full weeks of work that count towards the work condition and by weeks with unemployment benefit in the previous two years (section 12). The calculator does not know these weeks: it assumes the full waiting period unless the work condition is met, so the result is then the lowest possible. The deductible period is 7 working days at the start of unemployment (section 14); someone unemployed all year is assumed to continue from 2026, when the waiting and deductible periods have already passed. For someone living with their parents who has not met the work condition, the allowance is 35%, unless the parents' income is at most €2,500 a month (+€106 for each minor in the parents' care living in the same household); half of the income above the limit reduces the allowance, but at least 35% is paid (section 18, kela-yleistuki-tulot). A monthly payment below 50% of the daily basic amount is not paid (section 24). The duty of a person under 25 without education to apply for education (Unemployment Security Act, chapter 2, section 13) is assumed to be fulfilled."
+    },
+    "studentUnemployment": {
+      "src": "64c8cf92b271",
+      "note": "The General Allowance Act (section 7) applies these provisions of the Unemployment Security Act to the general allowance. A higher-education student therefore gets no general allowance during studies, nor in the summer between terms if studies continue in the autumn. The calculator takes the spring term as January–May and the autumn term as starting in September (Unemployment Security Act, chapter 2, section 13: the autumn term is deemed to start on 1 September). Exceptions (e.g. at least six months of established work during studies, section 10 a) are not handled."
+    },
+    "studentHousing": {
+      "src": "07e0694dff6b",
+      "note": "A student renting or in a right-of-occupancy home is entitled to the housing supplement unless living with a parent or with their own or their spouse's child (Study Grant Act, section 14). Kela: if studies continue after a break, there is neither housing supplement nor general housing allowance for the summer, nor for months whose study grant is paid back because of income. General housing allowance is possible once the study-aid months are used up or studies have ended (kela-asumislisa)."
+    },
+    "opintorahaWithParents": {
+      "src": "35c611cfbd2e",
+      "note": "The amounts in the law are index-linked to the national pension index (section 11, subsection 8). At the 2027 level they are €43.15 and €90.85 a month (HE 177/2026, table 2; kela-opintoraha-maara: study grant for a student living with parents €43.15–204.42 a month). The increases of €65.87 and €113.57 a month are computed with the same factor as 279.38 / 250.28 (204.42 − 90.85 = 113.57). The parents' income limits are not revised before 2028 (HE 177/2026, section 89). A student who is a guardian of a child gets the independent student's grant and the guardian's increase."
     }
   },
   "spending": {

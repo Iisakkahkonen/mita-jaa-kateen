@@ -1,4 +1,40 @@
 {
+  "finlex-asumistukilaki-938-2014": {
+    "url": "https://www.finlex.fi/fi/lainsaadanto/2014/938",
+    "final_url": "https://www.finlex.fi/fi/lainsaadanto/2014/938",
+    "file": "files/finlex-asumistukilaki-938-2014.html",
+    "fetched_at": "2026-12-14T11:23:53.830Z",
+    "bytes": 973149,
+    "sha256": "e5e5afa18e578cda275b85f3fa90434209ebfdecdf7f67a6ed88c5b733fbb48d",
+    "content_type": "text/html; charset=utf-8"
+  },
+  "finlex-opintotukilaki-65-1994": {
+    "url": "https://www.finlex.fi/fi/lainsaadanto/1994/65",
+    "final_url": "https://www.finlex.fi/fi/lainsaadanto/1994/65",
+    "file": "files/finlex-opintotukilaki-65-1994.html",
+    "fetched_at": "2026-12-14T11:23:53.868Z",
+    "bytes": 2364755,
+    "sha256": "856504e7854066bcc3c1e3bc541343b3a50ace470ba1941883948fed4da377c0",
+    "content_type": "text/html; charset=utf-8"
+  },
+  "finlex-tyottomyysturvalaki-1290-2002": {
+    "url": "https://www.finlex.fi/fi/lainsaadanto/2002/1290",
+    "final_url": "https://www.finlex.fi/fi/lainsaadanto/2002/1290",
+    "file": "files/finlex-tyottomyysturvalaki-1290-2002.html",
+    "fetched_at": "2026-12-14T11:23:53.798Z",
+    "bytes": 4543075,
+    "sha256": "13923484a107458862f15e72726f29b86311ca4d840676ae3dc8d55030d2cc0d",
+    "content_type": "text/html; charset=utf-8"
+  },
+  "finlex-yleistukilaki-48-2026": {
+    "url": "https://www.finlex.fi/fi/lainsaadanto/2026/48",
+    "final_url": "https://www.finlex.fi/fi/lainsaadanto/2026/48",
+    "file": "files/finlex-yleistukilaki-48-2026.html",
+    "fetched_at": "2026-12-14T11:23:53.744Z",
+    "bytes": 838579,
+    "sha256": "911fb881ff3707b96b842fa5ac5dc265f6c17d7787cf9c8eb59b516c98178fb0",
+    "content_type": "text/html; charset=utf-8"
+  },
   "he-112-2025": {
     "url": "https://www.eduskunta.fi/pdf/HE+112/2025",
     "final_url": "https://api.eduskunta.fi/documents/fi/FE3F2F3E-437B-C528-84E4-99767F900000.pdf",

@@ -67,6 +67,22 @@
     "fuelPumpPrice": {
       "src": "b02b49edc0a9",
       "note": "Jämförelsenivån är distributionsskyldigheten enligt regeringsprogrammet, så ändringen är noll."
+    },
+    "yleistukiEligibility": {
+      "src": "89e6418ab0f9",
+      "note": "Väntetiden (21 veckor = 105 utbetalningsdagar) gäller en arbetssökande utan yrkesinriktad examen eller högskoleexamen. Den förkortas av hela arbetsveckor som räknas in i arbetsvillkoret och av veckor med arbetslöshetsförmån under de två föregående åren (12 §). Kalkylatorn känner inte till dessa veckor: den antar full väntetid om arbetsvillkoret inte är uppfyllt, så resultatet är då det lägsta möjliga. Självrisktiden är 7 arbetsdagar i början av arbetslösheten (14 §); den som är arbetslös hela året antas fortsätta från 2026, då vänte- och självrisktiden redan har löpt ut. För den som bor hos sina föräldrar och inte har uppfyllt arbetsvillkoret är stödet 35 %, om inte föräldrarnas inkomster är högst 2 500 euro i månaden (+106 euro för varje minderårig som föräldrarna försörjer i samma hushåll); hälften av inkomsterna över gränsen minskar stödet, men minst 35 % betalas (18 §, kela-yleistuki-tulot). En månadsrat under 50 % av dagpenningens grunddel betalas inte (24 §). Skyldigheten för en person under 25 år utan utbildning att söka utbildning (lagen om utkomstskydd för arbetslösa 2 kap. 13 §) antas vara uppfylld."
+    },
+    "studentUnemployment": {
+      "src": "64c8cf92b271",
+      "note": "Lagen om allmänt stöd (7 §) tillämpar dessa bestämmelser i lagen om utkomstskydd för arbetslösa på allmänt stöd. En högskolestuderande får alltså inte allmänt stöd under studierna och inte heller under sommaren mellan terminerna, om studierna fortsätter på hösten. Kalkylatorn räknar vårterminen som januari–maj och att höstterminen börjar i september (lagen om utkomstskydd för arbetslösa 2 kap. 13 §: höstterminen anses börja den 1 september). Undantag (t.ex. minst sex månaders etablerat arbete under studierna, 10 a §) behandlas inte."
+    },
+    "studentHousing": {
+      "src": "07e0694dff6b",
+      "note": "En studerande som bor i hyres- eller asumisrättsbostad har rätt till bostadstillägg, om hen inte bor hos en förälder eller med sitt eget eller sin makes barn (lagen om studiestöd 14 §). FPA: om studierna fortsätter efter lovet får man varken bostadstillägg eller allmänt bostadsbidrag för sommaren, inte heller för månader vars studiestöd betalas tillbaka på grund av inkomster. Allmänt bostadsbidrag är möjligt när studiestödsmånaderna är förbrukade eller studierna har avslutats (kela-asumislisa)."
+    },
+    "opintorahaWithParents": {
+      "src": "35c611cfbd2e",
+      "note": "Lagens belopp justeras enligt folkpensionsindex (11 § 8 mom.). På 2027 års nivå är de 43,15 och 90,85 euro i månaden (RP 177/2026, tabell 2; kela-opintoraha-maara: studiepenning för den som bor hos föräldrarna 43,15–204,42 euro i månaden). Förhöjningarna 65,87 och 113,57 euro i månaden har räknats med samma koefficient som 279,38 / 250,28 (204,42 − 90,85 = 113,57). Föräldrarnas inkomstgränser justeras inte före 2028 (RP 177/2026, 89 §). En studerande som är vårdnadshavare för ett barn får studiepenning för självständigt boende och försörjarförhöjning."
     }
   },
   "spending": {

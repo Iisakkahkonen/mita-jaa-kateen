@@ -85,13 +85,23 @@
           <option value="rightOfOccupancy" data-i18n="housing.rightOfOccupancy">Right-of-occupancy home</option>
           <option value="ownerShare" data-i18n="housing.ownerShare">Owner-occupied flat (housing company)</option>
           <option value="ownerHouse" data-i18n="housing.ownerHouse">Detached house that I own</option>
-          <option value="none" data-i18n="housing.none">Other (e.g. living with parents)</option>
+          <option value="parents" data-i18n="housing.parents">With my parents</option>
+          <option value="none" data-i18n="housing.none">Other</option>
         </select>
       </div>
       <div class="field" data-show="rent rightOfOccupancy">
         <label for="rent" data-i18n="rent.label">Rent or right-of-occupancy charge, € a month</label>
         <input id="rent" name="rent" type="number" inputmode="numeric" min="0" step="1" placeholder="0" aria-describedby="rent-hint">
         <p class="hint" id="rent-hint" data-i18n="rent.hint">Your own share if you share the home with people other than your family. Without rent, housing allowance and the housing costs in social assistance cannot be calculated.</p>
+      </div>
+      <div class="field" data-show="parents">
+        <label for="parentsIncome" data-i18n="parentsIncome.label">Your parents’ combined income, € a year (optional)</label>
+        <input id="parentsIncome" name="parentsIncome" type="number" inputmode="numeric" min="0" step="100" aria-describedby="parentsIncome-hint">
+        <p class="hint" id="parentsIncome-hint" data-i18n="parentsIncome.hint">Gross income before tax. It affects the study grant and the general allowance of someone living with their parents. If left empty, the calculator uses the lowest amount, as Kela does when income is not reported.</p>
+      </div>
+      <div class="field" data-show-parents-children hidden>
+        <label for="parentsChildren" data-i18n="parentsChildren.label">Your parents’ children under 18 in the same household</label>
+        <input id="parentsChildren" name="parentsChildren" type="number" inputmode="numeric" min="0" max="15" step="1" placeholder="0">
       </div>
       <div class="field" data-show="ownerShare">
         <label for="maintenance" data-i18n="maintenance.label">Maintenance charge, € a month</label>
@@ -104,15 +114,33 @@
       </div>
 
       <div class="field">
-        <label for="unemployedMonths" data-i18n="unemployedMonths.label">Months unemployed in 2027</label>
-        <input id="unemployedMonths" name="unemployedMonths" type="number" inputmode="numeric" min="0" max="12" step="1" placeholder="0" aria-describedby="unemployedMonths-hint">
-        <p class="hint" id="unemployedMonths-hint" data-i18n="unemployedMonths.hint">On Kela’s unemployment benefit (yleistuki). The calculator does not include earnings-related unemployment allowance.</p>
+        <label for="study" data-i18n="study.label">Are you studying in higher education in 2027?</label>
+        <select id="study" name="study" aria-describedby="study-hint">
+          <option value="none" data-i18n="study.none">No</option>
+          <option value="allYear" data-i18n="study.allYear">Yes, all year (studies continue in the autumn)</option>
+          <option value="untilSpring" data-i18n="study.untilSpring">In the spring, then I graduate or stop</option>
+          <option value="fromAutumn" data-i18n="study.fromAutumn">I start studying in the autumn</option>
+        </select>
+        <p class="hint" id="study-hint" data-i18n="study.hint">The spring term is January–May and the autumn term September–December.</p>
+      </div>
+      <div class="field" data-show-study hidden>
+        <label for="aidMonths" data-i18n="aidMonths.label">Months of student financial aid you can use in 2027</label>
+        <input id="aidMonths" name="aidMonths" type="number" inputmode="numeric" min="0" max="12" step="1" aria-describedby="aidMonths-hint">
+        <p class="hint" id="aidMonths-hint" data-i18n="aidMonths.hint">If you have used up your aid months, enter 0. You then get general housing allowance instead of the housing supplement.</p>
       </div>
 
       <div class="field">
-        <label for="studyMonths" data-i18n="studyMonths.label">Months studying in higher education with student financial aid in 2027</label>
-        <input id="studyMonths" name="studyMonths" type="number" inputmode="numeric" min="0" max="12" step="1" placeholder="0" aria-describedby="studyMonths-hint">
-        <p class="hint" id="studyMonths-hint" data-i18n="studyMonths.hint">If you have used up your months of student financial aid, enter 0. The calculator then uses general housing allowance.</p>
+        <label for="unemployedMonths" data-i18n="unemployedMonths.label">Months unemployed in 2027</label>
+        <input id="unemployedMonths" name="unemployedMonths" type="number" inputmode="numeric" min="0" max="12" step="1" placeholder="0" aria-describedby="unemployedMonths-hint">
+        <p class="hint" id="unemployedMonths-hint" data-i18n="unemployedMonths.hint">On Kela’s unemployment benefit (yleistuki). A full-time student cannot get it during studies or in the summer between terms. The calculator does not include earnings-related unemployment allowance.</p>
+      </div>
+      <div class="field" data-show-no-degree hidden>
+        <label class="check"><input id="noDegree" name="noDegree" type="checkbox" aria-describedby="noDegree-hint"> <span data-i18n="noDegree.label">I have no vocational or higher-education degree</span></label>
+        <p class="hint" id="noDegree-hint" data-i18n="noDegree.hint">Without a degree, the general allowance has a waiting period of up to 21 weeks. Upper secondary school (lukio) is not a vocational degree.</p>
+      </div>
+      <div class="field" data-show-work-condition hidden>
+        <label class="check"><input id="workCondition" name="workCondition" type="checkbox" aria-describedby="workCondition-hint"> <span data-i18n="workCondition.label">I have worked at least 12 months in the last 28 months</span></label>
+        <p class="hint" id="workCondition-hint" data-i18n="workCondition.hint">The work condition: a month counts when the pay was at least €930. Then there is no waiting period, and your parents’ income does not limit the general allowance.</p>
       </div>
 
       <fieldset class="field">
