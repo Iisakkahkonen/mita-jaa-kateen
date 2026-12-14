@@ -431,7 +431,7 @@
         },
         {
           "id": "he-74-2023",
-          "locator": "s. 1 (pääasiallinen sisältö) ja rinnakkaisteksti 8 §, 13 §, 16 § (s. 39–40)",
+          "locator": "rinnakkaisteksti 8 § (s. 37), 13 § ja 16 § (s. 40)",
           "excerpt": "Ruokakunnalla on oikeus saada asumistukea 80 prosenttia ... Ruokakunnan jäsenen yhteenlasketuista palkkatuloista ... vähennetään 300 euroa kuukaudessa ... Perusomavastuuosuus on 42 prosenttia ... Täysimääräiseen tukeen oikeuttava tulo on 555 euroa lisättynä 92 eurolla jokaista ruokakuntaan kuuluvaa aikuista ja 205 eurolla jokaista ruokakuntaan kuuluvaa lasta kohden."
         },
         {
@@ -513,7 +513,7 @@
         },
         {
           "id": "he-73-2023",
-          "locator": "s. 13 (2.4.3)",
+          "locator": "s. 19 (2.4.2)",
           "excerpt": "Soviteltu työttömyysetuus lasketaan siten, että etuus ja 50 prosenttia saadun tulon siitä osasta, joka ylittää suojaosan, voivat sovittelujakson aikana yhteensä nousta määrään, joka etuutena muutoin olisi voitu maksaa. Suojaosan määrä on: 1) 300 euroa kuukauden sovittelujakson aikana"
         }
       ]
@@ -617,6 +617,34 @@
           "id": "vihreat-vaihtoehtobudjetti-2027",
           "locator": "s. 9 (PDF), Tarvittavat toimenpiteet",
           "excerpt": "Lapsilisän asettaminen etuoikeutetuksi tuloksi 95 milj. €"
+        }
+      ]
+    },
+    {
+      "confidence": "exact",
+      "id": "household-deduction",
+      "title": "Kotitalousvähennyksen määräaikainen korotus perutaan (35 %, enintään 1 600 €)",
+      "category": "incomeTax",
+      "changes": {
+        "incomeTax": {
+          "householdDeduction": {
+            "rate": 0.35,
+            "careRate": 0.35,
+            "max": 1600
+          }
+        }
+      },
+      "note": "Peruu HE 113/2026:n määräaikaisen korotuksen vuosille 2026–2027 (+77 milj. €): yritykseltä ostetun työn vähennysprosentti palaa 40 prosentista 35 prosenttiin ja enimmäismäärä 2 100 eurosta 1 600 euroon (omavastuu säilyy 150 eurossa).",
+      "sources": [
+        {
+          "id": "vihreat-vaihtoehtobudjetti-2027",
+          "locator": "s. 16 (PDF, s. 30) ja s. 25 (PDF, s. 49)",
+          "excerpt": "Kotitalousvähennyksen noston peruminen +77 milj. €"
+        },
+        {
+          "id": "he-113-2026",
+          "locator": "4.1.1 (s. 9)",
+          "excerpt": "Kotitalousvähennyksen enimmäismäärää korotettaisiin nykyisestä 1 600 eurosta 2 100 euroon. ... Vähennysprosenttia ennakkoperintärekisteriin merkitylle tuloveronalaista toimintaa harjoittavalle maksetusta työkorvauksesta korotettaisiin 35 prosentista 40 prosenttiin."
         }
       ]
     }
@@ -726,6 +754,30 @@
           "excerpt": "Eduskunta edellyttää, että hallitus ryhtyy toimiin hallituksen yleistukiuudistuksen perumiseksi."
         }
       ]
+    },
+    {
+      "title": "Terveyshaittojen verottaminen",
+      "amount": "+200 milj. €",
+      "reason": "Verotettavia tuotteita ja verokantoja ei kerrota.",
+      "sources": [
+        {
+          "id": "vihreat-vaihtoehtobudjetti-2027",
+          "locator": "s. 21 (PDF, s. 40) ja s. 26 (PDF, s. 51)",
+          "excerpt": "Terveyshaittojen verottaminen +200 milj. €"
+        }
+      ]
+    },
+    {
+      "title": "Alkoholiverojen välttelyyn puuttuminen",
+      "amount": "+100 milj. €",
+      "reason": "Valvontatoimi; vaikutus yksittäisen ostajan hintoihin ei ole laskettavissa.",
+      "sources": [
+        {
+          "id": "vihreat-vaihtoehtobudjetti-2027",
+          "locator": "s. 16 (PDF, s. 30) ja s. 25 (PDF, s. 49)",
+          "excerpt": "Alkoholiverojen välttelyyn puuttuminen +100 milj. €"
+        }
+      ]
     }
   ],
   "companyLevel": [
@@ -761,6 +813,17 @@
           "excerpt": "Vähäisen toiminnan alarajan korottaminen 30 000 euroon -35 milj. €"
         }
       ]
+    },
+    {
+      "title": "Yrittäjävähennyksen korotus perutaan",
+      "amount": "+13 milj. €",
+      "sources": [
+        {
+          "id": "vihreat-vaihtoehtobudjetti-2027",
+          "locator": "s. 16 (PDF, s. 30) ja s. 25 (PDF, s. 49)",
+          "excerpt": "Ei koroteta yrittäjävähennystä +13 milj. €"
+        }
+      ]
     }
   ],
   "outOfScope": [
@@ -772,6 +835,66 @@
           "id": "vavm-28-2026",
           "locator": "s. 42 (PDF), Vastalause 2, 124 §",
           "excerpt": "Luonnollisen henkilön on suoritettava eläketulon lisäveroa 5,85 prosenttia siltä osin kuin eläketulo vähennettynä eläketulovähennyksen määrällä ylittää 47 000 euroa."
+        }
+      ]
+    },
+    {
+      "title": "Listaamattomien yhtiöiden osinkoverotuksen uudistus",
+      "amount": "+304 milj. €",
+      "reason": "Koskee osakasyrittäjiä ja listaamattomien yhtiöiden omistajia; laskuri ei erittele osinkoja.",
+      "sources": [
+        {
+          "id": "vihreat-vaihtoehtobudjetti-2027",
+          "locator": "s. 16 (PDF, s. 30) ja s. 25 (PDF, s. 49)",
+          "excerpt": "Listaamattomien yhtiöiden osinkoverotuksen uudistus +304 milj. €"
+        }
+      ]
+    },
+    {
+      "title": "Vero vakuutuskuorille verovälttelyn estämiseksi",
+      "amount": "+100 milj. €",
+      "reason": "Laskuri ei erittele sijoitusvakuutuksia tai vakuutuskuoria.",
+      "sources": [
+        {
+          "id": "vihreat-vaihtoehtobudjetti-2027",
+          "locator": "s. 16 (PDF, s. 30) ja s. 25 (PDF, s. 49)",
+          "excerpt": "Vero vakuutuskuorille verovälttelyn estämiseksi +100 milj. €"
+        }
+      ]
+    },
+    {
+      "title": "Metsävähennyksen kaventaminen ja metsälahjavähennyksen poisto",
+      "amount": "+61 milj. €",
+      "reason": "Koskee metsänomistajia; laskuri ei kysy metsätuloja.",
+      "sources": [
+        {
+          "id": "vihreat-vaihtoehtobudjetti-2027",
+          "locator": "s. 5 (PDF, s. 8) ja s. 23 (PDF, s. 44)",
+          "excerpt": "Metsävähennyksen kaventaminen ja metsälahjavähennyksen poisto +61 milj. €"
+        }
+      ]
+    },
+    {
+      "title": "Lahjoitusten verovähennyskelpoisuuden laajentaminen",
+      "amount": "−20 milj. €",
+      "reason": "Laskuri ei kysy lahjoituksia.",
+      "sources": [
+        {
+          "id": "vihreat-vaihtoehtobudjetti-2027",
+          "locator": "s. 16 (PDF, s. 31) ja s. 25 (PDF, s. 49)",
+          "excerpt": "Lahjoitusten verovähennyskelpoisuuden laajentaminen -20 milj. €"
+        }
+      ]
+    },
+    {
+      "title": "Terveydenhuollon asiakasmaksujen korotuksen peruminen ja Kela-korvausten muutokset",
+      "amount": "240 milj. €, 21 milj. € ja −73 milj. €",
+      "reason": "Palvelujen maksut ja korvaukset riippuvat palvelujen käytöstä; laskuri ei arvioi niitä.",
+      "sources": [
+        {
+          "id": "vihreat-vaihtoehtobudjetti-2027",
+          "locator": "s. 20 (PDF, s. 39) ja s. 26 (PDF, s. 50)",
+          "excerpt": "Terveydenhuollon asiakasmaksujen korotuksen peruminen 240 milj. € ... Yli 65-vuotiaille suunnattujen Kela-korvausten peruminen -51 milj. € ... Kela-korvausten lisäysten peruminen -22 milj. € ... Lääkekorvausten karsimisen peruminen 21 milj. €"
         }
       ]
     }

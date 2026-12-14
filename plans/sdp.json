@@ -191,7 +191,7 @@
         },
         {
           "id": "he-73-2023",
-          "locator": "s. 13 (2.4.3)",
+          "locator": "s. 19 (2.4.2)",
           "excerpt": "Soviteltu työttömyysetuus lasketaan siten, että etuus ja 50 prosenttia saadun tulon siitä osasta, joka ylittää suojaosan, voivat sovittelujakson aikana yhteensä nousta määrään, joka etuutena muutoin olisi voitu maksaa. Suojaosan määrä on: 1) 300 euroa kuukauden sovittelujakson aikana"
         }
       ]
@@ -222,7 +222,7 @@
         },
         {
           "id": "he-74-2023",
-          "locator": "s. 1 (pääasiallinen sisältö) ja rinnakkaisteksti 8 §, 13 §, 16 § (s. 39–40)",
+          "locator": "rinnakkaisteksti 8 § (s. 37), 13 § ja 16 § (s. 40)",
           "excerpt": "Ruokakunnalla on oikeus saada asumistukea 80 prosenttia ... Ruokakunnan jäsenen yhteenlasketuista palkkatuloista ... vähennetään 300 euroa kuukaudessa ... Perusomavastuuosuus on 42 prosenttia ... Täysimääräiseen tukeen oikeuttava tulo on 555 euroa lisättynä 92 eurolla jokaista ruokakuntaan kuuluvaa aikuista ja 205 eurolla jokaista ruokakuntaan kuuluvaa lasta kohden."
         }
       ]
@@ -285,6 +285,30 @@
           "id": "sdp-vaihtoehtobudjetti-2027",
           "locator": "s. 10, Kulutus, energia ja ympäristö",
           "excerpt": "Velvoitamme alkoholia etänä Suomeen myyvät yritykset rekisteröitymään."
+        }
+      ]
+    },
+    {
+      "title": "Työttömyysturvan työssäoloehdon palauttaminen 6 kuukauteen",
+      "amount": "−14 milj. €",
+      "reason": "Työssäoloehto vaikuttaa siihen, milloin työttömyysturvaa saa, ei vuoden tuen määrään laskurin oletuksilla.",
+      "sources": [
+        {
+          "id": "sdp-vaihtoehtobudjetti-2027",
+          "locator": "s. 20, SDP:n vaihtoehto",
+          "excerpt": "Palautamme työttömyysturvan työssäoloehdon 6 kuukauteen ja annamme palkkatuetun työn kerryttää työttömyysturvan työssäoloehtoa, yhteensä 14 miljoonaa euroa."
+        }
+      ]
+    },
+    {
+      "title": "Arjen kipupisteet (arjen kustannuksia helpottavat toimet)",
+      "amount": "−25 milj. €",
+      "reason": "Budjetti kertoo vain summan, ei konkreettisia verokantoja tai etuusehtoja.",
+      "sources": [
+        {
+          "id": "sdp-vaihtoehtobudjetti-2027",
+          "locator": "s. 5 ja s. 51",
+          "excerpt": "Lisäksi arjen kustannuksia helpottaviin toimiin varataan 25 miljoonaa euroa. ... Arjen kipupisteet −25"
         }
       ]
     }
@@ -374,7 +398,20 @@
       ]
     },
     {
-      "title": "Sote-asiakasmaksujen kohtuullistaminen ja lääkärinpalkkioiden Kela-korvausten poisto",
+      "title": "Osasairauspäivärahan laajempi käyttö",
+      "amount": "+60 milj. €",
+      "reason": "Sairauspäivärahaa ei lasketa laskurissa.",
+      "sources": [
+        {
+          "id": "sdp-vaihtoehtobudjetti-2027",
+          "locator": "s. 6 ja s. 49, Menosäästöt",
+          "excerpt": "Osasairauspäivärahan laajempi käyttö +60"
+        }
+      ]
+    },
+    {
+      "title": "Sote-asiakasmaksujen kohtuullistaminen ja lääkärinpalkkioiden Kela-korvausten pienentäminen",
+      "amount": "−88 milj. € ja +150 milj. €",
       "reason": "Palvelujen maksut ja korvaukset riippuvat palvelujen käytöstä; laskuri ei arvioi niitä.",
       "sources": [
         {
