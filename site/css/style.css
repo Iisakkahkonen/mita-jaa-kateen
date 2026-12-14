@@ -35,7 +35,7 @@ a { color: var(--accent); }
 .site-header { border-bottom: 1px solid var(--line); background: var(--surface); }
 .site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding-top: .8rem; padding-bottom: .8rem; }
 .brand { font-weight: 700; text-decoration: none; color: var(--text); }
-.site-header nav { display: flex; gap: 1rem; font-size: .95rem; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: .35rem 1rem; font-size: .95rem; }
 
 main { flex: 1; padding-top: 1.5rem; padding-bottom: 2.5rem; }
 
@@ -140,3 +140,9 @@ ul.values { padding-left: 1rem; margin: .2rem 0; }
 table.scale { font-size: .85rem; }
 table.scale th { font-weight: 600; }
 table.scale td:nth-child(2) { text-align: left; }
+.share-card h3 { margin: 0 0 .35rem; font-size: 1.1rem; }
+.share-card button { margin-top: .8rem; }
+.share-box { margin-top: .8rem; }
+.share-preview { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+a.button-link { display: inline-block; margin-top: .9rem; font-weight: 600; color: #fff; background: var(--accent); border-radius: 8px; padding: .6rem 1.2rem; text-decoration: none; }
+@media (prefers-color-scheme: dark) { a.button-link { color: #111; } }

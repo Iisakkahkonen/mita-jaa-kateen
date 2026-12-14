@@ -32,23 +32,29 @@ These two are non-negotiable. Everything else in this spec is a default, open to
 
 ## User inputs
 
-Two paths: a quick path (income, municipality, drives or not) that gives a rough answer in under a minute, and a detailed path that sharpens it. Every field in the detailed path has a default.
+Two paths: a quick path on the main form and an optional "Tarkenna" section that sharpens the estimate. Every field in the detailed path has a sensible default.
 
-| Input | Detail | Default if skipped |
-| --- | --- | --- |
-| Earned income | Gross €/yr from work | Required (quick path) |
-| Municipality | Sets municipal tax rate; church member yes/no | Required (quick path) |
-| Life situation | Employed, unemployed, student, retired, entrepreneur | Employed |
-| Benefits | Which ones and €/month, with the rules for how earned income reduces them | None |
-| Job benefits (luontoisedut) | Phone, car, lunch, bike benefit etc., taxed as income | None |
-| Driving | Km/yr, fuel type (petrol, diesel, EV, hybrid), drives in a congestion-charge zone | None, or average km if "drives" is ticked |
-| Groceries | €/month | Household survey average for the income level |
-| Alko | €/month | Survey average |
-| Eating out and services | €/month (restaurants, haircuts, repairs) | Survey average |
-| Other categories | Only where some plan changes a tax on them (e.g. sugary products) | Survey average |
-| Capital income | Dividends, interest, rent, €/yr | None |
-
-| Children | Number of children under 17, single parent yes/no (for lapsilisä only) | None |
+| Input | Path | Detail | Default if skipped |
+| --- | --- | --- | --- |
+| Earned income (`wage`) | Quick | Gross €/yr from work, including taxable job benefits (phone, car, lunch) | Required |
+| Municipality | Quick | Sets municipal tax rate and housing-allowance municipality group | Required |
+| Church membership | Quick | None, Evangelical Lutheran, or Orthodox | None |
+| Housing | Quick | Housing type (rent, right-of-occupancy, owner apartment, owner house, other) plus rent/vastike and mortgage interest as applicable | Rent, 0 €/month |
+| Unemployed months | Quick | Months on Kela's yleistuki in 2027 (0–12) | 0 |
+| Study months | Quick | Higher-education study-aid months in 2027 (0–12; 0 if months are used up, which switches to general housing allowance) | 0 |
+| Drives petrol/diesel/hybrid car | Quick | Yes / No | No |
+| Birth year | Tarkenna | Age raises on work income deduction and contribution age limits | Working-age adult |
+| Children | Tarkenna | Minor children, children under 3 in 2027, single parent yes/no | 0, not single parent |
+| Commuting | Tarkenna | Own-car commute km/yr | 0 |
+| Union & fund fees | Tarkenna | Trade union fee €/yr, unemployment fund fee €/yr | 0 |
+| Wage while unemployed | Tarkenna | Part of gross wage earned during unemployed months | Full wage if 12 months, else 0 |
+| Bicycle benefit | Tarkenna | Employer bicycle benefit €/yr | 0 |
+| Long-term unemployed starting work | Tarkenna | Starting work in 2027 after ≥12 months unemployed | No |
+| Capital income | Tarkenna | Interest, rent, capital gains after deductions, €/yr (simple flat/scale model) | 0 |
+| Separate water & heating | Tarkenna | Separate water fee, separate heating + heating region (rest of Finland / East / North) | Included in rent/vastike |
+| Assets | Tarkenna | Deposits and investments, € total (for housing allowance asset test) | 0 |
+| Car fuel | Tarkenna | Petrol, diesel, or petrol hybrid; litres/month | Household survey average for car-owning households |
+| Spending by group | Tarkenna | €/month for each VAT/excise-affected product group | Household survey average by disposable income and consumption units |
 
 Other household features (partner, daycare fees, household income) are later, not v1.
 
@@ -72,13 +78,14 @@ Validation: baseline results are tested against Vero.fi's tax calculator and Kel
 
 ## Encoding party plans
 
-Each plan is one readable file, e.g. `plans/sdp-alt-budget.yaml`, listing only what differs from the baseline.
+Each plan is one readable JSON file in `plans/` (e.g. `plans/sdp.json`, listed in `plans/index.json`), listing only what differs from the baseline. See [plans/README.md](../plans/README.md) for the exact format.
 
-- **Per parameter:** the value, source URL, page number, a short excerpt of the wording, and a confidence label: *exact*, *interpreted* or *not calculable*.
-- **One canonical document per party**, named on the site. Where a party's alternative budget and its election programme disagree, pick one rule and apply it to every party.
-- **Vague measures** (a € total with no rate or target) go in a visible "In the plan, not calculable" list with the € figure. Never guessed.
-- **Measures aimed at companies** (corporate tax, bank or digital taxes) are left out of the personal result and listed separately, since who ends up paying them is disputed.
-- **Government parties** are encoded from the government budget plus their own programmes, held to the same rules.
+- **Per measure:** parameter overrides (`changes`), source citations (`{id, locator, excerpt}` referencing `sources/manifest.json` with verbatim quotes), and a confidence label: *exact* or *interpreted* (with a required `note` explaining any interpretation).
+- **One canonical document per party**, named on the site. Where a party's alternative budget leaves a rate or level open, the same gap-filling rule applies to every party (see Decisions).
+- **Vague measures** (a € total with no rate or target) go in `notCalculable` with the € figure. Never guessed.
+- **Measures aimed at companies** (corporate tax, bank or digital taxes) go in `companyLevel` and are left out of the personal result, since who ends up paying them is disputed.
+- **Measures outside the calculator** (service fees, household deduction, forest tax, etc.) go in `outOfScope` with the reason.
+- **Government parties** are represented by the 2027 baseline (0 € change), held to the same rules.
 
 ## Data sources
 
@@ -151,9 +158,9 @@ The tool is only useful if people across the spectrum trust it, so credibility w
 Settled questions, kept here so the reasoning stays visible.
 
 - **Baseline:** 2027 law, i.e. the government's 2027 budget as passed. The opposition's alternative budgets are written against it, so every plan is encoded as changes to the same baseline. Results show year one only; a multi-year view is later.
-- **Canonical document per party:** the alternative budget. The election programme only fills in measures the budget does not cover, and those are marked *interpreted*. Government parties: the government budget, with the same rule.
-- **v1 benefits:** yleinen asumistuki, opintotuki with opintotuen asumislisä (paid while the student has study-aid months left; after that, general housing allowance applies), Kela's basic unemployment benefit (peruspäiväraha / työmarkkinatuki) and lapsilisä. Toimeentulotuki is next if time allows. Earnings-related unemployment benefit is out of v1.
-- **Children in v1:** only what lapsilisä needs (number of children, single-parent supplement). Where a result is not exact because it would depend on household income, the result says so.
+- **Canonical document and gap-filling rule:** the canonical document per opposition party is its 2027 alternative budget. When the alternative budget states a measure or euro total without specifying the exact tax rate or benefit level, the gap is filled from the party's formal dissent (*vastalause*) in the Finance Committee report — VaVM 28/2026 for income tax laws and VaVM 39/2026 for the budget and benefits — or, failing that, from the party's programme. Measures filled this way are marked *interpreted* with a note explaining the interpretation. If none of those specifies a concrete level, the measure stays in `notCalculable`. Government parties are represented by the 2027 budget baseline (0 €).
+- **v1 benefits:** yleinen asumistuki, opintoraha (with huoltajakorotus) and opintotuen asumislisä (paid while the student has study-aid months left; after that, general housing allowance applies), Kela's yleistuki (which replaces peruspäiväraha and työmarkkinatuki in 2027), and lapsilisä. Toimeentulotuki is next if time allows. Earnings-related unemployment benefit is out of v1.
+- **Children in v1:** minor children (number of children, children under 3, single-parent status) are included for work income deduction, lapsilisä, housing-allowance household size, yleistuki child increases, and student guardian increase. The household is the user plus their children; partner, roommates, and parent income are not modeled, and the result states this openly.
 - **Congestion charges and other city-level measures:** not in v1.
 - **Name and hosting:** *Mitä jää käteen*, hosted on GitHub Pages from [github.com/Iisakkahkonen/mita-jaa-kateen](https://github.com/Iisakkahkonen/mita-jaa-kateen). Custom domain later, maybe.
 - **Timeline:** no scope cuts for time; v1 is built as specified.

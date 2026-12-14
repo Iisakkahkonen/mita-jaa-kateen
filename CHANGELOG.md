@@ -16,3 +16,5 @@ Jokainen muutos laskentasääntöihin ja puolueiden malleihin kirjataan tänne. 
 - Menetelmä- ja muutoslokisivut.
 - Kelan etuudet: yleistuki, yleinen asumistuki, opintoraha ja asumislisä sekä lapsilisä vuoden 2027 säännöillä. Testattu Kelan esimerkkejä ja tulorajoja vastaan.
 - Puolueiden etuustoimet: indeksijäädytysten peruminen, asumistuen vuosien 2024–2025 leikkausten peruminen, suojaosat, lapsikorotukset, opiskelijoiden asumistuki ja opintorahan korotus. Aukot täydennetty vastalauseista talousarviomietintöön VaVM 39/2026.
+- Jaettava tuloskuva (PNG), joka muodostetaan paikallisesti selaimessa ja sisältää vain puoluekohtaiset euromuutokset ilman syötettyjä tietoja.
+- Käyttöliittymä- ja tarkistuskorjauksia: mobiilinavigaation rivittyminen, sulkemattomat `</header>`-tunnisteet menetelmä- ja muutoslokisivuilla, parametrien suomenkieliset otsikot (`lämmitysnormi` ja `ikärajat`) sekä lähdetiedostojen SHA-256-tarkistustestit.

@@ -1,0 +1,64 @@
+// Verifies source archive integrity: every manifest entry has a stored file whose size
+// and SHA-256 match sources/index.json, and every baseline data file cites known sources.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readdir, readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { ROOT } from '../scripts/layout.js';
+
+const SOURCES = path.join(ROOT, 'sources');
+const FILES = path.join(SOURCES, 'files');
+const readJson = async (p) => JSON.parse(await readFile(p, 'utf8'));
+
+const manifest = await readJson(path.join(SOURCES, 'manifest.json'));
+const index = await readJson(path.join(SOURCES, 'index.json'));
+const manifestIds = manifest.sources.map((s) => s.id);
+const sourceIds = new Set(manifestIds);
+
+test('sources/manifest.json has unique ids and matches sources/index.json', () => {
+  assert.equal(sourceIds.size, manifestIds.length, 'duplicate source id in manifest.json');
+  assert.deepEqual(Object.keys(index).sort(), [...manifestIds].sort(), 'index.json keys must match manifest.json ids');
+  for (const s of manifest.sources) {
+    assert.ok(s.title && s.url && s.format, `${s.id}: missing title, url or format`);
+    const entry = index[s.id];
+    assert.equal(entry.url, s.url, `${s.id}: url in index.json differs from manifest.json`);
+    assert.equal(entry.file, `files/${s.id}.${s.format}`, `${s.id}: unexpected file path in index.json`);
+  }
+});
+
+test('every stored source file matches the size and SHA-256 in sources/index.json', async () => {
+  const onDisk = (await readdir(FILES)).sort();
+  const expected = Object.values(index).map((e) => path.basename(e.file)).sort();
+  assert.deepEqual(onDisk, expected, 'sources/files/ must contain exactly the files in sources/index.json');
+
+  for (const [id, entry] of Object.entries(index)) {
+    const body = await readFile(path.join(SOURCES, entry.file));
+    assert.equal(body.length, entry.bytes, `${id}: byte length mismatch`);
+    const hash = createHash('sha256').update(body).digest('hex');
+    assert.equal(hash, entry.sha256, `${id}: SHA-256 mismatch`);
+  }
+});
+
+test('every baseline data parameter cites a known source with locator and excerpt', async () => {
+  for (const name of ['income-tax.json', 'consumption.json', 'benefits.json']) {
+    const data = await readJson(path.join(ROOT, 'data', '2027', name));
+    for (const [key, entry] of Object.entries(data.params)) {
+      const s = entry.source;
+      assert.ok(s && sourceIds.has(s.id), `${name} ${key}: unknown source ${s?.id}`);
+      assert.ok(s.locator && s.excerpt, `${name} ${key}: source needs locator and excerpt`);
+    }
+  }
+});
+
+test('extracted data files match the SHA-256 of their stored sources', async () => {
+  const municipalities = await readJson(path.join(ROOT, 'data', '2027', 'municipalities.json'));
+  assert.ok(sourceIds.has(municipalities.source.id), 'municipalities.json: unknown source');
+  assert.equal(municipalities.source.sha256, index[municipalities.source.id].sha256, 'municipalities.json: source hash mismatch');
+
+  const spending = await readJson(path.join(ROOT, 'data', '2027', 'spending.json'));
+  for (const [id, meta] of Object.entries(spending.sources)) {
+    assert.ok(sourceIds.has(id), `spending.json: unknown source ${id}`);
+    assert.equal(meta.sha256, index[id].sha256, `spending.json: ${id} source hash mismatch`);
+  }
+});

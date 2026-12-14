@@ -51,31 +51,21 @@ Live at https://iisakkahkonen.github.io/mita-jaa-kateen/ (GitHub Pages, deployed
 
 ## Done in this last session (committed with this file)
 
-- `data/2027/benefits.json` and `engine/benefits.js`, wired into `calculate()`:
-  - Taxable benefits feed income tax.
-  - Benefit lines appear in the `benefits` category.
-  - Index-freeze reversal is applied through the `indexFactors` param.
-- `tests/benefits.test.js`: 18 tests against Kela's published examples and income limits. All 55 tests pass.
-- Benefit measures encoded for SDP (suojaosat), Vasemmistoliitto (index, asumistuki a–h, suojaosa 500, lapsikorotukset,
-  opintoraha +50) and Vihreät (index, asumistuki cuts, students, suojaosa, lapsikorotukset). Keskusta's suojaosa stays
-  notCalculable because its level is unspecified. The one-off script that generated these lived outside the repo; the JSON is now the source of truth.
-- Form fields:
-  - Housing type, rent / vastike / interest, unemployed months, study months.
-  - Under "Tarkenna": children under 3, wage during unemployment, water and heating, heating region, assets.
-- Result screen: a "Kelan etuudet" table with a step-by-step calculation and source for each euro.
-- Methodology page and changelog updated.
+- Verified the UI in the browser across desktop (1280×900) and mobile (375×812) for conditional fields, benefit explanations, parameter comparisons, and subpages; fixed every issue found:
+  - Closed unclosed `<header>` tags on `site/menetelma.html` and `site/muutokset.html` (and mentioned `VaVM 39/2026` on `menetelma.html`).
+  - Added `flex-wrap: wrap` to `.site-header nav` in `site/css/style.css` so mobile viewports have zero horizontal overflow.
+  - Fixed Finnish parameter labels in `site/js/ui.js` (`heating.base` → `Muu Suomi`, `ageLimits` `untilAgeByBirthYear` / inclusive `toAge`, `alandMediaFee.amount`, `taxYear` without thousands space) and cleaned English field names out of the `asumistuki` note in `data/2027/benefits.json`.
+- Added `tests/sources.test.js`: checks `sources/manifest.json` vs `sources/index.json`, every file in `sources/files/` against its recorded byte length and SHA-256 hash, baseline parameter source citations, and extracted data source hashes. All 59 tests pass.
+- Updated `docs/spec.md` (committee-dissent gap-filling rule and current input table), `plans/README.md` (complete plan JSON format documentation), and `sources/README.md`.
+- Added client-side, privacy-safe shareable PNG result image (`site/js/share.js`, wired into `site/js/app.js`), showing only neutral alphabetical party totals and zero user inputs; verified in browser with zero console/CSP errors.
+- Updated `CHANGELOG.md`.
 
 ## Not yet verified / next steps
 
-1. **Check the UI in the browser** after this commit. Things to look at:
-   - Field show/hide (`[data-show]`, `data-show-unemployed`, `data-show-heating`).
-   - The measure detail "Vuoden 2027 laki / Malli" comparison for benefit params (rendered by `formatValue` with shape filtering).
-   - The mobile layout.
-2. `docs/spec.md`: write down the gap-filling rule (committee dissents) and the current input list.
-3. `plans/README.md`: document the plan JSON format.
-4. Consider a test that checks source file hashes against `sources/manifest.json`.
-5. Toimeentulotuki (later; the owner said "later unless we're cracked").
-6. Open questions for the owner (ask only if needed):
+1. **Toimeentulotuki** (deferred as noted earlier; Vasemmistoliitto and Vihreät toimeentulotuki measures remain cleanly listed in `outOfScope` — adding it requires child ages, 308 municipal housing limits, and new 2027 law/Kela sources).
+2. **Party review round & expert check** (spec build steps 9–10, before launch).
+3. Open questions for the owner (ask only if needed):
    - Do they accept the Helsinki max-cost estimates (an interpreted measure, explained in the note)?
    - Vihreät's index reversal is budgeted at only 151 M€ vs. Vas 361 M€. We apply the full reversal and note this.
    - Mid-year rules (opintoetuuslaki from 1.8.2027) are handled only where they change amounts (the +30 €/child from October).
+   - Should we tackle toimeentulotuki next, or move toward party review / launch prep?

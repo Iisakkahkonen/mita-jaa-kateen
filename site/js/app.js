@@ -5,6 +5,7 @@ import { BASELINE_YEAR, calculate } from '../engine/index.js';
 import { values } from '../engine/params.js';
 import { vatRate } from '../engine/consumption.js';
 import { el, eur, eurPlain, pct, sourceList, paramInfo, formatValue, LABELS } from './ui.js';
+import { renderShareImage } from './share.js';
 
 const STORAGE_KEY = 'mjk-inputs';
 const form = document.getElementById('form');
@@ -395,6 +396,25 @@ function baselineSection(r) {
   return section;
 }
 
+function shareCard(r) {
+  const card = el('section', { class: 'card share-card' },
+    el('h3', {}, 'Jaa tulos'),
+    el('p', { class: 'muted small' }, 'Jaettava kuva näyttää vain euromääräiset muutokset puolueittain — ei koskaan syöttämiäsi tietoja.'),
+  );
+  const button = el('button', { type: 'button', class: 'secondary' }, 'Luo jaettava kuva');
+  const box = el('div', { class: 'share-box', hidden: true });
+  button.addEventListener('click', () => {
+    const dataUrl = renderShareImage(r);
+    const img = el('img', { src: dataUrl, alt: 'Jaettava tuloskuva: puolueiden mallien vaikutus euroina vuodessa', class: 'share-preview' });
+    const download = el('a', { href: dataUrl, download: `mita-jaa-kateen-${r.year}.png`, class: 'button-link' }, 'Lataa kuva (PNG)');
+    box.replaceChildren(img, el('div', { class: 'actions' }, download));
+    box.hidden = false;
+    button.hidden = true;
+  });
+  card.append(button, box);
+  return card;
+}
+
 function render(r) {
   const intro = el('section', { class: 'card' },
     el('h2', {}, 'Puolueiden mallit'),
@@ -407,7 +427,7 @@ function render(r) {
     el('p', { class: 'big' }, `${eur(0)} vuodessa`),
     el('p', { class: 'muted small' }, `Hallituksen talousarvioesitys ${r.year} on laskelman vertailutaso, joten muutos siihen on nolla. Oppositiopuolueiden vaihtoehtobudjetit on laadittu samaa talousarviota vastaan.`));
   const cards = [...r.plans].sort((a, b) => a.party.localeCompare(b.party, 'fi')).map(planCard);
-  result.replaceChildren(baselineSection(r), intro, ...cards, government);
+  result.replaceChildren(baselineSection(r), intro, ...cards, government, shareCard(r));
   result.hidden = false;
 }
 

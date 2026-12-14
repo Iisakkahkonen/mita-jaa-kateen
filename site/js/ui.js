@@ -128,6 +128,7 @@ const FIELD_LABELS = {
   threshold: 'tuloraja', upperRate: 'korotettu prosentti', method: 'laskutapa', general: 'yleinen kanta',
   reduced: 'alennettu kanta', petrol: 'bensiini', diesel: 'diesel', surchargeRate: 'lisäprosentti',
   phaseOutRate: 'pienenemisprosentti', taxYear: 'verovuosi',
+  untilAgeByBirthYear: 'yläikäraja syntymävuoden mukaan', bornUpTo: 'syntynyt viimeistään', age: 'ikä enintään',
   // Benefits
   nationalPension: 'kansaneläkeindeksiin sidotut määrät, kerroin', housingCosts: 'enimmäisasumismenot, kerroin',
   dailyAmount: 'päiväraha, €', daysPerMonth: 'maksupäiviä kuukaudessa', adjustmentRate: 'palkasta vähennetään tuesta',
@@ -157,6 +158,10 @@ const FIELD_LABELS_IN = {
   asumistuki: { rate: 'korvausaste' },
   asumislisa: { rate: 'osuus vuokrasta', municipalityGroups: 'kuntaryhmät' },
   aland: { rate: 'korvausaste' },
+  heating: { base: 'Muu Suomi' },
+  unemployment: { toAge: 'ikä enintään' },
+  dailyAllowance: { toAge: 'ikä enintään' },
+  alandMediaFee: { amount: 'määrä, €' },
 };
 const PERCENT_FIELDS = new Set(['rate', 'upperRate', 'general', 'reduced', 'surchargeRate', 'phaseOutRate', 'adjustmentRate', 'interestShare', 'shareMaintenanceCapShare', 'financingCapShare']);
 const PERCENT_PARAMS = new Set(['employeePensionRate', 'employeeUnemploymentRate', 'vatGroupRates', 'priceChanges', 'alandStateRateReduction']);
@@ -190,6 +195,10 @@ export function formatValue(param, value, shape) {
     const ages = value.toAge === null ? `${value.fromAge} v. täyttäneet` : `${value.fromAge}–${value.toAge - 1} v.`;
     return el('span', {}, `${ages}: +${num.format(value.amount)} €`);
   }
+  if (param === 'untilAgeByBirthYear' && value && !Array.isArray(value)) {
+    const born = value.bornUpTo === null ? 'myöhemmin syntyneet' : `–${value.bornUpTo} syntyneet`;
+    return el('span', {}, `${born}: ${value.age} v. asti`);
+  }
   const percentParam = PERCENT_PARAMS.has(param);
   if (value === null || typeof value !== 'object') return el('span', {}, formatScalar(value, percentParam));
   if (Array.isArray(value)) {
@@ -203,6 +212,7 @@ export function formatValue(param, value, shape) {
     const v = value[k];
     const label = FIELD_LABELS_IN[param]?.[k] ?? FIELD_LABELS[k] ?? LABELS[k] ?? k;
     if (v && typeof v === 'object') return el('li', {}, `${label}: `, formatValue(k, v, isPlain(shape) ? shape[k] : undefined));
+    if (k === 'taxYear') return el('li', {}, `${label}: ${v}`);
     return el('li', {}, `${label}: ${formatScalar(v, percentParam || PERCENT_FIELDS.has(k))}`);
   }));
 }
