@@ -3,10 +3,11 @@ import { calculate } from '../../engine/index.js';
 const R = (p) => JSON.parse(readFileSync(new URL('../../' + p, import.meta.url), 'utf8'));
 const files = { incomeTax: R('data/2027/income-tax.json'), consumption: R('data/2027/consumption.json'), benefits: R('data/2027/benefits.json') };
 const plans = R('plans/index.json').map((id) => R(`plans/${id}.json`));
-const model = { files, spending: R('data/2027/spending.json'), municipalities: R('data/2027/municipalities.json'), plans };
+const model = { files, spending: R('data/2027/spending.json'), municipalities: R('data/2027/municipalities.json'), toimeentulotukiHousing: R('data/2027/toimeentulotuki-housing.json'), plans };
 const H = (o) => ({ type: 'rent', rent: 0, waterSeparate: false, heatingSeparate: false, heatingRegion: 'base', ...o });
 const personas = {
   'työtön Helsinki 750 vuokra': { wage: 0, municipality: 'Helsinki', unemployedMonths: 12, housing: H({ rent: 750 }) },
+  'työtön yksinhuoltaja 2 lasta (10-17v) Helsinki 1000 vuokra': { wage: 0, municipality: 'Helsinki', unemployedMonths: 12, children: 2, children10to17: 2, singleParent: true, housing: H({ rent: 1000 }) },
   'työtön osa-aikainen Tampere, 6000 palkka': { wage: 6000, municipality: 'Tampere', unemployedMonths: 12, housing: H({ rent: 600 }) },
   'opiskelija Turku 9kk, 5000 palkka': { wage: 5000, municipality: 'Turku', studyMonths: 9, housing: H({ rent: 450 }) },
   'yksinhuoltaja 2 lasta Pori 28000': { wage: 28000, municipality: 'Pori', children: 2, childrenUnder3: 1, singleParent: true, housing: H({ rent: 800, waterSeparate: true }) },

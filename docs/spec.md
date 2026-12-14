@@ -44,7 +44,7 @@ Two paths: a quick path on the main form and an optional "Tarkenna" section that
 | Study months | Quick | Higher-education study-aid months in 2027 (0–12; 0 if months are used up, which switches to general housing allowance) | 0 |
 | Drives petrol/diesel/hybrid car | Quick | Yes / No | No |
 | Birth year | Tarkenna | Age raises on work income deduction and contribution age limits | Working-age adult |
-| Children | Tarkenna | Minor children, children under 3 in 2027, single parent yes/no | 0, not single parent |
+| Children | Tarkenna | Minor children, children under 3 in 2027, children 10–17 in 2027, single parent yes/no | 0, not single parent |
 | Commuting | Tarkenna | Own-car commute km/yr | 0 |
 | Union & fund fees | Tarkenna | Trade union fee €/yr, unemployment fund fee €/yr | 0 |
 | Wage while unemployed | Tarkenna | Part of gross wage earned during unemployed months | Full wage if 12 months, else 0 |
@@ -52,7 +52,7 @@ Two paths: a quick path on the main form and an optional "Tarkenna" section that
 | Long-term unemployed starting work | Tarkenna | Starting work in 2027 after ≥12 months unemployed | No |
 | Capital income | Tarkenna | Interest, rent, capital gains after deductions, €/yr (simple flat/scale model) | 0 |
 | Separate water & heating | Tarkenna | Separate water fee, separate heating + heating region (rest of Finland / East / North) | Included in rent/vastike |
-| Assets | Tarkenna | Deposits and investments, € total (for housing allowance asset test) | 0 |
+| Assets | Tarkenna | Deposits and investments, € total (for housing allowance asset test and toimeentulotuki) | 0 |
 | Car fuel | Tarkenna | Petrol, diesel, or petrol hybrid; litres/month | Household survey average for car-owning households |
 | Spending by group | Tarkenna | €/month for each VAT/excise-affected product group | Household survey average by disposable income and consumption units |
 
@@ -122,7 +122,7 @@ v1 covers one adult with ordinary finances, done well. Everything else waits.
 | --- | --- | --- |
 | Household | Single adult, plus children for lapsilisä | Partner, household income, daycare fees |
 | Income | Earned income, simple capital income | Entrepreneurs (YEL), pensions in detail, rental income rules |
-| Benefits | Asumistuki, opintotuki with asumislisä, basic unemployment benefit, lapsilisä, with tapering | Toimeentulotuki (sooner if time allows), earnings-related unemployment benefit, full benefit set |
+| Benefits | Asumistuki, opintotuki with asumislisä, basic unemployment benefit, lapsilisä, perustoimeentulotuki, with tapering and interactions | Earnings-related unemployment benefit, full benefit set |
 | Consumption | VAT on a few big categories, fuel, alcohol | More excise categories, pass-through slider |
 | Plans | Government plus every parliamentary party with a published plan | Multi-year view across the term |
 | Distribution | Website | Embeddable widget for media, Swedish and English |

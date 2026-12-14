@@ -1,19 +1,19 @@
 // Kela benefits for one adult (with children) over a calendar year: yleistuki,
-// yleinen asumistuki, opintoraha with asumislisä, and lapsilisä.
+// yleinen asumistuki, opintoraha with asumislisä, lapsilisä, and perustoimeentulotuki.
 // Pure functions. Parameter shapes: data/2027/benefits.json.
 //
 // situation (from engine/index.js resolveInput):
 //   wage                 gross wage €/yr (all months)
 //   capitalIncome        €/yr
 //   age                  age reached during the year, or undefined
-//   children, childrenUnder3, singleParent
+//   children, childrenUnder3, children10to17, singleParent
 //   unemployedMonths     months on yleistuki (0–12)
 //   wageWhileUnemployed  wages earned during those months, €
 //   studyMonths          months of full-time study with opintotuki rights (0–12)
 //   housing: { type: 'rent' | 'rightOfOccupancy' | 'ownerShare' | 'ownerHouse' | 'none',
 //              rent, waterSeparate, heatingSeparate, heatingRegion ('base' | 'east' | 'north'),
 //              maintenance, loanInterest }   (€/month; rent is your own share)
-//   assets               deposits and investments counted in the housing allowance, €
+//   assets               deposits and investments counted in the housing allowance and toimeentulotuki, €
 //   municipality         name;  aland  boolean
 
 const pos = (x) => Math.max(0, Number(x) || 0);
@@ -178,6 +178,105 @@ export function lapsilisa(p, s) {
   monthly += l.under3Supplement * Math.min(s.childrenUnder3, s.children);
   if (s.singleParent) monthly += l.singleParentSupplement * s.children;
   return { amount: cents(monthly * 12), monthly: cents(monthly) };
+}
+
+/**
+ * Perustoimeentulotuki, €/yr. Last-resort benefit computed after primary benefits and taxes.
+ * housingLimits: map of municipality -> { byPersons: [p1..p4], perExtraPerson } (VNA 765/2026).
+ * primaryBenefits: return value of benefits(p, s).
+ * tax: return value of incomeTax(taxParams, personWithBenefits).
+ */
+export function toimeentulotuki(p, s, housingLimits, primaryBenefits, tax) {
+  const t = p.toimeentulotuki;
+  const zero = (reason) => ({
+    amount: 0, monthly: 0, basicAmount: 0, acceptedHousing: 0, housingCapped: false,
+    maxHousing: 0, water: 0, expenses: 0, income: 0, earnedDeduction: 0, studentLoan: 0,
+    assetsDeducted: 0, reason,
+  });
+  if (!t) return zero('disabled');
+  if (s.aland) return zero('aland');
+  const limit = housingLimits?.[s.municipality];
+  if (!limit) return zero('noHousingLimits');
+
+  const persons = 1 + s.children;
+  const b = t.basicAmounts;
+
+  // Adult basic amount + children ordered oldest-first (10–17 first, then under 10).
+  const adultBasic = s.singleParent ? b.singleParent
+    : (s.housing.type === 'none' && s.children === 0) ? b.adultWithParents
+      : b.single;
+  const olderCount = Math.min(s.children, Math.floor(pos(s.children10to17)));
+  let childBasic = 0;
+  for (let i = 0; i < s.children; i++) {
+    const table = i < olderCount ? b.child10to17 : b.childUnder10;
+    childBasic += table[Math.min(i, table.length - 1)];
+  }
+  const basicAmount = cents(adultBasic + childBasic);
+
+  // Acceptable housing expenses: capped by municipal limit (VNA 765/2026), plus separate water up to 30 €/person.
+  const h = s.housing;
+  const maxHousing = bySize(limit, persons, 1);
+  const a = p.asumistuki;
+  const heat = a.heating[h.heatingRegion] ?? a.heating.base;
+  const heating = h.heatingSeparate ? heat.first + heat.perExtraPerson * (persons - 1) : 0;
+  let rawCapped = 0;
+  if (h.type === 'rent' || h.type === 'rightOfOccupancy') rawCapped = pos(h.rent) + heating;
+  else if (h.type === 'ownerShare') rawCapped = pos(h.maintenance) + pos(h.loanInterest) + heating;
+  else if (h.type === 'ownerHouse') rawCapped = bySize(a.owners.houseMaintenance, persons, 1) + pos(h.loanInterest);
+  const cappedHousing = Math.min(rawCapped, maxHousing);
+  const water = h.type !== 'none' && h.waterSeparate ? t.waterMaxPerPerson * persons : 0;
+  const acceptedHousing = cents(cappedHousing + water);
+  const expenses = cents(basicAmount + acceptedHousing);
+
+  // Net monthly income: net wages + capital + taxable benefits + non-taxable benefits + mandatory student loan.
+  const grossWage = pos(s.wage);
+  const grossCapital = pos(s.capitalIncome);
+  const taxableBen = pos(primaryBenefits.taxable);
+  const taxTotal = pos(tax.total);
+  const netTaxableMonthly = pos(grossWage + grossCapital + taxableBen - taxTotal) / 12;
+
+  // Earned income deduction (ansiotulovähennys, 11 §) applies only to net wages.
+  let earnedDeduction = 0;
+  if (grossWage > 0 && t.earnedIncomeDeduction > 0) {
+    const lineAmt = (key) => tax.lines.find((l) => l.key === key)?.amount ?? 0;
+    const capitalTax = lineAmt('capitalTax');
+    const earnedTax = pos(taxTotal - capitalTax);
+    const wageDirect = lineAmt('pension') + lineAmt('unemployment') + lineAmt('dailyAllowance');
+    const sharedEarnedTax = pos(earnedTax - wageDirect);
+    const wageShare = grossWage / (grossWage + taxableBen);
+    const netWageMonthly = pos(grossWage - wageDirect - sharedEarnedTax * wageShare) / 12;
+    earnedDeduction = cents(Math.min(t.earnedIncomeDeduction, netWageMonthly));
+  }
+
+  const d = primaryBenefits.detail;
+  const nonTaxableAnnual = pos(d.asumistuki.amount) + pos(d.opintotuki.asumislisa)
+    + (t.lapsilisaExempt ? 0 : pos(d.lapsilisa.amount));
+  const studentLoanAnnual = t.studentLoanPerMonth * pos(d.opintotuki.months);
+  const studentLoan = cents(studentLoanAnnual / 12);
+  const incomeAnnual = pos(pos(grossWage + grossCapital + taxableBen - taxTotal) - earnedDeduction * 12 + nonTaxableAnnual + studentLoanAnnual);
+  const income = cents(incomeAnnual / 12);
+
+  const annualBeforeAssets = cents(pos(expenses * 12 - incomeAnnual));
+  const assets = pos(s.assets);
+  const assetsDeducted = cents(Math.min(annualBeforeAssets, assets));
+  const amount = cents(pos(annualBeforeAssets - assets));
+  const monthly = cents(amount / 12);
+
+  return {
+    amount,
+    monthly,
+    basicAmount,
+    acceptedHousing,
+    housingCapped: rawCapped > maxHousing,
+    maxHousing,
+    water: cents(water),
+    expenses,
+    income,
+    earnedDeduction,
+    studentLoan,
+    assetsDeducted,
+    reason: amount > 0 ? null : assetsDeducted > 0 ? 'assets' : 'income',
+  };
 }
 
 /**

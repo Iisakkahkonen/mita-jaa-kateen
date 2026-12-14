@@ -19,19 +19,20 @@ const getJson = (path) => fetch(new URL(path, import.meta.url)).then((r) => {
   return r.json();
 });
 
-const [incomeTaxFile, consumptionFile, benefitsFile, spending, municipalities, manifest, planIndex] = await Promise.all([
+const [incomeTaxFile, consumptionFile, benefitsFile, spending, municipalities, toimeentulotukiHousing, manifest, planIndex] = await Promise.all([
   getJson(`../data/${BASELINE_YEAR}/income-tax.json`),
   getJson(`../data/${BASELINE_YEAR}/consumption.json`),
   getJson(`../data/${BASELINE_YEAR}/benefits.json`),
   getJson(`../data/${BASELINE_YEAR}/spending.json`),
   getJson(`../data/${BASELINE_YEAR}/municipalities.json`),
+  getJson(`../data/${BASELINE_YEAR}/toimeentulotuki-housing.json`),
   getJson('../sources/manifest.json'),
   getJson('../plans/index.json'),
 ]);
 const plans = await Promise.all(planIndex.map((id) => getJson(`../plans/${id}.json`)));
-const model = { files: { incomeTax: incomeTaxFile, consumption: consumptionFile, benefits: benefitsFile }, spending, municipalities, plans };
+const model = { files: { incomeTax: incomeTaxFile, consumption: consumptionFile, benefits: benefitsFile }, spending, municipalities, toimeentulotukiHousing, plans };
 const sources = Object.fromEntries(manifest.sources.map((s) => [s.id, s]));
-const ctx = { sources, files: model.files, municipalities };
+const ctx = { sources, files: model.files, municipalities, toimeentulotukiHousing };
 
 // --- Form setup -------------------------------------------------------------
 
@@ -70,6 +71,7 @@ function readForm() {
     capitalIncome: num('capitalIncome') ?? 0,
     longTermUnemployedStartingWork: data.get('longTermUnemployedStartingWork') === 'on',
     childrenUnder3: num('childrenUnder3') ?? 0,
+    children10to17: num('children10to17') ?? 0,
     unemployedMonths: num('unemployedMonths') ?? 0,
     wageWhileUnemployed: num('wageWhileUnemployed'),
     studyMonths: num('studyMonths') ?? 0,
@@ -104,6 +106,7 @@ function validate(input) {
   }
   if (input.unemployedMonths + input.studyMonths > 12) return 'Työttömyys- ja opiskelukuukausia voi olla yhteensä enintään 12.';
   if (input.childrenUnder3 > input.children) return 'Alle 3-vuotiaita lapsia ei voi olla enemmän kuin lapsia.';
+  if (input.childrenUnder3 + input.children10to17 > input.children) return 'Alle 3-vuotiaiden ja 10–17-vuotiaiden lasten yhteenlaskettu määrä ei voi ylittää lasten kokonaismäärää.';
   if (input.wageWhileUnemployed !== null && input.wageWhileUnemployed > input.wage) return 'Työttömyyskuukausina ansaittu palkka on osa bruttotuloistasi työstä, joten se ei voi olla niitä suurempi.';
   return null;
 }
@@ -281,7 +284,7 @@ function planCard(planResult) {
   }
   if (Math.abs(planResult.interaction) >= 0.5) {
     list.append(el('li', {}, el('div', { class: 'measure-row' },
-      el('span', { class: 'measure-title' }, 'Toimien yhteisvaikutus', el('p', { class: 'muted small' }, 'Toimet vaikuttavat toisiinsa (esim. vähennys on arvokkaampi, kun veroprosentti on korkeampi). Tämä on kokonaisuuden ja yksittäisten toimien summan erotus.')),
+      el('span', { class: 'measure-title' }, 'Toimien yhteisvaikutus', el('p', { class: 'muted small' }, 'Toimet vaikuttavat toisiinsa (esim. verovähennys muuttuu veroprosentin mukana, ja korkeampi asumis- tai yleistuki vähentää toimeentulotukea). Tämä on kokonaisuuden ja yksittäisten toimien summan erotus.')),
       el('span', { class: 'measure-amount' }, eur(planResult.interaction)))));
   }
   card.append(el('details', { class: 'measures-box' },
@@ -341,6 +344,13 @@ function benefitExplanation(key, r) {
     box.append(el('ul', { class: 'lines' }, ...steps.map((x) => el('li', {}, x))), paramInfo('asumistuki', r, ctx));
   } else if (key === 'lapsilisa') {
     box.append(el('p', {}, `Lapsilisä ${money(d.lapsilisa.monthly)} kuukaudessa × 12. Lapsilisä on verotonta.`), paramInfo('lapsilisa', r, ctx));
+  } else if (key === 'toimeentulotuki') {
+    const tt = d.toimeentulotuki;
+    steps.push(`Perusosa ${money(tt.basicAmount)} kuukaudessa ja hyväksyttävät asumismenot ${money(tt.acceptedHousing)} kuukaudessa (${r.municipality.name}, kuntakohtainen raja ${eurPlain(tt.maxHousing)}/kk${tt.housingCapped ? ', rajattu kuntarajaan' : ''}${tt.water ? `, lisäksi vesimaksu ${money(tt.water)}/kk` : ''}) = menot yhteensä ${money(tt.expenses)} kuukaudessa.`);
+    steps.push(`Huomioitavat nettotulot ${money(tt.income)} kuukaudessa (nettopalkka, pääomatulot ja ensisijaiset etuudet vuoden keskiarvona${tt.studentLoan ? `, lisäksi opintolaina ${money(tt.studentLoan)}/kk` : ''}${tt.earnedDeduction ? `, ansiotulovähennys −${money(tt.earnedDeduction)}/kk` : ''}).`);
+    if (tt.assetsDeducted) steps.push(`Käytettävissä olevat talletukset ja sijoitukset vähentävät vuotuista tukea ${money(tt.assetsDeducted)}.`);
+    steps.push(`Perustoimeentulotuki noin ${money(tt.monthly)} kuukaudessa = ${money(tt.amount)} vuodessa. Tuki on verotonta. Laskuri ei kysy erillisiä sähkö-, kotivakuutus- tai terveydenhuoltolaskuja.`);
+    box.append(el('ul', { class: 'lines' }, ...steps.map((x) => el('li', {}, x))), paramInfo('toimeentulotuki', r, ctx));
   }
   return box;
 }
@@ -361,7 +371,10 @@ function benefitsTable(r) {
   }
   const reason = ASUMISTUKI_ZERO[ben.detail.asumistuki.reason];
   if (reason && r.situation.housing.type !== 'none') box.append(el('p', { class: 'muted small' }, reason));
-  box.append(el('p', { class: 'muted small' }, 'Laskuri olettaa, että asut yksin tai lastesi kanssa. Puolison, kämppisten tai vanhempien tuloja ei lasketa, joten jos asut heidän kanssaan, asumistuki ja yleistuki voivat olla todellisuudessa pienempiä.'));
+  if (ben.detail.toimeentulotuki?.reason === 'aland') {
+    box.append(el('p', { class: 'muted small' }, 'Ahvenanmaalla on oma toimeentulotukilainsäädäntö, joten valtakunnallista perustoimeentulotukea ei lasketa.'));
+  }
+  box.append(el('p', { class: 'muted small' }, 'Laskuri olettaa, että asut yksin tai lastesi kanssa. Puolison, kämppisten tai vanhempien tuloja ei lasketa, joten jos asut heidän kanssaan, asumistuki, yleistuki ja toimeentulotuki voivat olla todellisuudessa pienempiä.'));
   return box;
 }
 
@@ -419,7 +432,7 @@ function render(r) {
   const intro = el('section', { class: 'card' },
     el('h2', {}, 'Puolueiden mallit'),
     el('p', {}, `Luku kertoo, paljonko enemmän (+) tai vähemmän (−) sinulle jäisi käteen vuodessa kunkin puolueen vaihtoehtobudjetilla kuin vuoden ${r.year} lailla. Puolueet ovat aakkosjärjestyksessä.`),
-    el('p', { class: 'muted small' }, 'Etuuksista mukana ovat yleistuki, yleinen asumistuki, opintoraha ja opintotuen asumislisä sekä lapsilisä. Toimeentulotuki ja ansiosidonnainen työttömyysturva eivät ole mukana.'),
+    el('p', { class: 'muted small' }, 'Etuuksista mukana ovat yleistuki, yleinen asumistuki, opintoraha ja opintotuen asumislisä, lapsilisä sekä perustoimeentulotuki. Ansiosidonnainen työttömyysturva ja eläkkeet eivät ole mukana.'),
     el('p', { class: 'muted small' }, 'Malli on staattinen: verojen muutoksen oletetaan siirtyvän hintoihin täysimääräisesti, ja ostosten määrän oletetaan pysyvän ennallaan.'),
   );
   const government = el('article', { class: 'card plan' },

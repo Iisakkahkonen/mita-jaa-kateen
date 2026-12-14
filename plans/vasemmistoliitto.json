@@ -759,6 +759,98 @@
           "excerpt": "e. Korotetaan opintorahojen perusmääriä 50 eurolla indeksijäädytyksen perumisen lisäksi (euromääräinen tasokorotus lisätään indeksitarkistettuun opintorahan määrään)"
         }
       ]
+    },
+    {
+      "confidence": "exact",
+      "id": "toimeentulotuki-perusosa",
+      "title": "Toimeentulotuen perusosien alentaminen perutaan",
+      "category": "benefits",
+      "changes": {
+        "benefits": {
+          "toimeentulotuki": {
+            "basicAmounts": {
+              "single": 609.85,
+              "singleParent": 695.23,
+              "adultWithParents": 445.19,
+              "child10to17": [
+                426.9,
+                396.4,
+                365.91
+              ],
+              "childUnder10": [
+                384.21,
+                353.71,
+                323.22
+              ]
+            }
+          }
+        }
+      },
+      "note": "Palauttaa toimeentulotukilain 9 §:n ennen HE 116/2025:tä voimassa olleen perusosan (463,77 € × 1983 / 1508 = 609,85 e/kk yksin asuvalla, yksinhuoltaja +14 % = 695,23 e/kk, vanhempien luona 73 % = 445,19 e/kk; lasten osuudet 70/65/60 % ja 63/58/53 %).",
+      "sources": [
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "liite, taulukko 2.1, kohta 2.6",
+          "excerpt": "2.6. Perutaan toimeentulotuen perusosien alentaminen -28 HE 116/2025"
+        },
+        {
+          "id": "he-116-2025",
+          "locator": "rinnakkaisteksti, 9 § (s. 156)",
+          "excerpt": "Toimeentulotuen perusosa kuukautta kohti on: 1)yksin asuvalla henkilöllä 463,77 euroa; ... 3)vanhempansa luona asuvalla 18 vuotta täyttäneellä henkilöllä 73 prosenttia 1 kohdassa tarkoitetusta perusosasta; 4)10–17-vuotiaalla lapsella 70 prosenttia 1 kohdassa tarkoitetusta perusosasta; sekä 5) alle 10-vuotiaalla lapsella 63 prosenttia 1 kohdassa tarkoitetusta perusosasta. ... Yksinhuoltajalle maksetaan yksin asuvan henkilön perusosa 14 prosentilla korotettuna."
+        },
+        {
+          "id": "kela-euromaarat-2027",
+          "locator": "s. 1",
+          "excerpt": "Kansaneläkeindeksin pisteluku: 1983"
+        }
+      ]
+    },
+    {
+      "confidence": "exact",
+      "id": "toimeentulotuki-ansiotulovahennys",
+      "title": "Toimeentulotuen 150 euron ansiotulovähennys palautetaan",
+      "category": "benefits",
+      "changes": {
+        "benefits": {
+          "toimeentulotuki": {
+            "earnedIncomeDeduction": 150
+          }
+        }
+      },
+      "note": "Palauttaa toimeentulotukilain 11 §:n mukaisen 150 e/kk ansiotulovähennyksen myös 18 vuotta täyttäneille: nettopalkkatuloista jätetään huomioimatta enintään 150 e/kk.",
+      "sources": [
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "liite, taulukko 2.1, kohta 2.7",
+          "excerpt": "2.7. Perutaan toimeentulotuen ansiotulovähennyksen poisto -18 HE 116/2025"
+        },
+        {
+          "id": "he-116-2025",
+          "locator": "rinnakkaisteksti, 11 § (s. 160)",
+          "excerpt": "Sen lisäksi, mitä 2 momentissa säädetään, tulonsaajan ansiotuloista jätetään ottamatta huomioon 150 euroa kuukaudessa."
+        }
+      ]
+    },
+    {
+      "confidence": "exact",
+      "id": "toimeentulotuki-lapsilisa",
+      "title": "Lapsilisä etuoikeutetuksi tuloksi toimeentulotuessa",
+      "category": "benefits",
+      "changes": {
+        "benefits": {
+          "toimeentulotuki": {
+            "lapsilisaExempt": true
+          }
+        }
+      },
+      "note": "Lapsilisää ei enää lasketa tuloksi perustoimeentulotuessa, joten lapsilisä jää täysimääräisenä perheen käyttöön.",
+      "sources": [
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "liite, taulukko 2.1, kohta 2.10",
+          "excerpt": "2.10. Lapsilisän etuoikeuttaminen toimeentulotuessa -95"
+        }
+      ]
     }
   ],
   "notCalculable": [
@@ -868,18 +960,6 @@
           "id": "vasemmisto-vaihtoehtobudjetti-2027",
           "locator": "liite, kohdat 2.3.b, 2.3.c, 2.3.i, 2.4, 2.5, 2.8 ja 2.9",
           "excerpt": "2.3.i. Lisätään eläkkeensaajan asumistukeen 300 euron ansiotulovähennys -12 ... 2.9. Omaishoidontuen hoitopalkkioiden korottaminen 20 prosenttia -66"
-        }
-      ]
-    },
-    {
-      "title": "Toimeentulotuen leikkausten peruminen ja lapsilisä etuoikeutetuksi tuloksi",
-      "amount": "−46 milj. € ja −95 milj. €",
-      "reason": "Toimeentulotuki ei ole vielä laskurissa.",
-      "sources": [
-        {
-          "id": "vasemmisto-vaihtoehtobudjetti-2027",
-          "locator": "liite, kohdat 2.6, 2.7 ja 2.10",
-          "excerpt": "2.6. Perutaan toimeentulotuen perusosien alentaminen -28 ... 2.10. Lapsilisän etuoikeuttaminen toimeentulotuessa -95"
         }
       ]
     }

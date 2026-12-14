@@ -61,4 +61,10 @@ test('extracted data files match the SHA-256 of their stored sources', async () 
     assert.ok(sourceIds.has(id), `spending.json: unknown source ${id}`);
     assert.equal(meta.sha256, index[id].sha256, `spending.json: ${id} source hash mismatch`);
   }
+
+  const ttHousing = await readJson(path.join(ROOT, 'data', '2027', 'toimeentulotuki-housing.json'));
+  assert.ok(sourceIds.has(ttHousing.source.id), 'toimeentulotuki-housing.json: unknown source');
+  assert.equal(ttHousing.source.sha256, index[ttHousing.source.id].sha256, 'toimeentulotuki-housing.json: source hash mismatch');
+  const mainland = municipalities.municipalities.filter((m) => !m.aland).map((m) => m.name).sort();
+  assert.deepEqual(Object.keys(ttHousing.limits).sort(), mainland, 'toimeentulotuki-housing.json must match mainland municipalities 1-to-1');
 });

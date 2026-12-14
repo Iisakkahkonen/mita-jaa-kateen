@@ -595,6 +595,62 @@
         }
       },
       "used_for": "Index-freeze reversal: housing allowance maximum costs are tied to the October cost-of-living index (HE 75/2023, 2 §)"
+    },
+    {
+      "id": "he-116-2025",
+      "title": "HE 116/2025 vp: laiksi toimeentulotuesta annetun lain muuttamisesta",
+      "publisher": "Valtioneuvosto / Eduskunta",
+      "url": "https://www.eduskunta.fi/pdf/HE+116/2025",
+      "format": "pdf",
+      "used_for": "Baseline and reversals: 2026 basic social assistance reform (2–3% basic amount cuts, abolition of 150 €/month earned income deduction)"
+    },
+    {
+      "id": "stvm-29-2025",
+      "title": "StVM 29/2025 vp: sosiaali- ja terveysvaliokunnan mietintö HE 116/2025 vp",
+      "publisher": "Eduskunta",
+      "url": "https://www.eduskunta.fi/pdf/StVM+29/2025",
+      "format": "pdf",
+      "used_for": "Baseline: committee confirmation/changes to HE 116/2025 vp"
+    },
+    {
+      "id": "vna-765-2026",
+      "title": "Valtioneuvoston asetus toimeentulotuen tarpeellisen suuruisten asumismenojen määrästä annetun valtioneuvoston asetuksen 2 §:n ja liitteen muuttamisesta (765/2026)",
+      "publisher": "Finlex / Valtioneuvosto",
+      "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2026/765",
+      "format": "html",
+      "used_for": "Baseline: 2027 municipal housing cost ceilings for basic social assistance (perustoimeentulotuki)"
+    },
+    {
+      "id": "kela-toimeentulotuki-tulot-ja-varat",
+      "title": "Toimeentulotuki – Tulot ja varat",
+      "publisher": "Kela",
+      "url": "https://www.kela.fi/toimeentulotuki-tulot-ja-varat",
+      "format": "html",
+      "used_for": "Baseline: how net income, benefits, child benefit and assets count in basic social assistance"
+    },
+    {
+      "id": "kela-toimeentulotuki-mihin-menoihin",
+      "title": "Toimeentulotuki – Mihin menoihin tukea voi saada?",
+      "publisher": "Kela",
+      "url": "https://www.kela.fi/toimeentulotuki-mihin-menoihin",
+      "format": "html",
+      "used_for": "Baseline: accepted housing expenses and basic amount coverage"
+    },
+    {
+      "id": "kela-toimeentulotuki-miten-lasketaan",
+      "title": "Toimeentulotuki – Miten toimeentulotuki lasketaan?",
+      "publisher": "Kela",
+      "url": "https://www.kela.fi/toimeentulotuki-miten-lasketaan",
+      "format": "html",
+      "used_for": "Baseline and validation: Kela calculation formula and published examples"
+    },
+    {
+      "id": "kela-toimeentulotuki-ensisijaiset-tuet",
+      "title": "Toimeentulotuki – Ensisijaiset tuet",
+      "publisher": "Kela",
+      "url": "https://www.kela.fi/toimeentulotuki-ensisijaiset-tuet",
+      "format": "html",
+      "used_for": "Baseline: primary benefit requirement, including student loan as income for students"
     }
   ]
 }

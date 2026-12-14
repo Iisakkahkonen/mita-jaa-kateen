@@ -1,5 +1,5 @@
 {
-  "about": "Baseline benefit rules for 2027: Kela's yleistuki, yleinen asumistuki, opintoraha with asumislisä, and lapsilisä. Monthly amounts in euros unless the unit says otherwise. Each value cites a source id from sources/manifest.json.",
+  "about": "Baseline benefit rules for 2027: Kela's yleistuki, yleinen asumistuki, opintoraha with asumislisä, lapsilisä, and perustoimeentulotuki. Monthly amounts in euros unless the unit says otherwise. Each value cites a source id from sources/manifest.json.",
   "year": 2027,
   "params": {
     "indexFactors": {
@@ -266,6 +266,36 @@
         "excerpt": "ensimmäisestä lapsesta, 3-vuotias tai vanhempi 94,88 ... alle 3-vuotias 120,88 ... toisesta lapsesta, 3-vuotias tai vanhempi 104,84 ... kolmannesta lapsesta ... 133,79 ... neljännestä lapsesta ... 173,24 ... viidennestä lapsesta alkaen ... 192,69 ... yksinhuoltajakorotus 73,30"
       },
       "note": "Alle 3-vuotiaan lisä on 26 e/kk jokaisessa järjestyksessä (esim. 120,88 − 94,88). Lapsilisää maksetaan alle 17-vuotiaasta lapsesta. Lapsilisä on verotonta eikä vaikuta asumistukeen tai yleistukeen."
+    },
+    "toimeentulotuki": {
+      "value": {
+        "basicAmounts": {
+          "single": 591.56,
+          "singleParent": 680.29,
+          "adultWithParents": 431.84,
+          "child10to17": [
+            427.11,
+            397.53,
+            367.95
+          ],
+          "childUnder10": [
+            384.51,
+            354.94,
+            325.36
+          ]
+        },
+        "earnedIncomeDeduction": 0,
+        "lapsilisaExempt": false,
+        "waterMaxPerPerson": 30,
+        "studentLoanPerMonth": 850
+      },
+      "unit": "€/month; lapsilisaExempt boolean; municipal housing limits in data/2027/toimeentulotuki-housing.json (VNA 765/2026)",
+      "source": {
+        "id": "kela-euromaarat-2027",
+        "locator": "s. 2, Toimeentulotuen perusosat",
+        "excerpt": "yksinasuva 591,56 ... yksinhuoltaja 680,29 ... 18 vuotta täyttänyt, asuu vanhempiensa kanssa 431,84 ... 10-17-v. lapsi ikäjärjestyksessä ensimmäinen 427,11 ... toinen 397,53 ... kolmas ja kukin seuraava 367,95 ... Alle 10-v. lapsi ikäjärjestyksessä ensimmäinen 384,51 ... toinen 354,94 ... kolmas ja kukin seuraava 325,36"
+      },
+      "note": "Perustoimeentulotuen perusosat on sidottu kansaneläkeindeksiin eikä niitä jäädytetty HE 75/2023:lla, joten indexFactors ei vaikuta niihin. Vuoden 2027 lailla 18 vuotta täyttäneiden 150 e/kk ansiotulovähennys on poistettu (HE 116/2025, 11 §) ja lapsilisä huomioidaan tulona. Asumismenojen kuntakohtaiset rajat tulevat asetuksesta VNA 765/2026 (data/2027/toimeentulotuki-housing.json); erillinen vesimaksu hyväksytään lisäksi enintään 30 e/kk henkilöä kohden (kela-toimeentulotuki-mihin-menoihin). 18 vuotta täyttäneen opiskelijan opintolaina 850 e/kk huomioidaan tulona opintotukikuukausilta (kela-toimeentulotuki-ensisijaiset-tuet; VaVM 39/2026 s. 205). Ahvenanmaalla on oma toimeentulotukilainsäädäntö."
     }
   }
 }

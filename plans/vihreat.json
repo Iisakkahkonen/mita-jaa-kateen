@@ -552,6 +552,73 @@
           "excerpt": "Ilman väliaikaista korotusta lapsikorotus olisi yhdestä lapsesta 5,84 euroa päivässä (noin 125 euroa kuukaudessa), kahdesta lapsesta 8,57 euroa päivässä ja kolmesta tai useammasta lapsesta 11,05 euroa päivässä."
         }
       ]
+    },
+    {
+      "confidence": "exact",
+      "id": "toimeentulotuki-leikkausten-peruminen",
+      "title": "Toimeentulotuen leikkaukset perutaan (perusosa ja 150 euron ansiotulovähennys)",
+      "category": "benefits",
+      "changes": {
+        "benefits": {
+          "toimeentulotuki": {
+            "basicAmounts": {
+              "single": 609.85,
+              "singleParent": 695.23,
+              "adultWithParents": 445.19,
+              "child10to17": [
+                426.9,
+                396.4,
+                365.91
+              ],
+              "childUnder10": [
+                384.21,
+                353.71,
+                323.22
+              ]
+            },
+            "earnedIncomeDeduction": 150
+          }
+        }
+      },
+      "note": "46 milj. euron varaus vastaa täsmälleen hallituksen toimeentulotukiuudistuksen (HE 116/2025) perusosan alentamisen (28 milj. €) ja 150 e/kk ansiotulovähennyksen poiston (18 milj. €) perumista, jotka Vihreät nimeää myös vastalauseessaan (VaVM 39/2026, Vastalause 3 /vihr, s. 226–227). Yksin asuvan perusosa palautuu 609,85 euroon/kk (463,77 € × 1983 / 1508) ja yksinhuoltajan 695,23 euroon/kk.",
+      "sources": [
+        {
+          "id": "vihreat-vaihtoehtobudjetti-2027",
+          "locator": "s. 9 (PDF), Tarvittavat toimenpiteet",
+          "excerpt": "Toimeentulotuen leikkausten peruminen 46 milj. €"
+        },
+        {
+          "id": "he-116-2025",
+          "locator": "rinnakkaisteksti, 9 § ja 11 § (s. 156 ja 160)",
+          "excerpt": "Toimeentulotuen perusosa kuukautta kohti on: 1)yksin asuvalla henkilöllä 463,77 euroa; ... Yksinhuoltajalle maksetaan yksin asuvan henkilön perusosa 14 prosentilla korotettuna. ... Sen lisäksi, mitä 2 momentissa säädetään, tulonsaajan ansiotuloista jätetään ottamatta huomioon 150 euroa kuukaudessa."
+        },
+        {
+          "id": "kela-euromaarat-2027",
+          "locator": "s. 1",
+          "excerpt": "Kansaneläkeindeksin pisteluku: 1983"
+        }
+      ]
+    },
+    {
+      "confidence": "exact",
+      "id": "toimeentulotuki-lapsilisa",
+      "title": "Lapsilisä etuoikeutetuksi tuloksi toimeentulotuessa",
+      "category": "benefits",
+      "changes": {
+        "benefits": {
+          "toimeentulotuki": {
+            "lapsilisaExempt": true
+          }
+        }
+      },
+      "note": "Lapsilisää ei enää lasketa tuloksi perustoimeentulotuessa, joten lapsilisä jää täysimääräisenä perheen käyttöön.",
+      "sources": [
+        {
+          "id": "vihreat-vaihtoehtobudjetti-2027",
+          "locator": "s. 9 (PDF), Tarvittavat toimenpiteet",
+          "excerpt": "Lapsilisän asettaminen etuoikeutetuksi tuloksi 95 milj. €"
+        }
+      ]
     }
   ],
   "notCalculable": [
@@ -705,18 +772,6 @@
           "id": "vavm-28-2026",
           "locator": "s. 42 (PDF), Vastalause 2, 124 §",
           "excerpt": "Luonnollisen henkilön on suoritettava eläketulon lisäveroa 5,85 prosenttia siltä osin kuin eläketulo vähennettynä eläketulovähennyksen määrällä ylittää 47 000 euroa."
-        }
-      ]
-    },
-    {
-      "title": "Lapsilisä etuoikeutetuksi tuloksi toimeentulotuessa ja toimeentulotuen leikkausten peruminen",
-      "amount": "95 + 46 milj. €",
-      "reason": "Toimeentulotukea ei vielä lasketa.",
-      "sources": [
-        {
-          "id": "vihreat-vaihtoehtobudjetti-2027",
-          "locator": "s. 9 (PDF)",
-          "excerpt": "Lapsilisän asettaminen etuoikeutetuksi tuloksi 95 milj. € ... Toimeentulotuen leikkausten peruminen 46 milj. €"
         }
       ]
     }

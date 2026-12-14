@@ -8,6 +8,15 @@
     "sha256": "8368b691d8bcf55aa07ff797d3924a1561d0f8e5c75469d87f8bb9f20c8c24d7",
     "content_type": "application/pdf"
   },
+  "he-116-2025": {
+    "url": "https://www.eduskunta.fi/pdf/HE+116/2025",
+    "final_url": "https://api.eduskunta.fi/documents/fi/5EE4E9B8-6919-C3E4-87A9-9971B1F00000.pdf",
+    "file": "files/he-116-2025.pdf",
+    "fetched_at": "2026-12-14T01:06:15.709Z",
+    "bytes": 7511492,
+    "sha256": "0b7b132813e840d791cfcda9c764ba8a28125791b860d0fff6bad42a1fd4ce5a",
+    "content_type": "application/pdf"
+  },
   "he-121-2024": {
     "url": "https://www.eduskunta.fi/pdf/HE+121/2024",
     "final_url": "https://api.eduskunta.fi/documents/fi/35C8DBFB-675D-42B5-88D2-754D265BF880.pdf",
@@ -159,6 +168,42 @@
     "fetched_at": "2026-12-14T00:25:57.968Z",
     "bytes": 1153467,
     "sha256": "4838edbee7f471f125169f17eef354917f9564a1b34c612d53b164647c2f7692",
+    "content_type": "text/html; charset=utf-8"
+  },
+  "kela-toimeentulotuki-ensisijaiset-tuet": {
+    "url": "https://www.kela.fi/toimeentulotuki-ensisijaiset-tuet",
+    "final_url": "https://www.kela.fi/toimeentulotuki-ensisijaiset-tuet",
+    "file": "files/kela-toimeentulotuki-ensisijaiset-tuet.html",
+    "fetched_at": "2026-12-14T01:06:16.914Z",
+    "bytes": 1029896,
+    "sha256": "ee42e41e729fd4fddeeb17bc2313d9c4d717de2000678205b29d16edf15a6cdb",
+    "content_type": "text/html; charset=utf-8"
+  },
+  "kela-toimeentulotuki-mihin-menoihin": {
+    "url": "https://www.kela.fi/toimeentulotuki-mihin-menoihin",
+    "final_url": "https://www.kela.fi/toimeentulotuki-mihin-menoihin",
+    "file": "files/kela-toimeentulotuki-mihin-menoihin.html",
+    "fetched_at": "2026-12-14T01:06:16.564Z",
+    "bytes": 1208522,
+    "sha256": "36821b3ac1029190ba371039a3d047fadb47894ee1466ddf79e5cc831c29246e",
+    "content_type": "text/html; charset=utf-8"
+  },
+  "kela-toimeentulotuki-miten-lasketaan": {
+    "url": "https://www.kela.fi/toimeentulotuki-miten-lasketaan",
+    "final_url": "https://www.kela.fi/toimeentulotuki-miten-lasketaan",
+    "file": "files/kela-toimeentulotuki-miten-lasketaan.html",
+    "fetched_at": "2026-12-14T01:06:16.729Z",
+    "bytes": 941576,
+    "sha256": "0607637a43839d8cb3a71d7c2d0437243cf697ce724b4ae10ae3a95e96a7ea26",
+    "content_type": "text/html; charset=utf-8"
+  },
+  "kela-toimeentulotuki-tulot-ja-varat": {
+    "url": "https://www.kela.fi/toimeentulotuki-tulot-ja-varat",
+    "final_url": "https://www.kela.fi/toimeentulotuki-tulot-ja-varat",
+    "file": "files/kela-toimeentulotuki-tulot-ja-varat.html",
+    "fetched_at": "2026-12-14T01:06:16.307Z",
+    "bytes": 1038613,
+    "sha256": "96fab0a8302b6ca59604b1d6e401b52a125b37bc71ceb32d4db94654abaa7f18",
     "content_type": "text/html; charset=utf-8"
   },
   "kela-yleistuki-tulot": {
@@ -535,6 +580,15 @@
     "sha256": "a39cd8a5306fa7d4d7947abb7f20efa3bf6bec825033a4fd4d1e81a5eac826af",
     "content_type": "application/pdf"
   },
+  "stvm-29-2025": {
+    "url": "https://www.eduskunta.fi/pdf/StVM+29/2025",
+    "final_url": "https://api.eduskunta.fi/documents/fi/1F3A4CA5-1BE0-C256-8561-9DFC30C00000.pdf",
+    "file": "files/stvm-29-2025.pdf",
+    "fetched_at": "2026-12-14T01:06:16.036Z",
+    "bytes": 740849,
+    "sha256": "ab181bebf54992e290dbeb5c170113a106a414bf46012aa2ebae5fa62f933c79",
+    "content_type": "application/pdf"
+  },
   "vasemmisto-vaihtoehtobudjetti-2027": {
     "url": "https://www.sttinfo.fi/files/69821237/72527414/564006/fi",
     "final_url": "https://www.sttinfo.fi/files/69821237/72527414/564006/fi",
@@ -633,5 +687,14 @@
     "bytes": 3961550,
     "sha256": "f16acb591ce5c239a7ca9371b1f75af2a5fcd2307384ec68f312cc3cce1bf010",
     "content_type": "application/pdf"
+  },
+  "vna-765-2026": {
+    "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2026/765",
+    "final_url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2026/765",
+    "file": "files/vna-765-2026.html",
+    "fetched_at": "2026-12-14T01:06:16.075Z",
+    "bytes": 2038235,
+    "sha256": "0845d83b9bf2d2e3d4eafcb989c896f7087cc723b1c3da5f442c53da7a366f3e",
+    "content_type": "text/html; charset=utf-8"
   }
 }

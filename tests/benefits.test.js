@@ -2,14 +2,23 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { benefits, yleistuki, opintotuki, asumistuki, lapsilisa, housingGroup, studyCalendar } from '../engine/benefits.js';
+import { benefits, yleistuki, opintotuki, asumistuki, lapsilisa, toimeentulotuki, housingGroup, studyCalendar } from '../engine/benefits.js';
+import { incomeTax } from '../engine/income-tax.js';
+import { calculate } from '../engine/index.js';
 import { values, merge } from '../engine/params.js';
 
 const file = JSON.parse(await readFile(new URL('../data/2027/benefits.json', import.meta.url), 'utf8'));
+const taxFile = JSON.parse(await readFile(new URL('../data/2027/income-tax.json', import.meta.url), 'utf8'));
+const consumptionFile = JSON.parse(await readFile(new URL('../data/2027/consumption.json', import.meta.url), 'utf8'));
+const spending = JSON.parse(await readFile(new URL('../data/2027/spending.json', import.meta.url), 'utf8'));
+const municipalities = JSON.parse(await readFile(new URL('../data/2027/municipalities.json', import.meta.url), 'utf8'));
+const ttHousing = JSON.parse(await readFile(new URL('../data/2027/toimeentulotuki-housing.json', import.meta.url), 'utf8'));
 const p = values(file);
+const tp = values(taxFile);
+const limits = ttHousing.limits;
 
 const person = (over = {}) => ({
-  wage: 0, capitalIncome: 0, age: 35, children: 0, childrenUnder3: 0, singleParent: false,
+  wage: 0, capitalIncome: 0, age: 35, children: 0, childrenUnder3: 0, children10to17: 0, singleParent: false,
   unemployedMonths: 0, wageWhileUnemployed: 0, studyMonths: 0, assets: 0,
   municipality: 'Tampere', aland: false,
   housing: { type: 'rent', rent: 0, waterSeparate: false, heatingSeparate: false, heatingRegion: 'base', maintenance: 0, loanInterest: 0 },
@@ -134,4 +143,122 @@ test('benefits: taxable part is yleistuki and opintoraha', () => {
 test('index factor scales frozen amounts', () => {
   const q = merge(p, { indexFactors: { nationalPension: 1983 / 1805 } });
   near(yleistuki(q, person({ unemployedMonths: 1 })).monthly, Math.round(37.21 * 1983 / 1805 * 100) / 100 * 21.5);
+});
+
+test('toimeentulotuki: unemployed single renter in Tampere (basic 591,56 + 567 rent)', () => {
+  const s = person({ municipality: 'Tampere', unemployedMonths: 12, housing: { ...person().housing, rent: 567 } });
+  const ben = benefits(p, s);
+  const muni = municipalities.municipalities.find((m) => m.name === 'Tampere');
+  const tax = incomeTax(tp, { wage: 0, taxableBenefits: ben.taxable, municipalRate: muni.municipalRate, churchRate: 0, aland: false });
+  const tt = toimeentulotuki(p, s, limits, ben, tax);
+  near(tt.basicAmount, 591.56);
+  near(tt.acceptedHousing, 567);
+  near(tt.expenses, 591.56 + 567);
+  assert.equal(tt.housingCapped, false);
+  const expectedNetMonthly = (ben.taxable - tax.total + ben.detail.asumistuki.amount) / 12;
+  near(tt.income, expectedNetMonthly, 0.02);
+  near(tt.monthly, tt.expenses - tt.income, 0.02);
+  assert.ok(tt.amount > 1500 && tt.amount < 2600, `unexpected annual toimeentulotuki: ${tt.amount}`);
+});
+
+test('toimeentulotuki: child basic amounts ordered oldest-first (Sipoo single parent)', () => {
+  const twoOlder = person({ municipality: 'Sipoo', children: 2, children10to17: 2, singleParent: true, unemployedMonths: 12, housing: { ...person().housing, rent: 800 } });
+  const ttOlder = toimeentulotuki(p, twoOlder, limits, benefits(p, twoOlder), { total: 0, lines: [] });
+  near(ttOlder.basicAmount, 680.29 + 427.11 + 397.53);
+
+  const mixed = person({ municipality: 'Sipoo', children: 2, children10to17: 1, singleParent: true, unemployedMonths: 12, housing: { ...person().housing, rent: 800 } });
+  const ttMixed = toimeentulotuki(p, mixed, limits, benefits(p, mixed), { total: 0, lines: [] });
+  // 1st child (10–17): 427.11; 2nd child (under 10): 354.94
+  near(ttMixed.basicAmount, 680.29 + 427.11 + 354.94);
+});
+
+test('toimeentulotuki: municipal housing cap (VNA 765/2026) and separate water (+30 €/person on top)', () => {
+  const s = person({ municipality: 'Helsinki', unemployedMonths: 12, housing: { ...person().housing, rent: 900, waterSeparate: true } });
+  const tt = toimeentulotuki(p, s, limits, benefits(p, s), { total: 0, lines: [] });
+  assert.equal(tt.maxHousing, 715);
+  assert.equal(tt.housingCapped, true);
+  assert.equal(tt.water, 30);
+  near(tt.acceptedHousing, 745);
+});
+
+test('toimeentulotuki: living with parents uses adultWithParents basic amount and 0 housing', () => {
+  const s = person({ municipality: 'Tampere', housing: { ...person().housing, type: 'none' } });
+  const tt = toimeentulotuki(p, s, limits, benefits(p, s), { total: 0, lines: [] });
+  near(tt.basicAmount, 431.84);
+  assert.equal(tt.acceptedHousing, 0);
+  near(tt.monthly, 431.84);
+});
+
+test('toimeentulotuki: liquid assets reduce annual assistance euro-for-euro', () => {
+  const s0 = person({ municipality: 'Helsinki', unemployedMonths: 12, housing: { ...person().housing, rent: 700 } });
+  const ben = benefits(p, s0);
+  const tax = { total: 1000, lines: [] };
+  const tt0 = toimeentulotuki(p, s0, limits, ben, tax);
+  const ttWithAssets = toimeentulotuki(p, { ...s0, assets: 1000 }, limits, ben, tax);
+  near(ttWithAssets.amount, tt0.amount - 1000);
+  assert.equal(ttWithAssets.assetsDeducted, 1000);
+  const ttRich = toimeentulotuki(p, { ...s0, assets: 20000 }, limits, ben, tax);
+  assert.equal(ttRich.amount, 0);
+  assert.equal(ttRich.reason, 'assets');
+});
+
+test('toimeentulotuki: student loan (850 €/kk) counts as income during study months', () => {
+  const fullYear = person({ municipality: 'Helsinki', studyMonths: 12, housing: { ...person().housing, rent: 600 } });
+  const tt12 = toimeentulotuki(p, fullYear, limits, benefits(p, fullYear), { total: 0, lines: [] });
+  near(tt12.studentLoan, 850);
+  assert.equal(tt12.amount, 0);
+
+  const nineMonths = person({ municipality: 'Helsinki', studyMonths: 9, housing: { ...person().housing, rent: 600 } });
+  const tt9 = toimeentulotuki(p, nineMonths, limits, benefits(p, nineMonths), { total: 0, lines: [] });
+  near(tt9.studentLoan, 850 * 9 / 12);
+  assert.ok(tt9.amount > 0);
+});
+
+test('toimeentulotuki: Åland excluded (own provincial legislation)', () => {
+  const s = person({ municipality: 'Maarianhamina', aland: true, housing: { ...person().housing, rent: 600 } });
+  const tt = toimeentulotuki(p, s, limits, benefits(p, s), { total: 0, lines: [] });
+  assert.equal(tt.amount, 0);
+  assert.equal(tt.reason, 'aland');
+});
+
+test('toimeentulotuki: earned income deduction (150 €/kk), lapsilisä exemption, and primary benefit offset', () => {
+  const s = person({ municipality: 'Helsinki', wage: 6000, children: 2, singleParent: true, unemployedMonths: 12, wageWhileUnemployed: 6000, housing: { ...person().housing, rent: 950 } });
+  const ben = benefits(p, s);
+  const muni = municipalities.municipalities.find((m) => m.name === 'Helsinki');
+  const tax = incomeTax(tp, { wage: 6000, taxableBenefits: ben.taxable, municipalRate: muni.municipalRate, churchRate: 0, aland: false, children: 2, soleGuardianChildren: 2 });
+  const baseTt = toimeentulotuki(p, s, limits, ben, tax);
+  const withDed = toimeentulotuki(merge(p, { toimeentulotuki: { earnedIncomeDeduction: 150 } }), s, limits, ben, tax);
+  near(withDed.earnedDeduction, 150);
+  near(withDed.monthly - baseTt.monthly, 150, 0.02);
+
+  const withExempt = toimeentulotuki(merge(p, { toimeentulotuki: { lapsilisaExempt: true } }), s, limits, ben, tax);
+  near(withExempt.amount - baseTt.amount, ben.detail.lapsilisa.amount, 0.05);
+
+  // End-to-end interaction: raising asumistuki alone reduces toimeentulotuki euro-for-euro while recipient remains on toimeentulotuki.
+  const model = {
+    files: { incomeTax: taxFile, consumption: consumptionFile, benefits: file },
+    spending,
+    municipalities,
+    toimeentulotukiHousing: ttHousing,
+    plans: [{
+      id: 'test-offset',
+      party: 'Test',
+      document: { title: 'Test', source: 'he-116-2025' },
+      measures: [{
+        id: 'raise-asumistuki',
+        title: 'Raise asumistuki',
+        category: 'benefits',
+        confidence: 'exact',
+        changes: { benefits: { asumistuki: { rate: 0.8 } } },
+        sources: [{ id: 'he-116-2025', locator: 'test', excerpt: 'test' }],
+      }],
+    }],
+  };
+  const r = calculate({ wage: 0, municipality: 'Helsinki', unemployedMonths: 12, housing: { type: 'rent', rent: 700 } }, model);
+  assert.ok(r.baseline.benefits.detail.toimeentulotuki.amount > 1000);
+  const atChange = r.plans[0].lines.find((l) => l.key === 'asumistuki')?.amount ?? 0;
+  const ttChange = r.plans[0].lines.find((l) => l.key === 'toimeentulotuki')?.amount ?? 0;
+  assert.ok(atChange > 500);
+  near(ttChange, -atChange, 0.05);
+  near(r.plans[0].byCategory.benefits, 0, 0.05);
 });

@@ -1,0 +1,2640 @@
+{
+ "about": "Municipal maximum acceptable housing costs (€/month) for perustoimeentulotuki in 2027 (VNA 765/2026, Liite). Åland has its own legislation. Extracted by scripts/extract/toimeentulotuki-housing.js.",
+ "year": 2027,
+ "source": {
+  "id": "vna-765-2026",
+  "locator": "Liite: Perustoimeentulotuen asumismenojen kuntakohtaiset rajat 1.1.–31.12.2027",
+  "fetched_at": "2026-12-14T01:06:16.075Z",
+  "sha256": "0845d83b9bf2d2e3d4eafcb989c896f7087cc723b1c3da5f442c53da7a366f3e"
+ },
+ "limits": {
+  "Akaa": {
+   "byPersons": [
+    507,
+    618,
+    686,
+    824
+   ],
+   "perExtraPerson": 96
+  },
+  "Alajärvi": {
+   "byPersons": [
+    448,
+    588,
+    657,
+    709
+   ],
+   "perExtraPerson": 96
+  },
+  "Alavieska": {
+   "byPersons": [
+    422,
+    468,
+    590,
+    630
+   ],
+   "perExtraPerson": 96
+  },
+  "Alavus": {
+   "byPersons": [
+    420,
+    541,
+    655,
+    725
+   ],
+   "perExtraPerson": 96
+  },
+  "Asikkala": {
+   "byPersons": [
+    493,
+    631,
+    709,
+    776
+   ],
+   "perExtraPerson": 96
+  },
+  "Askola": {
+   "byPersons": [
+    511,
+    634,
+    749,
+    803
+   ],
+   "perExtraPerson": 96
+  },
+  "Aura": {
+   "byPersons": [
+    504,
+    560,
+    687,
+    762
+   ],
+   "perExtraPerson": 96
+  },
+  "Enonkoski": {
+   "byPersons": [
+    410,
+    534,
+    618,
+    679
+   ],
+   "perExtraPerson": 96
+  },
+  "Enontekiö": {
+   "byPersons": [
+    494,
+    605,
+    658,
+    714
+   ],
+   "perExtraPerson": 96
+  },
+  "Espoo": {
+   "byPersons": [
+    715,
+    895,
+    1074,
+    1162
+   ],
+   "perExtraPerson": 122
+  },
+  "Eura": {
+   "byPersons": [
+    436,
+    548,
+    649,
+    682
+   ],
+   "perExtraPerson": 96
+  },
+  "Eurajoki": {
+   "byPersons": [
+    496,
+    600,
+    614,
+    704
+   ],
+   "perExtraPerson": 96
+  },
+  "Evijärvi": {
+   "byPersons": [
+    467,
+    543,
+    617,
+    651
+   ],
+   "perExtraPerson": 96
+  },
+  "Forssa": {
+   "byPersons": [
+    429,
+    588,
+    655,
+    761
+   ],
+   "perExtraPerson": 96
+  },
+  "Haapajärvi": {
+   "byPersons": [
+    435,
+    581,
+    658,
+    665
+   ],
+   "perExtraPerson": 96
+  },
+  "Haapavesi": {
+   "byPersons": [
+    431,
+    562,
+    667,
+    714
+   ],
+   "perExtraPerson": 96
+  },
+  "Hailuoto": {
+   "byPersons": [
+    480,
+    611,
+    667,
+    761
+   ],
+   "perExtraPerson": 96
+  },
+  "Halsua": {
+   "byPersons": [
+    454,
+    580,
+    607,
+    680
+   ],
+   "perExtraPerson": 96
+  },
+  "Hamina": {
+   "byPersons": [
+    478,
+    570,
+    696,
+    767
+   ],
+   "perExtraPerson": 96
+  },
+  "Hankasalmi": {
+   "byPersons": [
+    423,
+    541,
+    614,
+    674
+   ],
+   "perExtraPerson": 96
+  },
+  "Hanko": {
+   "byPersons": [
+    526,
+    662,
+    791,
+    791
+   ],
+   "perExtraPerson": 96
+  },
+  "Harjavalta": {
+   "byPersons": [
+    420,
+    538,
+    607,
+    670
+   ],
+   "perExtraPerson": 96
+  },
+  "Hartola": {
+   "byPersons": [
+    432,
+    560,
+    627,
+    753
+   ],
+   "perExtraPerson": 96
+  },
+  "Hattula": {
+   "byPersons": [
+    500,
+    699,
+    713,
+    751
+   ],
+   "perExtraPerson": 96
+  },
+  "Hausjärvi": {
+   "byPersons": [
+    517,
+    604,
+    714,
+    785
+   ],
+   "perExtraPerson": 96
+  },
+  "Heinola": {
+   "byPersons": [
+    418,
+    574,
+    709,
+    746
+   ],
+   "perExtraPerson": 96
+  },
+  "Heinävesi": {
+   "byPersons": [
+    373,
+    531,
+    622,
+    675
+   ],
+   "perExtraPerson": 96
+  },
+  "Helsinki": {
+   "byPersons": [
+    715,
+    930,
+    1074,
+    1178
+   ],
+   "perExtraPerson": 122
+  },
+  "Hirvensalmi": {
+   "byPersons": [
+    467,
+    591,
+    697,
+    697
+   ],
+   "perExtraPerson": 96
+  },
+  "Hollola": {
+   "byPersons": [
+    510,
+    662,
+    762,
+    903
+   ],
+   "perExtraPerson": 96
+  },
+  "Huittinen": {
+   "byPersons": [
+    422,
+    525,
+    629,
+    664
+   ],
+   "perExtraPerson": 96
+  },
+  "Humppila": {
+   "byPersons": [
+    427,
+    606,
+    673,
+    770
+   ],
+   "perExtraPerson": 96
+  },
+  "Hyrynsalmi": {
+   "byPersons": [
+    444,
+    596,
+    672,
+    672
+   ],
+   "perExtraPerson": 96
+  },
+  "Hyvinkää": {
+   "byPersons": [
+    575,
+    725,
+    857,
+    904
+   ],
+   "perExtraPerson": 104
+  },
+  "Hämeenkyrö": {
+   "byPersons": [
+    442,
+    615,
+    757,
+    794
+   ],
+   "perExtraPerson": 96
+  },
+  "Hämeenlinna": {
+   "byPersons": [
+    592,
+    710,
+    819,
+    890
+   ],
+   "perExtraPerson": 104
+  },
+  "Ii": {
+   "byPersons": [
+    507,
+    636,
+    678,
+    735
+   ],
+   "perExtraPerson": 96
+  },
+  "Iisalmi": {
+   "byPersons": [
+    453,
+    587,
+    701,
+    770
+   ],
+   "perExtraPerson": 96
+  },
+  "Iitti": {
+   "byPersons": [
+    415,
+    566,
+    702,
+    731
+   ],
+   "perExtraPerson": 96
+  },
+  "Ikaalinen": {
+   "byPersons": [
+    420,
+    613,
+    701,
+    814
+   ],
+   "perExtraPerson": 96
+  },
+  "Ilmajoki": {
+   "byPersons": [
+    445,
+    581,
+    605,
+    677
+   ],
+   "perExtraPerson": 96
+  },
+  "Ilomantsi": {
+   "byPersons": [
+    407,
+    502,
+    637,
+    653
+   ],
+   "perExtraPerson": 96
+  },
+  "Imatra": {
+   "byPersons": [
+    454,
+    585,
+    688,
+    725
+   ],
+   "perExtraPerson": 96
+  },
+  "Inari": {
+   "byPersons": [
+    484,
+    629,
+    691,
+    750
+   ],
+   "perExtraPerson": 96
+  },
+  "Inkoo": {
+   "byPersons": [
+    581,
+    700,
+    755,
+    800
+   ],
+   "perExtraPerson": 96
+  },
+  "Isojoki": {
+   "byPersons": [
+    399,
+    494,
+    539,
+    603
+   ],
+   "perExtraPerson": 96
+  },
+  "Isokyrö": {
+   "byPersons": [
+    440,
+    522,
+    677,
+    681
+   ],
+   "perExtraPerson": 96
+  },
+  "Janakkala": {
+   "byPersons": [
+    594,
+    647,
+    776,
+    801
+   ],
+   "perExtraPerson": 96
+  },
+  "Joensuu": {
+   "byPersons": [
+    539,
+    692,
+    765,
+    842
+   ],
+   "perExtraPerson": 109
+  },
+  "Jokioinen": {
+   "byPersons": [
+    459,
+    617,
+    708,
+    747
+   ],
+   "perExtraPerson": 96
+  },
+  "Joroinen": {
+   "byPersons": [
+    435,
+    522,
+    630,
+    683
+   ],
+   "perExtraPerson": 96
+  },
+  "Joutsa": {
+   "byPersons": [
+    369,
+    473,
+    553,
+    669
+   ],
+   "perExtraPerson": 96
+  },
+  "Juuka": {
+   "byPersons": [
+    428,
+    530,
+    598,
+    630
+   ],
+   "perExtraPerson": 96
+  },
+  "Juupajoki": {
+   "byPersons": [
+    461,
+    604,
+    646,
+    799
+   ],
+   "perExtraPerson": 96
+  },
+  "Juva": {
+   "byPersons": [
+    428,
+    589,
+    595,
+    671
+   ],
+   "perExtraPerson": 96
+  },
+  "Jyväskylä": {
+   "byPersons": [
+    528,
+    688,
+    813,
+    882
+   ],
+   "perExtraPerson": 107
+  },
+  "Jämijärvi": {
+   "byPersons": [
+    384,
+    477,
+    539,
+    692
+   ],
+   "perExtraPerson": 96
+  },
+  "Jämsä": {
+   "byPersons": [
+    414,
+    542,
+    596,
+    667
+   ],
+   "perExtraPerson": 96
+  },
+  "Järvenpää": {
+   "byPersons": [
+    653,
+    812,
+    929,
+    1037
+   ],
+   "perExtraPerson": 107
+  },
+  "Kaarina": {
+   "byPersons": [
+    577,
+    709,
+    855,
+    896
+   ],
+   "perExtraPerson": 96
+  },
+  "Kaavi": {
+   "byPersons": [
+    410,
+    521,
+    668,
+    721
+   ],
+   "perExtraPerson": 96
+  },
+  "Kajaani": {
+   "byPersons": [
+    499,
+    630,
+    718,
+    788
+   ],
+   "perExtraPerson": 101
+  },
+  "Kalajoki": {
+   "byPersons": [
+    447,
+    555,
+    660,
+    735
+   ],
+   "perExtraPerson": 96
+  },
+  "Kangasala": {
+   "byPersons": [
+    522,
+    698,
+    823,
+    833
+   ],
+   "perExtraPerson": 99
+  },
+  "Kangasniemi": {
+   "byPersons": [
+    440,
+    563,
+    645,
+    682
+   ],
+   "perExtraPerson": 96
+  },
+  "Kankaanpää": {
+   "byPersons": [
+    389,
+    515,
+    550,
+    626
+   ],
+   "perExtraPerson": 96
+  },
+  "Kannonkoski": {
+   "byPersons": [
+    424,
+    504,
+    589,
+    656
+   ],
+   "perExtraPerson": 96
+  },
+  "Kannus": {
+   "byPersons": [
+    450,
+    570,
+    625,
+    751
+   ],
+   "perExtraPerson": 96
+  },
+  "Karijoki": {
+   "byPersons": [
+    399,
+    520,
+    539,
+    603
+   ],
+   "perExtraPerson": 96
+  },
+  "Karkkila": {
+   "byPersons": [
+    505,
+    636,
+    744,
+    862
+   ],
+   "perExtraPerson": 96
+  },
+  "Karstula": {
+   "byPersons": [
+    410,
+    504,
+    620,
+    656
+   ],
+   "perExtraPerson": 96
+  },
+  "Karvia": {
+   "byPersons": [
+    385,
+    527,
+    595,
+    597
+   ],
+   "perExtraPerson": 96
+  },
+  "Kaskinen": {
+   "byPersons": [
+    396,
+    498,
+    587,
+    587
+   ],
+   "perExtraPerson": 96
+  },
+  "Kauhajoki": {
+   "byPersons": [
+    443,
+    573,
+    677,
+    704
+   ],
+   "perExtraPerson": 96
+  },
+  "Kauhava": {
+   "byPersons": [
+    427,
+    538,
+    607,
+    651
+   ],
+   "perExtraPerson": 96
+  },
+  "Kauniainen": {
+   "byPersons": [
+    715,
+    923,
+    1074,
+    1178
+   ],
+   "perExtraPerson": 122
+  },
+  "Kaustinen": {
+   "byPersons": [
+    454,
+    524,
+    671,
+    680
+   ],
+   "perExtraPerson": 96
+  },
+  "Keitele": {
+   "byPersons": [
+    411,
+    581,
+    617,
+    712
+   ],
+   "perExtraPerson": 96
+  },
+  "Kemi": {
+   "byPersons": [
+    450,
+    573,
+    639,
+    680
+   ],
+   "perExtraPerson": 96
+  },
+  "Kemijärvi": {
+   "byPersons": [
+    412,
+    550,
+    654,
+    689
+   ],
+   "perExtraPerson": 96
+  },
+  "Keminmaa": {
+   "byPersons": [
+    498,
+    600,
+    655,
+    706
+   ],
+   "perExtraPerson": 96
+  },
+  "Kemiönsaari": {
+   "byPersons": [
+    398,
+    541,
+    621,
+    658
+   ],
+   "perExtraPerson": 96
+  },
+  "Kempele": {
+   "byPersons": [
+    574,
+    683,
+    786,
+    801
+   ],
+   "perExtraPerson": 96
+  },
+  "Kerava": {
+   "byPersons": [
+    666,
+    839,
+    966,
+    1044
+   ],
+   "perExtraPerson": 114
+  },
+  "Keuruu": {
+   "byPersons": [
+    400,
+    527,
+    642,
+    671
+   ],
+   "perExtraPerson": 96
+  },
+  "Kihniö": {
+   "byPersons": [
+    363,
+    486,
+    566,
+    648
+   ],
+   "perExtraPerson": 96
+  },
+  "Kinnula": {
+   "byPersons": [
+    410,
+    550,
+    625,
+    702
+   ],
+   "perExtraPerson": 96
+  },
+  "Kirkkonummi": {
+   "byPersons": [
+    632,
+    805,
+    924,
+    957
+   ],
+   "perExtraPerson": 104
+  },
+  "Kitee": {
+   "byPersons": [
+    416,
+    541,
+    634,
+    634
+   ],
+   "perExtraPerson": 96
+  },
+  "Kittilä": {
+   "byPersons": [
+    492,
+    595,
+    676,
+    777
+   ],
+   "perExtraPerson": 96
+  },
+  "Kiuruvesi": {
+   "byPersons": [
+    370,
+    533,
+    600,
+    747
+   ],
+   "perExtraPerson": 96
+  },
+  "Kivijärvi": {
+   "byPersons": [
+    424,
+    550,
+    651,
+    690
+   ],
+   "perExtraPerson": 96
+  },
+  "Kokemäki": {
+   "byPersons": [
+    405,
+    521,
+    550,
+    611
+   ],
+   "perExtraPerson": 96
+  },
+  "Kokkola": {
+   "byPersons": [
+    530,
+    639,
+    741,
+    789
+   ],
+   "perExtraPerson": 99
+  },
+  "Kolari": {
+   "byPersons": [
+    450,
+    518,
+    668,
+    695
+   ],
+   "perExtraPerson": 96
+  },
+  "Konnevesi": {
+   "byPersons": [
+    450,
+    551,
+    632,
+    718
+   ],
+   "perExtraPerson": 96
+  },
+  "Kontiolahti": {
+   "byPersons": [
+    518,
+    651,
+    740,
+    770
+   ],
+   "perExtraPerson": 96
+  },
+  "Korsnäs": {
+   "byPersons": [
+    436,
+    522,
+    608,
+    629
+   ],
+   "perExtraPerson": 96
+  },
+  "Koski Tl": {
+   "byPersons": [
+    426,
+    517,
+    635,
+    724
+   ],
+   "perExtraPerson": 96
+  },
+  "Kotka": {
+   "byPersons": [
+    484,
+    602,
+    707,
+    806
+   ],
+   "perExtraPerson": 96
+  },
+  "Kouvola": {
+   "byPersons": [
+    464,
+    586,
+    715,
+    766
+   ],
+   "perExtraPerson": 104
+  },
+  "Kristiinankaupunki": {
+   "byPersons": [
+    405,
+    502,
+    608,
+    662
+   ],
+   "perExtraPerson": 96
+  },
+  "Kruunupyy": {
+   "byPersons": [
+    475,
+    522,
+    638,
+    638
+   ],
+   "perExtraPerson": 96
+  },
+  "Kuhmo": {
+   "byPersons": [
+    435,
+    523,
+    608,
+    693
+   ],
+   "perExtraPerson": 96
+  },
+  "Kuhmoinen": {
+   "byPersons": [
+    412,
+    539,
+    618,
+    737
+   ],
+   "perExtraPerson": 96
+  },
+  "Kuopio": {
+   "byPersons": [
+    584,
+    708,
+    821,
+    890
+   ],
+   "perExtraPerson": 104
+  },
+  "Kuortane": {
+   "byPersons": [
+    433,
+    520,
+    604,
+    725
+   ],
+   "perExtraPerson": 96
+  },
+  "Kurikka": {
+   "byPersons": [
+    421,
+    520,
+    590,
+    654
+   ],
+   "perExtraPerson": 96
+  },
+  "Kustavi": {
+   "byPersons": [
+    414,
+    475,
+    560,
+    700
+   ],
+   "perExtraPerson": 96
+  },
+  "Kuusamo": {
+   "byPersons": [
+    519,
+    643,
+    742,
+    742
+   ],
+   "perExtraPerson": 96
+  },
+  "Kyyjärvi": {
+   "byPersons": [
+    446,
+    556,
+    651,
+    656
+   ],
+   "perExtraPerson": 96
+  },
+  "Kärkölä": {
+   "byPersons": [
+    465,
+    611,
+    713,
+    772
+   ],
+   "perExtraPerson": 96
+  },
+  "Kärsämäki": {
+   "byPersons": [
+    399,
+    559,
+    592,
+    639
+   ],
+   "perExtraPerson": 96
+  },
+  "Lahti": {
+   "byPersons": [
+    556,
+    702,
+    828,
+    930
+   ],
+   "perExtraPerson": 104
+  },
+  "Laihia": {
+   "byPersons": [
+    472,
+    547,
+    656,
+    715
+   ],
+   "perExtraPerson": 96
+  },
+  "Laitila": {
+   "byPersons": [
+    425,
+    504,
+    570,
+    675
+   ],
+   "perExtraPerson": 96
+  },
+  "Lapinjärvi": {
+   "byPersons": [
+    488,
+    614,
+    660,
+    753
+   ],
+   "perExtraPerson": 96
+  },
+  "Lapinlahti": {
+   "byPersons": [
+    385,
+    540,
+    654,
+    701
+   ],
+   "perExtraPerson": 96
+  },
+  "Lappajärvi": {
+   "byPersons": [
+    418,
+    539,
+    602,
+    700
+   ],
+   "perExtraPerson": 96
+  },
+  "Lappeenranta": {
+   "byPersons": [
+    513,
+    680,
+    792,
+    825
+   ],
+   "perExtraPerson": 104
+  },
+  "Lapua": {
+   "byPersons": [
+    454,
+    537,
+    622,
+    695
+   ],
+   "perExtraPerson": 96
+  },
+  "Laukaa": {
+   "byPersons": [
+    531,
+    636,
+    750,
+    840
+   ],
+   "perExtraPerson": 96
+  },
+  "Lemi": {
+   "byPersons": [
+    460,
+    630,
+    680,
+    699
+   ],
+   "perExtraPerson": 96
+  },
+  "Lempäälä": {
+   "byPersons": [
+    560,
+    748,
+    863,
+    938
+   ],
+   "perExtraPerson": 96
+  },
+  "Leppävirta": {
+   "byPersons": [
+    430,
+    576,
+    674,
+    749
+   ],
+   "perExtraPerson": 96
+  },
+  "Lestijärvi": {
+   "byPersons": [
+    454,
+    551,
+    607,
+    680
+   ],
+   "perExtraPerson": 96
+  },
+  "Lieksa": {
+   "byPersons": [
+    402,
+    544,
+    602,
+    644
+   ],
+   "perExtraPerson": 96
+  },
+  "Lieto": {
+   "byPersons": [
+    484,
+    607,
+    718,
+    739
+   ],
+   "perExtraPerson": 96
+  },
+  "Liminka": {
+   "byPersons": [
+    503,
+    642,
+    737,
+    799
+   ],
+   "perExtraPerson": 96
+  },
+  "Liperi": {
+   "byPersons": [
+    467,
+    586,
+    707,
+    733
+   ],
+   "perExtraPerson": 96
+  },
+  "Lohja": {
+   "byPersons": [
+    569,
+    705,
+    803,
+    872
+   ],
+   "perExtraPerson": 101
+  },
+  "Loimaa": {
+   "byPersons": [
+    401,
+    529,
+    592,
+    724
+   ],
+   "perExtraPerson": 96
+  },
+  "Loppi": {
+   "byPersons": [
+    460,
+    586,
+    697,
+    722
+   ],
+   "perExtraPerson": 96
+  },
+  "Loviisa": {
+   "byPersons": [
+    473,
+    598,
+    673,
+    742
+   ],
+   "perExtraPerson": 96
+  },
+  "Luhanka": {
+   "byPersons": [
+    410,
+    550,
+    618,
+    667
+   ],
+   "perExtraPerson": 96
+  },
+  "Lumijoki": {
+   "byPersons": [
+    480,
+    553,
+    655,
+    761
+   ],
+   "perExtraPerson": 96
+  },
+  "Luoto": {
+   "byPersons": [
+    449,
+    591,
+    680,
+    715
+   ],
+   "perExtraPerson": 96
+  },
+  "Luumäki": {
+   "byPersons": [
+    456,
+    559,
+    658,
+    699
+   ],
+   "perExtraPerson": 96
+  },
+  "Maalahti": {
+   "byPersons": [
+    449,
+    578,
+    672,
+    706
+   ],
+   "perExtraPerson": 96
+  },
+  "Marttila": {
+   "byPersons": [
+    408,
+    522,
+    698,
+    698
+   ],
+   "perExtraPerson": 96
+  },
+  "Masku": {
+   "byPersons": [
+    485,
+    590,
+    679,
+    755
+   ],
+   "perExtraPerson": 96
+  },
+  "Merijärvi": {
+   "byPersons": [
+    440,
+    559,
+    660,
+    665
+   ],
+   "perExtraPerson": 96
+  },
+  "Merikarvia": {
+   "byPersons": [
+    378,
+    477,
+    553,
+    612
+   ],
+   "perExtraPerson": 96
+  },
+  "Miehikkälä": {
+   "byPersons": [
+    450,
+    549,
+    646,
+    728
+   ],
+   "perExtraPerson": 96
+  },
+  "Mikkeli": {
+   "byPersons": [
+    510,
+    654,
+    782,
+    820
+   ],
+   "perExtraPerson": 107
+  },
+  "Muhos": {
+   "byPersons": [
+    506,
+    622,
+    719,
+    772
+   ],
+   "perExtraPerson": 96
+  },
+  "Multia": {
+   "byPersons": [
+    424,
+    567,
+    627,
+    790
+   ],
+   "perExtraPerson": 96
+  },
+  "Muonio": {
+   "byPersons": [
+    460,
+    630,
+    725,
+    874
+   ],
+   "perExtraPerson": 96
+  },
+  "Mustasaari": {
+   "byPersons": [
+    520,
+    610,
+    730,
+    785
+   ],
+   "perExtraPerson": 96
+  },
+  "Muurame": {
+   "byPersons": [
+    519,
+    652,
+    735,
+    752
+   ],
+   "perExtraPerson": 96
+  },
+  "Mynämäki": {
+   "byPersons": [
+    480,
+    590,
+    679,
+    741
+   ],
+   "perExtraPerson": 96
+  },
+  "Myrskylä": {
+   "byPersons": [
+    488,
+    620,
+    653,
+    722
+   ],
+   "perExtraPerson": 96
+  },
+  "Mäntsälä": {
+   "byPersons": [
+    555,
+    671,
+    795,
+    824
+   ],
+   "perExtraPerson": 96
+  },
+  "Mänttä-Vilppula": {
+   "byPersons": [
+    410,
+    541,
+    643,
+    695
+   ],
+   "perExtraPerson": 96
+  },
+  "Mäntyharju": {
+   "byPersons": [
+    438,
+    563,
+    640,
+    698
+   ],
+   "perExtraPerson": 96
+  },
+  "Naantali": {
+   "byPersons": [
+    539,
+    658,
+    786,
+    851
+   ],
+   "perExtraPerson": 96
+  },
+  "Nakkila": {
+   "byPersons": [
+    406,
+    553,
+    611,
+    670
+   ],
+   "perExtraPerson": 96
+  },
+  "Nivala": {
+   "byPersons": [
+    445,
+    527,
+    699,
+    699
+   ],
+   "perExtraPerson": 96
+  },
+  "Nokia": {
+   "byPersons": [
+    511,
+    676,
+    781,
+    834
+   ],
+   "perExtraPerson": 101
+  },
+  "Nousiainen": {
+   "byPersons": [
+    446,
+    590,
+    679,
+    719
+   ],
+   "perExtraPerson": 96
+  },
+  "Nurmes": {
+   "byPersons": [
+    409,
+    574,
+    637,
+    688
+   ],
+   "perExtraPerson": 96
+  },
+  "Nurmijärvi": {
+   "byPersons": [
+    597,
+    780,
+    928,
+    982
+   ],
+   "perExtraPerson": 104
+  },
+  "Närpiö": {
+   "byPersons": [
+    425,
+    578,
+    640,
+    640
+   ],
+   "perExtraPerson": 96
+  },
+  "Orimattila": {
+   "byPersons": [
+    455,
+    588,
+    693,
+    758
+   ],
+   "perExtraPerson": 96
+  },
+  "Oripää": {
+   "byPersons": [
+    385,
+    514,
+    542,
+    589
+   ],
+   "perExtraPerson": 96
+  },
+  "Orivesi": {
+   "byPersons": [
+    453,
+    611,
+    734,
+    750
+   ],
+   "perExtraPerson": 96
+  },
+  "Oulainen": {
+   "byPersons": [
+    402,
+    550,
+    658,
+    671
+   ],
+   "perExtraPerson": 96
+  },
+  "Oulu": {
+   "byPersons": [
+    540,
+    690,
+    802,
+    864
+   ],
+   "perExtraPerson": 110
+  },
+  "Outokumpu": {
+   "byPersons": [
+    444,
+    580,
+    678,
+    706
+   ],
+   "perExtraPerson": 96
+  },
+  "Padasjoki": {
+   "byPersons": [
+    421,
+    633,
+    713,
+    765
+   ],
+   "perExtraPerson": 96
+  },
+  "Paimio": {
+   "byPersons": [
+    491,
+    617,
+    760,
+    813
+   ],
+   "perExtraPerson": 96
+  },
+  "Paltamo": {
+   "byPersons": [
+    436,
+    540,
+    654,
+    728
+   ],
+   "perExtraPerson": 96
+  },
+  "Parainen": {
+   "byPersons": [
+    481,
+    608,
+    753,
+    805
+   ],
+   "perExtraPerson": 96
+  },
+  "Parikkala": {
+   "byPersons": [
+    417,
+    571,
+    649,
+    699
+   ],
+   "perExtraPerson": 96
+  },
+  "Parkano": {
+   "byPersons": [
+    408,
+    541,
+    630,
+    643
+   ],
+   "perExtraPerson": 96
+  },
+  "Pedersören kunta": {
+   "byPersons": [
+    464,
+    563,
+    668,
+    751
+   ],
+   "perExtraPerson": 96
+  },
+  "Pelkosenniemi": {
+   "byPersons": [
+    449,
+    567,
+    671,
+    751
+   ],
+   "perExtraPerson": 96
+  },
+  "Pello": {
+   "byPersons": [
+    504,
+    604,
+    678,
+    682
+   ],
+   "perExtraPerson": 96
+  },
+  "Perho": {
+   "byPersons": [
+    454,
+    552,
+    671,
+    680
+   ],
+   "perExtraPerson": 96
+  },
+  "Petäjävesi": {
+   "byPersons": [
+    508,
+    607,
+    687,
+    705
+   ],
+   "perExtraPerson": 96
+  },
+  "Pieksämäki": {
+   "byPersons": [
+    390,
+    500,
+    567,
+    621
+   ],
+   "perExtraPerson": 96
+  },
+  "Pielavesi": {
+   "byPersons": [
+    439,
+    591,
+    653,
+    694
+   ],
+   "perExtraPerson": 96
+  },
+  "Pietarsaari": {
+   "byPersons": [
+    473,
+    590,
+    695,
+    756
+   ],
+   "perExtraPerson": 99
+  },
+  "Pihtipudas": {
+   "byPersons": [
+    404,
+    509,
+    623,
+    690
+   ],
+   "perExtraPerson": 96
+  },
+  "Pirkkala": {
+   "byPersons": [
+    580,
+    750,
+    827,
+    942
+   ],
+   "perExtraPerson": 96
+  },
+  "Polvijärvi": {
+   "byPersons": [
+    422,
+    550,
+    695,
+    722
+   ],
+   "perExtraPerson": 96
+  },
+  "Pomarkku": {
+   "byPersons": [
+    424,
+    527,
+    595,
+    659
+   ],
+   "perExtraPerson": 96
+  },
+  "Pori": {
+   "byPersons": [
+    461,
+    601,
+    689,
+    760
+   ],
+   "perExtraPerson": 104
+  },
+  "Pornainen": {
+   "byPersons": [
+    527,
+    648,
+    718,
+    824
+   ],
+   "perExtraPerson": 96
+  },
+  "Porvoo": {
+   "byPersons": [
+    618,
+    777,
+    863,
+    926
+   ],
+   "perExtraPerson": 107
+  },
+  "Posio": {
+   "byPersons": [
+    435,
+    588,
+    627,
+    700
+   ],
+   "perExtraPerson": 96
+  },
+  "Pudasjärvi": {
+   "byPersons": [
+    537,
+    622,
+    691,
+    772
+   ],
+   "perExtraPerson": 96
+  },
+  "Pukkila": {
+   "byPersons": [
+    485,
+    651,
+    685,
+    758
+   ],
+   "perExtraPerson": 96
+  },
+  "Punkalaidun": {
+   "byPersons": [
+    391,
+    524,
+    677,
+    677
+   ],
+   "perExtraPerson": 96
+  },
+  "Puolanka": {
+   "byPersons": [
+    388,
+    522,
+    614,
+    708
+   ],
+   "perExtraPerson": 96
+  },
+  "Puumala": {
+   "byPersons": [
+    433,
+    509,
+    600,
+    650
+   ],
+   "perExtraPerson": 96
+  },
+  "Pyhtää": {
+   "byPersons": [
+    500,
+    609,
+    693,
+    775
+   ],
+   "perExtraPerson": 96
+  },
+  "Pyhäjoki": {
+   "byPersons": [
+    490,
+    587,
+    708,
+    715
+   ],
+   "perExtraPerson": 96
+  },
+  "Pyhäjärvi": {
+   "byPersons": [
+    400,
+    491,
+    552,
+    635
+   ],
+   "perExtraPerson": 96
+  },
+  "Pyhäntä": {
+   "byPersons": [
+    442,
+    562,
+    625,
+    665
+   ],
+   "perExtraPerson": 96
+  },
+  "Pyhäranta": {
+   "byPersons": [
+    433,
+    529,
+    569,
+    609
+   ],
+   "perExtraPerson": 96
+  },
+  "Pälkäne": {
+   "byPersons": [
+    492,
+    575,
+    659,
+    733
+   ],
+   "perExtraPerson": 96
+  },
+  "Pöytyä": {
+   "byPersons": [
+    425,
+    530,
+    628,
+    667
+   ],
+   "perExtraPerson": 96
+  },
+  "Raahe": {
+   "byPersons": [
+    482,
+    610,
+    710,
+    740
+   ],
+   "perExtraPerson": 96
+  },
+  "Raasepori": {
+   "byPersons": [
+    510,
+    652,
+    779,
+    815
+   ],
+   "perExtraPerson": 96
+  },
+  "Raisio": {
+   "byPersons": [
+    540,
+    690,
+    874,
+    926
+   ],
+   "perExtraPerson": 101
+  },
+  "Rantasalmi": {
+   "byPersons": [
+    409,
+    516,
+    580,
+    639
+   ],
+   "perExtraPerson": 96
+  },
+  "Ranua": {
+   "byPersons": [
+    523,
+    590,
+    621,
+    770
+   ],
+   "perExtraPerson": 96
+  },
+  "Rauma": {
+   "byPersons": [
+    475,
+    601,
+    695,
+    737
+   ],
+   "perExtraPerson": 99
+  },
+  "Rautalampi": {
+   "byPersons": [
+    415,
+    543,
+    668,
+    696
+   ],
+   "perExtraPerson": 96
+  },
+  "Rautavaara": {
+   "byPersons": [
+    399,
+    518,
+    620,
+    660
+   ],
+   "perExtraPerson": 96
+  },
+  "Rautjärvi": {
+   "byPersons": [
+    444,
+    571,
+    662,
+    699
+   ],
+   "perExtraPerson": 96
+  },
+  "Reisjärvi": {
+   "byPersons": [
+    441,
+    506,
+    622,
+    646
+   ],
+   "perExtraPerson": 96
+  },
+  "Riihimäki": {
+   "byPersons": [
+    544,
+    704,
+    798,
+    921
+   ],
+   "perExtraPerson": 104
+  },
+  "Ristijärvi": {
+   "byPersons": [
+    490,
+    596,
+    706,
+    706
+   ],
+   "perExtraPerson": 96
+  },
+  "Rovaniemi": {
+   "byPersons": [
+    523,
+    649,
+    741,
+    832
+   ],
+   "perExtraPerson": 101
+  },
+  "Ruokolahti": {
+   "byPersons": [
+    445,
+    555,
+    649,
+    812
+   ],
+   "perExtraPerson": 96
+  },
+  "Ruovesi": {
+   "byPersons": [
+    396,
+    600,
+    730,
+    749
+   ],
+   "perExtraPerson": 96
+  },
+  "Rusko": {
+   "byPersons": [
+    524,
+    635,
+    744,
+    843
+   ],
+   "perExtraPerson": 96
+  },
+  "Rääkkylä": {
+   "byPersons": [
+    394,
+    553,
+    616,
+    705
+   ],
+   "perExtraPerson": 96
+  },
+  "Saarijärvi": {
+   "byPersons": [
+    411,
+    517,
+    633,
+    656
+   ],
+   "perExtraPerson": 96
+  },
+  "Salla": {
+   "byPersons": [
+    441,
+    560,
+    658,
+    658
+   ],
+   "perExtraPerson": 96
+  },
+  "Salo": {
+   "byPersons": [
+    460,
+    571,
+    664,
+    762
+   ],
+   "perExtraPerson": 99
+  },
+  "Sastamala": {
+   "byPersons": [
+    434,
+    548,
+    635,
+    680
+   ],
+   "perExtraPerson": 96
+  },
+  "Sauvo": {
+   "byPersons": [
+    420,
+    548,
+    603,
+    752
+   ],
+   "perExtraPerson": 96
+  },
+  "Savitaipale": {
+   "byPersons": [
+    450,
+    559,
+    661,
+    699
+   ],
+   "perExtraPerson": 96
+  },
+  "Savonlinna": {
+   "byPersons": [
+    481,
+    594,
+    720,
+    801
+   ],
+   "perExtraPerson": 96
+  },
+  "Savukoski": {
+   "byPersons": [
+    433,
+    532,
+    596,
+    646
+   ],
+   "perExtraPerson": 96
+  },
+  "Seinäjoki": {
+   "byPersons": [
+    538,
+    645,
+    759,
+    825
+   ],
+   "perExtraPerson": 101
+  },
+  "Sievi": {
+   "byPersons": [
+    490,
+    534,
+    685,
+    696
+   ],
+   "perExtraPerson": 96
+  },
+  "Siikainen": {
+   "byPersons": [
+    404,
+    477,
+    539,
+    626
+   ],
+   "perExtraPerson": 96
+  },
+  "Siikajoki": {
+   "byPersons": [
+    472,
+    558,
+    674,
+    751
+   ],
+   "perExtraPerson": 96
+  },
+  "Siikalatva": {
+   "byPersons": [
+    424,
+    573,
+    634,
+    714
+   ],
+   "perExtraPerson": 96
+  },
+  "Siilinjärvi": {
+   "byPersons": [
+    536,
+    672,
+    777,
+    857
+   ],
+   "perExtraPerson": 96
+  },
+  "Simo": {
+   "byPersons": [
+    456,
+    588,
+    629,
+    700
+   ],
+   "perExtraPerson": 96
+  },
+  "Sipoo": {
+   "byPersons": [
+    602,
+    768,
+    887,
+    1008
+   ],
+   "perExtraPerson": 101
+  },
+  "Siuntio": {
+   "byPersons": [
+    618,
+    717,
+    798,
+    855
+   ],
+   "perExtraPerson": 101
+  },
+  "Sodankylä": {
+   "byPersons": [
+    530,
+    689,
+    723,
+    750
+   ],
+   "perExtraPerson": 96
+  },
+  "Soini": {
+   "byPersons": [
+    437,
+    559,
+    624,
+    674
+   ],
+   "perExtraPerson": 96
+  },
+  "Somero": {
+   "byPersons": [
+    412,
+    508,
+    620,
+    641
+   ],
+   "perExtraPerson": 96
+  },
+  "Sonkajärvi": {
+   "byPersons": [
+    404,
+    563,
+    656,
+    747
+   ],
+   "perExtraPerson": 96
+  },
+  "Sotkamo": {
+   "byPersons": [
+    470,
+    617,
+    683,
+    760
+   ],
+   "perExtraPerson": 96
+  },
+  "Sulkava": {
+   "byPersons": [
+    445,
+    590,
+    670,
+    789
+   ],
+   "perExtraPerson": 96
+  },
+  "Suomussalmi": {
+   "byPersons": [
+    446,
+    552,
+    608,
+    714
+   ],
+   "perExtraPerson": 96
+  },
+  "Suonenjoki": {
+   "byPersons": [
+    451,
+    565,
+    655,
+    733
+   ],
+   "perExtraPerson": 96
+  },
+  "Sysmä": {
+   "byPersons": [
+    456,
+    532,
+    677,
+    753
+   ],
+   "perExtraPerson": 96
+  },
+  "Säkylä": {
+   "byPersons": [
+    441,
+    522,
+    622,
+    749
+   ],
+   "perExtraPerson": 96
+  },
+  "Taipalsaari": {
+   "byPersons": [
+    488,
+    585,
+    681,
+    752
+   ],
+   "perExtraPerson": 96
+  },
+  "Taivalkoski": {
+   "byPersons": [
+    450,
+    569,
+    620,
+    735
+   ],
+   "perExtraPerson": 96
+  },
+  "Taivassalo": {
+   "byPersons": [
+    464,
+    542,
+    627,
+    740
+   ],
+   "perExtraPerson": 96
+  },
+  "Tammela": {
+   "byPersons": [
+    440,
+    617,
+    673,
+    747
+   ],
+   "perExtraPerson": 96
+  },
+  "Tampere": {
+   "byPersons": [
+    589,
+    765,
+    853,
+    971
+   ],
+   "perExtraPerson": 107
+  },
+  "Tervo": {
+   "byPersons": [
+    399,
+    563,
+    653,
+    730
+   ],
+   "perExtraPerson": 96
+  },
+  "Tervola": {
+   "byPersons": [
+    456,
+    588,
+    627,
+    714
+   ],
+   "perExtraPerson": 96
+  },
+  "Teuva": {
+   "byPersons": [
+    400,
+    520,
+    613,
+    613
+   ],
+   "perExtraPerson": 96
+  },
+  "Tohmajärvi": {
+   "byPersons": [
+    416,
+    528,
+    584,
+    598
+   ],
+   "perExtraPerson": 96
+  },
+  "Toholampi": {
+   "byPersons": [
+    454,
+    551,
+    625,
+    737
+   ],
+   "perExtraPerson": 96
+  },
+  "Toivakka": {
+   "byPersons": [
+    449,
+    554,
+    635,
+    711
+   ],
+   "perExtraPerson": 96
+  },
+  "Tornio": {
+   "byPersons": [
+    480,
+    602,
+    673,
+    744
+   ],
+   "perExtraPerson": 96
+  },
+  "Turku": {
+   "byPersons": [
+    574,
+    718,
+    815,
+    861
+   ],
+   "perExtraPerson": 104
+  },
+  "Tuusniemi": {
+   "byPersons": [
+    404,
+    516,
+    604,
+    663
+   ],
+   "perExtraPerson": 96
+  },
+  "Tuusula": {
+   "byPersons": [
+    636,
+    794,
+    906,
+    1018
+   ],
+   "perExtraPerson": 110
+  },
+  "Tyrnävä": {
+   "byPersons": [
+    498,
+    592,
+    691,
+    772
+   ],
+   "perExtraPerson": 96
+  },
+  "Ulvila": {
+   "byPersons": [
+    461,
+    586,
+    667,
+    714
+   ],
+   "perExtraPerson": 96
+  },
+  "Urjala": {
+   "byPersons": [
+    441,
+    576,
+    669,
+    751
+   ],
+   "perExtraPerson": 96
+  },
+  "Utajärvi": {
+   "byPersons": [
+    437,
+    579,
+    656,
+    772
+   ],
+   "perExtraPerson": 96
+  },
+  "Utsjoki": {
+   "byPersons": [
+    462,
+    492,
+    598,
+    684
+   ],
+   "perExtraPerson": 96
+  },
+  "Uurainen": {
+   "byPersons": [
+    454,
+    578,
+    717,
+    774
+   ],
+   "perExtraPerson": 96
+  },
+  "Uusikaarlepyy": {
+   "byPersons": [
+    398,
+    536,
+    617,
+    703
+   ],
+   "perExtraPerson": 96
+  },
+  "Uusikaupunki": {
+   "byPersons": [
+    464,
+    563,
+    651,
+    730
+   ],
+   "perExtraPerson": 99
+  },
+  "Vaala": {
+   "byPersons": [
+    445,
+    536,
+    661,
+    680
+   ],
+   "perExtraPerson": 96
+  },
+  "Vaasa": {
+   "byPersons": [
+    534,
+    672,
+    740,
+    812
+   ],
+   "perExtraPerson": 104
+  },
+  "Valkeakoski": {
+   "byPersons": [
+    481,
+    604,
+    708,
+    778
+   ],
+   "perExtraPerson": 96
+  },
+  "Vantaa": {
+   "byPersons": [
+    715,
+    895,
+    1023,
+    1122
+   ],
+   "perExtraPerson": 122
+  },
+  "Varkaus": {
+   "byPersons": [
+    412,
+    546,
+    654,
+    734
+   ],
+   "perExtraPerson": 99
+  },
+  "Vehmaa": {
+   "byPersons": [
+    446,
+    542,
+    666,
+    724
+   ],
+   "perExtraPerson": 96
+  },
+  "Vesanto": {
+   "byPersons": [
+    407,
+    513,
+    589,
+    704
+   ],
+   "perExtraPerson": 96
+  },
+  "Vesilahti": {
+   "byPersons": [
+    488,
+    630,
+    762,
+    790
+   ],
+   "perExtraPerson": 96
+  },
+  "Veteli": {
+   "byPersons": [
+    466,
+    524,
+    637,
+    714
+   ],
+   "perExtraPerson": 96
+  },
+  "Vieremä": {
+   "byPersons": [
+    427,
+    563,
+    623,
+    747
+   ],
+   "perExtraPerson": 96
+  },
+  "Vihti": {
+   "byPersons": [
+    650,
+    788,
+    862,
+    967
+   ],
+   "perExtraPerson": 101
+  },
+  "Viitasaari": {
+   "byPersons": [
+    445,
+    570,
+    656,
+    656
+   ],
+   "perExtraPerson": 96
+  },
+  "Vimpeli": {
+   "byPersons": [
+    437,
+    532,
+    624,
+    674
+   ],
+   "perExtraPerson": 96
+  },
+  "Virolahti": {
+   "byPersons": [
+    467,
+    607,
+    702,
+    728
+   ],
+   "perExtraPerson": 96
+  },
+  "Virrat": {
+   "byPersons": [
+    401,
+    570,
+    674,
+    712
+   ],
+   "perExtraPerson": 96
+  },
+  "Vöyri": {
+   "byPersons": [
+    392,
+    514,
+    564,
+    650
+   ],
+   "perExtraPerson": 96
+  },
+  "Ylitornio": {
+   "byPersons": [
+    410,
+    568,
+    618,
+    726
+   ],
+   "perExtraPerson": 96
+  },
+  "Ylivieska": {
+   "byPersons": [
+    458,
+    560,
+    672,
+    696
+   ],
+   "perExtraPerson": 96
+  },
+  "Ylöjärvi": {
+   "byPersons": [
+    544,
+    696,
+    811,
+    930
+   ],
+   "perExtraPerson": 99
+  },
+  "Ypäjä": {
+   "byPersons": [
+    440,
+    576,
+    673,
+    756
+   ],
+   "perExtraPerson": 96
+  },
+  "Ähtäri": {
+   "byPersons": [
+    406,
+    571,
+    645,
+    721
+   ],
+   "perExtraPerson": 96
+  },
+  "Äänekoski": {
+   "byPersons": [
+    434,
+    578,
+    669,
+    732
+   ],
+   "perExtraPerson": 99
+  }
+ }
+}

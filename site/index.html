@@ -60,7 +60,7 @@
       <div data-show="rent rightOfOccupancy">
         <label for="rent">Vuokra tai käyttövastike, € kuukaudessa</label>
         <input id="rent" name="rent" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
-        <p class="hint">Oma osuutesi, jos jaat asunnon muiden kuin perheesi kanssa. Ilman vuokraa asumistukea ei voi laskea.</p>
+        <p class="hint">Oma osuutesi, jos jaat asunnon muiden kuin perheesi kanssa. Ilman vuokraa asumistukea ja toimeentulotuen asumismenoja ei voi laskea.</p>
       </div>
       <div data-show="ownerShare">
         <label for="maintenance">Hoitovastike, € kuukaudessa</label>
@@ -69,7 +69,7 @@
       <div data-show="ownerShare ownerHouse">
         <label for="loanInterest">Asuntolainan korot, € kuukaudessa</label>
         <input id="loanInterest" name="loanInterest" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
-        <p class="hint">Vuoden 2027 laissa omistusasunnosta ei saa yleistä asumistukea. Kysymme tiedot, koska osa puolueista palauttaisi tuen.</p>
+        <p class="hint">Vuoden 2027 laissa omistusasunnosta ei saa yleistä asumistukea, mutta korot ja hoitovastike vaikuttavat toimeentulotukeen ja osan puolueista asumistukimalleihin.</p>
       </div>
 
       <label for="unemployedMonths">Työttömänä vuonna 2027, kuukautta</label>
@@ -99,6 +99,9 @@
         <input id="children" name="children" type="number" inputmode="numeric" min="0" max="15" step="1" placeholder="0">
         <label for="childrenUnder3">Joista alle 3-vuotiaita vuonna 2027</label>
         <input id="childrenUnder3" name="childrenUnder3" type="number" inputmode="numeric" min="0" max="15" step="1" placeholder="0">
+        <label for="children10to17">Joista 10–17-vuotiaita vuonna 2027</label>
+        <input id="children10to17" name="children10to17" type="number" inputmode="numeric" min="0" max="15" step="1" placeholder="0">
+        <p class="hint">Vaikuttaa perustoimeentulotuen lasten perusosiin. Muut lapset lasketaan alle 10-vuotiaina.</p>
         <label class="inline check"><input id="singleParent" name="singleParent" type="checkbox"> Olen lasten ainoa huoltaja</label>
         <p class="hint">Laskuri olettaa, että lapset asuvat kanssasi ja että asut ilman puolisoa. Puolison tuloja ei lasketa.</p>
 
@@ -142,7 +145,7 @@
         </div>
         <label for="assets">Talletukset ja sijoitukset, € yhteensä</label>
         <input id="assets" name="assets" type="number" inputmode="numeric" min="0" step="100" placeholder="0">
-        <p class="hint">Asumistuessa yli 10 000 euron nettovarallisuudesta 20 % lasketaan vuodessa tuloksi, ja 50 000 eurosta alkaen tukea ei saa. Asuntoa, jossa asut, ei lasketa.</p>
+        <p class="hint">Asumistuessa yli 10 000 euron nettovarallisuudesta 20 % lasketaan vuodessa tuloksi, ja 50 000 eurosta alkaen tukea ei saa. Perustoimeentulotuessa käytettävissä olevat talletukset ja sijoitukset vähentävät tukea euro eurosta. Asuntoa, jossa asut, ei lasketa.</p>
 
         <h3>Auto</h3>
         <label for="fuelType">Käyttövoima</label>

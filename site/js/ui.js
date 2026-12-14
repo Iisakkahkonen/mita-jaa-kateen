@@ -87,6 +87,7 @@ export const LABELS = {
   asumislisa: 'Opintotuen asumislisä',
   asumistuki: 'Yleinen asumistuki',
   lapsilisa: 'Lapsilisä',
+  toimeentulotuki: 'Perustoimeentulotuki',
   opintotuki: 'Opintotuki',
   indexFactors: 'Indeksitarkistus',
 };
@@ -114,7 +115,11 @@ export function paramInfo(key, result, ctx) {
   const entry = ctx.files.incomeTax.params[key] ?? ctx.files.consumption.params[key] ?? ctx.files.benefits.params[key];
   if (!entry) return box;
   box.append(formatValue(key, entry.value));
-  box.append(sourceList([entry.source], ctx));
+  const srcs = [entry.source];
+  if (key === 'toimeentulotuki' && ctx.toimeentulotukiHousing?.source) {
+    srcs.push({ ...ctx.toimeentulotukiHousing.source, excerpt: '' });
+  }
+  box.append(sourceList(srcs, ctx));
   if (entry.note) box.append(el('p', { class: 'small' }, entry.note));
   return box;
 }
@@ -149,6 +154,12 @@ const FIELD_LABELS = {
   asumislisa: 'asumislisä', incomeLimits: 'vuositulorajat', perSupportMonth: 'tukikuukautta kohden, €', perOtherMonth: 'muuta kuukautta kohden, €',
   tolerance: 'ylitysvara, €', byOrder: 'lapsen järjestyksen mukaan, €/kk', under3Supplement: 'alle 3-vuotiaan korotus, €/kk',
   singleParentSupplement: 'yksinhuoltajakorotus, €/kk', opintoraha: 'opintoraha, €/kk',
+  basicAmounts: 'perusosat, €/kk', single: 'yksin asuva', singleParent: 'yksinhuoltaja',
+  adultWithParents: 'vanhempansa luona asuva 18 v. täyttänyt',
+  child10to17: '10–17-v. lapsi (1., 2., 3.+)', childUnder10: 'alle 10-v. lapsi (1., 2., 3.+)',
+  lapsilisaExempt: 'lapsilisä etuoikeutettua tuloa (ei vähennä tukea)',
+  waterMaxPerPerson: 'vesimaksun enimmäismäärä henkilöä kohden, €/kk',
+  studentLoanPerMonth: 'tulona huomioitava opintolaina opintotukikuukausina, €/kk',
 };
 // Field names whose meaning depends on the parameter they belong to.
 const FIELD_LABELS_IN = {
@@ -162,6 +173,7 @@ const FIELD_LABELS_IN = {
   unemployment: { toAge: 'ikä enintään' },
   dailyAllowance: { toAge: 'ikä enintään' },
   alandMediaFee: { amount: 'määrä, €' },
+  toimeentulotuki: { earnedIncomeDeduction: 'ansiotulovähennys nettopalkasta, €/kk' },
 };
 const PERCENT_FIELDS = new Set(['rate', 'upperRate', 'general', 'reduced', 'surchargeRate', 'phaseOutRate', 'adjustmentRate', 'interestShare', 'shareMaintenanceCapShare', 'financingCapShare']);
 const PERCENT_PARAMS = new Set(['employeePensionRate', 'employeeUnemploymentRate', 'vatGroupRates', 'priceChanges', 'alandStateRateReduction']);

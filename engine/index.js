@@ -3,7 +3,7 @@
 // person's net euros per year, by category. See docs/spec.md.
 import { incomeTax } from './income-tax.js';
 import { consumptionBaseline, consumptionChange, defaultSpending, defaultFuelLitres } from './consumption.js';
-import { benefits } from './benefits.js';
+import { benefits, toimeentulotuki } from './benefits.js';
 import { values, merge } from './params.js';
 
 export const BASELINE_YEAR = 2027;
@@ -44,7 +44,7 @@ export function applyMeasures(base, measures) {
  *   unemploymentFundFee, longTermUnemployedStartingWork,
  *   drives, fuelType ('petrol' | 'diesel' | 'hybrid' | 'electric'), fuelLitres,
  *   spending: { [groupId]: €/yr } overrides of the defaults,
- *   childrenUnder3, unemployedMonths, wageWhileUnemployed (part of wage), studyMonths,
+ *   childrenUnder3, children10to17, unemployedMonths, wageWhileUnemployed (part of wage), studyMonths,
  *   housing: { type, rent, waterSeparate, heatingSeparate, heatingRegion, maintenance,
  *              loanInterest } (€/month), assets (€)
  * }
@@ -81,12 +81,15 @@ export function resolveInput(input, model) {
   const wageWhileUnemployed = given === null || given === undefined || given === ''
     ? (unemployedMonths === 12 ? wage : 0)
     : Math.min(wage, pos(given));
+  const childrenUnder3 = Math.min(children, Math.floor(pos(input.childrenUnder3)));
+  const children10to17 = Math.min(children - childrenUnder3, Math.floor(pos(input.children10to17)));
   const situation = {
     wage,
     capitalIncome: person.capitalIncome,
     age: person.birthYear ? BASELINE_YEAR - person.birthYear : undefined,
     children,
-    childrenUnder3: Math.min(children, Math.floor(pos(input.childrenUnder3))),
+    childrenUnder3,
+    children10to17,
     singleParent: Boolean(input.singleParent) && children > 0,
     unemployedMonths,
     wageWhileUnemployed,
@@ -110,10 +113,17 @@ export function resolveInput(input, model) {
   return { person, muni, consumptionUnits, situation };
 }
 
-// Benefits first (they depend on gross income only), then tax on wages and taxable benefits.
-function evaluate(params, resolved) {
-  const ben = benefits(params.benefits, resolved.situation);
-  const tax = incomeTax(params.incomeTax, { ...resolved.person, taxableBenefits: ben.taxable });
+// Primary benefits first (gross income only), then tax, then last-resort toimeentulotuki (net income).
+function evaluate(params, resolved, model) {
+  const primary = benefits(params.benefits, resolved.situation);
+  const tax = incomeTax(params.incomeTax, { ...resolved.person, taxableBenefits: primary.taxable });
+  const tt = toimeentulotuki(params.benefits, resolved.situation, model.toimeentulotukiHousing?.limits, primary, tax);
+  const ben = {
+    lines: [...primary.lines, { key: 'toimeentulotuki', amount: tt.amount, taxable: false }],
+    taxable: primary.taxable,
+    total: round2(primary.total + tt.amount),
+    detail: { ...primary.detail, toimeentulotuki: tt },
+  };
   return { ben, tax };
 }
 
@@ -142,7 +152,7 @@ function householdFor(input, model, baseline, resolved) {
 }
 
 function effects(base, params, model, resolved, household, baseline) {
-  const { ben, tax } = evaluate(params, resolved);
+  const { ben, tax } = evaluate(params, resolved, model);
   const taxLines = tax.lines.map((l) => {
     const b = baseline.tax.lines.find((x) => x.key === l.key)?.amount ?? 0;
     return { key: l.key, category: 'incomeTax', amount: round2(b - l.amount), params: l.params };
@@ -163,7 +173,7 @@ function effects(base, params, model, resolved, household, baseline) {
  * Calculate a person's yearly net euros under the baseline and each plan.
  * model: {
  *   files: { incomeTax, consumption, benefits }  parameter files (data/2027/*.json)
- *   spending, municipalities           data files
+ *   spending, municipalities, toimeentulotukiHousing   data files
  *   plans: [plan files]                 plans/*.json
  * }
  * Every euro in a plan's result is "more (+) or less (−) left in your pocket per year
@@ -173,7 +183,7 @@ export function calculate(input, model) {
   const base = baselineParams(model.files);
   const resolved = resolveInput(input, model);
   const { person } = resolved;
-  const baseline = evaluate(base, resolved);
+  const baseline = evaluate(base, resolved, model);
   const household = householdFor(input, model, baseline, resolved);
   const baseConsumption = consumptionBaseline(base.consumption, model.spending, household);
 

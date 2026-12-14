@@ -13,6 +13,7 @@ const files = {
 };
 const spending = await read('../data/2027/spending.json');
 const municipalities = await read('../data/2027/municipalities.json');
+const toimeentulotukiHousing = await read('../data/2027/toimeentulotuki-housing.json');
 const manifest = await read('../sources/manifest.json');
 const sourceIds = new Set(manifest.sources.map((s) => s.id));
 const planFiles = (await readdir(new URL('../plans/', import.meta.url))).filter((f) => f.endsWith('.json') && f !== 'index.json');
@@ -95,16 +96,21 @@ for (const plan of plans) {
   });
 }
 
-const model = { files, spending, municipalities, plans };
+const model = { files, spending, municipalities, toimeentulotukiHousing, plans };
 
 test('calculate returns a result per plan with category totals that add up', () => {
-  const r = calculate({ wage: 42000, municipality: 'Tampere', church: 'lutheran', drives: true }, model);
-  assert.equal(r.plans.length, plans.length);
-  for (const p of r.plans) {
-    const sum = Object.values(p.byCategory).reduce((a, b) => a + b, 0);
-    assert.ok(Math.abs(sum - p.total) < 0.05, `${p.id}: categories ${sum} vs total ${p.total}`);
-    const measures = p.measures.reduce((a, m) => a + m.total, 0) + p.interaction;
-    assert.ok(Math.abs(measures - p.total) < 0.05, `${p.id}: measures do not add up`);
+  for (const input of [
+    { wage: 42000, municipality: 'Tampere', church: 'lutheran', drives: true },
+    { wage: 0, municipality: 'Helsinki', unemployedMonths: 12, children: 2, children10to17: 1, singleParent: true, housing: { type: 'rent', rent: 950 } },
+  ]) {
+    const r = calculate(input, model);
+    assert.equal(r.plans.length, plans.length);
+    for (const p of r.plans) {
+      const sum = Object.values(p.byCategory).reduce((a, b) => a + b, 0);
+      assert.ok(Math.abs(sum - p.total) < 0.05, `${p.id}: categories ${sum} vs total ${p.total}`);
+      const measures = p.measures.reduce((a, m) => a + m.total, 0) + p.interaction;
+      assert.ok(Math.abs(measures - p.total) < 0.05, `${p.id}: measures do not add up`);
+    }
   }
 });
 
