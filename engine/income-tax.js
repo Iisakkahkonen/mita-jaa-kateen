@@ -22,6 +22,8 @@
 //   commuteKm        km per year between home and work by own car (0 = none)
 //   children         minor children the person is a guardian of
 //   soleGuardianChildren  of those, children whose only guardian the person is
+//   householdWork    labour share (€/yr, incl. VAT) of ordinary household/renovation work bought from a company
+//   householdCareWork labour share (€/yr, incl. VAT) of care/nursing work bought from a company
 // }
 //
 // Returns { lines, total } where each line is { key, amount, params } and amount
@@ -147,16 +149,49 @@ export function incomeTax(p, person) {
     ? scaleTax(p.stateScale, capital, aland ? p.alandStateRateReduction : 0) + capital * municipalRate
     : Math.min(capital, c.threshold) * c.rate + pos(capital - c.threshold) * c.upperRate;
 
+  // 7. Household deduction (kotitalousvähennys, TVL 127 a–c §): credit after work income deduction,
+  //    first against state income tax (earned and capital in proportion), overflow against local taxes.
+  const hh = p.householdDeduction;
+  const hhRaw = hh
+    ? pos(person.householdWork ?? 0) * hh.rate + pos(person.householdCareWork ?? 0) * hh.careRate
+    : 0;
+  const hhCredit = hh ? Math.min(hh.max, pos(hhRaw - hh.selfShare)) : 0;
+
+  let stateEarnedAfter = stateTax - fromState;
+  let capitalTaxAfter = capitalTax;
+  let muniAfter = municipalTax * (1 - share);
+  let churchAfter = churchTax * (1 - share);
+  let medAfter = medicalCare * (1 - share);
+
+  if (hhCredit > 0) {
+    const statePool = stateEarnedAfter + capitalTaxAfter;
+    const hhFromState = Math.min(hhCredit, statePool);
+    if (statePool > 0) {
+      const fromEarned = hhFromState * (stateEarnedAfter / statePool);
+      stateEarnedAfter -= fromEarned;
+      capitalTaxAfter -= (hhFromState - fromEarned);
+    }
+    const hhRest = hhCredit - hhFromState;
+    const localPool = muniAfter + medAfter + churchAfter;
+    if (hhRest > 0 && localPool > 0) {
+      const hhLocalShare = Math.min(1, hhRest / localPool);
+      muniAfter *= (1 - hhLocalShare);
+      medAfter *= (1 - hhLocalShare);
+      churchAfter *= (1 - hhLocalShare);
+    }
+  }
+  const hhParam = hhCredit > 0 ? ['householdDeduction'] : [];
+
   const lines = [
-    { key: 'stateTax', amount: stateTax - fromState, params: ['stateScale', 'workIncomeDeduction', 'basicDeduction', 'commutingDeduction', 'unionFeeDeduction', 'unemploymentFundFeeDeduction', 'bikeBenefitTaxFree', ...(aland ? ['alandStateRateReduction'] : [])] },
-    { key: 'municipalTax', amount: municipalTax * (1 - share), params: ['basicDeduction', 'workIncomeDeduction', 'municipalRate'] },
-    { key: 'churchTax', amount: churchTax * (1 - share), params: ['basicDeduction', 'churchRate'] },
-    { key: 'medicalCare', amount: medicalCare * (1 - share), params: ['medicalCareContribution'] },
+    { key: 'stateTax', amount: stateEarnedAfter, params: ['stateScale', 'workIncomeDeduction', 'basicDeduction', 'commutingDeduction', 'unionFeeDeduction', 'unemploymentFundFeeDeduction', 'bikeBenefitTaxFree', ...(aland ? ['alandStateRateReduction'] : []), ...hhParam] },
+    { key: 'municipalTax', amount: muniAfter, params: ['basicDeduction', 'workIncomeDeduction', 'municipalRate', ...hhParam] },
+    { key: 'churchTax', amount: churchAfter, params: ['basicDeduction', 'churchRate', ...hhParam] },
+    { key: 'medicalCare', amount: medAfter, params: ['medicalCareContribution', ...hhParam] },
     { key: 'dailyAllowance', amount: dailyAllowance, params: ['dailyAllowanceContribution', 'ageLimits'] },
     { key: 'pension', amount: pension, params: ['employeePensionRate', 'ageLimits'] },
     { key: 'unemployment', amount: unemployment, params: ['employeeUnemploymentRate', 'ageLimits'] },
     { key: aland ? 'alandMediaFee' : 'yleTax', amount: yle, params: [aland ? 'alandMediaFee' : 'yleTax', 'ageLimits'] },
-    { key: 'capitalTax', amount: capitalTax, params: ['capitalIncomeTax', ...(c.method === 'earnedScale' ? ['stateScale', 'municipalRate'] : [])] },
+    { key: 'capitalTax', amount: capitalTaxAfter, params: ['capitalIncomeTax', ...(c.method === 'earnedScale' ? ['stateScale', 'municipalRate'] : []), ...hhParam] },
   ].map((l) => ({ ...l, amount: round2(l.amount) }));
 
   return {
@@ -168,6 +203,7 @@ export function incomeTax(p, person) {
       municipalTaxable: round2(municipalTaxable),
       basicDeduction: round2(basic),
       workIncomeDeduction: round2(workCredit),
+      householdDeduction: round2(hhCredit),
       commutingDeduction: round2(commuting),
       feeDeductions: round2(fundFees + unionFees),
       taxableBikeBenefit: round2(bikeTaxable),

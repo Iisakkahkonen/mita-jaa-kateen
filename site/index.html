@@ -7,6 +7,11 @@
   <meta name="referrer" content="no-referrer">
   <title>Mitä jää käteen</title>
   <meta name="description" content="Näe euroina vuodessa, mitä kunkin puolueen malli tarkoittaisi juuri sinulle. Kaikki lasketaan selaimessasi.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fi_FI">
+  <meta property="og:title" content="Mitä jää käteen – Puolueiden 2027 vaihtoehtobudjetit euroina">
+  <meta property="og:description" content="Näe euroina vuodessa, miten kunkin puolueen vuoden 2027 vaihtoehtobudjetti muuttaisi tulojasi, etuuksiasi ja kulutusverojasi. Kaikki lasketaan selaimessasi.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/app.js"></script>
 </head>
@@ -131,6 +136,13 @@
         <label for="capitalIncome">Pääomatulot, € vuodessa</label>
         <input id="capitalIncome" name="capitalIncome" type="number" inputmode="numeric" min="0" step="100" placeholder="0">
         <p class="hint">Esim. korot, vuokratulot ja luovutusvoitot vähennysten jälkeen. Osinkojen erityissääntöjä ei lasketa.</p>
+
+        <h3>Kotitalousvähennys</h3>
+        <label for="householdWork">Yritykseltä ostettu kotitalous- ja remonttityö, työn osuus € vuodessa</label>
+        <input id="householdWork" name="householdWork" type="number" inputmode="numeric" min="0" step="100" placeholder="0">
+        <label for="householdCareWork">Yritykseltä ostettu hoiva- ja hoitotyö, työn osuus € vuodessa</label>
+        <input id="householdCareWork" name="householdCareWork" type="number" inputmode="numeric" min="0" step="100" placeholder="0">
+        <p class="hint">Työn arvonlisäverollinen osuus yrityksen laskusta (ei tarvikkeita tai matkakuluja). Vuonna 2027 vähennys on 40 %, omavastuu 150 € ja enimmäismäärä 2 100 €. Osa puolueista muuttaisi omavastuuta, prosentteja tai enimmäismäärää.</p>
 
         <h3>Asumismenot ja varallisuus</h3>
         <label class="inline check"><input id="waterSeparate" name="waterSeparate" type="checkbox"> Maksan vesimaksun vuokran tai vastikkeen lisäksi</label>

@@ -1,0 +1,103 @@
+{
+  "id": "liike-nyt",
+  "party": "Liike Nyt",
+  "document": {
+    "title": "Vaihtoehtobudjetti 2027",
+    "source": "liikenyt-vaihtoehtobudjetti-2027"
+  },
+  "measures": [
+    {
+      "id": "tyottomyysturva-suojaosa-500",
+      "title": "Työttömyysturvan suojaosa palautetaan 500 euroon kuukaudessa",
+      "category": "benefits",
+      "confidence": "exact",
+      "changes": {
+        "benefits": {
+          "yleistuki": {
+            "protectedEarnings": 500
+          }
+        }
+      },
+      "note": "Ensimmäiset 500 e/kk työttömyysaikaisesta palkasta eivät vähennä Kelan yleistukea. Puolue mainitsee erikseen, että uudistus koskee Kelan yleistukea ja ansiopäivärahaa (ansiopäivärahaa laskuri ei laske).",
+      "sources": [
+        {
+          "id": "liikenyt-vaihtoehtobudjetti-2027",
+          "locator": "s. 8 (6. Lisää työpaikkoja ja kannusteita työntekoon) ja s. 11 (taulukko)",
+          "excerpt": "Työttömyysturvan suojaosa palautetaan ja nostetaan 500 euroon kuukaudessa. Ensimmäiset 500 euroa osa-aikatyön tai keikkatyön kuukausituloista eivät vähennä soviteltua työttömyysetuutta. Uudistus koskee Kelan yleistukea ja ansiopäivärahaa. ... Työttömyysturvan 500 euron suojaosa -100 M€"
+        }
+      ]
+    }
+  ],
+  "notCalculable": [],
+  "companyLevel": [
+    {
+      "title": "Yhteisöveron alennus perutaan (20 %) ja investointivoitoille 15 % verokanta",
+      "amount": "+400 milj. € netto",
+      "sources": [
+        {
+          "id": "liikenyt-vaihtoehtobudjetti-2027",
+          "locator": "s. 5 ja s. 11",
+          "excerpt": "Liike nyt säilyttäisi yleisen yhteisöverokannan 20 prosentissa. Sen sijaan yrityksen hyväksyttäviin uusiin, Suomessa toteutettaviin investointeihin kohdistama verotettava voitto saisi 15 prosentin verokannan. ... Yhteisöverouudistus, netto +400 M€"
+        }
+      ]
+    },
+    {
+      "title": "Uusien yritysten kolmen ensimmäisen tilikauden yhteisöverovapaus",
+      "amount": "−50 milj. €",
+      "sources": [
+        {
+          "id": "liikenyt-vaihtoehtobudjetti-2027",
+          "locator": "s. 5 ja s. 11",
+          "excerpt": "Uuden liiketoiminnan aloittamista tuetaan vapauttamalla aidosti uudet osakeyhtiöt yhteisöverosta kolmen ensimmäisen tilikauden ajaksi. ... Uudistukselle varataan vuoden 2027 laskelmaan 50 miljoonaa euroa."
+        }
+      ]
+    },
+    {
+      "title": "Pienyritysten arvonlisäverovelvollisuuden alaraja 20 000 eurosta 40 000 euroon",
+      "amount": "−85 milj. €",
+      "sources": [
+        {
+          "id": "liikenyt-vaihtoehtobudjetti-2027",
+          "locator": "s. 6 ja s. 11",
+          "excerpt": "Pienyritysten arvonlisäverovelvollisuuden alaraja nostetaan 20 000 eurosta 40 000 euroon. ... Liike Nyt arvioi vuoden 2027 verotuottomenetykseksi 85 miljoonaa euroa."
+        }
+      ]
+    },
+    {
+      "title": "Yleishyödyllisten yhteisöjen sijoitustuloihin 20 prosentin vero",
+      "amount": "+400 milj. €",
+      "sources": [
+        {
+          "id": "liikenyt-vaihtoehtobudjetti-2027",
+          "locator": "s. 6–7 ja s. 11",
+          "excerpt": "Yleishyödyllisten yhteisöjen nykyisin verovapaisiin sijoitustoiminnan nettotuloihin esitetään 20 prosentin vero. ... Liike Nyt arvioi uudistuksen tuottavan 400 miljoonaa euroa vuonna 2027."
+        }
+      ]
+    },
+    {
+      "title": "Yritystukien ja yritystoiminnan verotukien uudistaminen",
+      "amount": "+300 milj. €",
+      "sources": [
+        {
+          "id": "liikenyt-vaihtoehtobudjetti-2027",
+          "locator": "s. 6 ja s. 11",
+          "excerpt": "Liike Nyt esittää suorien yritystukien ja yritystoimintaan liittyvien verotukien uudistamista yhteensä 300 miljoonan euron säästö- ja verotuottoarviolla."
+        }
+      ]
+    }
+  ],
+  "outOfScope": [
+    {
+      "title": "Aloittavien yrittäjien YEL-maksujen porrastettu kevennys (0 % / 50 % / 75 %)",
+      "amount": "−30 milj. €",
+      "reason": "Yrittäjien YEL-vakuutusmaksuja ei lasketa laskurissa.",
+      "sources": [
+        {
+          "id": "liikenyt-vaihtoehtobudjetti-2027",
+          "locator": "s. 6 ja s. 11",
+          "excerpt": "Ensimmäistä kertaa YEL-vakuutuksen piiriin tulevan yrittäjän maksu on ensimmäisenä vuonna nolla, toisena vuotena puolet ja kolmantena vuonna 75 prosenttia normaalista maksusta. ... Vuoden 2027 alustava vaikutusarvio on 30 miljoonaa euroa."
+        }
+      ]
+    }
+  ]
+}

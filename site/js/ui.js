@@ -56,6 +56,7 @@ export const LABELS = {
   medicalCareContribution: 'Sairausvakuutuksen sairaanhoitomaksu',
   basicDeduction: 'Perusvähennys',
   workIncomeDeduction: 'Työtulovähennys',
+  householdDeduction: 'Kotitalousvähennys',
   alandStateRateReduction: 'Ahvenanmaan valtionveron alennus',
   alandBasicDeduction: 'Ahvenanmaan perusvähennys',
   capitalIncomeTax: 'Pääomatulovero',
@@ -129,7 +130,7 @@ const FIELD_LABELS = {
   from: 'alkaen', to: 'asti', rate: 'prosentti', taxAtFrom: 'vero alarajan kohdalla', max: 'enimmäismäärä',
   perChild: 'lapsikorotus', phaseOut: 'pieneneminen', ageRaises: 'ikäkorotukset', fromAge: 'ikä vähintään',
   toAge: 'ikä alle', amount: 'korotus', longTermUnemployedRaise: 'korotus pitkäaikaistyöttömyyden jälkeen',
-  selfShare: 'omavastuu', perKmOwnCar: 'oma auto, €/km', deductible: 'vähennyskelpoinen', multiplier: 'kerroin',
+  selfShare: 'omavastuu', perKmOwnCar: 'oma auto, €/km', deductible: 'vähennyskelpoinen', multiplier: 'kerroin', careRate: 'hoiva- ja hoitotyö, prosentti',
   threshold: 'tuloraja', upperRate: 'korotettu prosentti', method: 'laskutapa', general: 'yleinen kanta',
   reduced: 'alennettu kanta', petrol: 'bensiini', diesel: 'diesel', surchargeRate: 'lisäprosentti',
   phaseOutRate: 'pienenemisprosentti', taxYear: 'verovuosi',
@@ -174,17 +175,22 @@ const FIELD_LABELS_IN = {
   dailyAllowance: { toAge: 'ikä enintään' },
   alandMediaFee: { amount: 'määrä, €' },
   toimeentulotuki: { earnedIncomeDeduction: 'ansiotulovähennys nettopalkasta, €/kk' },
+  householdDeduction: { rate: 'tavanomainen kotitalous- ja remonttityö', careRate: 'hoiva- ja hoitotyö', max: 'enimmäismäärä, €/v', selfShare: 'omavastuu, €/v' },
 };
-const PERCENT_FIELDS = new Set(['rate', 'upperRate', 'general', 'reduced', 'surchargeRate', 'phaseOutRate', 'adjustmentRate', 'interestShare', 'shareMaintenanceCapShare', 'financingCapShare']);
+const PERCENT_FIELDS = new Set(['rate', 'careRate', 'upperRate', 'general', 'reduced', 'surchargeRate', 'phaseOutRate', 'adjustmentRate', 'interestShare', 'shareMaintenanceCapShare', 'financingCapShare']);
 const PERCENT_PARAMS = new Set(['employeePensionRate', 'employeeUnemploymentRate', 'vatGroupRates', 'priceChanges', 'alandStateRateReduction']);
 const METHODS = { flat: '30 % / 34 % (pääomatuloveroasteikko)', earnedScale: 'valtion ansiotuloasteikko ja kunnallisvero' };
 const num = new Intl.NumberFormat('fi-FI', { maximumFractionDigits: 3 });
+const dec2 = new Intl.NumberFormat('fi-FI', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 function formatScalar(v, asPercent) {
   if (v === null) return '—';
   if (typeof v === 'boolean') return v ? 'kyllä' : 'ei';
   if (typeof v === 'string') return METHODS[v] ?? v;
   if (asPercent) return pct(v);
+  if (typeof v === 'number' && !Number.isInteger(v) && Math.abs(v * 100 - Math.round(v * 100)) < 1e-9) {
+    return dec2.format(v);
+  }
   return num.format(v);
 }
 

@@ -226,6 +226,29 @@
           "excerpt": "Ruokakunnalla on oikeus saada asumistukea 80 prosenttia ... Ruokakunnan jäsenen yhteenlasketuista palkkatuloista ... vähennetään 300 euroa kuukaudessa ... Perusomavastuuosuus on 42 prosenttia ... Täysimääräiseen tukeen oikeuttava tulo on 555 euroa lisättynä 92 eurolla jokaista ruokakuntaan kuuluvaa aikuista ja 205 eurolla jokaista ruokakuntaan kuuluvaa lasta kohden."
         }
       ]
+    },
+    {
+      "id": "household-deduction",
+      "title": "Kotitalousvähennys: omavastuu 100 euroon, hoiva- ja hoitotyöstä 60 prosenttia",
+      "category": "incomeTax",
+      "confidence": "interpreted",
+      "changes": {
+        "incomeTax": {
+          "householdDeduction": {
+            "selfShare": 100,
+            "rate": 0.4,
+            "careRate": 0.6
+          }
+        }
+      },
+      "note": "Tulkinta: SDP kertoo omavastuun (100 €) sekä vähennysprosentit yritykseltä ostetusta työstä (40 %) ja hoiva- ja hoitotyöstä (60 %), mutta ei mainitse uutta enimmäismäärää; laskuri säilyttää vuoden 2027 enimmäismäärän (2 100 €).",
+      "sources": [
+        {
+          "id": "sdp-vaihtoehtobudjetti-2027",
+          "locator": "s. 7, Ansiotuloverotus",
+          "excerpt": "Kotitalousvähennys (−63 milj. €). Laskemme omavastuun 100 euroon. Yritykseltä ostetusta vähennyskelpoisesta työstä voi vähentää 40 prosenttia ja hoiva- ja hoitotyöstä 60 prosenttia."
+        }
+      ]
     }
   ],
   "notCalculable": [
@@ -302,18 +325,6 @@
     }
   ],
   "outOfScope": [
-    {
-      "title": "Kotitalousvähennys: omavastuu 100 euroon, 40 % työstä ja 60 % hoiva- ja hoitotyöstä",
-      "amount": "−63 milj. €",
-      "reason": "Laskuri ei vielä kysy kotitalousvähennykseen oikeuttavia ostoja.",
-      "sources": [
-        {
-          "id": "sdp-vaihtoehtobudjetti-2027",
-          "locator": "s. 7, Ansiotuloverotus",
-          "excerpt": "Kotitalousvähennys (−63 milj. €). Laskemme omavastuun 100 euroon. Yritykseltä ostetusta vähennyskelpoisesta työstä voi vähentää 40 prosenttia ja hoiva- ja hoitotyöstä 60 prosenttia."
-        }
-      ]
-    },
     {
       "title": "Listaamattomien osakeyhtiöiden osinkoverohuojennuksen muutos",
       "amount": "+304 milj. €",

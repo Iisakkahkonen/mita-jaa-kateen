@@ -651,6 +651,30 @@
       "url": "https://www.kela.fi/toimeentulotuki-ensisijaiset-tuet",
       "format": "html",
       "used_for": "Baseline: primary benefit requirement, including student loan as income for students"
+    },
+    {
+      "id": "liikenyt-vaihtoehtobudjetti-2027",
+      "title": "Vaihtoehtobudjetti 2027",
+      "publisher": "Liike Nyt",
+      "url": "https://www.liikenyt.fi/s/Liike-Nyt-Vaihtoehtobudjetti-2027",
+      "format": "pdf",
+      "used_for": "Liike Nyt 2027 plan"
+    },
+    {
+      "id": "he-113-2026",
+      "title": "Hallituksen esitys HE 113/2026 vp (kotitalousvähennyksen määräaikainen korottaminen 2026–2027)",
+      "publisher": "Eduskunta",
+      "url": "https://www.eduskunta.fi/pdf/HE+113/2026",
+      "format": "pdf",
+      "used_for": "Baseline and Vasemmistoliitto plan: 2027 temporary increase to kotitalousvähennys (40 % / 2 100 €) and pre-increase 35 % / 1 600 € rules"
+    },
+    {
+      "id": "vero-kotitalousvahennys-maara",
+      "title": "Kotitalousvähennyksen määrä ja omavastuu",
+      "publisher": "Verohallinto",
+      "url": "https://www.vero.fi/henkiloasiakkaat/vahennykset/kotitalousvahennys/kotitalousvahennyksen-maara/",
+      "format": "html",
+      "used_for": "Baseline: 2027 kotitalousvähennys percentages, maximums and self-share"
     }
   ]
 }

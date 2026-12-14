@@ -51,6 +51,7 @@ Two paths: a quick path on the main form and an optional "Tarkenna" section that
 | Bicycle benefit | Tarkenna | Employer bicycle benefit €/yr | 0 |
 | Long-term unemployed starting work | Tarkenna | Starting work in 2027 after ≥12 months unemployed | No |
 | Capital income | Tarkenna | Interest, rent, capital gains after deductions, €/yr (simple flat/scale model) | 0 |
+| Household deduction work | Tarkenna | Labour share (€/yr, incl. VAT) of ordinary household/renovation work and care/nursing work bought from a company | 0 |
 | Separate water & heating | Tarkenna | Separate water fee, separate heating + heating region (rest of Finland / East / North) | Included in rent/vastike |
 | Assets | Tarkenna | Deposits and investments, € total (for housing allowance asset test and toimeentulotuki) | 0 |
 | Car fuel | Tarkenna | Petrol, diesel, or petrol hybrid; litres/month | Household survey average for car-owning households |

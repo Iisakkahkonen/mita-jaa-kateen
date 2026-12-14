@@ -851,6 +851,34 @@
           "excerpt": "2.10. Lapsilisän etuoikeuttaminen toimeentulotuessa -95"
         }
       ]
+    },
+    {
+      "confidence": "exact",
+      "id": "household-deduction",
+      "title": "Kotitalousvähennyksen määräaikainen korotus perutaan (35 %, enintään 1 600 €)",
+      "category": "incomeTax",
+      "changes": {
+        "incomeTax": {
+          "householdDeduction": {
+            "rate": 0.35,
+            "careRate": 0.35,
+            "max": 1600
+          }
+        }
+      },
+      "note": "Peruu HE 113/2026:n määräaikaisen korotuksen vuosille 2026–2027: yritykseltä ostetun työn vähennysprosentti palaa 40 prosentista 35 prosenttiin ja enimmäismäärä 2 100 eurosta 1 600 euroon (omavastuu säilyy 150 eurossa).",
+      "sources": [
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "s. 5 (PDF), taulukko 2.1, 1.7",
+          "excerpt": "1.7. Perutaan kotitalousvähennyksen määräaikainen korottaminen +77"
+        },
+        {
+          "id": "he-113-2026",
+          "locator": "4.1.1 (s. 9)",
+          "excerpt": "Kotitalousvähennyksen enimmäismäärää korotettaisiin nykyisestä 1 600 eurosta 2 100 euroon. ... Vähennysprosenttia ennakkoperintärekisteriin merkitylle tuloveronalaista toimintaa harjoittavalle maksetusta työkorvauksesta korotettaisiin 35 prosentista 40 prosenttiin."
+        }
+      ]
     }
   ],
   "notCalculable": [
@@ -924,18 +952,6 @@
           "id": "vasemmisto-vaihtoehtobudjetti-2027",
           "locator": "s. 48 (PDF), Liite 3",
           "excerpt": "Eläketulon lisävero: Tuloraja, € 60 000 / 60 000 / 47 000; Veroprosentti 5,85"
-        }
-      ]
-    },
-    {
-      "title": "Kotitalousvähennyksen määräaikainen korotus perutaan",
-      "amount": "+77 milj. €",
-      "reason": "Laskuri ei vielä kysy kotitalousvähennykseen oikeuttavia ostoja.",
-      "sources": [
-        {
-          "id": "vasemmisto-vaihtoehtobudjetti-2027",
-          "locator": "s. 5 (PDF), taulukko 2.1, 1.7",
-          "excerpt": "1.7. Perutaan kotitalousvähennyksen määräaikainen korottaminen +77"
         }
       ]
     },

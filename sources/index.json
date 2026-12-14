@@ -8,6 +8,15 @@
     "sha256": "8368b691d8bcf55aa07ff797d3924a1561d0f8e5c75469d87f8bb9f20c8c24d7",
     "content_type": "application/pdf"
   },
+  "he-113-2026": {
+    "url": "https://www.eduskunta.fi/pdf/HE+113/2026",
+    "final_url": "https://api.eduskunta.fi/documents/fi/2A9585BC-B274-4885-9D60-C3AD64C71039.pdf",
+    "file": "files/he-113-2026.pdf",
+    "fetched_at": "2026-12-14T01:32:00.531Z",
+    "bytes": 1419627,
+    "sha256": "0c01bb962220fb4b8e5b156c20cfedba6a580e3656b04ad39edf9c70987bc025",
+    "content_type": "application/pdf"
+  },
   "he-116-2025": {
     "url": "https://www.eduskunta.fi/pdf/HE+116/2025",
     "final_url": "https://api.eduskunta.fi/documents/fi/5EE4E9B8-6919-C3E4-87A9-9971B1F00000.pdf",
@@ -222,6 +231,15 @@
     "fetched_at": "2026-12-13T23:53:47.966Z",
     "bytes": 5147861,
     "sha256": "5007ecce6ec94ec14d227a0841f29541fb621979f0c1939e97f15bb8d3ea6064",
+    "content_type": "application/pdf"
+  },
+  "liikenyt-vaihtoehtobudjetti-2027": {
+    "url": "https://www.liikenyt.fi/s/Liike-Nyt-Vaihtoehtobudjetti-2027",
+    "final_url": "https://static1.squarespace.com/static/689db994cb0098770df1eeb5/t/6b0590bec2ce3c174d79fdd1/1795526878404/Liike+Nyt+Vaihtoehtobudjetti+2027",
+    "file": "files/liikenyt-vaihtoehtobudjetti-2027.pdf",
+    "fetched_at": "2026-12-14T01:31:59.410Z",
+    "bytes": 482160,
+    "sha256": "bd88aa3b0296d4ca02e6bd0d23fc8ce3d3f2c05b9f0234eae84f345ccc4fb4bb",
     "content_type": "application/pdf"
   },
   "sdp-laskelmia-2027": {
@@ -641,6 +659,15 @@
     "fetched_at": "2026-12-13T23:53:44.904Z",
     "bytes": 151016,
     "sha256": "29efee1d2196d6fe9e6cad97137ba92be73efba94d84a27e5f302fa5f377aec2",
+    "content_type": "text/html; charset=utf-8"
+  },
+  "vero-kotitalousvahennys-maara": {
+    "url": "https://www.vero.fi/henkiloasiakkaat/vahennykset/kotitalousvahennys/kotitalousvahennyksen-maara/",
+    "final_url": "https://www.vero.fi/henkiloasiakkaat/vahennykset/kotitalousvahennys/kotitalousvahennyksen-maara/",
+    "file": "files/vero-kotitalousvahennys-maara.html",
+    "fetched_at": "2026-12-14T01:32:00.686Z",
+    "bytes": 118806,
+    "sha256": "01e680785d115558f26ca2c4742a2fbde3e19fb4d2634149fef90f3f5feac794",
     "content_type": "text/html; charset=utf-8"
   },
   "vero-kunta-seurakunta-2027": {

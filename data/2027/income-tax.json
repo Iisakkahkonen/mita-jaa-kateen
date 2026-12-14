@@ -278,6 +278,21 @@
         "excerpt": "Eläkevakuutusmaksua lasketaan siitä alkaen, kun verovelvollinen täyttää 17 vuotta ... kunnes 1957 tai tätä aikaisemmin syntynyt verovelvollinen täyttää 68 vuotta, 1958–1961 syntynyt ... 69 vuotta ja 1962 tai sen jälkeen syntynyt ... 70 vuotta. · Työttömyysvakuutusmaksuksi lasketaan 0,74 prosenttia 18–64-vuotiaalle · Päivärahamaksu lasketaan 16–68-vuotiaalle. · Yleisradioveroa suorittavat ... henkilöt, jotka viimeistään verovuoden aikana ovat täyttäneet 18 vuotta."
       },
       "note": "Kesken vuoden ikärajan täyttävän maksut lasketaan päätöksessä kuukausittain. Laskuri pyöristää koko vuoteen: maksu peritään koko vuodelta, jos ikä vuoden aikana on rajojen sisällä."
+    },
+    "householdDeduction": {
+      "value": {
+        "rate": 0.4,
+        "careRate": 0.4,
+        "max": 2100,
+        "selfShare": 150
+      },
+      "unit": "rates as fractions of work bought from a company (incl. VAT); max and selfShare €/year",
+      "source": {
+        "id": "he-113-2026",
+        "locator": "Esityksen pääasiallinen sisältö (s. 1) ja 4.1.1 (s. 9)",
+        "excerpt": "kotitalousvähennyksen enimmäismäärää korotettaisiin 2 100 euroon vuosina 2026 ja 2027. ... Työkorvauksen osalta vähennysprosentti korotettaisiin 40 prosenttiin ... Kotitalousvähennyksen enimmäismäärää korotettaisiin nykyisestä 1 600 eurosta 2 100 euroon. ... Vähennysprosenttia ennakkoperintärekisteriin merkitylle tuloveronalaista toimintaa harjoittavalle maksetusta työkorvauksesta korotettaisiin 35 prosentista 40 prosenttiin."
+      },
+      "note": "Omavastuu on 150 €/vuosi (vero-kotitalousvahennys-maara). Laskuri käsittelee yritykseltä ostettua tavanomaista kotitalous-, kunnostus-, perusparannus- sekä hoiva- ja hoitotyötä; öljylämmityksestä luopumisen erillistä korotettua vähennystä (60 %, enintään 3 500 €) tai oman työntekijän palkkaamista ei kysytä. Vähennys tehdään verosta TVL 127 c §:n mukaisesti ensisijaisesti valtion tuloverosta (ansio- ja pääomatuloverojen suhteessa) ja ylittäviltä osin kunnallis-, sairaanhoito- ja kirkollisverosta."
     }
   }
 }

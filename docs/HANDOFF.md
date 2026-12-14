@@ -66,10 +66,15 @@ Live at https://iisakkahkonen.github.io/mita-jaa-kateen/ (GitHub Pages, deployed
   - Moved Vasemmistoliitto (`toimeentulotuki-perusosa`, `toimeentulotuki-ansiotulovahennys`, `toimeentulotuki-lapsilisa`) and Vihreät (`toimeentulotuki-leikkausten-peruminen`, `toimeentulotuki-lapsilisa`) measures from `outOfScope` into `measures[]` (confirmed SDP and Keskusta have none in their 2027 alternative budgets or VaVM 39/2026 dissents).
   - Updated UI (`site/index.html`, `site/js/app.js`, `site/js/ui.js`, `site/menetelma.html`), docs, `CHANGELOG.md`, tests, and verified in browser.
 
+- Implemented **Liike Nyt** (`plans/liike-nyt.json`) from their official 2027 alternative budget (`tyottomyysturva-suojaosa-500` exact measure + company-level corporate tax/VAT/investment tax & YEL `outOfScope` items). All 5 opposition parliamentary groups (Keskusta, Liike Nyt, SDP, Vasemmistoliitto, Vihreät) are now encoded.
+- Implemented **kotitalousvähennys** (household deduction) for 2027 baseline (`HE 113/2026`, `vero-kotitalousvahennys-maara`: 40%, 150 € self-share, 2 100 € max, TVL 127 c § tax credit order) and moved SDP's (`100 €` self-share, `60 %` care work) and Vasemmistoliitto's (`35 %`, `1 600 €` max reversal) measures from `outOfScope` into active `measures[]`.
+- Added self-hosted SVG favicon (`site/favicon.svg`), privacy-safe OpenGraph tags across all 4 HTML pages, and two-decimal euro formatting in `site/js/ui.js`.
+
 ## Not yet verified / next steps
 
-1. **Party review round & expert check** (spec build steps 9–10, before launch).
-2. Open policy/modelling decisions already explained to the owner:
-   - Helsinki max-cost estimates in `asumistuki` (interpreted measure, explained in note).
-   - Vihreät's index-freeze reversal budgeted at 151 M€ vs. Vasemmistoliitto's 361 M€ (currently applies full reversal and flags the gap).
-   - Mid-year `opintoetuuslaki` (1.8.2027) handled only where it changes amounts (+30 €/child from October 2027).
+1. **v2 features (optional before launch)**: pensions (`eläketulo` + eläketulon lisävero + eläkkeensaajan asumistuki), earnings-related unemployment (`ansiosidonnainen`), couples/household mode, or daycare fees.
+2. **Party review round & expert check** (spec build steps 9–10 — hold off until the owner requests it).
+3. Settled policy decisions (confirmed by owner):
+   - Helsinki max-cost estimates in `asumistuki` accepted (~1 € accuracy, marked *Tulkittu*).
+   - Vihreät's index-freeze reversal kept as full reversal with the 151 M€ vs 361 M€ gap noted.
+   - Mid-year `opintoetuuslaki` (1.8.2027) kept as-is (+30 €/child from Oct 2027, matching 2027 handout amounts).

@@ -158,3 +158,30 @@ test('capital income on the earned income scale plus municipal tax', () => {
   const r = incomeTax(p, { capitalIncome: 30000, municipalRate: 0.07 });
   assert.ok(Math.abs(line(r, 'capitalTax') - (scaleTax(p2027.stateScale, 30000) + 2100)) < 0.01);
 });
+
+test('household deduction (kotitalousvähennys): Vero 2027 examples, party changes, and tax cap', () => {
+  const base = { wage: 50000, municipalRate: 0.075 };
+  const noWork = incomeTax(p2027, base);
+  // Vero example 1: 600 € work -> 600 * 40% - 150 = 90 €
+  const small = incomeTax(p2027, { ...base, householdWork: 600 });
+  assert.equal(small.detail.householdDeduction, 90);
+  assert.ok(Math.abs((noWork.total - small.total) - 90) < 0.01);
+  // Vero example 2: 8 000 € renovation -> 8000 * 40% - 150 = 3050, capped at 2 100 €
+  const capped = incomeTax(p2027, { ...base, householdWork: 8000 });
+  assert.equal(capped.detail.householdDeduction, 2100);
+  assert.ok(Math.abs((noWork.total - capped.total) - 2100) < 0.01);
+  // Vasemmistoliitto reversal: 35 % and 1 600 € cap
+  const vas = incomeTax(merge(p2027, { householdDeduction: { rate: 0.35, careRate: 0.35, max: 1600 } }), { ...base, householdWork: 8000 });
+  assert.equal(vas.detail.householdDeduction, 1600);
+  assert.ok(Math.abs((vas.total - capped.total) - 500) < 0.01);
+  // SDP: 100 € self-share, 60 % on care work
+  const sdp = incomeTax(merge(p2027, { householdDeduction: { selfShare: 100, rate: 0.4, careRate: 0.6 } }), { ...base, householdCareWork: 2000 });
+  const baseCare = incomeTax(p2027, { ...base, householdCareWork: 2000 });
+  assert.equal(baseCare.detail.householdDeduction, 650); // 2000 * 0.4 - 150
+  assert.equal(sdp.detail.householdDeduction, 1100); // 2000 * 0.6 - 100
+  assert.ok(Math.abs((baseCare.total - sdp.total) - 450) < 0.01);
+  // Low income with no state/local tax: cannot make tax negative
+  const low = incomeTax(p2027, { wage: 5000, municipalRate: 0.075, householdWork: 5000 });
+  const lowBase = incomeTax(p2027, { wage: 5000, municipalRate: 0.075 });
+  assert.equal(low.total, lowBase.total);
+});

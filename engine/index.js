@@ -69,6 +69,8 @@ export function resolveInput(input, model) {
     longTermUnemployedStartingWork: Boolean(input.longTermUnemployedStartingWork),
     children,
     soleGuardianChildren: input.singleParent ? children : 0,
+    householdWork: pos(input.householdWork),
+    householdCareWork: pos(input.householdCareWork),
     taxableBenefits: 0,
   };
   // Fringe benefits count as wages in Kela's income tests at their taxable value.

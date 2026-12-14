@@ -69,6 +69,8 @@ function readForm() {
     unemploymentFundFee: num('unemploymentFundFee') ?? 0,
     bikeBenefit: num('bikeBenefit') ?? 0,
     capitalIncome: num('capitalIncome') ?? 0,
+    householdWork: num('householdWork') ?? 0,
+    householdCareWork: num('householdCareWork') ?? 0,
     longTermUnemployedStartingWork: data.get('longTermUnemployedStartingWork') === 'on',
     childrenUnder3: num('childrenUnder3') ?? 0,
     children10to17: num('children10to17') ?? 0,
@@ -403,6 +405,9 @@ function baselineSection(r) {
   }
   table.append(el('tr', { class: 'total' }, el('th', { scope: 'row' }, 'Yhteensä'), el('td', {}, eurPlain(tax.total)), el('td')));
   section.append(el('details', {}, el('summary', {}, 'Näin verot muodostuvat'), table,
+    tax.detail.householdDeduction
+      ? el('p', { class: 'muted small' }, `Kotitalousvähennys vähentää veroja enintään ${money(tax.detail.householdDeduction)} vuodessa (TVL 127 c §).`)
+      : null,
     el('p', { class: 'muted small' }, `Kunnallisvero ${pct(r.municipality.municipalRate)} (${r.municipality.name})${r.person.churchRate ? `, kirkollisvero ${pct(r.person.churchRate)}` : ''}.`)));
   const vat = r.baseline.consumption.vat;
   section.append(el('p', {}, `Arvonlisäveroa maksat ostoksissasi arviolta ${eurPlain(vat)} vuodessa niissä tuoteryhmissä, joihin jokin puolue esittää muutoksia${r.household.fuel ? ' (polttoaine mukaan lukien)' : ''}.`));
