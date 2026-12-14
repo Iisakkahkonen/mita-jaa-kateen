@@ -1,0 +1,157 @@
+{
+  "id": "sdp",
+  "party": "Suomen Sosialidemokraattinen Puolue",
+  "document": {
+    "title": "SDP:n vaihtoehtobudjetti 2027",
+    "source": "sdp-vaihtoehtobudjetti-2027"
+  },
+  "supplementary": [
+    { "title": "Vastalause 1 (sd) valtiovarainvaliokunnan mietintöön VaVM 28/2026", "source": "vavm-28-2026" }
+  ],
+  "measures": [
+    {
+      "id": "state-scale",
+      "title": "Valtion tuloveroasteikko: veroprosentit −0,07 prosenttiyksikköä 90 000 euroon asti, sen yli 39,50 % (solidaarisuusvero)",
+      "category": "incomeTax",
+      "confidence": "interpreted",
+      "changes": {
+        "incomeTax": {
+          "stateScale": [
+            { "from": 0, "taxAtFrom": 0, "rate": 0.1257 },
+            { "from": 22700, "taxAtFrom": 2853.39, "rate": 0.1893 },
+            { "from": 33600, "taxAtFrom": 4916.76, "rate": 0.3018 },
+            { "from": 41400, "taxAtFrom": 7270.80, "rate": 0.3318 },
+            { "from": 53800, "taxAtFrom": 11385.12, "rate": 0.3743 },
+            { "from": 90000, "taxAtFrom": 24934.78, "rate": 0.395 }
+          ]
+        }
+      },
+      "sources": [
+        { "id": "sdp-vaihtoehtobudjetti-2027", "locator": "s. 7, Ansiotuloverotus", "excerpt": "Pieni- ja keskituloisten ansiotuloverotuksen keventäminen −100 ... Solidaarisuusvero: 2 prosenttiyksikön lisävero 90 000 euroa ylittävästä vuotuisesta ansiotulosta +147" },
+        { "id": "vavm-28-2026", "locator": "s. 31–32 (PDF), Vastalause 1, perustelut ja tuloveroasteikko", "excerpt": "esitämme valtion tuloveroasteikon veroprosentteihin 0,07 prosenttiyksikön alennusta ensimmäisten 90 000 euron verotettavan ansiotulon osalta. Rajan ylittävään verotettavan ansiotulon osaan sovelletaan 39,50 prosentin veroprosenttia ... 0 — 22 700 0 12,57 · 22 700 — 33 600 2 853,39 18,93 · 33 600 — 41 400 4 916,76 30,18 · 41 400 —53 800 7 270,80 33,18 · 53 800 —90 000 11 385,12 37,43 · 90 000 — 24 934,78 39,50" }
+      ],
+      "note": "Vaihtoehtobudjetti kertoo kevennyksen euromäärän (100 milj. €) mutta ei toteutustapaa. Asteikko on SDP:n vastalauseesta, joka toteuttaa sekä kevennyksen että solidaarisuusveron."
+    },
+    {
+      "id": "union-fees",
+      "title": "Ammattiliiton jäsenmaksu taas vähennyskelpoiseksi",
+      "category": "incomeTax",
+      "confidence": "exact",
+      "changes": { "incomeTax": { "unionFeeDeduction": { "deductible": true, "multiplier": 1 } } },
+      "sources": [
+        { "id": "sdp-vaihtoehtobudjetti-2027", "locator": "s. 7, Ansiotuloverotus", "excerpt": "Jäsenmaksujen verovähennys (−191 milj. €). Palautamme oikeuden vähentää työmarkkinajärjestöjen jäsenmaksut verotuksessa." },
+        { "id": "he-98-2025", "locator": "s. 7, 2.2", "excerpt": "nämä maksut saadaan vähentää täysimääräisinä eli palkkatulosta automaattisesti viran puolesta myönnettävä 750 euron tulonhankkimisvähennys ei rajoita näiden maksujen vähennysoikeutta" }
+      ],
+      "note": "Palauttaminen tarkoittaa ennen vuotta 2026 voimassa ollutta sääntöä."
+    },
+    {
+      "id": "work-income-deduction-raises",
+      "title": "Korotettu työtulovähennys nuorille, yli 65-vuotiaille ja pitkäaikaistyöttömyyden jälkeen työllistyville",
+      "category": "incomeTax",
+      "confidence": "interpreted",
+      "changes": {
+        "incomeTax": {
+          "workIncomeDeduction": {
+            "ageRaises": [
+              { "fromAge": 15, "toAge": 20, "amount": 600 },
+              { "fromAge": 20, "toAge": 23, "amount": 400 },
+              { "fromAge": 23, "toAge": 26, "amount": 200 },
+              { "fromAge": 65, "toAge": null, "amount": 1800 }
+            ],
+            "longTermUnemployedRaise": 600
+          }
+        }
+      },
+      "sources": [
+        { "id": "sdp-vaihtoehtobudjetti-2027", "locator": "s. 7, Ansiotuloverotus", "excerpt": "Korotettu työtulovähennys (−101 milj. €). Korotamme nuorten, pitkäaikaistyöttömien ja yli 65-vuotiaiden työtulovähennystä." },
+        { "id": "vavm-28-2026", "locator": "s. 35 (PDF), Vastalause 1, 125 §", "excerpt": "korotetaan 1 800 eurolla, jos verovelvollinen on täyttänyt 65 vuotta ennen verovuoden alkua ... 1) 600 eurolla, jos verovelvollinen on täyttänyt 15 mutta ei 20 vuotta ...; 2) 400 eurolla ... 20 mutta ei 23 ...; 3) 200 eurolla ... 23 mutta ei 26 vuotta ennen verovuoden alkua ... korotetaan lisäksi 600 eurolla, jos verovelvollinen on verovuonna aloittanut työsuhteen oltuaan välittömästi ennen työsuhteen alkamista vähintään 12 kuukautta yhdenjaksoisesti työttömänä työnhakijana." }
+      ],
+      "note": "Vaihtoehtobudjetti ei kerro korotusten suuruutta; ne ovat SDP:n vastalauseen lakitekstistä."
+    },
+    {
+      "id": "commuting",
+      "title": "Matkakuluvähennys: omavastuu 750 euroon, enimmäismäärä 8 400 euroon, oma auto 0,30 €/km",
+      "category": "incomeTax",
+      "confidence": "exact",
+      "changes": { "incomeTax": { "commutingDeduction": { "selfShare": 750, "max": 8400, "perKmOwnCar": 0.30 } } },
+      "sources": [
+        { "id": "sdp-vaihtoehtobudjetti-2027", "locator": "s. 7, Ansiotuloverotus", "excerpt": "Laskemme asunnon ja työpaikan välisten matkakulujen omavastuun 750 euroon ja nostamme vähennyksen enimmäismäärän 8 400 euroon. Kilometrikohtainen vähennys korotetaan 0,30 € tasolle." }
+      ],
+      "note": "SDP:n vastalause (VaVM 28/2026 s. 34) korottaisi kilometrikohtaista määrää 0,03 eurolla eli 0,31 euroon. Vaihtoehtobudjetti on ensisijainen lähde, joten käytetään 0,30 euroa."
+    }
+  ],
+  "notCalculable": [
+    {
+      "title": "Aikuiskoulutustuen ja työssäoloehdon lyhennyksen maksuvaikutuksen hyvitys ansiotuloverotuksessa",
+      "amount": "−100 milj. €",
+      "reason": "Budjetti ei kerro, millä verokeinolla hyvitys tehdään.",
+      "sources": [{ "id": "sdp-vaihtoehtobudjetti-2027", "locator": "s. 7, Ansiotuloverotus", "excerpt": "Alennamme ansiotuloverotusta sen verran kuin uuden aikuiskoulutustuen ja lyhyemmän työssäoloehdon rahoitus nostaa palkansaajien työttömyysvakuutusmaksuja." }]
+    },
+    {
+      "title": "Ensiasunnon ostajan määräaikainen asuntolainan korkovähennys",
+      "amount": "−15 milj. €",
+      "reason": "Vähennyksen suuruutta, kestoa tai ehtoja ei kerrota.",
+      "sources": [{ "id": "sdp-vaihtoehtobudjetti-2027", "locator": "s. 8", "excerpt": "Annamme ensiasunnon ostajille oikeuden vähentää asuntolainan korot verotuksessa määräajan." }]
+    },
+    {
+      "title": "Alkoholin etämyynnin rekisteröintivelvollisuus",
+      "amount": "+200 milj. €",
+      "reason": "Valvontatoimi; vaikutus yksittäisen ostajan hintoihin ei ole laskettavissa.",
+      "sources": [{ "id": "sdp-vaihtoehtobudjetti-2027", "locator": "s. 10, Kulutus, energia ja ympäristö", "excerpt": "Velvoitamme alkoholia etänä Suomeen myyvät yritykset rekisteröitymään." }]
+    }
+  ],
+  "companyLevel": [
+    {
+      "title": "Yhteisöverokanta säilyy 20 prosentissa (hallitus alentaisi sen 18 prosenttiin)",
+      "amount": "+841 milj. €",
+      "sources": [{ "id": "sdp-vaihtoehtobudjetti-2027", "locator": "s. 9, Yritysverotus", "excerpt": "Yhteisöverokannan säilyttäminen 20 prosentissa +841" }]
+    },
+    {
+      "title": "Muut yritysverotuksen muutokset (yrittäjävähennys, T&K-vähennys, arvonlisäverovelvollisuuden alaraja, ensimmäisen työntekijän verohyvitys)",
+      "amount": "yhteensä −80 milj. €",
+      "sources": [{ "id": "sdp-vaihtoehtobudjetti-2027", "locator": "s. 9, Yritysverotus", "excerpt": "Yrittäjävähennyksen säilyttäminen nykytasolla +13 · T&K-vähennyksen laajentaminen innovaatiotoimintaan −50 · Arvonlisäverovelvollisuuden alarajan nostaminen 30 000 euroon −30 · Mikroyrityksen 25 prosentin verohyvitys ensimmäisen työntekijän palkkakuluista −13" }]
+    },
+    {
+      "title": "Verovapaiden yhteisöjen 5 prosentin lähdevero, maankäytön muutosmaksu ja turpeen alemman verokannan poisto",
+      "amount": "+180 milj. €",
+      "sources": [{ "id": "sdp-vaihtoehtobudjetti-2027", "locator": "s. 8 ja 10", "excerpt": "Verovapaiden yhteisöjen 5 prosentin lähdevero +90 · Maankäytön muutosmaksu +60 · Turpeen alemman verokannan poistaminen +30" }]
+    }
+  ],
+  "outOfScope": [
+    {
+      "title": "Kotitalousvähennys: omavastuu 100 euroon, 40 % työstä ja 60 % hoiva- ja hoitotyöstä",
+      "amount": "−63 milj. €",
+      "reason": "Laskuri ei vielä kysy kotitalousvähennykseen oikeuttavia ostoja.",
+      "sources": [{ "id": "sdp-vaihtoehtobudjetti-2027", "locator": "s. 7, Ansiotuloverotus", "excerpt": "Kotitalousvähennys (−63 milj. €). Laskemme omavastuun 100 euroon. Yritykseltä ostetusta vähennyskelpoisesta työstä voi vähentää 40 prosenttia ja hoiva- ja hoitotyöstä 60 prosenttia." }]
+    },
+    {
+      "title": "Listaamattomien osakeyhtiöiden osinkoverohuojennuksen muutos",
+      "amount": "+304 milj. €",
+      "reason": "Koskee osakasyrittäjiä ja listaamattomien yhtiöiden omistajia; laskuri ei erittele osinkoja.",
+      "sources": [{ "id": "sdp-vaihtoehtobudjetti-2027", "locator": "s. 8, Omistamisen ja varallisuuden verotus", "excerpt": "Listaamattomien osakeyhtiöiden osinkoverohuojennuksen muutos valtiovarainministeriön mallilla +304" }]
+    },
+    {
+      "title": "Metsäverotuksen muutokset (metsälahjavähennys, metsävähennys, kuolinpesät)",
+      "amount": "+70 milj. €",
+      "reason": "Koskee metsänomistajia; laskuri ei kysy metsätuloja.",
+      "sources": [{ "id": "sdp-vaihtoehtobudjetti-2027", "locator": "s. 7–8", "excerpt": "Metsälahjavähennyksen poistaminen +31 · Metsävähennyksen korotuksen peruminen +23 · Metsätiloja koskevien kuolinpesien nopeampi purkaminen +16" }]
+    },
+    {
+      "title": "Lahjoitusvähennys ympäristö- ja luonnonsuojelujärjestöille",
+      "amount": "−3 milj. €",
+      "reason": "Laskuri ei kysy lahjoituksia.",
+      "sources": [{ "id": "sdp-vaihtoehtobudjetti-2027", "locator": "s. 8", "excerpt": "Laajennamme yksityishenkilöiden lahjoitusvähennyksen koskemaan ympäristö- ja luonnonsuojelujärjestöille annettuja lahjoituksia." }]
+    },
+    {
+      "title": "Kotihoidon tuki rajataan alle 24 kuukauden ikäisiin lapsiin ja sisarkorotukset poistetaan",
+      "amount": "+120 milj. €",
+      "reason": "Kotihoidon tuki ei kuulu laskurin ensimmäiseen versioon.",
+      "sources": [{ "id": "sdp-vaihtoehtobudjetti-2027", "locator": "s. 49, Menosäästöt", "excerpt": "Kotihoidon tuen rajaus alle 24 kk:n ikäisille ja sisarkorotusten poisto +120" }]
+    },
+    {
+      "title": "Sote-asiakasmaksujen kohtuullistaminen ja lääkärinpalkkioiden Kela-korvausten poisto",
+      "reason": "Palvelujen maksut ja korvaukset riippuvat palvelujen käytöstä; laskuri ei arvioi niitä.",
+      "sources": [{ "id": "sdp-vaihtoehtobudjetti-2027", "locator": "s. 49", "excerpt": "Soten asiakasmaksujen kohtuullistaminen −87,8 · Lääkärinpalkkioiden Kela-korvaukset +150" }]
+    }
+  ]
+}

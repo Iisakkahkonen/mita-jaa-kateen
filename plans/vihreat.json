@@ -1,0 +1,230 @@
+{
+  "id": "vihreat",
+  "party": "Vihreä liitto",
+  "document": {
+    "title": "Vihreiden vaihtoehtobudjetti 2027",
+    "source": "vihreat-vaihtoehtobudjetti-2027"
+  },
+  "supplementary": [
+    { "title": "Vastalause 2 (vihr) valtiovarainvaliokunnan mietintöön VaVM 28/2026", "source": "vavm-28-2026" }
+  ],
+  "measures": [
+    {
+      "id": "state-scale",
+      "title": "Valtion tuloveroasteikko: korkeammat verot yli 52 100 euron tuloille, uudet portaat 88 200 ja 150 000 eurosta",
+      "category": "incomeTax",
+      "confidence": "interpreted",
+      "changes": {
+        "incomeTax": {
+          "stateScale": [
+            { "from": 0, "taxAtFrom": 0, "rate": 0.1264 },
+            { "from": 22700, "taxAtFrom": 2869.28, "rate": 0.19 },
+            { "from": 33600, "taxAtFrom": 4940.28, "rate": 0.3025 },
+            { "from": 52100, "taxAtFrom": 10536.53, "rate": 0.34 },
+            { "from": 88200, "taxAtFrom": 22810.53, "rate": 0.4175 },
+            { "from": 150000, "taxAtFrom": 48612.03, "rate": 0.4425 }
+          ]
+        }
+      },
+      "sources": [
+        { "id": "vihreat-vaihtoehtobudjetti-2027", "locator": "s. 25 (PDF), Kannustava ja fiksu verotus", "excerpt": "Ansiotuloveron kevennysten kohdistaminen pieni- ja keskituloisille" },
+        { "id": "vavm-28-2026", "locator": "s. 40–41 (PDF), Vastalause 2, tuloveroasteikko", "excerpt": "0 0 12,64 · 22 700 2 869,28 19 · 33 600 4 940,28 30,25 · 52 100 10 536,53 34,00 · 88 200 22 810,53 41,75 · 150 000 48 612,03 44,25" }
+      ],
+      "note": "Vaihtoehtobudjetti ei kerro asteikkoa eikä euromäärää. Asteikko on Vihreiden vastalauseesta. Vastalause poistaa vertailutason porrasrajan 41 400 euroa ja 53 800 euroa ja käyttää niiden sijaan rajaa 52 100 euroa."
+    },
+    {
+      "id": "work-income-deduction",
+      "title": "Työtulovähennys: enimmäismäärä 3 925 euroon, pienenee nopeammin keskisuurista tuloista alkaen",
+      "category": "incomeTax",
+      "confidence": "interpreted",
+      "changes": {
+        "incomeTax": {
+          "workIncomeDeduction": {
+            "max": 3925,
+            "phaseOut": [
+              { "from": 38000, "to": 42550, "rate": 0.0222 },
+              { "from": 42550, "to": null, "rate": 0.036 }
+            ]
+          }
+        }
+      },
+      "sources": [
+        { "id": "vavm-28-2026", "locator": "s. 42 (PDF), Vastalause 2, 125 §", "excerpt": "Vähennyksen enimmäismäärä on kuitenkin 3 925 euroa. Verovelvollisen puhtaan ansiotulon ylittäessä 38 000 euroa vähennyksen määrä pienenee 2,22 prosentilla puhtaan ansiotulon 38 000 euroa ylittävältä osalta puhtaan ansiotulon 58 250 euroon saakka. Vähennyksen määrä ei pienene puhtaan ansiotulon 58 250 euroa ylittävältä osalta. ... Siltä osin kuin verovelvollisen puhdas ansiotulo ylittää 42 550 euroa, vähennyksen määrä kuitenkin pienenee 3,6 prosentilla ylittävältä osalta." }
+      ],
+      "note": "Lakiteksti on kaksitulkintainen. Tässä luetaan viimeinen virke poikkeukseksi: 42 550 euroa ylittävältä osalta vähennys pienenee 3,6 % (2,22 %:n sijaan), eikä pieneneminen lopu 58 250 euroon. Rakenne vastaa Vasemmiston mallia, jossa sama 42 550 euron raja ja 2,22 %. Toinen mahdollinen luenta on, että 3,6 % tulee 2,22 %:n lisäksi; se pienentäisi vähennystä enemmän 42 550–58 250 euron tuloilla."
+    },
+    {
+      "id": "union-fees",
+      "title": "Ammattiliiton jäsenmaksu taas vähennyskelpoiseksi",
+      "category": "incomeTax",
+      "confidence": "exact",
+      "changes": { "incomeTax": { "unionFeeDeduction": { "deductible": true, "multiplier": 1 } } },
+      "sources": [
+        { "id": "vihreat-vaihtoehtobudjetti-2027", "locator": "s. 14 (PDF), Veromuutokset", "excerpt": "Työmarkkinajärjestöjen jäsenmaksujen verovähennysoikeuden säilyttäminen -191 milj. €" },
+        { "id": "vavm-28-2026", "locator": "s. 39 (PDF), Vastalause 2", "excerpt": "Työmarkkinajärjestöjen verovähennysoikeus tulee palauttaa" }
+      ],
+      "note": "Palauttaminen tarkoittaa ennen vuotta 2026 voimassa ollutta sääntöä (HE 98/2025 s. 7)."
+    },
+    {
+      "id": "bike-benefit",
+      "title": "Työsuhdepolkupyörä taas verovapaaksi 1 200 euroon asti",
+      "category": "incomeTax",
+      "confidence": "exact",
+      "changes": { "incomeTax": { "bikeBenefitTaxFree": { "max": 1200 } } },
+      "sources": [
+        { "id": "vihreat-vaihtoehtobudjetti-2027", "locator": "s. 7 (PDF), Veromuutokset: Kestävän liikenteen mahdollisuudet", "excerpt": "Työsuhdepolkupyörien verovapauden säilyttäminen -50 milj. €" },
+        { "id": "he-98-2025", "locator": "s. 11, 2.4", "excerpt": "työnantajan työntekijälleen antama enintään 1 200 euron arvoinen polkupyöräetu on verovapaata tuloa" }
+      ]
+    },
+    {
+      "id": "vat-ten-percent",
+      "title": "Lääkkeet, kulttuuri- ja liikuntapalvelut, kuukautis- ja inkontinenssisuojat, vaipat ja korjauspalvelut 10 prosentin kantaan",
+      "category": "vat",
+      "confidence": "interpreted",
+      "changes": {
+        "consumption": {
+          "vatGroupRates": { "medicines": 0.10, "cultureSport": 0.10, "hygieneProducts": 0.10, "repairs": 0.10 }
+        }
+      },
+      "sources": [
+        { "id": "vihreat-vaihtoehtobudjetti-2027", "locator": "s. 15 (PDF), Veromuutokset", "excerpt": "Lasketaan lääkkeet, kulttuuri- ja liikuntapalvelut, kuukautissuojat, inkontinenssisuojat, lasten vaipat ja korjauspalvelut 10 % alv-kantaan. Säilytetään lisäksi 14 %-kanta. -27 milj. €" }
+      ],
+      "note": "Tulkinta: korjauspalveluiksi luetaan vaatteiden ja kenkien korjaus, jotka kulutustutkimus erittelee. Muut korjaukset (esim. polkupyörät, kodinkoneet) eivät ole tutkimuksessa erikseen, joten niitä ei lasketa."
+    },
+    {
+      "id": "vat-fourteen",
+      "title": "Alennettu arvonlisäverokanta takaisin 14 prosenttiin (ruoka, ravintolat, majoitus, taksit)",
+      "category": "vat",
+      "confidence": "interpreted",
+      "changes": { "consumption": { "vatRates": { "reduced": 0.14 } } },
+      "sources": [
+        { "id": "vihreat-vaihtoehtobudjetti-2027", "locator": "s. 15 (PDF), Veromuutokset", "excerpt": "Säilytetään lisäksi 14 %-kanta." },
+        { "id": "vero-alv-kannat", "locator": "Arvonlisäverokantojen muutokset tiivistetysti", "excerpt": "1.1.2026 Alennettu 14 % alv-kanta laski 13,5 %:iin." }
+      ],
+      "note": "Tulkinta: koska kanta on jo 13,5 %, sen säilyttäminen 14 %:ssa tarkoittaa paluuta 14 %:iin kaikelle, mikä on alennetussa kannassa ja jota Vihreät ei siirrä muualle."
+    },
+    {
+      "id": "vat-books",
+      "title": "Kirjojen arvonlisävero nollaan",
+      "category": "vat",
+      "confidence": "exact",
+      "changes": { "consumption": { "vatGroupRates": { "books": 0 } } },
+      "sources": [
+        { "id": "vihreat-vaihtoehtobudjetti-2027", "locator": "s. 11 (PDF), Tarvittavat toimenpiteet", "excerpt": "Kirjallisuuden arvonlisäveron laskeminen nollaan -54 milj. €" }
+      ]
+    },
+    {
+      "id": "vat-public-transport",
+      "title": "Joukkoliikenteen arvonlisävero nollaan",
+      "category": "vat",
+      "confidence": "interpreted",
+      "changes": { "consumption": { "vatGroupRates": { "publicTransport": 0 } } },
+      "sources": [
+        { "id": "vihreat-vaihtoehtobudjetti-2027", "locator": "s. 7 (PDF), Veromuutokset: Kestävän liikenteen mahdollisuudet", "excerpt": "Joukkoliikenteen arvonlisäveron alentaminen nollaan -123 milj. €" }
+      ],
+      "note": "Tulkinta: joukkoliikenteeksi luetaan juna, metro, raitiovaunu ja linja-auto. Taksit, kotimaan lennot ja laivat pysyvät alennetussa kannassa."
+    },
+    {
+      "id": "fuel-tax",
+      "title": "Liikennepolttoaineiden veronalennukset perutaan (bensiini +2,7 snt/l, diesel +2,4 snt/l ennen arvonlisäveroa)",
+      "category": "fuelAndExcise",
+      "confidence": "interpreted",
+      "changes": { "consumption": { "fuelExcise": { "petrol": 0.027, "diesel": 0.024 } } },
+      "sources": [
+        { "id": "vihreat-vaihtoehtobudjetti-2027", "locator": "s. 7 (PDF), Veromuutokset: Kestävän liikenteen mahdollisuudet", "excerpt": "Fossiilisten tuontipolttoaineiden veronkevennysten peruminen +233 milj. €" },
+        { "id": "he-132-2025", "locator": "s. 1, esityksen pääasiallinen sisältö", "excerpt": "Valmisteveron alennus olisi bensiinille ja sitä korvaaville tuotteille yhteensä keskimäärin 2,7 senttiä litralta ja dieselille ja sitä korvaaville polttoaineille yhteensä keskimäärin 2,4 senttiä litralta." }
+      ],
+      "note": "Tulkinta: hallituksen liikennepolttoaineiden veronalennus on HE 132/2025 (hiilidioksidiveron perusteen alennus kahdessa vaiheessa 2026 ja 2027). Sen tuottovaikutus vuoden 2027 tasolla on 96 milj. €, kun Vihreiden luku on 233 milj. €. Loppuosaa ei voi kohdistaa mihinkään tiettyyn veroon, joten sitä ei lasketa."
+    },
+    {
+      "id": "distribution-obligation",
+      "title": "Jakeluvelvoite korotetaan (polttoaine kallistuu)",
+      "category": "fuelAndExcise",
+      "confidence": "interpreted",
+      "changes": { "consumption": { "fuelPumpPrice": { "petrol": 0.071, "diesel": 0.071 } } },
+      "sources": [
+        { "id": "vihreat-vaihtoehtobudjetti-2027", "locator": "s. 7 (PDF), Veromuutokset: Kestävän liikenteen mahdollisuudet", "excerpt": "Polttoaineen jakeluvelvoitteen korottaminen -55 milj. €" },
+        { "id": "he-121-2024", "locator": "s. 19, taulukko 1", "excerpt": "EUR / litra, diesel 2027: Aikaisempi laki 1,885 ... Hallitusohjelma 1,814 ... E10 bensiini 2027: Aikaisempi laki 1,899 ... Hallitusohjelma 1,828" }
+      ],
+      "note": "Tulkinta: Vihreät ei kerro tasoa. Sen −55 milj. €:n arvio on sama kuin Vasemmistoliiton arvio hallituksen jakeluvelvoitemuutosten perumiselle, joten oletetaan paluu aiemman lain tasoon. Hintavaikutus on hallituksen esityksen arvio: 0,071 €/l."
+    }
+  ],
+  "notCalculable": [
+    {
+      "title": "Lapsilisän yksinhuoltajakorotuksen korottaminen",
+      "amount": "58 milj. €",
+      "reason": "Korotuksen suuruutta euroina kuukaudessa ei kerrota.",
+      "sources": [{ "id": "vihreat-vaihtoehtobudjetti-2027", "locator": "s. 9 (PDF), Tarvittavat toimenpiteet", "excerpt": "Lapsilisän yksinhuoltajakorotuksen korottaminen 58 milj. €" }]
+    },
+    {
+      "title": "Opintorahan korotus ja kehittäminen",
+      "amount": "38,5 milj. €",
+      "reason": "Korotuksen suuruutta ei kerrota.",
+      "sources": [{ "id": "vihreat-vaihtoehtobudjetti-2027", "locator": "s. 24 (PDF)", "excerpt": "Opintorahan korotus ja kehittäminen 38,5" }]
+    },
+    {
+      "title": "Energiaveron indeksikorotus ja asettaminen indeksiin",
+      "amount": "+150 milj. €",
+      "reason": "Korotettavia verokantoja ja korotuksen suuruutta ei kerrota.",
+      "sources": [{ "id": "vihreat-vaihtoehtobudjetti-2027", "locator": "s. 23 (PDF)", "excerpt": "Energiaveron indeksikorotus ja asettaminen indeksiin 150" }]
+    },
+    {
+      "title": "Reilu lentovero",
+      "amount": "+250 milj. €",
+      "reason": "Veron määrää lentoa kohden ei kerrota.",
+      "sources": [{ "id": "vihreat-vaihtoehtobudjetti-2027", "locator": "s. 7 (PDF)", "excerpt": "Reilu lentovero +250 milj. €" }]
+    },
+    {
+      "title": "Suuripäästöisten autojen verokevennyksen peruminen",
+      "amount": "+80 milj. €",
+      "reason": "Laskuri ei vielä kysy auton ajoneuvoveroa, eikä budjetti kerro, mitä kevennystä tarkoitetaan.",
+      "sources": [{ "id": "vihreat-vaihtoehtobudjetti-2027", "locator": "s. 7 (PDF)", "excerpt": "Suuripäästöisten autojen verokevennyksen peruminen +80 milj. €" }]
+    },
+    {
+      "title": "Krääsäkaupan vero ja kierrätyspalveluiden arvonlisäveron laskeminen",
+      "reason": "Veron kohdetta ja verokantoja ei kerrota; toteutus budjettineutraali.",
+      "sources": [{ "id": "vihreat-vaihtoehtobudjetti-2027", "locator": "s. 23 (PDF)", "excerpt": "Krääsäkaupan vero ja kierrätyspalveluiden arvonlisäveron laskeminen, toteutus budjettineutraalisti" }]
+    },
+    {
+      "title": "Ruuhkamaksujen käyttöönotto",
+      "reason": "Maksujen tasoa tai alueita ei kerrota, eikä laskurin ensimmäinen versio käsittele kaupunkikohtaisia maksuja.",
+      "sources": [{ "id": "vihreat-vaihtoehtobudjetti-2027", "locator": "s. 7 (PDF)", "excerpt": "Ruuhkamaksujen käyttöönotto" }]
+    },
+    {
+      "title": "Energiaraha ja sähköautojen leasingtuki",
+      "amount": "20 milj. €",
+      "reason": "Tuen saajia ja määrää ei kerrota.",
+      "sources": [{ "id": "vihreat-vaihtoehtobudjetti-2027", "locator": "s. 23 (PDF)", "excerpt": "Energiarahan käyttöönotto ja sähköautojen leasingtuki sosiaalisen ilmastorahaston kautta 20" }]
+    }
+  ],
+  "companyLevel": [
+    {
+      "title": "Yhteisöveron kevennys perutaan",
+      "amount": "+841 milj. €",
+      "sources": [{ "id": "vihreat-vaihtoehtobudjetti-2027", "locator": "s. 25 (PDF)", "excerpt": "Yhteisöveron kevennyksen peruminen 841" }]
+    },
+    {
+      "title": "Ympäristö- ja luonnonvaraverot yrityksille (työkoneiden polttoaineet, puunpoltto, turve, kaivosvero, kaivosjätevero, maankäytön muutosmaksu, maa-ainesvero, pakkausvero, jätevero, vedenottovero)",
+      "amount": "yhteensä noin +1 000 milj. €",
+      "sources": [{ "id": "vihreat-vaihtoehtobudjetti-2027", "locator": "s. 23 (PDF)", "excerpt": "Työkoneiden polttoaineiden alennetun verokannan puolitus 200 · Puunpolton verotuen karsiminen 250 · Turpeen tukemisen leikkaus 84 · Kaivosveron korotus ja laajennus 150 · Kaivosjätteelle jätevero 100 · Maankäytön muutosmaksu 150 · Maa-ainesvero 50 · Saastuttavan pakkausmateriaalin vero 40 · Jäteveron laajentaminen ja jätteenpolton verottaminen 54 · Teollisen mittakaavan vedenottovero 40" }]
+    },
+    {
+      "title": "Arvonlisäverotuksen vähäisen toiminnan alarajan korottaminen 30 000 euroon",
+      "amount": "−35 milj. €",
+      "sources": [{ "id": "vihreat-vaihtoehtobudjetti-2027", "locator": "s. 15 (PDF)", "excerpt": "Vähäisen toiminnan alarajan korottaminen 30 000 euroon -35 milj. €" }]
+    }
+  ],
+  "outOfScope": [
+    {
+      "title": "Eläketulon lisäveron tuloraja 47 000 euroon",
+      "reason": "Eläketuloja ei vielä lasketa.",
+      "sources": [{ "id": "vavm-28-2026", "locator": "s. 42 (PDF), Vastalause 2, 124 §", "excerpt": "Luonnollisen henkilön on suoritettava eläketulon lisäveroa 5,85 prosenttia siltä osin kuin eläketulo vähennettynä eläketulovähennyksen määrällä ylittää 47 000 euroa." }]
+    },
+    {
+      "title": "Lapsilisä etuoikeutetuksi tuloksi toimeentulotuessa ja toimeentulotuen leikkausten peruminen",
+      "amount": "95 + 46 milj. €",
+      "reason": "Toimeentulotukea ei vielä lasketa.",
+      "sources": [{ "id": "vihreat-vaihtoehtobudjetti-2027", "locator": "s. 9 (PDF)", "excerpt": "Lapsilisän asettaminen etuoikeutetuksi tuloksi 95 milj. € ... Toimeentulotuen leikkausten peruminen 46 milj. €" }]
+    }
+  ]
+}
