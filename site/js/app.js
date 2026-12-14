@@ -36,10 +36,88 @@ const ctx = { sources, files: model.files, municipalities, toimeentulotukiHousin
 
 // --- Form setup -------------------------------------------------------------
 
-const muniSelect = document.getElementById('municipality');
-for (const m of [...municipalities.municipalities].sort((a, b) => a.name.localeCompare(b.name, 'fi'))) {
-  muniSelect.append(el('option', { value: m.name }, m.name));
+const muniInput = document.getElementById('municipality');
+const muniList = document.getElementById('municipality-list');
+const muniNames = [...municipalities.municipalities].map((m) => m.name).sort((a, b) => a.localeCompare(b, 'fi'));
+const muniByLower = new Map(muniNames.map((n) => [n.toLowerCase(), n]));
+
+let muniMatches = [];
+let muniActive = -1;
+
+function closeMuniList() {
+  muniList.hidden = true;
+  muniInput.setAttribute('aria-expanded', 'false');
+  muniInput.removeAttribute('aria-activedescendant');
+  muniActive = -1;
 }
+
+function selectMuni(name) {
+  muniInput.value = name;
+  closeMuniList();
+  updatePlaceholders();
+}
+
+function renderMuniList(query) {
+  const q = query.trim().toLowerCase();
+  const starts = q ? muniNames.filter((n) => n.toLowerCase().startsWith(q)) : muniNames;
+  const contains = q ? muniNames.filter((n) => !n.toLowerCase().startsWith(q) && n.toLowerCase().includes(q)) : [];
+  muniMatches = [...starts, ...contains].slice(0, 40);
+  muniActive = muniMatches.length === 1 ? 0 : -1;
+  muniList.replaceChildren();
+  if (!muniMatches.length) {
+    muniList.append(el('li', { class: 'empty', role: 'option', 'aria-disabled': 'true' }, 'Ei osumia'));
+  } else {
+    muniMatches.forEach((name, i) => {
+      const opt = el('li', {
+        id: `muni-opt-${i}`,
+        role: 'option',
+        'aria-selected': i === muniActive ? 'true' : 'false',
+      }, name);
+      opt.addEventListener('mousedown', (e) => { e.preventDefault(); selectMuni(name); });
+      muniList.append(opt);
+    });
+  }
+  muniList.hidden = false;
+  muniInput.setAttribute('aria-expanded', 'true');
+  if (muniActive >= 0) muniInput.setAttribute('aria-activedescendant', `muni-opt-${muniActive}`);
+  else muniInput.removeAttribute('aria-activedescendant');
+}
+
+function highlightMuni(idx) {
+  if (!muniMatches.length) return;
+  muniActive = (idx + muniMatches.length) % muniMatches.length;
+  for (let i = 0; i < muniList.children.length; i++) {
+    muniList.children[i].setAttribute('aria-selected', i === muniActive ? 'true' : 'false');
+  }
+  const activeEl = muniList.children[muniActive];
+  activeEl?.scrollIntoView({ block: 'nearest' });
+  muniInput.setAttribute('aria-activedescendant', activeEl.id);
+}
+
+muniInput.addEventListener('focus', () => renderMuniList(muniInput.value));
+muniInput.addEventListener('input', () => renderMuniList(muniInput.value));
+muniInput.addEventListener('blur', () => {
+  const exact = muniByLower.get(muniInput.value.trim().toLowerCase());
+  if (exact) muniInput.value = exact;
+  closeMuniList();
+});
+muniInput.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    if (muniList.hidden) renderMuniList(muniInput.value);
+    highlightMuni(muniActive + 1);
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    if (muniList.hidden) renderMuniList(muniInput.value);
+    highlightMuni(muniActive <= 0 ? muniMatches.length - 1 : muniActive - 1);
+  } else if (e.key === 'Enter' && !muniList.hidden && muniActive >= 0) {
+    e.preventDefault();
+    selectMuni(muniMatches[muniActive]);
+  } else if (e.key === 'Escape' && !muniList.hidden) {
+    e.preventDefault();
+    closeMuniList();
+  }
+});
 
 const spendingFields = document.getElementById('spending-fields');
 for (const [id, g] of Object.entries(spending.groups)) {
@@ -56,9 +134,10 @@ function readForm() {
     const v = data.get(name);
     return v === null || v === '' ? null : Number(v);
   };
+  const rawMuni = (data.get('municipality') || '').trim();
   const input = {
     wage: num('wage') ?? 0,
-    municipality: data.get('municipality') || '',
+    municipality: muniByLower.get(rawMuni.toLowerCase()) ?? rawMuni,
     church: data.get('church') || 'none',
     drives: data.get('drives') === 'yes',
     birthYear: num('birthYear') || undefined,
@@ -101,6 +180,7 @@ function readForm() {
 function validate(input) {
   if (!(input.wage >= 0) || form.wage.value === '') return 'Syötä bruttotulosi työstä (voi olla 0).';
   if (!input.municipality) return 'Valitse kotikunta.';
+  if (!muniByLower.has(input.municipality.toLowerCase())) return 'Valitse kotikunta luettelosta (esim. Helsinki).';
   if (input.birthYear && (input.birthYear < 1900 || input.birthYear > BASELINE_YEAR)) return 'Tarkista syntymävuosi.';
   for (const [name, label] of [['unemployedMonths', 'Työttömyyskuukausia'], ['studyMonths', 'Opiskelukuukausia']]) {
     const v = input[name];
@@ -433,7 +513,63 @@ function shareCard(r) {
   return card;
 }
 
-function render(r) {
+function exportCard(input, r) {
+  const payload = {
+    year: r.year,
+    input,
+    baseline: {
+      netIncome: r.baseline.netIncome,
+      benefitsTotal: r.baseline.benefits.total,
+      benefits: Object.fromEntries(r.baseline.benefits.lines.map((l) => [l.key, l.amount])),
+      taxTotal: r.baseline.incomeTax.total,
+      tax: Object.fromEntries(r.baseline.incomeTax.lines.map((l) => [l.key, l.amount])),
+      vatBaseline: r.baseline.consumption.vat,
+    },
+    plans: [...r.plans]
+      .sort((a, b) => a.party.localeCompare(b.party, 'fi'))
+      .map((p) => ({
+        id: p.id,
+        party: p.party,
+        total: p.total,
+        byCategory: p.byCategory,
+        interaction: p.interaction,
+        measures: p.measures
+          .filter((m) => Math.abs(m.total) >= 0.01)
+          .map((m) => ({ id: m.id, title: m.title, total: m.total })),
+      })),
+  };
+  const json = JSON.stringify(payload, null, 2);
+
+  const copyBtn = el('button', { type: 'button', class: 'secondary' }, 'Kopioi JSON');
+  const status = el('span', { class: 'muted small', 'aria-live': 'polite' });
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(json);
+      status.textContent = 'Kopioitu leikepöydälle.';
+    } catch {
+      status.textContent = 'Kopiointi epäonnistui — voit kopioida alla olevasta laatikosta.';
+    }
+  });
+
+  const dlBtn = el('button', { type: 'button', class: 'secondary' }, 'Lataa JSON');
+  dlBtn.addEventListener('click', () => {
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = el('a', { href: url, download: `mita-jaa-kateen-${r.year}.json` });
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  return el('section', { class: 'card export-card' },
+    el('details', {},
+      el('summary', {}, 'Vie laskelma testausta varten (JSON)'),
+      el('p', { class: 'muted small' }, 'Sisältää syöttämäsi tiedot sekä laskelman tulokset. Mitään ei lähetetä minnekään — tiedot pysyvät vain omalla laitteellasi.'),
+      el('div', { class: 'actions' }, copyBtn, dlBtn, status),
+      el('pre', { class: 'json-out' }, json),
+    ));
+}
+
+function render(input, r) {
   const intro = el('section', { class: 'card' },
     el('h2', {}, 'Puolueiden mallit'),
     el('p', {}, `Luku kertoo, paljonko enemmän (+) tai vähemmän (−) sinulle jäisi käteen vuodessa kunkin puolueen vaihtoehtobudjetilla kuin vuoden ${r.year} lailla. Puolueet ovat aakkosjärjestyksessä.`),
@@ -445,7 +581,7 @@ function render(r) {
     el('p', { class: 'big' }, `${eur(0)} vuodessa`),
     el('p', { class: 'muted small' }, `Hallituksen talousarvioesitys ${r.year} on laskelman vertailutaso, joten muutos siihen on nolla. Oppositiopuolueiden vaihtoehtobudjetit on laadittu samaa talousarviota vastaan.`));
   const cards = [...r.plans].sort((a, b) => a.party.localeCompare(b.party, 'fi')).map(planCard);
-  result.replaceChildren(baselineSection(r), intro, ...cards, government, shareCard(r));
+  result.replaceChildren(baselineSection(r), intro, ...cards, government, shareCard(r), exportCard(input, r));
   result.hidden = false;
 }
 
@@ -458,7 +594,7 @@ form.addEventListener('submit', (event) => {
   if (problem) return;
   saveInputs();
   try {
-    render(calculate(input, model));
+    render(input, calculate(input, model));
     result.scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (error) {
     formError.hidden = false;

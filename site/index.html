@@ -43,9 +43,12 @@
       <p class="hint">Palkka ennen veroja, mukaan lukien verotettavat luontoisedut (puhelin, auto, lounas). Työsuhdepolkupyörä kysytään erikseen.</p>
 
       <label for="municipality">Kotikunta</label>
-      <select id="municipality" name="municipality" required>
-        <option value="">Valitse kunta</option>
-      </select>
+      <div class="combobox">
+        <input id="municipality" name="municipality" type="text" autocomplete="off"
+          role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="municipality-list"
+          placeholder="Kirjoita kunta, esim. Helsinki" required>
+        <ul id="municipality-list" class="combobox-list" role="listbox" hidden></ul>
+      </div>
 
       <label for="church">Kirkkoon kuuluminen</label>
       <select id="church" name="church">

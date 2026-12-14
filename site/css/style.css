@@ -51,7 +51,7 @@ h2 { font-size: 1.2rem; margin: 0 0 .75rem; }
 label { display: block; font-weight: 600; margin: 1rem 0 .35rem; }
 label.inline { display: inline-flex; align-items: center; gap: .4rem; font-weight: 400; margin: 0 1.25rem 0 0; }
 
-input[type="number"], select {
+input[type="number"], input[type="text"], select {
   width: 100%;
   font: inherit;
   color: inherit;
@@ -86,6 +86,32 @@ button {
 .site-footer .wrap { padding-top: .6rem; padding-bottom: .6rem; }
 
 /* Form details */
+.combobox { position: relative; }
+.combobox-list {
+  position: absolute;
+  z-index: 20;
+  left: 0;
+  right: 0;
+  max-height: 14rem;
+  overflow-y: auto;
+  list-style: none;
+  margin: .25rem 0 0;
+  padding: .25rem 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .08);
+}
+.combobox-list li {
+  padding: .45rem .75rem;
+  cursor: pointer;
+}
+.combobox-list li:hover, .combobox-list li[aria-selected="true"] {
+  background: var(--bg);
+  color: var(--accent);
+  font-weight: 600;
+}
+.combobox-list li.empty { color: var(--muted); cursor: default; font-weight: 400; }
 .hint { color: var(--muted); font-size: .88rem; margin: .3rem 0 0; }
 .more { margin-top: 1.25rem; border-top: 1px solid var(--line); padding-top: .75rem; }
 .more summary, details > summary { cursor: pointer; font-weight: 600; color: var(--accent); }
@@ -141,7 +167,9 @@ table.scale { font-size: .85rem; }
 table.scale th { font-weight: 600; }
 table.scale td:nth-child(2) { text-align: left; }
 .share-card h3 { margin: 0 0 .35rem; font-size: 1.1rem; }
-.share-card button { margin-top: .8rem; }
+.share-card button, .export-card button { margin-top: .8rem; }
+.export-card details { margin-top: 0; }
+.json-out { max-height: 18rem; overflow: auto; margin-top: .8rem; }
 .share-box { margin-top: .8rem; }
 .share-preview { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
 a.button-link { display: inline-block; margin-top: .9rem; font-weight: 600; color: #fff; background: var(--accent); border-radius: 8px; padding: .6rem 1.2rem; text-decoration: none; }
