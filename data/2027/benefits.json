@@ -361,6 +361,30 @@
         "excerpt": "yksinasuva 591,56 ... yksinhuoltaja 680,29 ... 18 vuotta täyttänyt, asuu vanhempiensa kanssa 431,84 ... 10-17-v. lapsi ikäjärjestyksessä ensimmäinen 427,11 ... toinen 397,53 ... kolmas ja kukin seuraava 367,95 ... Alle 10-v. lapsi ikäjärjestyksessä ensimmäinen 384,51 ... toinen 354,94 ... kolmas ja kukin seuraava 325,36"
       },
       "note": "Perustoimeentulotuen perusosat on sidottu kansaneläkeindeksiin eikä niitä jäädytetty HE 75/2023:lla, joten indexFactors ei vaikuta niihin. Vuoden 2027 lailla 18 vuotta täyttäneiden 150 e/kk ansiotulovähennys on poistettu (HE 116/2025, 11 §) ja lapsilisä huomioidaan tulona. Asumismenojen kuntakohtaiset rajat tulevat asetuksesta VNA 765/2026 (data/2027/toimeentulotuki-housing.json); erillinen vesimaksu hyväksytään lisäksi enintään 30 e/kk henkilöä kohden (kela-toimeentulotuki-mihin-menoihin). 18 vuotta täyttäneen opiskelijan opintolaina 850 e/kk huomioidaan tulona opintotukikuukausilta (kela-toimeentulotuki-ensisijaiset-tuet; VaVM 39/2026 s. 205). Ahvenanmaalla on oma toimeentulotukilainsäädäntö."
+    },
+    "toimeentulotukiMonthly": {
+      "value": {
+        "monthly": true
+      },
+      "unit": "rule",
+      "source": {
+        "id": "kela-toimeentulotuki-tulot-ja-varat",
+        "locator": "Tulot ja varat",
+        "excerpt": "Kela ottaa tulot ja varat huomioon yleensä siltä ajanjaksolta, jolle tuki myönnetään. Kela myöntää toimeentulotuen yleensä kuukaudeksi kerrallaan."
+      },
+      "note": "Laskuri laskee tuen kuukausi kerrallaan ja laskee kuukausien tuet yhteen. Tulot kohdistetaan kuukausille: työttömyyden aikainen palkka työttömyyskuukausille ja muu palkka tasaisesti muille kuukausille, yleistuki, opintotuki ja asumistuki niille kuukausille, joilta ne maksetaan, sekä opintolaina tukikuukausille. Verot jaetaan kuukausille veronalaisten tulojen suhteessa. Säästöt otetaan huomioon talletukset ja sijoitukset -kentän kautta: ne pienentävät vuoden tukea euro eurosta. Työttömyyskuukausien oletetaan osuvan heti valmistumisen jälkeen, juuri ennen syksyllä alkavia opintoja tai muuten vuoden loppuun."
+    },
+    "toimeentulotukiStudents": {
+      "value": {
+        "summerSupport": true
+      },
+      "unit": "rule",
+      "source": {
+        "id": "kela-toimeentulotuki-voitko-saada",
+        "locator": "Opiskelijat: Kesäajan toimeentulo; Hae opintolaina ennen toimeentulotukea",
+        "excerpt": "Nostamatta olevat opintolainat huomioimme tulona myös kesäajalla. ... Jos et pysty opiskelemaan kesällä opintotuen turvin etkä saa aktiivisesta hakemisestasi huolimatta kesätöitä tai tule toimeen muilla tuloillasi ja varoillasi, voit hakea kesäksi toimeentulotukea. Päätoimisena opiskelijana sinun ei tarvitse näissä tilanteissa ilmoittautua työttömäksi työnhakijaksi työllisyyspalveluihin ja lakkauttaa opintojasi. Perusosaa ei myöskään tällöin alenneta."
+      },
+      "note": "Laskuri olettaa, että opiskelija on nostanut lukuvuoden opintolainan tukikuukausina, joten kesällä tuloksi ei lueta nostamatonta lainaa, ja että kesätöitä on haettu aktiivisesti. Jos opintotukikuukaudet ovat loppuneet kesken opintojen, Kela voi alentaa perusosaa, ellei opiskelija ilmoittaudu kokoaikatyön hakijaksi (kela-toimeentulotuki-voitko-saada). Laskuri ei alenna perusosaa, vaan mainitsee asiasta tuloksessa."
     }
   }
 }

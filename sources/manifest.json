@@ -638,6 +638,14 @@
       "used_for": "Baseline: how net income, benefits, child benefit and assets count in basic social assistance"
     },
     {
+      "id": "kela-toimeentulotuki-voitko-saada",
+      "title": "Toimeentulotuki – Voitko saada toimeentulotukea? (Opiskelijat)",
+      "publisher": "Kela",
+      "url": "https://www.kela.fi/toimeentulotuki-voitko-saada",
+      "format": "html",
+      "used_for": "Baseline: toimeentulotuki for students: student loan as income, summer months, reduced basic amount without study aid"
+    },
+    {
       "id": "kela-toimeentulotuki-mihin-menoihin",
       "title": "Toimeentulotuki – Mihin menoihin tukea voi saada?",
       "publisher": "Kela",

@@ -223,9 +223,10 @@ export default {
   'at.studentMonths': ({ months }) => `${months} mån. räknas som studietid, då du får bostadstillägg i stället för allmänt bostadsbidrag. Sommaren hör till studietiden när studierna fortsätter på hösten.`,
   'll.total': ({ monthly }) => `Barnbidrag ${monthly} per månad × 12. Barnbidraget är skattefritt.`,
   'tt.expenses': ({ basic, housing, name, max, capped, water, expenses }) => `Grunddel ${basic} per månad och godtagbara boendeutgifter ${housing} per månad (${name}, kommunens gräns ${max} per månad${capped ? ', utgifterna begränsade till gränsen' : ''}${water ? `, dessutom vattenavgift ${water} per månad` : ''}). Utgifterna är sammanlagt ${expenses} per månad.`,
-  'tt.income': ({ income, loan, deduction }) => `Som inkomst räknas ${income} per månad (nettolön, kapitalinkomster och primära förmåner som årsgenomsnitt${loan ? `, dessutom studielån ${loan} per månad` : ''}${deduction ? `, förvärvsinkomstavdrag −${deduction} per månad` : ''}).`,
+  'tt.income': ({ income, loan, deduction }) => `Som inkomst räknas i genomsnitt ${income} per månad (nettolön, kapitalinkomster och primära förmåner som årsgenomsnitt${loan ? `, dessutom studielån ${loan} per månad under stödmånaderna` : ''}${deduction ? `, förvärvsinkomstavdrag −${deduction} per månad` : ''}).`,
   'tt.assets': ({ amount }) => `Tillgängliga insättningar och placeringar minskar årets stöd med ${amount}.`,
-  'tt.total': ({ monthly, amount }) => `Det grundläggande utkomststödet är cirka ${monthly} per månad, alltså ${amount} per år. Stödet är skattefritt. Kalkylatorn frågar inte om separata utgifter för el, hemförsäkring eller hälsovård.`,
+  'tt.studentNoAid': ({ months }) => `${months} mån. av stödet infaller under studietid utan studiestöd. För sommaren kan man få stöd om man trots aktivt sökande inte får sommarjobb. Om stödmånaderna har tagit slut mitt i studierna kan FPA sänka grunddelen; kalkylatorn sänker den inte.`,
+  'tt.total': ({ monthly, amount, months }) => `${months === 12 ? `Det grundläggande utkomststödet är cirka ${monthly} per månad, alltså ${amount} per år.` : `Stödet räknas månad för månad, så som FPA beviljar det. Stöd fås för ${months} månader då dina inkomster är lägre än utgifterna, sammanlagt ${amount} per år.`} Stödet är skattefritt. Kalkylatorn frågar inte om separata utgifter för el, hemförsäkring eller hälsovård.`,
 
   'share.title': 'Dela resultatet',
   'share.text': 'Bilden som delas visar bara förändringen i euro per parti. Den innehåller aldrig något du har skrivit.',
@@ -321,6 +322,8 @@ export default {
     yleistukiEligibility: 'Väntetid, självrisktid och stödet för den som bor hos föräldrarna',
     studentUnemployment: 'Den studerandes rätt till arbetslöshetsförmån',
     studentHousing: 'Bostadstillägg och allmänt bostadsbidrag för studerande',
+    toimeentulotukiMonthly: 'Utkomststöd månad för månad',
+    toimeentulotukiStudents: 'Utkomststöd för studerande',
     opintorahaWithParents: 'Studiepenning för den som bor hos föräldrarna',
   },
 
@@ -358,7 +361,7 @@ export default {
     lapsilisaExempt: 'barnbidraget är förtursinkomst (minskar inte stödet)',
     waterMaxPerPerson: 'högsta vattenavgift per person, €/mån.',
     studentLoanPerMonth: 'studielån som räknas som inkomst under stödmånaderna, €/mån.',
-    waitingWeeks: 'väntetid, veckor', daysPerWeek: 'utbetalningsdagar per vecka', deductibleDays: 'självrisktid, arbetsdagar', minimumPaymentShareOfDaily: 'månadsraten betalas inte om den är under andelen av dagpenningen', parents: 'bor hos föräldrarna', floorShare: 'minsta andel av fullt stöd', incomeLimit: 'föräldrarnas inkomstgräns, €/mån.', blocked: 'ingen arbetslöshetsförmån under studier eller lov', autumnTermFromMonth: 'höstterminen börjar i månad', asumislisaExcludesAsumistuki: 'den som har rätt till bostadstillägg får inte allmänt bostadsbidrag', under20: 'under 20 år, €/mån.', from20: 'fyllda 20 år, €/mån.', raiseUnder20: 'förhöjning högst, under 20 år, €/mån.', raiseFrom20: 'förhöjning högst, fyllda 20 år, €/mån.', parentIncomeLimit: 'föräldrarnas inkomstgräns, €/år', parentIncomeStep: 'förhöjningen minskar för varje €', stepCut: 'förhöjningen minskar per steg', parentIncomeCutoff: 'ingen förhöjning när föräldrarnas inkomster överstiger €/år',
+    waitingWeeks: 'väntetid, veckor', daysPerWeek: 'utbetalningsdagar per vecka', deductibleDays: 'självrisktid, arbetsdagar', minimumPaymentShareOfDaily: 'månadsraten betalas inte om den är under andelen av dagpenningen', parents: 'bor hos föräldrarna', floorShare: 'minsta andel av fullt stöd', incomeLimit: 'föräldrarnas inkomstgräns, €/mån.', monthly: 'räknas månad för månad', summerSupport: 'stöd för sommaren utan studiestöd', blocked: 'ingen arbetslöshetsförmån under studier eller lov', autumnTermFromMonth: 'höstterminen börjar i månad', asumislisaExcludesAsumistuki: 'den som har rätt till bostadstillägg får inte allmänt bostadsbidrag', under20: 'under 20 år, €/mån.', from20: 'fyllda 20 år, €/mån.', raiseUnder20: 'förhöjning högst, under 20 år, €/mån.', raiseFrom20: 'förhöjning högst, fyllda 20 år, €/mån.', parentIncomeLimit: 'föräldrarnas inkomstgräns, €/år', parentIncomeStep: 'förhöjningen minskar för varje €', stepCut: 'förhöjningen minskar per steg', parentIncomeCutoff: 'ingen förhöjning när föräldrarnas inkomster överstiger €/år',
   },
   fieldLabelsIn: {
     ownShare: { rate: 'andel av inkomsterna över inkomstgränsen', perChild: 'tillägg per barn, €' },

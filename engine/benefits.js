@@ -61,6 +61,23 @@ export function studyPlan(s, autumnFrom = 9) {
   return { pattern: plans[pattern] ? pattern : 'none', studentMonths: plan.student, aidCalendar };
 }
 
+/** A 12-month calendar (index 0 = January) with amount in the given months (1–12). */
+function calendarOf(months, amountFor) {
+  const cal = Array(12).fill(0);
+  for (const m of months) cal[m - 1] = amountFor(m);
+  return cal;
+}
+
+/**
+ * The calendar months of unemployment. They fall outside studies: right after graduating
+ * in spring, or right before starting in the autumn; otherwise at the end of the year.
+ */
+export function unemploymentCalendar(plan, n) {
+  const free = range(1, 12).filter((m) => !plan.studentMonths.includes(m));
+  const k = Math.min(n, free.length);
+  return plan.pattern === 'untilSpring' ? free.slice(0, k) : free.slice(free.length - k);
+}
+
 /** Housing allowance municipality group: 'aland', a named group, or 'other'. */
 export function housingGroup(groups, municipality, aland) {
   if (aland) return 'aland';
@@ -87,7 +104,7 @@ export function yleistuki(p, s) {
   const asked = Math.min(12, Math.round(pos(s.unemployedMonths)));
   const months = Math.min(asked, available);
   const blockedMonths = asked - months;
-  const zero = (note) => ({ amount: 0, months, monthly: 0, paidMonths: 0, unpaidDays: 0, blockedMonths, note });
+  const zero = (note) => ({ amount: 0, months, monthly: 0, paidMonths: 0, unpaidDays: 0, blockedMonths, note, calendar: Array(12).fill(0), unemployedCalendar: unemploymentCalendar(plan, months) });
   if (!months) return zero(blockedMonths ? 'student' : undefined);
   if (s.age !== undefined && (s.age < y.ageFrom || s.age > y.ageTo)) return zero('age');
 
@@ -128,7 +145,17 @@ export function yleistuki(p, s) {
   const waiting = !continues && Boolean(s.noDegree) && !s.workCondition && plan.pattern !== 'untilSpring';
   const unpaidDays = continues ? 0 : e.deductibleDays + (waiting ? e.waitingWeeks * e.daysPerWeek : 0);
   const paidMonths = Math.max(0, months - unpaidDays / y.daysPerMonth);
+  // Month by month: the unpaid days fall in the first months of the spell.
+  const unemployedCalendar = unemploymentCalendar(plan, months);
+  let unpaidLeft = unpaidDays;
+  const calendar = calendarOf(unemployedCalendar, () => {
+    const unpaid = Math.min(unpaidLeft, y.daysPerMonth);
+    unpaidLeft -= unpaid;
+    return monthly * (1 - unpaid / y.daysPerMonth);
+  });
   return {
+    calendar,
+    unemployedCalendar,
     amount: cents(monthly * paidMonths),
     months,
     paidMonths: Math.round(paidMonths * 100) / 100,
@@ -162,7 +189,10 @@ export function opintotuki(p, s, group) {
   const o = p.opintotuki;
   const plan = studyPlan(s, p.studentUnemployment.autumnTermFromMonth);
   const aidMonths = plan.aidCalendar.length;
-  if (!aidMonths) return { opintoraha: 0, guardian: 0, asumislisa: 0, months: 0, studyMonths: 0, cancelled: 0, pattern: plan.pattern };
+  if (!aidMonths) {
+    const empty = Array(12).fill(0);
+    return { opintoraha: 0, guardian: 0, asumislisa: 0, months: 0, studyMonths: 0, cancelled: 0, pattern: plan.pattern, aidCalendar: [], calendar: empty, asumislisaCalendar: empty };
+  }
   // Annual income limit: fewer support months give a higher limit (Kela, vuositulorajat).
   const income = pos(s.wage) + pos(s.capitalIncome);
   const l = o.incomeLimits;
@@ -176,10 +206,9 @@ export function opintotuki(p, s, group) {
   const perMonth = withParents ? opintorahaWithParents(p.opintorahaWithParents, s.age, s.parentsIncome) : o.opintoraha;
   const raha = cents(perMonth * k) + o.opintorahaAddition;
   const guardianBase = s.children > 0 ? cents(o.guardianIncrease * k) : 0;
+  const guardianFor = (month) => guardianBase + (s.children > 1 && month >= o.guardianPerExtraChildFromMonth ? o.guardianPerExtraChild * (s.children - 1) : 0);
   let guardian = 0;
-  for (const month of months) {
-    guardian += guardianBase + (s.children > 1 && month >= o.guardianPerExtraChildFromMonth ? o.guardianPerExtraChild * (s.children - 1) : 0);
-  }
+  for (const month of months) guardian += guardianFor(month);
   // Asumislisä: rent only; not for a student living with their parent or their child (14 §).
   let lisa = 0;
   if (o.asumislisa.enabled && s.children === 0 && (h.type === 'rent' || h.type === 'rightOfOccupancy')) {
@@ -196,6 +225,9 @@ export function opintotuki(p, s, group) {
     monthlyOpintoraha: raha,
     monthlyAsumislisa: lisa,
     withParents,
+    aidCalendar: months,
+    calendar: calendarOf(months, (m) => raha + guardianFor(m)),
+    asumislisaCalendar: calendarOf(months, () => lisa),
     pattern: plan.pattern,
   };
 }
@@ -206,14 +238,14 @@ export function opintotuki(p, s, group) {
  * between terms and months whose aid is cancelled for income (laki yleisestä asumistuesta 8 §).
  */
 export function studentExcludedMonths(p, s) {
-  if (p.asumistuki.studentsEligible || !p.studentHousing.asumislisaExcludesAsumistuki) return 0;
+  if (p.asumistuki.studentsEligible || !p.studentHousing.asumislisaExcludesAsumistuki) return [];
   const h = s.housing;
   const entitled = p.opintotuki.asumislisa.enabled && s.children === 0 && (h.type === 'rent' || h.type === 'rightOfOccupancy');
-  if (!entitled) return 0;
+  if (!entitled) return [];
   const plan = studyPlan(s, p.studentUnemployment.autumnTermFromMonth);
-  if (!plan.aidCalendar.length) return 0;
+  if (!plan.aidCalendar.length) return [];
   const last = Math.max(...plan.aidCalendar);
-  return plan.studentMonths.filter((m) => m <= last).length;
+  return plan.studentMonths.filter((m) => m <= last);
 }
 
 /** Accepted monthly housing costs before the maximum. */
@@ -244,11 +276,13 @@ function housingCosts(a, k, s, persons, maxCost) {
 export function asumistuki(p, s, group, monthlyIncome, wageMonthly) {
   const a = p.asumistuki;
   const h = s.housing;
-  const none = (reason) => ({ amount: 0, months: 0, monthly: 0, reason });
+  const none = (reason) => ({ amount: 0, months: 0, monthly: 0, reason, calendar: Array(12).fill(0) });
   if (h.type === 'none' || h.type === 'parents') return none('housing');
   if ((h.type === 'ownerShare' || h.type === 'ownerHouse') && !a.owners.eligible) return none('owner');
 
-  const eligibleMonths = 12 - studentExcludedMonths(p, s);
+  const excluded = studentExcludedMonths(p, s);
+  const eligible = range(1, 12).filter((m) => !excluded.includes(m));
+  const eligibleMonths = eligible.length;
   if (!eligibleMonths) return none('student');
 
   const k = p.indexFactors.nationalPension;
@@ -273,7 +307,7 @@ export function asumistuki(p, s, group, monthlyIncome, wageMonthly) {
   const accepted = Math.min(housingCosts(a, k, s, persons, maxCost), maxCost);
   let monthly = cents(rate * pos(accepted - ownShare));
   if (monthly < a.minimumPayment) monthly = 0;
-  return { amount: cents(monthly * eligibleMonths), months: eligibleMonths, monthly, accepted: cents(accepted), maxCost, ownShare: cents(ownShare), income };
+  return { amount: cents(monthly * eligibleMonths), months: eligibleMonths, monthly, calendar: calendarOf(eligible, () => monthly), accepted: cents(accepted), maxCost, ownShare: cents(ownShare), income };
 }
 
 /** Lapsilisä, €/yr. */
@@ -334,39 +368,76 @@ export function toimeentulotuki(p, s, housingLimits, primaryBenefits, tax) {
   const acceptedHousing = cents(cappedHousing + water);
   const expenses = cents(basicAmount + acceptedHousing);
 
-  // Net monthly income: net wages + capital + taxable benefits + non-taxable benefits + mandatory student loan.
+  // Income month by month (Kela grants toimeentulotuki for one month at a time and counts the
+  // income of that month): net wages + capital + taxable benefits + non-taxable benefits + student loan.
   const grossWage = pos(s.wage);
   const grossCapital = pos(s.capitalIncome);
   const taxableBen = pos(primaryBenefits.taxable);
   const taxTotal = pos(tax.total);
-  const netTaxableMonthly = pos(grossWage + grossCapital + taxableBen - taxTotal) / 12;
+  const grossTaxable = grossWage + grossCapital + taxableBen;
+  // Taxes are shared over the months in proportion to taxable income.
+  const netShare = grossTaxable > 0 ? pos(grossTaxable - taxTotal) / grossTaxable : 0;
 
   // Earned income deduction (ansiotulovähennys, 11 §) applies only to net wages.
-  let earnedDeduction = 0;
-  if (grossWage > 0 && t.earnedIncomeDeduction > 0) {
+  let netWageAnnual = 0;
+  if (grossWage > 0) {
     const lineAmt = (key) => tax.lines.find((l) => l.key === key)?.amount ?? 0;
     const capitalTax = lineAmt('capitalTax');
     const earnedTax = pos(taxTotal - capitalTax);
     const wageDirect = lineAmt('pension') + lineAmt('unemployment') + lineAmt('dailyAllowance');
     const sharedEarnedTax = pos(earnedTax - wageDirect);
     const wageShare = grossWage / (grossWage + taxableBen);
-    const netWageMonthly = pos(grossWage - wageDirect - sharedEarnedTax * wageShare) / 12;
-    earnedDeduction = cents(Math.min(t.earnedIncomeDeduction, netWageMonthly));
+    netWageAnnual = pos(grossWage - wageDirect - sharedEarnedTax * wageShare);
   }
 
+  // Wages: those earned while unemployed fall in the unemployed months, the rest evenly in the others.
   const d = primaryBenefits.detail;
-  const nonTaxableAnnual = pos(d.asumistuki.amount) + pos(d.opintotuki.asumislisa)
-    + (t.lapsilisaExempt ? 0 : pos(d.lapsilisa.amount));
-  const studentLoanAnnual = t.studentLoanPerMonth * pos(d.opintotuki.months);
-  const studentLoan = cents(studentLoanAnnual / 12);
-  const incomeAnnual = pos(pos(grossWage + grossCapital + taxableBen - taxTotal) - earnedDeduction * 12 + nonTaxableAnnual + studentLoanAnnual);
-  const income = cents(incomeAnnual / 12);
+  const unemployed = d.yleistuki.unemployedCalendar ?? [];
+  const wageWhileUnemployed = Math.min(grossWage, pos(s.wageWhileUnemployed));
+  const wageFor = (m) => (unemployed.includes(m)
+    ? (unemployed.length ? wageWhileUnemployed / unemployed.length : 0)
+    : (12 - unemployed.length ? (grossWage - wageWhileUnemployed) / (12 - unemployed.length) : 0));
+  const zeros = Array(12).fill(0);
+  const ytCal = d.yleistuki.calendar ?? zeros;
+  const otCal = d.opintotuki.calendar ?? zeros;
+  const lisaCal = d.opintotuki.asumislisaCalendar ?? zeros;
+  const atCal = d.asumistuki.calendar ?? zeros;
+  const aidMonths = d.opintotuki.aidCalendar ?? [];
+  const lapsilisaMonthly = t.lapsilisaExempt ? 0 : pos(d.lapsilisa.amount) / 12;
 
-  const annualBeforeAssets = cents(pos(expenses * 12 - incomeAnnual));
+  const months = [];
+  for (let m = 1; m <= 12; m++) {
+    const wage = wageFor(m);
+    const taxableMonth = wage + grossCapital / 12 + ytCal[m - 1] + otCal[m - 1];
+    const netWage = grossWage > 0 ? netWageAnnual * (wage / grossWage) : 0;
+    const deduction = t.earnedIncomeDeduction > 0 ? Math.min(t.earnedIncomeDeduction, netWage) : 0;
+    const loan = aidMonths.includes(m) ? t.studentLoanPerMonth : 0;
+    const income = pos(taxableMonth * netShare - deduction + atCal[m - 1] + lisaCal[m - 1] + lapsilisaMonthly + loan);
+    months.push({ income, deduction, loan, support: pos(expenses - income) });
+  }
+  // Months of study without study aid: the summer between terms, or aid months used up.
+  const studentMonths = studyPlan(s, p.studentUnemployment.autumnTermFromMonth).studentMonths;
+  const studentNoAid = studentMonths.filter((m) => !aidMonths.includes(m));
+  if (p.toimeentulotukiStudents && !p.toimeentulotukiStudents.summerSupport) {
+    for (const m of studentNoAid) months[m - 1].support = 0;
+  }
+  // A yearly pool, if the monthly rule is switched off: income and expenses as yearly averages.
+  if (p.toimeentulotukiMonthly && !p.toimeentulotukiMonthly.monthly) {
+    const avg = months.reduce((acc, x) => acc + x.income, 0) / 12;
+    for (const x of months) x.support = pos(expenses - avg);
+  }
+  const sum = (key) => months.reduce((acc, x) => acc + x[key], 0);
+  const earnedDeduction = cents(sum('deduction') / 12);
+  const studentLoan = cents(sum('loan') / 12);
+  const income = cents(sum('income') / 12);
+
+  const annualBeforeAssets = cents(sum('support'));
   const assets = pos(s.assets);
   const assetsDeducted = cents(Math.min(annualBeforeAssets, assets));
   const amount = cents(pos(annualBeforeAssets - assets));
   const monthly = cents(amount / 12);
+  const supportMonths = months.filter((x) => x.support > 0.005).length;
+  const studentNoAidMonths = studentNoAid.filter((m) => months[m - 1].support > 0.005).length;
 
   return {
     amount,
@@ -381,6 +452,10 @@ export function toimeentulotuki(p, s, housingLimits, primaryBenefits, tax) {
     earnedDeduction,
     studentLoan,
     assetsDeducted,
+    supportMonths,
+    studentNoAidMonths,
+    studentLoanPerMonth: studentLoan ? t.studentLoanPerMonth : 0,
+    calendar: months.map((x) => cents(x.support)),
     reason: amount > 0 ? null : assetsDeducted > 0 ? 'assets' : 'income',
   };
 }

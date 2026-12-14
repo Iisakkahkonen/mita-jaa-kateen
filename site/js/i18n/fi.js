@@ -231,9 +231,10 @@ export default {
   'at.studentMonths': ({ months }) => `${months} kk lasketaan opiskeluajaksi, jolta saat asumislisää yleisen asumistuen sijaan. Kesä kuuluu opiskeluaikaan, kun opinnot jatkuvat syksyllä.`,
   'll.total': ({ monthly }) => `Lapsilisä ${monthly} kuukaudessa × 12. Lapsilisä on verotonta.`,
   'tt.expenses': ({ basic, housing, name, max, capped, water, expenses }) => `Perusosa ${basic} kuukaudessa ja hyväksyttävät asumismenot ${housing} kuukaudessa (${name}, kunnan raja ${max} kuukaudessa${capped ? ', menot rajattu kunnan rajaan' : ''}${water ? `, lisäksi vesimaksu ${water} kuukaudessa` : ''}). Menot ovat yhteensä ${expenses} kuukaudessa.`,
-  'tt.income': ({ income, loan, deduction }) => `Tuloiksi lasketaan ${income} kuukaudessa (nettopalkka, pääomatulot ja ensisijaiset etuudet vuoden keskiarvona${loan ? `, lisäksi opintolaina ${loan} kuukaudessa` : ''}${deduction ? `, ansiotulovähennys −${deduction} kuukaudessa` : ''}).`,
+  'tt.income': ({ income, loan, deduction }) => `Tuloiksi lasketaan keskimäärin ${income} kuukaudessa (nettopalkka, pääomatulot ja ensisijaiset etuudet vuoden keskiarvona${loan ? `, lisäksi opintolaina ${loan} kuukaudessa tukikuukausina` : ''}${deduction ? `, ansiotulovähennys −${deduction} kuukaudessa` : ''}).`,
   'tt.assets': ({ amount }) => `Käytettävissä olevat talletukset ja sijoitukset pienentävät vuoden tukea ${amount}.`,
-  'tt.total': ({ monthly, amount }) => `Perustoimeentulotuki on noin ${monthly} kuukaudessa eli ${amount} vuodessa. Tuki on verotonta. Laskuri ei kysy erillisiä sähkö-, kotivakuutus- tai terveydenhuoltomenoja.`,
+  'tt.studentNoAid': ({ months }) => `${months} kk tuesta osuu opiskeluaikaan ilman opintotukea. Kesäksi tukea voi saada, jos kesätöitä ei aktiivisesta hakemisesta huolimatta löydy. Jos opintotukikuukaudet ovat loppuneet kesken opintojen, Kela voi alentaa perusosaa; laskuri ei alenna sitä.`,
+  'tt.total': ({ monthly, amount, months }) => `${months === 12 ? `Perustoimeentulotuki on noin ${monthly} kuukaudessa eli ${amount} vuodessa.` : `Tuki lasketaan kuukausittain, kuten Kela sen myöntää. Tukea kertyy ${months} kuukaudelta, joina tulosi jäävät alle menojen, yhteensä ${amount} vuodessa.`} Tuki on verotonta. Laskuri ei kysy erillisiä sähkö-, kotivakuutus- tai terveydenhuoltomenoja.`,
 
   // Jakaminen ja vienti
   'share.title': 'Jaa tulos',
@@ -333,6 +334,8 @@ export default {
     yleistukiEligibility: 'Yleistuen odotusaika, omavastuu ja vanhempien luona asuvan tuki',
     studentUnemployment: 'Opiskelijan oikeus työttömyysetuuteen',
     studentHousing: 'Opiskelijan asumislisä ja yleinen asumistuki',
+    toimeentulotukiMonthly: 'Toimeentulotuki kuukausittain',
+    toimeentulotukiStudents: 'Opiskelijan toimeentulotuki',
     opintorahaWithParents: 'Vanhempien luona asuvan opintoraha',
   },
 
@@ -371,7 +374,7 @@ export default {
     lapsilisaExempt: 'lapsilisä etuoikeutettua tuloa (ei vähennä tukea)',
     waterMaxPerPerson: 'vesimaksun enimmäismäärä henkilöä kohden, €/kk',
     studentLoanPerMonth: 'tulona huomioitava opintolaina opintotukikuukausina, €/kk',
-    waitingWeeks: 'odotusaika, viikkoa', daysPerWeek: 'maksupäiviä viikossa', deductibleDays: 'omavastuuaika, työpäivää', minimumPaymentShareOfDaily: 'kuukausierää ei makseta, jos alle osuuden päivärahasta', parents: 'vanhempien luona asuva', floorShare: 'vähimmäisosuus täydestä tuesta', incomeLimit: 'vanhempien tuloraja, €/kk', blocked: 'ei työttömyysetuutta opintojen aikana eikä lomilla', autumnTermFromMonth: 'syyslukukausi alkaa kuukaudesta', asumislisaExcludesAsumistuki: 'asumislisään oikeutettu ei saa yleistä asumistukea', under20: 'alle 20-vuotias, €/kk', from20: '20 vuotta täyttänyt, €/kk', raiseUnder20: 'korotus enintään, alle 20-v., €/kk', raiseFrom20: 'korotus enintään, 20 v. täyttänyt, €/kk', parentIncomeLimit: 'vanhempien tuloraja, €/v', parentIncomeStep: 'korotus pienenee jokaista €', stepCut: 'korotus pienenee askelta kohden', parentIncomeCutoff: 'ei korotusta, kun vanhempien tulot yli €/v',
+    waitingWeeks: 'odotusaika, viikkoa', daysPerWeek: 'maksupäiviä viikossa', deductibleDays: 'omavastuuaika, työpäivää', minimumPaymentShareOfDaily: 'kuukausierää ei makseta, jos alle osuuden päivärahasta', parents: 'vanhempien luona asuva', floorShare: 'vähimmäisosuus täydestä tuesta', incomeLimit: 'vanhempien tuloraja, €/kk', monthly: 'lasketaan kuukausittain', summerSupport: 'kesäksi tukea ilman opintotukea', blocked: 'ei työttömyysetuutta opintojen aikana eikä lomilla', autumnTermFromMonth: 'syyslukukausi alkaa kuukaudesta', asumislisaExcludesAsumistuki: 'asumislisään oikeutettu ei saa yleistä asumistukea', under20: 'alle 20-vuotias, €/kk', from20: '20 vuotta täyttänyt, €/kk', raiseUnder20: 'korotus enintään, alle 20-v., €/kk', raiseFrom20: 'korotus enintään, 20 v. täyttänyt, €/kk', parentIncomeLimit: 'vanhempien tuloraja, €/v', parentIncomeStep: 'korotus pienenee jokaista €', stepCut: 'korotus pienenee askelta kohden', parentIncomeCutoff: 'ei korotusta, kun vanhempien tulot yli €/v',
   },
   // Kenttien nimet, joiden merkitys riippuu parametrista
   fieldLabelsIn: {

@@ -357,3 +357,45 @@ test('opintoraha living with parents: 43,15 € under 20, 90,85–204,42 € fro
   assert.equal(ot({ age: 22 }).asumislisa, 0);
   assert.equal(benefits(p, parentsHome({ study: 'allYear' })).detail.asumistuki.amount, 0);
 });
+
+// --- Toimeentulotuki month by month (Kela: granted for one month at a time) -------------------
+
+test('toimeentulotuki is computed per month: a spring graduate at their parents\' gets support only in the low-income months', () => {
+  const s = parentsHome({ municipality: 'Oulu', age: 22, study: 'untilSpring', aidMonths: null, unemployedMonths: 7 });
+  const ben = benefits(p, s);
+  const tt = toimeentulotuki(p, s, limits, ben, { total: 0, lines: [] });
+  // Spring: opintoraha 90,85 + loan 850 > 431,84, so nothing. June: 7 unpaid days, then 35 % yleistuki.
+  assert.equal(tt.calendar.slice(0, 5).every((x) => x === 0), true);
+  const june = 431.84 - 280.01 * (1 - 7 / 21.5);
+  near(tt.calendar[5], june, 0.02);
+  near(tt.calendar[6], 431.84 - 280.01, 0.02);
+  assert.equal(tt.supportMonths, 7);
+  near(tt.amount, june + 6 * (431.84 - 280.01), 0.1);
+});
+
+test('toimeentulotuki with the same income every month equals the old yearly average', () => {
+  const s = person({ municipality: 'Helsinki', unemployedMonths: 12, housing: { ...person().housing, rent: 750 } });
+  const ben = benefits(p, s);
+  const tt = toimeentulotuki(p, s, limits, ben, { total: 0, lines: [] });
+  near(tt.amount, 12 * (tt.expenses - tt.income), 0.1);
+  assert.equal(tt.supportMonths, 12);
+});
+
+test('toimeentulotuki: wages earned while unemployed are counted in the unemployed months only', () => {
+  const s = renter({ wage: 12000, unemployedMonths: 6, wageWhileUnemployed: 0 });
+  const tt = toimeentulotuki(p, s, limits, benefits(p, s), { total: 0, lines: [] });
+  // Working months: 2 000 €/kk wages, no support. Unemployed months (Jul–Dec): support.
+  assert.equal(tt.calendar.slice(0, 6).every((x) => x === 0), true);
+  assert.ok(tt.calendar[11] > 0);
+});
+
+test('toimeentulotuki for a student all year: support only in the summer, flagged as study time without aid', () => {
+  const s = renter({ municipality: 'Turku', wage: 0, study: 'allYear', aidMonths: null });
+  const tt = toimeentulotuki(p, s, limits, benefits(p, s), { total: 0, lines: [] });
+  // Term months: opintoraha + asumislisä + 850 loan cover the expenses. Summer: nothing else.
+  assert.deepEqual(tt.calendar.map((x) => x > 0), [false, false, false, false, false, true, true, true, false, false, false, false]);
+  near(tt.calendar[6], tt.expenses, 0.01);
+  assert.equal(tt.studentNoAidMonths, 3);
+  const noSummer = merge(p, { toimeentulotukiStudents: { summerSupport: false } });
+  assert.equal(toimeentulotuki(noSummer, s, limits, benefits(noSummer, s), { total: 0, lines: [] }).amount, 0);
+});

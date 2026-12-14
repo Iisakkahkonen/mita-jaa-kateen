@@ -224,9 +224,10 @@ export default {
   'at.studentMonths': ({ months }) => `${months} months count as study time, when you get the housing supplement instead of general housing allowance. The summer counts as study time when studies continue in the autumn.`,
   'll.total': ({ monthly }) => `Child benefit ${monthly} a month × 12. Child benefit is tax-free.`,
   'tt.expenses': ({ basic, housing, name, max, capped, water, expenses }) => `Basic amount ${basic} a month and accepted housing costs ${housing} a month (${name}, municipal limit ${max} a month${capped ? ', costs capped at the limit' : ''}${water ? `, plus a water charge of ${water} a month` : ''}). Expenses total ${expenses} a month.`,
-  'tt.income': ({ income, loan, deduction }) => `Income counted: ${income} a month (net pay, capital income and primary benefits as a yearly average${loan ? `, plus a student loan of ${loan} a month` : ''}${deduction ? `, earned income deduction −${deduction} a month` : ''}).`,
+  'tt.income': ({ income, loan, deduction }) => `Income counted: on average ${income} a month (net pay, capital income and primary benefits as a yearly average${loan ? `, plus a student loan of ${loan} a month in the aid months` : ''}${deduction ? `, earned income deduction −${deduction} a month` : ''}).`,
   'tt.assets': ({ amount }) => `Available savings and investments reduce the year’s support by ${amount}.`,
-  'tt.total': ({ monthly, amount }) => `Basic social assistance is about ${monthly} a month, or ${amount} a year. It is tax-free. The calculator does not ask about separate electricity, home insurance or healthcare costs.`,
+  'tt.studentNoAid': ({ months }) => `${months} months of the support fall in study time without study aid. Support for the summer is possible if you find no summer job despite actively looking. If your aid months run out during studies, Kela may reduce the basic amount; the calculator does not reduce it.`,
+  'tt.total': ({ monthly, amount, months }) => `${months === 12 ? `Basic social assistance is about ${monthly} a month, or ${amount} a year.` : `It is calculated month by month, as Kela grants it. You get support for ${months} months when your income is below your expenses, ${amount} a year in total.`} It is tax-free. The calculator does not ask about separate electricity, home insurance or healthcare costs.`,
 
   'share.title': 'Share the result',
   'share.text': 'The share image shows only the euro change for each party. It never contains anything you typed.',
@@ -322,6 +323,8 @@ export default {
     yleistukiEligibility: 'General allowance: waiting period, deductible days and living with parents',
     studentUnemployment: 'A student’s right to unemployment benefit',
     studentHousing: 'Housing supplement and general housing allowance for students',
+    toimeentulotukiMonthly: 'Social assistance month by month',
+    toimeentulotukiStudents: 'Social assistance for students',
     opintorahaWithParents: 'Study grant when living with parents',
   },
 
@@ -359,7 +362,7 @@ export default {
     lapsilisaExempt: 'child benefit is exempt income (does not reduce support)',
     waterMaxPerPerson: 'maximum water charge per person, €/month',
     studentLoanPerMonth: 'student loan counted as income in months of student aid, €/month',
-    waitingWeeks: 'waiting period, weeks', daysPerWeek: 'payment days a week', deductibleDays: 'deductible period, working days', minimumPaymentShareOfDaily: 'monthly payment not paid if under this share of the daily allowance', parents: 'living with parents', floorShare: 'minimum share of the full allowance', incomeLimit: 'parents’ income limit, €/month', blocked: 'no unemployment benefit during studies or breaks', autumnTermFromMonth: 'autumn term starts in month', asumislisaExcludesAsumistuki: 'someone entitled to the housing supplement gets no general housing allowance', under20: 'under 20, €/month', from20: 'aged 20 or over, €/month', raiseUnder20: 'increase at most, under 20, €/month', raiseFrom20: 'increase at most, 20 or over, €/month', parentIncomeLimit: 'parents’ income limit, €/yr', parentIncomeStep: 'increase falls for every €', stepCut: 'increase falls per step', parentIncomeCutoff: 'no increase when parents’ income exceeds €/yr',
+    waitingWeeks: 'waiting period, weeks', daysPerWeek: 'payment days a week', deductibleDays: 'deductible period, working days', minimumPaymentShareOfDaily: 'monthly payment not paid if under this share of the daily allowance', parents: 'living with parents', floorShare: 'minimum share of the full allowance', incomeLimit: 'parents’ income limit, €/month', monthly: 'calculated month by month', summerSupport: 'summer support without study aid', blocked: 'no unemployment benefit during studies or breaks', autumnTermFromMonth: 'autumn term starts in month', asumislisaExcludesAsumistuki: 'someone entitled to the housing supplement gets no general housing allowance', under20: 'under 20, €/month', from20: 'aged 20 or over, €/month', raiseUnder20: 'increase at most, under 20, €/month', raiseFrom20: 'increase at most, 20 or over, €/month', parentIncomeLimit: 'parents’ income limit, €/yr', parentIncomeStep: 'increase falls for every €', stepCut: 'increase falls per step', parentIncomeCutoff: 'no increase when parents’ income exceeds €/yr',
   },
   fieldLabelsIn: {
     ownShare: { rate: 'share of income above the threshold', perChild: 'increase per child, €' },

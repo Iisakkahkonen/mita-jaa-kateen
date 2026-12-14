@@ -83,6 +83,14 @@
     "opintorahaWithParents": {
       "src": "35c611cfbd2e",
       "note": "The amounts in the law are index-linked to the national pension index (section 11, subsection 8). At the 2027 level they are €43.15 and €90.85 a month (HE 177/2026, table 2; kela-opintoraha-maara: study grant for a student living with parents €43.15–204.42 a month). The increases of €65.87 and €113.57 a month are computed with the same factor as 279.38 / 250.28 (204.42 − 90.85 = 113.57). The parents' income limits are not revised before 2028 (HE 177/2026, section 89). A student who is a guardian of a child gets the independent student's grant and the guardian's increase."
+    },
+    "toimeentulotukiMonthly": {
+      "src": "65e76907588f",
+      "note": "The calculator computes the support one month at a time and adds the months up. Income is placed in the months: pay earned while unemployed in the unemployed months and other pay evenly in the other months; general allowance, study aid and housing allowance in the months they are paid for; and the student loan in the aid months. Taxes are shared over the months in proportion to taxable income. Savings are taken into account through the deposits and investments field: they reduce the support for the year euro for euro. Months of unemployment are assumed to come right after graduating, right before studies starting in the autumn, or otherwise at the end of the year."
+    },
+    "toimeentulotukiStudents": {
+      "src": "448da68a238c",
+      "note": "The calculator assumes that the student has drawn the year's student loan in the aid months, so no undrawn loan is counted as income in the summer, and that summer work has been actively sought. If the aid months run out during studies, Kela may reduce the basic amount unless the student registers as a full-time job seeker (kela-toimeentulotuki-voitko-saada). The calculator does not reduce the basic amount but mentions this in the result."
     }
   },
   "spending": {

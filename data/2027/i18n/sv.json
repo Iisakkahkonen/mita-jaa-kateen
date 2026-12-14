@@ -83,6 +83,14 @@
     "opintorahaWithParents": {
       "src": "35c611cfbd2e",
       "note": "Lagens belopp justeras enligt folkpensionsindex (11 § 8 mom.). På 2027 års nivå är de 43,15 och 90,85 euro i månaden (RP 177/2026, tabell 2; kela-opintoraha-maara: studiepenning för den som bor hos föräldrarna 43,15–204,42 euro i månaden). Förhöjningarna 65,87 och 113,57 euro i månaden har räknats med samma koefficient som 279,38 / 250,28 (204,42 − 90,85 = 113,57). Föräldrarnas inkomstgränser justeras inte före 2028 (RP 177/2026, 89 §). En studerande som är vårdnadshavare för ett barn får studiepenning för självständigt boende och försörjarförhöjning."
+    },
+    "toimeentulotukiMonthly": {
+      "src": "65e76907588f",
+      "note": "Kalkylatorn räknar ut stödet en månad i taget och lägger ihop månaderna. Inkomsterna placeras på månaderna: lön under arbetslösheten på arbetslöshetsmånaderna och övrig lön jämnt på de övriga månaderna, allmänt stöd, studiestöd och bostadsbidrag på de månader de betalas för samt studielånet på stödmånaderna. Skatterna fördelas på månaderna i proportion till de skattepliktiga inkomsterna. Besparingar beaktas via fältet för insättningar och placeringar: de minskar årets stöd euro för euro. Arbetslöshetsmånaderna antas infalla direkt efter examen, direkt före studier som börjar på hösten eller annars i slutet av året."
+    },
+    "toimeentulotukiStudents": {
+      "src": "448da68a238c",
+      "note": "Kalkylatorn antar att den studerande har lyft läsårets studielån under stödmånaderna, så inget olyft lån räknas som inkomst på sommaren, och att sommarjobb har sökts aktivt. Om stödmånaderna tar slut mitt i studierna kan FPA sänka grunddelen, om inte den studerande anmäler sig som sökande av heltidsarbete (kela-toimeentulotuki-voitko-saada). Kalkylatorn sänker inte grunddelen men nämner det i resultatet."
     }
   },
   "spending": {

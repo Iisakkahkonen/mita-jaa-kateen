@@ -575,9 +575,11 @@ function benefitExplanation(key, r) {
       basic: money(tt.basicAmount), housing: money(tt.acceptedHousing), name: muniDisplay(r.municipality.name),
       max: eurPlain(tt.maxHousing), capped: tt.housingCapped, water: tt.water ? money(tt.water) : null, expenses: money(tt.expenses),
     }));
-    steps.push(t('tt.income', { income: money(tt.income), loan: tt.studentLoan ? money(tt.studentLoan) : null, deduction: tt.earnedDeduction ? money(tt.earnedDeduction) : null }));
+    steps.push(t('tt.income', { income: money(tt.income), loan: tt.studentLoan ? money(tt.studentLoanPerMonth ?? tt.studentLoan) : null, deduction: tt.earnedDeduction ? money(tt.earnedDeduction) : null }));
     if (tt.assetsDeducted) steps.push(t('tt.assets', { amount: money(tt.assetsDeducted) }));
-    steps.push(t('tt.total', { monthly: money(tt.monthly), amount: money(tt.amount) }));
+    steps.push(t('tt.total', { monthly: money(tt.monthly), amount: money(tt.amount), months: tt.supportMonths ?? 12 }));
+    if (tt.studentNoAidMonths) { steps.push(t('tt.studentNoAid', { months: tt.studentNoAidMonths })); extra.push('toimeentulotukiStudents'); }
+    extra.unshift('toimeentulotukiMonthly');
   }
   const paramKey = { opintoraha: 'opintotuki', asumislisa: 'opintotuki' }[key] ?? key;
   box.append(steps.length > 1 ? el('ul', { class: 'lines' }, ...steps.map((x) => el('li', {}, x))) : el('p', {}, steps[0]), paramInfo(paramKey, r, ctx), ...extra.map((k) => paramInfo(k, r, ctx)));

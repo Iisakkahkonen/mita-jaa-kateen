@@ -251,6 +251,15 @@
     "sha256": "96fab0a8302b6ca59604b1d6e401b52a125b37bc71ceb32d4db94654abaa7f18",
     "content_type": "text/html; charset=utf-8"
   },
+  "kela-toimeentulotuki-voitko-saada": {
+    "url": "https://www.kela.fi/toimeentulotuki-voitko-saada",
+    "final_url": "https://www.kela.fi/toimeentulotuki-voitko-saada",
+    "file": "files/kela-toimeentulotuki-voitko-saada.html",
+    "fetched_at": "2026-12-14T12:45:17.761Z",
+    "bytes": 1051901,
+    "sha256": "2c68232921c19b849cc492bb70ad1cc121e226d716750520b58e5f8becea1163",
+    "content_type": "text/html; charset=utf-8"
+  },
   "kela-yleistuki-tulot": {
     "url": "https://www.kela.fi/yleistuki",
     "final_url": "https://www.kela.fi/tyottomyys-yleistuki",
