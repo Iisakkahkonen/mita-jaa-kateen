@@ -5,6 +5,9 @@
 //   node scripts/fetch-sources.js            fetch sources not yet downloaded
 //   node scripts/fetch-sources.js --refresh  re-download everything
 //   node scripts/fetch-sources.js <id> ...   fetch only these ids (always re-downloads)
+//
+// A manifest entry with a "query" object is fetched with POST and that object as
+// its JSON body; the query is recorded in the index so the request can be repeated.
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile, access } from 'node:fs/promises';
 import path from 'node:path';
@@ -32,10 +35,15 @@ for (const source of manifest.sources) {
 
   process.stdout.write(`${source.id} ... `);
   try {
-    const response = await fetch(source.url, {
-      redirect: 'follow',
-      headers: { 'User-Agent': 'mita-jaa-kateen source fetcher (+https://github.com/Iisakkahkonen/mita-jaa-kateen)' },
-    });
+    // A source may carry a POST query (e.g. a Statistics Finland PxWeb table selection).
+    const headers = { 'User-Agent': 'mita-jaa-kateen source fetcher (+https://github.com/Iisakkahkonen/mita-jaa-kateen)' };
+    const init = { redirect: 'follow', headers };
+    if (source.query) {
+      init.method = 'POST';
+      init.body = JSON.stringify(source.query);
+      headers['Content-Type'] = 'application/json';
+    }
+    const response = await fetch(source.url, init);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const body = Buffer.from(await response.arrayBuffer());
     const type = response.headers.get('content-type') || '';
@@ -45,6 +53,7 @@ for (const source of manifest.sources) {
     await writeFile(file, body);
     index[source.id] = {
       url: source.url,
+      ...(source.query ? { query: source.query } : {}),
       final_url: response.url,
       file: path.relative(SOURCES, file).replaceAll('\\', '/'),
       fetched_at: new Date().toISOString(),

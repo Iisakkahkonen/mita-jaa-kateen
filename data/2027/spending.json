@@ -1,0 +1,571 @@
+{
+  "description": "Oletuskulutus kulutusyksikköä kohden vuodessa tuloviidenneksittäin, nykyhinnoin. Lähteenä Tilastokeskuksen kulutustutkimus 2022, hinnat korotettu kuluttajahintaindeksillä.",
+  "generated_by": "scripts/extract/spending.js",
+  "priceLevel": "2025M11–2026M10",
+  "surveyYear": 2022,
+  "sources": {
+    "statfin-kulutus-tuloviidennes-2022": {
+      "fetched_at": "2026-12-14T00:04:52.003Z",
+      "sha256": "8eb8cb79c53a971194c2ed69dd617a3122777d3a39c1b7814c558075d3367346"
+    },
+    "statfin-kulutus-taustatiedot-2022": {
+      "fetched_at": "2026-12-14T00:04:52.153Z",
+      "sha256": "1f0e2c2498e88b2ace6e1629d361009e5af36150a78a2e8980b7c18741a14adc"
+    },
+    "statfin-khi-2022-2026": {
+      "fetched_at": "2026-12-14T00:06:27.333Z",
+      "sha256": "57f9835ba4cbc6fb5ab75f83aa4916846e3062f12d13c1bbc03777157a97b0fe"
+    },
+    "statfin-polttonesteet-2022-2026": {
+      "fetched_at": "2026-12-14T00:04:52.661Z",
+      "sha256": "4570d360e980d72e6600819f5aeaf8cb8fd9209ec4b9682f2db0610894e15ebf"
+    },
+    "statfin-autot-2022": {
+      "fetched_at": "2026-12-14T00:06:27.349Z",
+      "sha256": "5ccf49de605a6a3fc3709dcdf30f49512975c29c532cc4d8089f507ceb534ce2"
+    }
+  },
+  "quintiles": {
+    "disposableIncomePerConsumptionUnit": [
+      17498,
+      26689,
+      34224,
+      43076,
+      71339
+    ],
+    "note": "Kotitalouden käytettävissä olevat tulot jaettuna OECD:n muunnetuilla kulutusyksiköillä, viidenneksen keskiarvo, korotettu nykyhintoihin kokonaisindeksillä.",
+    "source": {
+      "id": "statfin-kulutus-taustatiedot-2022",
+      "locator": "Kaytetmk_1_mean / oecdmod_mean, vuosi 2022"
+    }
+  },
+  "priceFactorTotal": 1.0985,
+  "groups": {
+    "food": {
+      "label": "Ruoka ja alkoholittomat juomat",
+      "vatClass": "reduced",
+      "perConsumptionUnit": [
+        3202,
+        3963,
+        4520,
+        4813,
+        5644
+      ],
+      "coicop": [
+        {
+          "code": "011",
+          "sign": 1,
+          "cpiCode": "011",
+          "priceFactor": 1.1124
+        },
+        {
+          "code": "012",
+          "sign": 1,
+          "cpiCode": "012",
+          "priceFactor": 1.227
+        }
+      ]
+    },
+    "restaurants": {
+      "label": "Ravintolat, kahvilat ja ruokalat",
+      "vatClass": "reduced",
+      "perConsumptionUnit": [
+        601,
+        732,
+        957,
+        1319,
+        1900
+      ],
+      "coicop": [
+        {
+          "code": "111",
+          "sign": 1,
+          "cpiCode": "111",
+          "priceFactor": 1.1567
+        }
+      ]
+    },
+    "accommodation": {
+      "label": "Majoitus",
+      "vatClass": "reduced",
+      "perConsumptionUnit": [
+        39,
+        93,
+        107,
+        181,
+        275
+      ],
+      "coicop": [
+        {
+          "code": "112",
+          "sign": 1,
+          "cpiCode": "112",
+          "priceFactor": 1.0232
+        }
+      ]
+    },
+    "medicines": {
+      "label": "Lääkkeet",
+      "vatClass": "reduced",
+      "perConsumptionUnit": [
+        263,
+        403,
+        436,
+        357,
+        390
+      ],
+      "coicop": [
+        {
+          "code": "0611",
+          "sign": 1,
+          "cpiCode": "0611",
+          "priceFactor": 0.9857
+        }
+      ]
+    },
+    "cultureSport": {
+      "label": "Kulttuuri-, liikunta- ja virkistyspalvelut",
+      "vatClass": "reduced",
+      "perConsumptionUnit": [
+        156,
+        254,
+        322,
+        560,
+        694
+      ],
+      "coicop": [
+        {
+          "code": "0946",
+          "sign": 1,
+          "cpiCode": "0946",
+          "priceFactor": 1.1317
+        },
+        {
+          "code": "0961",
+          "sign": 1,
+          "cpiCode": "0961",
+          "priceFactor": 1.1388
+        },
+        {
+          "code": "0962",
+          "sign": 1,
+          "cpiCode": "0962",
+          "priceFactor": 1.1975
+        },
+        {
+          "code": "0969",
+          "sign": 1,
+          "cpiCode": "096",
+          "priceFactor": 1.1462
+        }
+      ]
+    },
+    "books": {
+      "label": "Kirjat",
+      "vatClass": "reduced",
+      "perConsumptionUnit": [
+        26,
+        26,
+        50,
+        72,
+        96
+      ],
+      "coicop": [
+        {
+          "code": "0971",
+          "sign": 1,
+          "cpiCode": "0971",
+          "priceFactor": 1.1417
+        }
+      ]
+    },
+    "publicTransport": {
+      "label": "Joukkoliikenne (juna, raitiovaunu, metro, bussi)",
+      "vatClass": "reduced",
+      "perConsumptionUnit": [
+        158,
+        155,
+        137,
+        123,
+        152
+      ],
+      "coicop": [
+        {
+          "code": "0731",
+          "sign": 1,
+          "cpiCode": "0731",
+          "priceFactor": 1.1886
+        },
+        {
+          "code": "07321",
+          "sign": 1,
+          "cpiCode": "07321",
+          "priceFactor": 1.1265
+        }
+      ]
+    },
+    "taxi": {
+      "label": "Taksi",
+      "vatClass": "reduced",
+      "perConsumptionUnit": [
+        64,
+        66,
+        20,
+        38,
+        62
+      ],
+      "coicop": [
+        {
+          "code": "07322",
+          "sign": 1,
+          "cpiCode": "07322",
+          "priceFactor": 1.0958
+        }
+      ]
+    },
+    "otherPassengerTransport": {
+      "label": "Kotimaan lennot ja laivat",
+      "vatClass": "reduced",
+      "perConsumptionUnit": [
+        16,
+        28,
+        50,
+        56,
+        80
+      ],
+      "coicop": [
+        {
+          "code": "07331",
+          "sign": 1,
+          "cpiCode": "07331",
+          "priceFactor": 1.7545,
+          "estimatedQuintiles": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        },
+        {
+          "code": "0734",
+          "sign": 1,
+          "cpiCode": "0734",
+          "priceFactor": 1.1038
+        }
+      ]
+    },
+    "repairs": {
+      "label": "Vaatteiden ja kenkien korjaus",
+      "vatClass": "general",
+      "perConsumptionUnit": [
+        4,
+        6,
+        7,
+        10,
+        11
+      ],
+      "coicop": [
+        {
+          "code": "03142",
+          "sign": 1,
+          "cpiCode": "031",
+          "priceFactor": 1.0501,
+          "estimatedQuintiles": [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "code": "0322",
+          "sign": 1,
+          "cpiCode": "032",
+          "priceFactor": 1.028,
+          "estimatedQuintiles": [
+            "1",
+            "2",
+            "3"
+          ]
+        }
+      ]
+    },
+    "beer": {
+      "label": "Olut",
+      "vatClass": "general",
+      "perConsumptionUnit": [
+        126,
+        114,
+        196,
+        165,
+        211
+      ],
+      "coicop": [
+        {
+          "code": "0213",
+          "sign": 1,
+          "cpiCode": "0213",
+          "priceFactor": 1.069
+        }
+      ]
+    },
+    "otherGeneral": {
+      "label": "Muut yleisen verokannan ostokset",
+      "vatClass": "general",
+      "perConsumptionUnit": [
+        5601,
+        8829,
+        11706,
+        12970,
+        19758
+      ],
+      "coicop": [
+        {
+          "code": "02",
+          "sign": 1,
+          "cpiCode": "02",
+          "priceFactor": 1.1796
+        },
+        {
+          "code": "03",
+          "sign": 1,
+          "cpiCode": "03",
+          "priceFactor": 1.0456
+        },
+        {
+          "code": "043",
+          "sign": 1,
+          "cpiCode": "043",
+          "priceFactor": 1.0778
+        },
+        {
+          "code": "044",
+          "sign": 1,
+          "cpiCode": "044",
+          "priceFactor": 1.1917
+        },
+        {
+          "code": "045",
+          "sign": 1,
+          "cpiCode": "045",
+          "priceFactor": 0.9707
+        },
+        {
+          "code": "05",
+          "sign": 1,
+          "cpiCode": "05",
+          "priceFactor": 1.098
+        },
+        {
+          "code": "0612",
+          "sign": 1,
+          "cpiCode": "0612",
+          "priceFactor": 0.8991
+        },
+        {
+          "code": "071",
+          "sign": 1,
+          "cpiCode": "071",
+          "priceFactor": 1.0169
+        },
+        {
+          "code": "072",
+          "sign": 1,
+          "cpiCode": "072",
+          "priceFactor": 0.9997
+        },
+        {
+          "code": "074",
+          "sign": 1,
+          "cpiCode": "074",
+          "priceFactor": 1.1601
+        },
+        {
+          "code": "08",
+          "sign": 1,
+          "cpiCode": "08",
+          "priceFactor": 1.1434
+        },
+        {
+          "code": "091",
+          "sign": 1,
+          "cpiCode": "091",
+          "priceFactor": 1.112
+        },
+        {
+          "code": "092",
+          "sign": 1,
+          "cpiCode": "092",
+          "priceFactor": 1.0293
+        },
+        {
+          "code": "093",
+          "sign": 1,
+          "cpiCode": "093",
+          "priceFactor": 1.0894
+        },
+        {
+          "code": "0941",
+          "sign": 1,
+          "cpiCode": "094",
+          "priceFactor": 1.0789,
+          "estimatedQuintiles": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "empty": true
+        },
+        {
+          "code": "0942",
+          "sign": 1,
+          "cpiCode": "094",
+          "priceFactor": 1.0789
+        },
+        {
+          "code": "0943",
+          "sign": 1,
+          "cpiCode": "094",
+          "priceFactor": 1.0789
+        },
+        {
+          "code": "0944",
+          "sign": 1,
+          "cpiCode": "094",
+          "priceFactor": 1.0789,
+          "estimatedQuintiles": [
+            "2",
+            "3",
+            "4"
+          ]
+        },
+        {
+          "code": "0945",
+          "sign": 1,
+          "cpiCode": "0945",
+          "priceFactor": 1.1719,
+          "estimatedQuintiles": [
+            "1"
+          ]
+        },
+        {
+          "code": "0963",
+          "sign": 1,
+          "cpiCode": "096",
+          "priceFactor": 1.1462,
+          "estimatedQuintiles": [
+            "1"
+          ]
+        },
+        {
+          "code": "095",
+          "sign": 1,
+          "cpiCode": "095",
+          "priceFactor": 1.0352
+        },
+        {
+          "code": "0973",
+          "sign": 1,
+          "cpiCode": "0973",
+          "priceFactor": 1.0005
+        },
+        {
+          "code": "0974",
+          "sign": 1,
+          "cpiCode": "097",
+          "priceFactor": 1.1496
+        },
+        {
+          "code": "131",
+          "sign": 1,
+          "cpiCode": "131",
+          "priceFactor": 1.0825
+        },
+        {
+          "code": "132",
+          "sign": 1,
+          "cpiCode": "132",
+          "priceFactor": 1.1079
+        },
+        {
+          "code": "139",
+          "sign": 1,
+          "cpiCode": "139",
+          "priceFactor": 1.0121
+        },
+        {
+          "code": "0213",
+          "sign": -1,
+          "cpiCode": "0213",
+          "priceFactor": 1.069
+        },
+        {
+          "code": "03142",
+          "sign": -1,
+          "cpiCode": "031",
+          "priceFactor": 1.0501,
+          "estimatedQuintiles": [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "code": "0322",
+          "sign": -1,
+          "cpiCode": "032",
+          "priceFactor": 1.028,
+          "estimatedQuintiles": [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "code": "05621",
+          "sign": -1,
+          "cpiCode": "0562",
+          "priceFactor": 1.1285
+        },
+        {
+          "code": "0722",
+          "sign": -1,
+          "cpiCode": "0722",
+          "priceFactor": 0.9231
+        }
+      ]
+    }
+  },
+  "fuel": {
+    "carShare": 0.739,
+    "litresPerConsumptionUnitInCarHousehold": 625,
+    "litresByQuintileAllHouseholds": [
+      195,
+      422,
+      423,
+      588,
+      685
+    ],
+    "pumpPrice": {
+      "petrol": 2.026,
+      "diesel": 2.158,
+      "months": "2025M12–2026M11"
+    },
+    "note": "Polttoainemenot (diesel ja bensiini) muutettu litroiksi vuoden 2022 keskihinnoilla ja jaettu autollisten kotitalouksien osuudella. Oletus koskee kotitaloutta, jolla on auto.",
+    "source": [
+      {
+        "id": "statfin-kulutus-tuloviidennes-2022",
+        "locator": "COICOP 07.2.2.1 Diesel ja 07.2.2.2 Bensiini, kulutusyksikköä kohden"
+      },
+      {
+        "id": "statfin-polttonesteet-2022-2026",
+        "locator": "Diesel ja Bensiini 95 E10, keskihinta"
+      },
+      {
+        "id": "statfin-autot-2022",
+        "locator": "100 % − osuus kotitalouksista, joilla ei ole yhtään autoa"
+      }
+    ]
+  }
+}

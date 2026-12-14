@@ -101,3 +101,60 @@ test('capital income tax: 30 % up to 30 000 €, 34 % above', () => {
   assert.equal(line(10000), 3000);
   assert.equal(line(40000), 9000 + 3400);
 });
+
+const line = (r, k) => r.lines.find((l) => l.key === k)?.amount ?? 0;
+
+test('age limits: contributions and Yle tax by age reached in 2027', () => {
+  const base = { wage: 30000, municipalRate: 0.075 };
+  const teen = incomeTax(p2027, { ...base, birthYear: 2010 }); // 17 in 2027
+  assert.equal(line(teen, 'unemployment'), 0);
+  assert.equal(line(teen, 'yleTax'), 0);
+  assert.ok(line(teen, 'pension') > 0);
+  const old = incomeTax(p2027, { ...base, birthYear: 1961 }); // 66 in 2027, turned 65 before it
+  assert.equal(line(old, 'unemployment'), 0);
+  assert.ok(line(old, 'pension') > 0);
+  const veryOld = incomeTax(p2027, { ...base, birthYear: 1957 }); // 70, stopped at 68
+  assert.equal(line(veryOld, 'pension'), 0);
+  assert.equal(line(veryOld, 'dailyAllowance'), 0);
+});
+
+test('work income deduction is raised by 1 200 € for those who turned 65 before the tax year', () => {
+  const base = { wage: 40000, municipalRate: 0.075 };
+  const at64 = incomeTax(p2027, { ...base, birthYear: 1962 }); // turned 64 in 2026
+  const at65 = incomeTax(p2027, { ...base, birthYear: 1961 }); // turned 65 in 2026
+  // 40 000 € wage: 18 % = 7 200, so the higher cap is fully used.
+  assert.equal(at65.detail.workIncomeDeduction - at64.detail.workIncomeDeduction, 1200);
+});
+
+test('work income deduction phase-out with several segments', () => {
+  const p = merge(p2027, { workIncomeDeduction: { phaseOut: [{ from: 24250, to: 42550, rate: 0.0222 }, { from: 42550, to: null, rate: 0.0484 }] } });
+  const r = incomeTax(p, { wage: 60000 });
+  const expected = 3660 - (0.0222 * (42550 - 24250) + 0.0484 * (r.detail.netEarned - 42550));
+  assert.ok(Math.abs(r.detail.workIncomeDeduction - Math.max(0, expected)) < 0.01);
+});
+
+test('union fees are deductible only when the rules say so; fund fees always', () => {
+  const base = { wage: 40000, municipalRate: 0.075, unionFee: 500, unemploymentFundFee: 100 };
+  const now = incomeTax(p2027, base);
+  assert.equal(now.detail.feeDeductions, 100);
+  const restored = incomeTax(merge(p2027, { unionFeeDeduction: { deductible: true } }), base);
+  assert.equal(restored.detail.feeDeductions, 600);
+  const doubled = incomeTax(merge(p2027, { unionFeeDeduction: { deductible: true, multiplier: 2 } }), base);
+  assert.equal(doubled.detail.feeDeductions, 1100);
+  assert.ok(doubled.total < restored.total && restored.total < now.total);
+});
+
+test('bicycle benefit is taxed as wage unless a tax-free amount applies', () => {
+  const base = { wage: 40000, municipalRate: 0.075, bikeBenefit: 1500 };
+  const taxed = incomeTax(p2027, base);
+  assert.equal(taxed.detail.taxableBikeBenefit, 1500);
+  const free = incomeTax(merge(p2027, { bikeBenefitTaxFree: { max: 1200 } }), base);
+  assert.equal(free.detail.taxableBikeBenefit, 300);
+  assert.equal(incomeTax(p2027, { wage: 41500, municipalRate: 0.075 }).total, taxed.total);
+});
+
+test('capital income on the earned income scale plus municipal tax', () => {
+  const p = merge(p2027, { capitalIncomeTax: { method: 'earnedScale' } });
+  const r = incomeTax(p, { capitalIncome: 30000, municipalRate: 0.07 });
+  assert.ok(Math.abs(line(r, 'capitalTax') - (scaleTax(p2027.stateScale, 30000) + 2100)) < 0.01);
+});

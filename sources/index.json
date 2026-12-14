@@ -1,4 +1,22 @@
 {
+  "he-121-2024": {
+    "url": "https://www.eduskunta.fi/pdf/HE+121/2024",
+    "final_url": "https://api.eduskunta.fi/documents/fi/35C8DBFB-675D-42B5-88D2-754D265BF880.pdf",
+    "file": "files/he-121-2024.pdf",
+    "fetched_at": "2026-12-14T00:04:53.868Z",
+    "bytes": 494315,
+    "sha256": "c46496cdd30342d8d44e0d2fbb2e325b4359dd71ce5f652a7b322595dd522e04",
+    "content_type": "application/pdf"
+  },
+  "he-132-2025": {
+    "url": "https://www.eduskunta.fi/pdf/HE+132/2025",
+    "final_url": "https://api.eduskunta.fi/documents/fi/6F08BD99-5C7D-4C57-A437-95D514E3ED05.pdf",
+    "file": "files/he-132-2025.pdf",
+    "fetched_at": "2026-12-14T00:04:53.209Z",
+    "bytes": 1441358,
+    "sha256": "b3dabbf5ff75a2109df5d297e345d7a958031a3ec0c5b62276f5072d4da9a5a1",
+    "content_type": "application/pdf"
+  },
   "he-174-2026": {
     "url": "https://www.eduskunta.fi/pdf/HE+174/2026",
     "final_url": "https://api.eduskunta.fi/documents/fi/06AA9446-7D4B-4750-A5D8-CE7D626BA1EA.pdf",
@@ -6,6 +24,24 @@
     "fetched_at": "2026-12-13T23:53:45.826Z",
     "bytes": 5300267,
     "sha256": "12109321e50b779fda6c9b07361ff680b89b11d8a127c04c593c639fa2a6d537",
+    "content_type": "application/pdf"
+  },
+  "he-37-2023": {
+    "url": "https://www.eduskunta.fi/pdf/HE+37/2023",
+    "final_url": "https://api.eduskunta.fi/documents/fi/BF12977B-30B0-CB52-8733-8B149F400000.pdf",
+    "file": "files/he-37-2023.pdf",
+    "fetched_at": "2026-12-14T00:04:54.388Z",
+    "bytes": 1095138,
+    "sha256": "fe20fafaba208ca53ca160ee16b42e7301d3264919df8f8ab7a4949e2a773eb0",
+    "content_type": "application/pdf"
+  },
+  "he-98-2025": {
+    "url": "https://www.eduskunta.fi/pdf/HE+98/2025",
+    "final_url": "https://api.eduskunta.fi/documents/fi/AD9E16BB-6432-40A5-A214-83C15C8F2075.pdf",
+    "file": "files/he-98-2025.pdf",
+    "fetched_at": "2026-12-14T00:02:08.977Z",
+    "bytes": 4646028,
+    "sha256": "4f3fce2afef742b9ef5951b4090a699103cd2a549c5a71390deb6932dec177e1",
     "content_type": "application/pdf"
   },
   "kela-euromaarat-2027": {
@@ -53,6 +89,309 @@
     "sha256": "7317b69bdcaaa0111ecfcbc5a4dff33b5f8867b16fb31c8faf3e951515d8d179",
     "content_type": "application/pdf"
   },
+  "statfin-autot-2022": {
+    "url": "https://pxdata.stat.fi/PxWeb/api/v1/fi/StatFin/ktutk/13qy.px",
+    "query": {
+      "query": [
+        {
+          "code": "timeperiod_y",
+          "selection": {
+            "filter": "item",
+            "values": [
+              "2022"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "format": "json-stat2"
+      }
+    },
+    "final_url": "https://pxdata.stat.fi/PxWeb/api/v1/fi/StatFin/ktutk/13qy.px",
+    "file": "files/statfin-autot-2022.json",
+    "fetched_at": "2026-12-14T00:06:27.349Z",
+    "bytes": 1887,
+    "sha256": "5ccf49de605a6a3fc3709dcdf30f49512975c29c532cc4d8089f507ceb534ce2",
+    "content_type": "application/json; charset=utf-8"
+  },
+  "statfin-khi-2022-2026": {
+    "url": "https://pxdata.stat.fi/PxWeb/api/v1/fi/StatFin/khi/15b5.px",
+    "query": {
+      "query": [
+        {
+          "code": "timeperiod_m",
+          "selection": {
+            "filter": "item",
+            "values": [
+              "2022M01",
+              "2022M02",
+              "2022M03",
+              "2022M04",
+              "2022M05",
+              "2022M06",
+              "2022M07",
+              "2022M08",
+              "2022M09",
+              "2022M10",
+              "2022M11",
+              "2022M12",
+              "2025M11",
+              "2025M12",
+              "2026M01",
+              "2026M02",
+              "2026M03",
+              "2026M04",
+              "2026M05",
+              "2026M06",
+              "2026M07",
+              "2026M08",
+              "2026M09",
+              "2026M10"
+            ]
+          }
+        },
+        {
+          "code": "coicop_46_20231201",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "contentscode",
+          "selection": {
+            "filter": "item",
+            "values": [
+              "ip_khi"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "format": "json-stat2"
+      }
+    },
+    "final_url": "https://pxdata.stat.fi/PxWeb/api/v1/fi/StatFin/khi/15b5.px",
+    "file": "files/statfin-khi-2022-2026.json",
+    "fetched_at": "2026-12-14T00:06:27.333Z",
+    "bytes": 93023,
+    "sha256": "57f9835ba4cbc6fb5ab75f83aa4916846e3062f12d13c1bbc03777157a97b0fe",
+    "content_type": "application/json; charset=utf-8"
+  },
+  "statfin-kulutus-taustatiedot-2022": {
+    "url": "https://pxdata.stat.fi/PxWeb/api/v1/fi/StatFin/ktutk/14qa.px",
+    "query": {
+      "query": [
+        {
+          "code": "timeperiod_y",
+          "selection": {
+            "filter": "item",
+            "values": [
+              "2022"
+            ]
+          }
+        },
+        {
+          "code": "tuloviidennes_2_20140501",
+          "selection": {
+            "filter": "item",
+            "values": [
+              "SS",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ]
+          }
+        },
+        {
+          "code": "contentscode",
+          "selection": {
+            "filter": "item",
+            "values": [
+              "oklkm_sum",
+              "pklkm_sum",
+              "jlkm_mean",
+              "oecdmod_mean",
+              "Kaytetmk_1_mean"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "format": "json-stat2"
+      }
+    },
+    "final_url": "https://pxdata.stat.fi/PxWeb/api/v1/fi/StatFin/ktutk/14qa.px",
+    "file": "files/statfin-kulutus-taustatiedot-2022.json",
+    "fetched_at": "2026-12-14T00:04:52.153Z",
+    "bytes": 2471,
+    "sha256": "1f0e2c2498e88b2ace6e1629d361009e5af36150a78a2e8980b7c18741a14adc",
+    "content_type": "application/json; charset=utf-8"
+  },
+  "statfin-kulutus-tuloviidennes-2022": {
+    "url": "https://pxdata.stat.fi/PxWeb/api/v1/fi/StatFin/ktutk/14pg.px",
+    "query": {
+      "query": [
+        {
+          "code": "timeperiod_y",
+          "selection": {
+            "filter": "item",
+            "values": [
+              "2022"
+            ]
+          }
+        },
+        {
+          "code": "coicop_46_20231201",
+          "selection": {
+            "filter": "all",
+            "values": [
+              "*"
+            ]
+          }
+        },
+        {
+          "code": "tuloviidennes_2_20140501",
+          "selection": {
+            "filter": "item",
+            "values": [
+              "SS",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5"
+            ]
+          }
+        },
+        {
+          "code": "contentscode",
+          "selection": {
+            "filter": "item",
+            "values": [
+              "kulu_kt_hk_1_1",
+              "kulu_kt_hk_2_1"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "format": "json-stat2"
+      }
+    },
+    "final_url": "https://pxdata.stat.fi/PxWeb/api/v1/fi/StatFin/ktutk/14pg.px",
+    "file": "files/statfin-kulutus-tuloviidennes-2022.json",
+    "fetched_at": "2026-12-14T00:04:52.003Z",
+    "bytes": 72193,
+    "sha256": "8eb8cb79c53a971194c2ed69dd617a3122777d3a39c1b7814c558075d3367346",
+    "content_type": "application/json; charset=utf-8"
+  },
+  "statfin-polttonesteet-2022-2026": {
+    "url": "https://pxdata.stat.fi/PxWeb/api/v1/fi/StatFin/khi/11xx.px",
+    "query": {
+      "query": [
+        {
+          "code": "timeperiod_m",
+          "selection": {
+            "filter": "item",
+            "values": [
+              "2022M01",
+              "2022M02",
+              "2022M03",
+              "2022M04",
+              "2022M05",
+              "2022M06",
+              "2022M07",
+              "2022M08",
+              "2022M09",
+              "2022M10",
+              "2022M11",
+              "2022M12",
+              "2023M01",
+              "2023M02",
+              "2023M03",
+              "2023M04",
+              "2023M05",
+              "2023M06",
+              "2023M07",
+              "2023M08",
+              "2023M09",
+              "2023M10",
+              "2023M11",
+              "2023M12",
+              "2024M01",
+              "2024M02",
+              "2024M03",
+              "2024M04",
+              "2024M05",
+              "2024M06",
+              "2024M07",
+              "2024M08",
+              "2024M09",
+              "2024M10",
+              "2024M11",
+              "2024M12",
+              "2025M01",
+              "2025M02",
+              "2025M03",
+              "2025M04",
+              "2025M05",
+              "2025M06",
+              "2025M07",
+              "2025M08",
+              "2025M09",
+              "2025M10",
+              "2025M11",
+              "2025M12",
+              "2026M01",
+              "2026M02",
+              "2026M03",
+              "2026M04",
+              "2026M05",
+              "2026M06",
+              "2026M07",
+              "2026M08",
+              "2026M09",
+              "2026M10",
+              "2026M11"
+            ]
+          }
+        },
+        {
+          "code": "coicop_13_20160512",
+          "selection": {
+            "filter": "item",
+            "values": [
+              "0700100",
+              "0700200"
+            ]
+          }
+        },
+        {
+          "code": "contentscode",
+          "selection": {
+            "filter": "item",
+            "values": [
+              "khi-keskihinta"
+            ]
+          }
+        }
+      ],
+      "response": {
+        "format": "json-stat2"
+      }
+    },
+    "final_url": "https://pxdata.stat.fi/PxWeb/api/v1/fi/StatFin/khi/11xx.px",
+    "file": "files/statfin-polttonesteet-2022-2026.json",
+    "fetched_at": "2026-12-14T00:04:52.661Z",
+    "bytes": 4461,
+    "sha256": "4570d360e980d72e6600819f5aeaf8cb8fd9209ec4b9682f2db0610894e15ebf",
+    "content_type": "application/json; charset=utf-8"
+  },
   "vasemmisto-vaihtoehtobudjetti-2027": {
     "url": "https://www.sttinfo.fi/files/69821237/72527414/564006/fi",
     "final_url": "https://www.sttinfo.fi/files/69821237/72527414/564006/fi",
@@ -70,6 +409,15 @@
     "bytes": 740848,
     "sha256": "ee5ec1de3acc3af49e549f7250076d6a2521974a3406422cab10c650543e36ce",
     "content_type": "application/pdf"
+  },
+  "vero-alv-kannat": {
+    "url": "https://www.vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/arvonlisaverotus/arvonlisaveroprosentit/",
+    "final_url": "https://www.vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/arvonlisaverotus/arvonlisaveroprosentit/",
+    "file": "files/vero-alv-kannat.html",
+    "fetched_at": "2026-12-14T00:02:09.134Z",
+    "bytes": 129713,
+    "sha256": "ca453eba1987133af60325113cc689603aab8f593b64cb29c8e8bd1987505265",
+    "content_type": "text/html; charset=utf-8"
   },
   "vero-ennakonpidatys-2026": {
     "url": "https://www.vero.fi/syventavat-vero-ohjeet/paatokset/47363/verohallinnon-paatos-ennakonpidatysprosenttien-laskentaperusteista-palkkatuloa-varten-ja-ennakonkannossa-maarattavan-ennakkoveron-laskentaperusteista-vuodelle-2026/",

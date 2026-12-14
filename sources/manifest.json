@@ -50,6 +50,22 @@
       "used_for": "Validation only: independent 2027 tax calculation for wage earners"
     },
     {
+      "id": "he-98-2025",
+      "title": "HE 98/2025 vp: laeiksi vuoden 2026 tuloveroasteikosta ja tuloverolain muuttamisesta (jäsenmaksuvähennyksen ja polkupyöräedun poisto)",
+      "publisher": "Valtioneuvosto / Eduskunta",
+      "url": "https://www.eduskunta.fi/pdf/HE+98/2025",
+      "format": "pdf",
+      "used_for": "Rules in force before 2026 that some plans would restore: union fee deduction, tax-free employer bicycle benefit"
+    },
+    {
+      "id": "vero-alv-kannat",
+      "title": "Arvonlisäveroprosentit",
+      "publisher": "Verohallinto",
+      "url": "https://www.vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/arvonlisaverotus/arvonlisaveroprosentit/",
+      "format": "html",
+      "used_for": "Baseline: VAT rates by category"
+    },
+    {
       "id": "kela-euromaarat-2027",
       "title": "Etuuksien euromääriä ja tulorajoja 1.1.2027",
       "publisher": "Kela",
@@ -120,6 +136,328 @@
       "url": "https://www.sttinfo.fi/files/69821237/72527414/564006/fi",
       "format": "pdf",
       "used_for": "Plan: Vasemmistoliitto"
+    },
+    {
+      "id": "statfin-kulutus-tuloviidennes-2022",
+      "title": "Kotitalouksien kulutusmenot tuloviidenneksittäin 2022 (StatFin 14pg)",
+      "publisher": "Tilastokeskus",
+      "url": "https://pxdata.stat.fi/PxWeb/api/v1/fi/StatFin/ktutk/14pg.px",
+      "format": "json",
+      "query": {
+        "query": [
+          {
+            "code": "timeperiod_y",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "2022"
+              ]
+            }
+          },
+          {
+            "code": "coicop_46_20231201",
+            "selection": {
+              "filter": "all",
+              "values": [
+                "*"
+              ]
+            }
+          },
+          {
+            "code": "tuloviidennes_2_20140501",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "SS",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            }
+          },
+          {
+            "code": "contentscode",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "kulu_kt_hk_1_1",
+                "kulu_kt_hk_2_1"
+              ]
+            }
+          }
+        ],
+        "response": {
+          "format": "json-stat2"
+        }
+      },
+      "used_for": "Default yearly spending per consumption unit by product group and income quintile"
+    },
+    {
+      "id": "statfin-kulutus-taustatiedot-2022",
+      "title": "Kulutustutkimuksen taustatiedot tuloviidenneksen mukaan 2022 (StatFin 14qa)",
+      "publisher": "Tilastokeskus",
+      "url": "https://pxdata.stat.fi/PxWeb/api/v1/fi/StatFin/ktutk/14qa.px",
+      "format": "json",
+      "query": {
+        "query": [
+          {
+            "code": "timeperiod_y",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "2022"
+              ]
+            }
+          },
+          {
+            "code": "tuloviidennes_2_20140501",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "SS",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5"
+              ]
+            }
+          },
+          {
+            "code": "contentscode",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "oklkm_sum",
+                "pklkm_sum",
+                "jlkm_mean",
+                "oecdmod_mean",
+                "Kaytetmk_1_mean"
+              ]
+            }
+          }
+        ],
+        "response": {
+          "format": "json-stat2"
+        }
+      },
+      "used_for": "Disposable income and consumption units per income quintile, to place a household between quintiles"
+    },
+    {
+      "id": "statfin-khi-2022-2026",
+      "title": "Kuluttajahintaindeksi (2025=100) hyödykkeittäin, kuukaudet 2022M01–2022M12 ja 2025M11–2026M10 (StatFin 15b5)",
+      "publisher": "Tilastokeskus",
+      "url": "https://pxdata.stat.fi/PxWeb/api/v1/fi/StatFin/khi/15b5.px",
+      "format": "json",
+      "query": {
+        "query": [
+          {
+            "code": "timeperiod_m",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "2022M01",
+                "2022M02",
+                "2022M03",
+                "2022M04",
+                "2022M05",
+                "2022M06",
+                "2022M07",
+                "2022M08",
+                "2022M09",
+                "2022M10",
+                "2022M11",
+                "2022M12",
+                "2025M11",
+                "2025M12",
+                "2026M01",
+                "2026M02",
+                "2026M03",
+                "2026M04",
+                "2026M05",
+                "2026M06",
+                "2026M07",
+                "2026M08",
+                "2026M09",
+                "2026M10"
+              ]
+            }
+          },
+          {
+            "code": "coicop_46_20231201",
+            "selection": {
+              "filter": "all",
+              "values": [
+                "*"
+              ]
+            }
+          },
+          {
+            "code": "contentscode",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "ip_khi"
+              ]
+            }
+          }
+        ],
+        "response": {
+          "format": "json-stat2"
+        }
+      },
+      "used_for": "Price change by product group from 2022 to the latest 12 months, to bring 2022 survey spending to current prices"
+    },
+    {
+      "id": "statfin-polttonesteet-2022-2026",
+      "title": "Polttonesteiden keskihintoja, kuukausitiedot 2022M01–2026M11 (StatFin 11xx)",
+      "publisher": "Tilastokeskus",
+      "url": "https://pxdata.stat.fi/PxWeb/api/v1/fi/StatFin/khi/11xx.px",
+      "format": "json",
+      "query": {
+        "query": [
+          {
+            "code": "timeperiod_m",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "2022M01",
+                "2022M02",
+                "2022M03",
+                "2022M04",
+                "2022M05",
+                "2022M06",
+                "2022M07",
+                "2022M08",
+                "2022M09",
+                "2022M10",
+                "2022M11",
+                "2022M12",
+                "2023M01",
+                "2023M02",
+                "2023M03",
+                "2023M04",
+                "2023M05",
+                "2023M06",
+                "2023M07",
+                "2023M08",
+                "2023M09",
+                "2023M10",
+                "2023M11",
+                "2023M12",
+                "2024M01",
+                "2024M02",
+                "2024M03",
+                "2024M04",
+                "2024M05",
+                "2024M06",
+                "2024M07",
+                "2024M08",
+                "2024M09",
+                "2024M10",
+                "2024M11",
+                "2024M12",
+                "2025M01",
+                "2025M02",
+                "2025M03",
+                "2025M04",
+                "2025M05",
+                "2025M06",
+                "2025M07",
+                "2025M08",
+                "2025M09",
+                "2025M10",
+                "2025M11",
+                "2025M12",
+                "2026M01",
+                "2026M02",
+                "2026M03",
+                "2026M04",
+                "2026M05",
+                "2026M06",
+                "2026M07",
+                "2026M08",
+                "2026M09",
+                "2026M10",
+                "2026M11"
+              ]
+            }
+          },
+          {
+            "code": "coicop_13_20160512",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "0700100",
+                "0700200"
+              ]
+            }
+          },
+          {
+            "code": "contentscode",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "khi-keskihinta"
+              ]
+            }
+          }
+        ],
+        "response": {
+          "format": "json-stat2"
+        }
+      },
+      "used_for": "Average pump prices of diesel and petrol, to turn fuel spending into litres"
+    },
+    {
+      "id": "statfin-autot-2022",
+      "title": "Omistusautojen lukumäärä autotyypeittäin 2022 (StatFin 13qy)",
+      "publisher": "Tilastokeskus",
+      "url": "https://pxdata.stat.fi/PxWeb/api/v1/fi/StatFin/ktutk/13qy.px",
+      "format": "json",
+      "query": {
+        "query": [
+          {
+            "code": "timeperiod_y",
+            "selection": {
+              "filter": "item",
+              "values": [
+                "2022"
+              ]
+            }
+          }
+        ],
+        "response": {
+          "format": "json-stat2"
+        }
+      },
+      "used_for": "Share of households with a car, to turn average fuel spending into spending per driving household"
+    },
+    {
+      "id": "he-132-2025",
+      "title": "HE 132/2025 vp: liikennepolttoaineiden valmisteverotuksen keventäminen",
+      "publisher": "Valtioneuvosto / Eduskunta",
+      "url": "https://www.eduskunta.fi/pdf/HE+132/2025",
+      "format": "pdf",
+      "used_for": "Fuel tax cuts some plans would reverse"
+    },
+    {
+      "id": "he-121-2024",
+      "title": "HE 121/2024 vp: jakeluvelvoitteen muuttaminen",
+      "publisher": "Valtioneuvosto / Eduskunta",
+      "url": "https://www.eduskunta.fi/pdf/HE+121/2024",
+      "format": "pdf",
+      "used_for": "Effect of the lowered biofuel distribution obligation on pump prices"
+    },
+    {
+      "id": "he-37-2023",
+      "title": "HE 37/2023 vp (oluen verotus)",
+      "publisher": "Valtioneuvosto / Eduskunta",
+      "url": "https://www.eduskunta.fi/pdf/HE+37/2023",
+      "format": "pdf",
+      "used_for": "Beer tax cut that the Left Alliance would reverse"
     }
   ]
 }

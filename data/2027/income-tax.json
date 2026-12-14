@@ -4,81 +4,280 @@
   "params": {
     "stateScale": {
       "value": [
-        { "from": 0, "taxAtFrom": 0, "rate": 0.1264 },
-        { "from": 22700, "taxAtFrom": 2869.28, "rate": 0.19 },
-        { "from": 33600, "taxAtFrom": 4940.28, "rate": 0.3025 },
-        { "from": 41400, "taxAtFrom": 7299.78, "rate": 0.3325 },
-        { "from": 53800, "taxAtFrom": 11422.78, "rate": 0.375 }
+        {
+          "from": 0,
+          "taxAtFrom": 0,
+          "rate": 0.1264
+        },
+        {
+          "from": 22700,
+          "taxAtFrom": 2869.28,
+          "rate": 0.19
+        },
+        {
+          "from": 33600,
+          "taxAtFrom": 4940.28,
+          "rate": 0.3025
+        },
+        {
+          "from": 41400,
+          "taxAtFrom": 7299.78,
+          "rate": 0.3325
+        },
+        {
+          "from": 53800,
+          "taxAtFrom": 11422.78,
+          "rate": 0.375
+        }
       ],
       "unit": "€ taxable state income; rate as a fraction",
-      "source": { "id": "he-174-2026", "locator": "1. lakiehdotus, Laki vuoden 2027 tuloveroasteikosta, 1 §", "excerpt": "0 | 0 | 12,64 · 22 700 | 2 869,28 | 19 · 33 600 | 4 940,28 | 30,25 · 41 400 | 7 299,78 | 33,25 · 53 800 | 11 422,78 | 37,5" },
+      "source": {
+        "id": "he-174-2026",
+        "locator": "1. lakiehdotus, Laki vuoden 2027 tuloveroasteikosta, 1 §",
+        "excerpt": "0 | 0 | 12,64 · 22 700 | 2 869,28 | 19 · 33 600 | 4 940,28 | 30,25 · 41 400 | 7 299,78 | 33,25 · 53 800 | 11 422,78 | 37,5"
+      },
       "note": "Committee report VaVM 28/2026 approves this law unchanged."
     },
     "incomeAcquisitionDeduction": {
       "value": 750,
       "unit": "€, at most the wage income",
-      "source": { "id": "vero-ennakonpidatys-2027", "locator": "kohta 4.2.5", "excerpt": "Tulonhankkimisvähennyksenä lasketaan kaikille palkkatuloa saaville 750 euroa, kuitenkin enintään palkkatulon määrä." }
+      "source": {
+        "id": "vero-ennakonpidatys-2027",
+        "locator": "kohta 4.2.5",
+        "excerpt": "Tulonhankkimisvähennyksenä lasketaan kaikille palkkatuloa saaville 750 euroa, kuitenkin enintään palkkatulon määrä."
+      }
     },
     "commutingDeduction": {
-      "value": { "perKmOwnCar": 0.28, "selfShare": 900, "max": 7800 },
+      "value": {
+        "perKmOwnCar": 0.28,
+        "selfShare": 900,
+        "max": 7800
+      },
       "unit": "€",
-      "source": { "id": "vero-ennakonpidatys-2027", "locator": "kohta 4.2.1", "excerpt": "vähennyksen määräksi muutetaan 0,28 euroa kilometriltä ... Matkakuluista lasketaan vähennykseksi 900 euroa ylittävä osuus, enintään 7 800 euroa." }
+      "source": {
+        "id": "vero-ennakonpidatys-2027",
+        "locator": "kohta 4.2.1",
+        "excerpt": "vähennyksen määräksi muutetaan 0,28 euroa kilometriltä ... Matkakuluista lasketaan vähennykseksi 900 euroa ylittävä osuus, enintään 7 800 euroa."
+      }
+    },
+    "unemploymentFundFeeDeduction": {
+      "value": {
+        "deductible": true
+      },
+      "unit": "Työttömyyskassan jäsenmaksu vähennetään ansiotuloista täysimääräisenä, 750 euron tulonhankkimisvähennyksen lisäksi.",
+      "source": {
+        "id": "he-98-2025",
+        "locator": "s. 65, 7.2 Tuloverolaki, 31 §",
+        "excerpt": "Työttömyyskassamaksut jäisivät lainkohdassa tarkoitetuiksi tulonhankkimiskuluina vähennettäviksi menoiksi."
+      },
+      "note": "Täysimääräisyys: HE 98/2025 s. 7, 2.2: \"nämä maksut saadaan vähentää täysimääräisinä eli palkkatulosta automaattisesti viran puolesta myönnettävä 750 euron tulonhankkimisvähennys ei rajoita näiden maksujen vähennysoikeutta.\""
+    },
+    "unionFeeDeduction": {
+      "value": {
+        "deductible": false,
+        "multiplier": 1
+      },
+      "unit": "deductible: whether trade union fees are deductible from earned income; multiplier: how many times the fee paid is deducted",
+      "source": {
+        "id": "he-98-2025",
+        "locator": "s. 1, esityksen pääasiallinen sisältö",
+        "excerpt": "Tuloverolakia ehdotetaan muutettavaksi siten, että työmarkkinajärjestöjen jäsenmaksut ... eivät olisi vähennyskelpoisia menoja."
+      },
+      "note": "Vähennysoikeus poistui vuoden 2026 alusta. Ennen sitä jäsenmaksut vähennettiin täysimääräisinä tulonhankkimisvähennyksen lisäksi (s. 7, 2.2)."
+    },
+    "bikeBenefitTaxFree": {
+      "value": {
+        "max": 0
+      },
+      "unit": "€ per year of an employer bicycle benefit that is tax-free",
+      "source": {
+        "id": "he-98-2025",
+        "locator": "s. 1, esityksen pääasiallinen sisältö",
+        "excerpt": "Työsuhdepolkupyörien verovapaus poistettaisiin. Muutos koskisi vuodesta 2026 alkaen polkupyöräetuja, joiden käyttöönottoon työnantaja ja työntekijä olisivat sitoutuneet 24.4.2025 tai sen jälkeen."
+      },
+      "note": "Ennen 24.4.2025 sovituissa eduissa vanha 1 200 euron verovapaus jatkuu sopimuskauden loppuun (enintään viisi vuotta). Laskuri olettaa uuden edun. Vanha sääntö: s. 11, 2.4: \"enintään 1 200 euron arvoinen polkupyöräetu on verovapaata tuloa\"."
     },
     "employeePensionRate": {
       "value": 0.073,
       "unit": "fraction of wage",
-      "source": { "id": "vero-ennakonpidatys-2027", "locator": "kohta 4.3.1", "excerpt": "Eläkevakuutusmaksuksi lasketaan 7,30 prosenttia ennakonpidätyksen alaisesta palkasta ja merityötulosta." },
-      "note": "Charged from age 17; v1 assumes an adult of working age."
+      "source": {
+        "id": "vero-ennakonpidatys-2027",
+        "locator": "kohta 4.3.1",
+        "excerpt": "Eläkevakuutusmaksuksi lasketaan 7,30 prosenttia ennakonpidätyksen alaisesta palkasta ja merityötulosta."
+      }
     },
     "employeeUnemploymentRate": {
       "value": 0.0074,
       "unit": "fraction of wage",
-      "source": { "id": "vero-ennakonpidatys-2027", "locator": "kohta 4.3.1", "excerpt": "Työttömyysvakuutusmaksuksi lasketaan 0,74 prosenttia 18–64-vuotiaalle palkasta ja merityötulosta." }
+      "source": {
+        "id": "vero-ennakonpidatys-2027",
+        "locator": "kohta 4.3.1",
+        "excerpt": "Työttömyysvakuutusmaksuksi lasketaan 0,74 prosenttia 18–64-vuotiaalle palkasta ja merityötulosta."
+      }
     },
     "dailyAllowanceContribution": {
-      "value": { "rate": 0.0082, "threshold": 17870 },
+      "value": {
+        "rate": 0.0082,
+        "threshold": 17870
+      },
       "unit": "rate as a fraction; threshold in € of wage and entrepreneur income",
-      "source": { "id": "vero-ennakonpidatys-2027", "locator": "kohta 7.1", "excerpt": "Sairausvakuutuksen päivärahamaksu on päivärahamaksuprosentin (0,82 %) osoittama määrä ... ei lasketa, jos vuotuisen palkka- ja yrittäjätulon yhteismäärä alittaa 17 870 euroa." }
+      "source": {
+        "id": "vero-ennakonpidatys-2027",
+        "locator": "kohta 7.1",
+        "excerpt": "Sairausvakuutuksen päivärahamaksu on päivärahamaksuprosentin (0,82 %) osoittama määrä ... ei lasketa, jos vuotuisen palkka- ja yrittäjätulon yhteismäärä alittaa 17 870 euroa."
+      }
     },
     "medicalCareContribution": {
-      "value": { "rate": 0.0111, "surchargeRate": 0.0039 },
+      "value": {
+        "rate": 0.0111,
+        "surchargeRate": 0.0039
+      },
       "unit": "fraction of municipal taxable income; surcharge on the part not from wages",
-      "source": { "id": "vero-ennakonpidatys-2027", "locator": "kohta 7.1", "excerpt": "Sairaanhoitomaksu saadaan kertomalla sairaanhoitomaksun laskennan verotettava ansiotulo sairaanhoitomaksuprosentilla (1,11 %). ... korotusprosentilla (0,39 %)." }
+      "source": {
+        "id": "vero-ennakonpidatys-2027",
+        "locator": "kohta 7.1",
+        "excerpt": "Sairaanhoitomaksu saadaan kertomalla sairaanhoitomaksun laskennan verotettava ansiotulo sairaanhoitomaksuprosentilla (1,11 %). ... korotusprosentilla (0,39 %)."
+      }
     },
     "basicDeduction": {
-      "value": { "max": 4400, "phaseOutRate": 0.18 },
+      "value": {
+        "max": 4400,
+        "phaseOutRate": 0.18
+      },
       "unit": "€; made in both state and municipal taxation (Åland municipal taxation: alandBasicDeduction)",
-      "source": { "id": "vero-ennakonpidatys-2027", "locator": "kohta 4.3.4", "excerpt": "Perusvähennys on 4 400 euroa pienennettynä 18 prosentilla tämän ylimenevästä tulosta." }
+      "source": {
+        "id": "vero-ennakonpidatys-2027",
+        "locator": "kohta 4.3.4",
+        "excerpt": "Perusvähennys on 4 400 euroa pienennettynä 18 prosentilla tämän ylimenevästä tulosta."
+      }
     },
     "workIncomeDeduction": {
-      "value": { "rate": 0.18, "max": 3660, "perChild": 105, "phaseOutStart": 38000, "phaseOutEnd": 58250, "phaseOutRate": 0.02 },
-      "unit": "€; a credit against tax",
-      "source": { "id": "vero-ennakonpidatys-2027", "locator": "kohta 6.1", "excerpt": "Työtulovähennys on 18 prosenttia ... enimmäismäärä on kuitenkin 3 660 euroa ... pienenee 2 prosentilla puhtaan ansiotulon 38 000 euroa ylittävältä osalta puhtaan ansiotulon 58 250 euroon saakka ... korotetaan 105 eurolla jokaisesta alaikäisestä lapsesta ... kaksinkertaisena niiden lasten osalta, joiden ainoa huoltaja hän on." }
+      "value": {
+        "rate": 0.18,
+        "max": 3660,
+        "perChild": 105,
+        "phaseOut": [
+          {
+            "from": 38000,
+            "to": 58250,
+            "rate": 0.02
+          }
+        ],
+        "ageRaises": [
+          {
+            "fromAge": 65,
+            "toAge": null,
+            "amount": 1200
+          }
+        ],
+        "longTermUnemployedRaise": 0
+      },
+      "unit": "€; a credit against tax. phaseOut: the credit shrinks by rate × (net earned income in [from, to)); to=null means no upper end. ageRaises: raise to the maximum by age reached before the tax year, fromAge inclusive, toAge exclusive.",
+      "source": {
+        "id": "vero-ennakonpidatys-2027",
+        "locator": "kohta 6.1",
+        "excerpt": "Työtulovähennys on 18 prosenttia ... enimmäismäärä on kuitenkin 3 660 euroa ... pienenee 2 prosentilla puhtaan ansiotulon 38 000 euroa ylittävältä osalta puhtaan ansiotulon 58 250 euroon saakka ... korotetaan 1 200 eurolla, jos verovelvollinen on täyttänyt 65 vuotta ennen verovuoden alkua ... korotetaan 105 eurolla jokaisesta alaikäisestä lapsesta ... kaksinkertaisena niiden lasten osalta, joiden ainoa huoltaja hän on."
+      }
     },
     "yleTax": {
-      "value": { "rate": 0.025, "threshold": 15150, "max": 160 },
+      "value": {
+        "rate": 0.025,
+        "threshold": 15150,
+        "max": 160
+      },
       "unit": "€",
-      "source": { "id": "vero-ennakonpidatys-2027", "locator": "kohta 7.2.1", "excerpt": "Henkilön yleisradioveroa lasketaan 2,5 prosenttia ... 15 150 euroa ylittävästä osasta. Yleisradioveroa suoritetaan enintään 160 euroa." }
+      "source": {
+        "id": "vero-ennakonpidatys-2027",
+        "locator": "kohta 7.2.1",
+        "excerpt": "Henkilön yleisradioveroa lasketaan 2,5 prosenttia ... 15 150 euroa ylittävästä osasta. Yleisradioveroa suoritetaan enintään 160 euroa."
+      }
     },
     "alandStateRateReduction": {
       "value": 0.1264,
       "unit": "fraction subtracted from every state scale rate for Åland residents",
-      "source": { "id": "vero-ennakonpidatys-2027", "locator": "kohta 7.1", "excerpt": "valtion ansiotulovero lasketaan Ahvenanmaan verotuksessa sovellettavan progressiivisen tuloveroasteikon mukaan alentamalla asteikon veroprosentteja 12,64 prosenttiyksiköllä" }
+      "source": {
+        "id": "vero-ennakonpidatys-2027",
+        "locator": "kohta 7.1",
+        "excerpt": "valtion ansiotulovero lasketaan Ahvenanmaan verotuksessa sovellettavan progressiivisen tuloveroasteikon mukaan alentamalla asteikon veroprosentteja 12,64 prosenttiyksiköllä"
+      }
     },
     "alandBasicDeduction": {
-      "value": { "max": 4050, "phaseOutRate": 0.084 },
+      "value": {
+        "max": 4050,
+        "phaseOutRate": 0.084
+      },
       "unit": "€; Åland municipal taxation",
-      "source": { "id": "vero-ennakonpidatys-2027", "locator": "kohta 4.4.2", "excerpt": "Ahvenanmaan kunnallisverotuksessa perusvähennys on 4 050 euroa pienennettynä 8,4 prosentilla tämän ylimenevästä tulosta." }
+      "source": {
+        "id": "vero-ennakonpidatys-2027",
+        "locator": "kohta 4.4.2",
+        "excerpt": "Ahvenanmaan kunnallisverotuksessa perusvähennys on 4 050 euroa pienennettynä 8,4 prosentilla tämän ylimenevästä tulosta."
+      }
     },
     "alandMediaFee": {
-      "value": { "amount": 128, "threshold": 14000 },
+      "value": {
+        "amount": 128,
+        "threshold": 14000
+      },
       "unit": "€; replaces the Yle tax for Åland residents",
-      "source": { "id": "vero-ennakonpidatys-2027", "locator": "kohta 7.2.2", "excerpt": "Ahvenanmaan mediamaksu on 128 euroa, verovelvollisen puhtaan pääomatulon ja puhtaan ansiotulon yhteismäärän ... ylittäessä 14 000 euroa." }
+      "source": {
+        "id": "vero-ennakonpidatys-2027",
+        "locator": "kohta 7.2.2",
+        "excerpt": "Ahvenanmaan mediamaksu on 128 euroa, verovelvollisen puhtaan pääomatulon ja puhtaan ansiotulon yhteismäärän ... ylittäessä 14 000 euroa."
+      }
     },
     "capitalIncomeTax": {
-      "value": { "rate": 0.30, "threshold": 30000, "upperRate": 0.34 },
-      "unit": "€",
-      "source": { "id": "vero-ennakonpidatys-2027", "locator": "kohta 7.3", "excerpt": "Pääomatulovero lasketaan verotettavasta pääomatulosta 30 000 euroon asti 30 prosentin mukaan ja ylimenevästä osasta 34 prosentin mukaan." }
+      "value": {
+        "rate": 0.3,
+        "threshold": 30000,
+        "upperRate": 0.34,
+        "method": "flat"
+      },
+      "unit": "€. method flat: rate up to threshold, upperRate above. method earnedScale: state income tax scale plus municipal tax, computed separately from earned income.",
+      "source": {
+        "id": "vero-ennakonpidatys-2027",
+        "locator": "kohta 7.3",
+        "excerpt": "Pääomatulovero lasketaan verotettavasta pääomatulosta 30 000 euroon asti 30 prosentin mukaan ja ylimenevästä osasta 34 prosentin mukaan."
+      }
+    },
+    "ageLimits": {
+      "value": {
+        "taxYear": 2027,
+        "pension": {
+          "fromAge": 17,
+          "untilAgeByBirthYear": [
+            {
+              "bornUpTo": 1957,
+              "age": 68
+            },
+            {
+              "bornUpTo": 1961,
+              "age": 69
+            },
+            {
+              "bornUpTo": null,
+              "age": 70
+            }
+          ]
+        },
+        "unemployment": {
+          "fromAge": 18,
+          "toAge": 64
+        },
+        "dailyAllowance": {
+          "fromAge": 16,
+          "toAge": 68
+        },
+        "yleTax": {
+          "fromAge": 18
+        }
+      },
+      "unit": "taxYear: the year the ages refer to. Ages are the age reached during the tax year (taxYear − birth year); limits are inclusive. A contribution with untilAge is charged up to and including the year the person reaches that age.",
+      "source": {
+        "id": "vero-ennakonpidatys-2027",
+        "locator": "kohdat 4.3.1, 7.1 ja 7.2.1",
+        "excerpt": "Eläkevakuutusmaksua lasketaan siitä alkaen, kun verovelvollinen täyttää 17 vuotta ... kunnes 1957 tai tätä aikaisemmin syntynyt verovelvollinen täyttää 68 vuotta, 1958–1961 syntynyt ... 69 vuotta ja 1962 tai sen jälkeen syntynyt ... 70 vuotta. · Työttömyysvakuutusmaksuksi lasketaan 0,74 prosenttia 18–64-vuotiaalle · Päivärahamaksu lasketaan 16–68-vuotiaalle. · Yleisradioveroa suorittavat ... henkilöt, jotka viimeistään verovuoden aikana ovat täyttäneet 18 vuotta."
+      },
+      "note": "Kesken vuoden ikärajan täyttävän maksut lasketaan päätöksessä kuukausittain. Laskuri pyöristää koko vuoteen: maksu peritään koko vuodelta, jos ikä vuoden aikana on rajojen sisällä."
     }
   }
 }

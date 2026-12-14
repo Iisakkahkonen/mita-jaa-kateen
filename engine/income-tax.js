@@ -6,6 +6,14 @@
 // params: plain values (see engine/params.js), keyed as in data/<year>/income-tax.json
 // person: {
 //   wage             gross wage €/yr, including taxable value of fringe benefits
+//                    other than an employer bicycle benefit
+//   bikeBenefit      value of an employer bicycle benefit €/yr (taxable unless tax-free)
+//   birthYear        year of birth; omitted = an adult of working age (all contributions,
+//                    no age-based raises)
+//   unionFee         trade union membership fees €/yr (deductible only if the rules say so)
+//   unemploymentFundFee  unemployment fund (kassa) fees €/yr
+//   longTermUnemployedStartingWork  started a job in the tax year after at least 12 months
+//                    of unemployment (only some plans give a credit for this)
 //   taxableBenefits  taxable social benefits €/yr (e.g. yleistuki, opintoraha)
 //   capitalIncome    net capital income €/yr
 //   municipalRate    fraction, e.g. 0.053
@@ -43,8 +51,33 @@ function basicDeduction({ max, phaseOutRate }, income) {
   return Math.min(income, pos(max - phaseOutRate * pos(income - max)));
 }
 
+// Age reached during the tax year, or null when unknown.
+function ageInYear(p, person) {
+  return person.birthYear ? p.ageLimits.taxYear - person.birthYear : null;
+}
+
+function within(age, { fromAge = -Infinity, toAge = Infinity }) {
+  return age === null || (age >= fromAge && age <= (toAge ?? Infinity));
+}
+
+function pensionAge(limits, age, birthYear) {
+  if (age === null) return true;
+  const rule = limits.untilAgeByBirthYear.find((r) => r.bornUpTo === null || birthYear <= r.bornUpTo);
+  return age >= limits.fromAge && age <= rule.age;
+}
+
+// Work income deduction phase-out: sum of rate × (net earned income within [from, to)).
+function phaseOutAmount(segments, netEarned) {
+  return segments.reduce((sum, { from, to, rate }) => sum + rate * pos(Math.min(netEarned, to ?? Infinity) - from), 0);
+}
+
 export function incomeTax(p, person) {
-  const wage = pos(person.wage ?? 0);
+  const bike = pos(person.bikeBenefit ?? 0);
+  const bikeTaxable = pos(bike - (p.bikeBenefitTaxFree?.max ?? 0));
+  const wage = pos(person.wage ?? 0) + bikeTaxable;
+  const age = ageInYear(p, person);
+  const ageBeforeYear = age === null ? null : age - 1;
+  const limits = p.ageLimits;
   const benefits = pos(person.taxableBenefits ?? 0);
   const capital = pos(person.capitalIncome ?? 0);
   const municipalRate = person.municipalRate ?? 0;
@@ -57,12 +90,17 @@ export function incomeTax(p, person) {
     p.commutingDeduction.max,
     pos((person.commuteKm ?? 0) * p.commutingDeduction.perKmOwnCar - p.commutingDeduction.selfShare),
   );
-  const netEarned = pos(wage + benefits - incomeAcquisition - commuting);
+  // Unemployment fund fees, and union fees where deductible, come off in full on top of
+  // the flat income acquisition deduction.
+  const fundFees = p.unemploymentFundFeeDeduction.deductible ? pos(person.unemploymentFundFee ?? 0) : 0;
+  const unionFees = p.unionFeeDeduction.deductible ? pos(person.unionFee ?? 0) * p.unionFeeDeduction.multiplier : 0;
+  const netEarned = pos(wage + benefits - incomeAcquisition - commuting - fundFees - unionFees);
 
   // 2. Employee contributions, deducted from net earned income
-  const pension = wage * p.employeePensionRate;
-  const unemployment = wage * p.employeeUnemploymentRate;
-  const dailyAllowance = wage >= p.dailyAllowanceContribution.threshold ? wage * p.dailyAllowanceContribution.rate : 0;
+  const pension = pensionAge(limits.pension, age, person.birthYear) ? wage * p.employeePensionRate : 0;
+  const unemployment = within(age, limits.unemployment) ? wage * p.employeeUnemploymentRate : 0;
+  const dailyAllowance = within(age, limits.dailyAllowance) && wage >= p.dailyAllowanceContribution.threshold
+    ? wage * p.dailyAllowanceContribution.rate : 0;
 
   // 3. Taxable incomes. The basic deduction is made in both state and municipal
   //    taxation (decision kohta 4.3.4 and 5.2); Åland's municipal taxation has its own (4.4.2).
@@ -84,8 +122,12 @@ export function incomeTax(p, person) {
   const w = p.workIncomeDeduction;
   const children = pos(person.children ?? 0);
   const sole = Math.min(children, pos(person.soleGuardianChildren ?? 0));
-  const cap = w.max + w.perChild * (children + sole);
-  const phaseOut = w.phaseOutRate * pos(Math.min(netEarned, w.phaseOutEnd) - w.phaseOutStart);
+  const ageRaise = ageBeforeYear === null ? 0 : w.ageRaises
+    .filter((r) => ageBeforeYear >= r.fromAge && (r.toAge === null || ageBeforeYear < r.toAge))
+    .reduce((sum, r) => sum + r.amount, 0);
+  const unemployedRaise = person.longTermUnemployedStartingWork ? w.longTermUnemployedRaise : 0;
+  const cap = w.max + w.perChild * (children + sole) + ageRaise + unemployedRaise;
+  const phaseOut = phaseOutAmount(w.phaseOut, netEarned);
   const workCredit = pos(Math.min(wage * w.rate, cap) - phaseOut);
 
   const fromState = Math.min(workCredit, stateTax);
@@ -95,22 +137,26 @@ export function incomeTax(p, person) {
 
   // 6. Yle tax (or Åland media fee) and capital income tax
   const yleBase = netEarned + capital;
-  const yle = aland
+  const yleAge = within(age, limits.yleTax);
+  const yle = !yleAge ? 0 : aland
     ? (yleBase > p.alandMediaFee.threshold ? p.alandMediaFee.amount : 0)
     : Math.min(p.yleTax.max, pos(yleBase - p.yleTax.threshold) * p.yleTax.rate);
   const c = p.capitalIncomeTax;
-  const capitalTax = Math.min(capital, c.threshold) * c.rate + pos(capital - c.threshold) * c.upperRate;
+  const capitalTax = c.method === 'earnedScale'
+    // Taxed with the state earned income scale plus municipal tax, apart from earned income.
+    ? scaleTax(p.stateScale, capital, aland ? p.alandStateRateReduction : 0) + capital * municipalRate
+    : Math.min(capital, c.threshold) * c.rate + pos(capital - c.threshold) * c.upperRate;
 
   const lines = [
-    { key: 'stateTax', amount: stateTax - fromState, params: ['stateScale', 'workIncomeDeduction', ...(aland ? ['alandStateRateReduction'] : [])] },
+    { key: 'stateTax', amount: stateTax - fromState, params: ['stateScale', 'workIncomeDeduction', 'basicDeduction', 'commutingDeduction', 'unionFeeDeduction', 'unemploymentFundFeeDeduction', 'bikeBenefitTaxFree', ...(aland ? ['alandStateRateReduction'] : [])] },
     { key: 'municipalTax', amount: municipalTax * (1 - share), params: ['basicDeduction', 'workIncomeDeduction', 'municipalRate'] },
     { key: 'churchTax', amount: churchTax * (1 - share), params: ['basicDeduction', 'churchRate'] },
     { key: 'medicalCare', amount: medicalCare * (1 - share), params: ['medicalCareContribution'] },
-    { key: 'dailyAllowance', amount: dailyAllowance, params: ['dailyAllowanceContribution'] },
-    { key: 'pension', amount: pension, params: ['employeePensionRate'] },
-    { key: 'unemployment', amount: unemployment, params: ['employeeUnemploymentRate'] },
-    { key: aland ? 'alandMediaFee' : 'yleTax', amount: yle, params: [aland ? 'alandMediaFee' : 'yleTax'] },
-    { key: 'capitalTax', amount: capitalTax, params: ['capitalIncomeTax'] },
+    { key: 'dailyAllowance', amount: dailyAllowance, params: ['dailyAllowanceContribution', 'ageLimits'] },
+    { key: 'pension', amount: pension, params: ['employeePensionRate', 'ageLimits'] },
+    { key: 'unemployment', amount: unemployment, params: ['employeeUnemploymentRate', 'ageLimits'] },
+    { key: aland ? 'alandMediaFee' : 'yleTax', amount: yle, params: [aland ? 'alandMediaFee' : 'yleTax', 'ageLimits'] },
+    { key: 'capitalTax', amount: capitalTax, params: ['capitalIncomeTax', ...(c.method === 'earnedScale' ? ['stateScale', 'municipalRate'] : [])] },
   ].map((l) => ({ ...l, amount: round2(l.amount) }));
 
   return {
@@ -123,6 +169,8 @@ export function incomeTax(p, person) {
       basicDeduction: round2(basic),
       workIncomeDeduction: round2(workCredit),
       commutingDeduction: round2(commuting),
+      feeDeductions: round2(fundFees + unionFees),
+      taxableBikeBenefit: round2(bikeTaxable),
     },
   };
 }
