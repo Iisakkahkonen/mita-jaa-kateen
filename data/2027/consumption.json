@@ -1,0 +1,36 @@
+{
+  "about": "Baseline consumption tax parameters for 2027: VAT rates and the excise changes plans make. Spending itself is in spending.json. Each value cites a source id from sources/manifest.json.",
+  "year": 2027,
+  "params": {
+    "vatRates": {
+      "value": { "general": 0.255, "reduced": 0.135 },
+      "unit": "fraction of the price before VAT",
+      "source": { "id": "vero-alv-kannat", "locator": "Arvonlisäveroprosentit, kohdat 1 ja 2", "excerpt": "1. Yleinen verokanta 25,5 % ... 2. Alennettu verokanta: 13,5 % ... Esimerkiksi: elintarvikkeet ... ravintolapalvelut ... Vuodesta 2025 alkaen myös mm. nämä tavarat ja palvelut: kirjat ... lääkkeet ... liikuntapalvelut ... pääsy kulttuuri-, viihde- ja urheilutapahtumiin ... henkilökuljetukset ... majoituspalvelut" },
+      "note": "Vuodelle 2027 ei ole päätetty arvonlisäverokantojen muutoksia: Veronmaksajien koonti välillisen verotuksen muutoksista 2027 (veronmaksajat-valillinen-2027) ei listaa yhtään."
+    },
+    "vatGroupRates": {
+      "value": {},
+      "unit": "rate for a spending group (spending.json) that differs from its class rate, as a fraction",
+      "source": { "id": "vero-alv-kannat", "locator": "Arvonlisäveroprosentit", "excerpt": "Taulukossa on esimerkkejä erilaisten palvelujen ja tavaroiden verokannoista." },
+      "note": "Vertailutasossa jokainen ryhmä kuuluu verokantaluokkaansa (spending.json, vatClass). Mallit voivat siirtää ryhmän toiseen kantaan."
+    },
+    "priceChanges": {
+      "value": { "beer": 0 },
+      "unit": "change in the consumer price of a spending group from excise tax, as a fraction, VAT included",
+      "source": { "id": "veronmaksajat-valillinen-2027", "locator": "s. 1", "excerpt": "Alkoholiverotasojen indeksikorotus & veronkorotus 1.1.2027 ... Esim: Olut, 50 cl, 4,5 % + 2 snt (sis. alv)" },
+      "note": "Vertailutason vuoden 2027 korotukset sisältyvät jo nykyhintoihin perustuvaan kulutusoletukseen; mallien muutokset lasketaan tämän päälle."
+    },
+    "fuelExcise": {
+      "value": { "petrol": 0, "diesel": 0 },
+      "unit": "€ per litre change in excise tax, before VAT",
+      "source": { "id": "veronmaksajat-valillinen-2027", "locator": "s. 1", "excerpt": "Liikennepolttoaineiden hiilidioksidiveron alennus 1.1.2027 -50 milj. € Esim: bensiini, litra –1½ snt (sis. alv) Esim: diesel, litra –1½ snt (sis. alv)" },
+      "note": "Vertailutasossa nolla: vuoden 2027 laki on lähtökohta, ja mallit kuvaavat muutoksia siihen."
+    },
+    "fuelPumpPrice": {
+      "value": { "petrol": 0, "diesel": 0 },
+      "unit": "€ per litre change in the pump price from other rules (e.g. the biofuel distribution obligation), VAT included",
+      "source": { "id": "he-121-2024", "locator": "s. 19, taulukko 1", "excerpt": "EUR / litra, diesel 2027: Aikaisempi laki 1,885 (0,270), Hallitusohjelma 1,814 (0,199); E10 bensiini 2027: Aikaisempi laki 1,899 (0,189), Hallitusohjelma 1,828 (0,118)" },
+      "note": "Vertailutaso on hallitusohjelman mukainen jakeluvelvoite, joten muutos on nolla."
+    }
+  }
+}

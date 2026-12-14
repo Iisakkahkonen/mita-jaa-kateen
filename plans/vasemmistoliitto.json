@@ -1,0 +1,214 @@
+{
+  "id": "vasemmistoliitto",
+  "party": "Vasemmistoliitto",
+  "document": {
+    "title": "Vasemmiston vaihtoehtobudjetti 2027",
+    "source": "vasemmisto-vaihtoehtobudjetti-2027"
+  },
+  "supplementary": [
+    { "title": "Vastalause 3 (vas) valtiovarainvaliokunnan mietintöön VaVM 28/2026", "source": "vavm-28-2026" }
+  ],
+  "measures": [
+    {
+      "id": "state-scale",
+      "title": "Valtion tuloveroasteikko: uusi ylin porras 85 800 eurosta (45,55 %) ja korkeampi kolmas porras",
+      "category": "incomeTax",
+      "confidence": "exact",
+      "changes": {
+        "incomeTax": {
+          "stateScale": [
+            { "from": 0, "taxAtFrom": 0, "rate": 0.1264 },
+            { "from": 22700, "taxAtFrom": 2869.28, "rate": 0.19 },
+            { "from": 33600, "taxAtFrom": 4940.28, "rate": 0.31 },
+            { "from": 41400, "taxAtFrom": 7358.28, "rate": 0.3325 },
+            { "from": 53800, "taxAtFrom": 11481.28, "rate": 0.375 },
+            { "from": 85800, "taxAtFrom": 23481.28, "rate": 0.4555 }
+          ]
+        }
+      },
+      "sources": [
+        { "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 48 (PDF), Liite 3, VAS 2027", "excerpt": "0–22 700 0 12,64 · 22 700–33 600 2 869,28 19,00 · 33 600–41 400 4 940,28 31,00 · 41 400–53 800 7358,28 33,25 · 53 800–85 800 11 481,28 37,50 · 85 800 – 23 481,28 45,55" },
+        { "id": "vavm-28-2026", "locator": "s. 47 (PDF), Vastalause 3, tuloveroasteikko", "excerpt": "0 0 12,64 · 22 700 2 869,28 19 · 33 600 4 940,28 31 · 41 400 7 358,28 33,25 · 53 800 11 481,28 37,5 · 85 800 23 481,28 45,55" }
+      ]
+    },
+    {
+      "id": "work-income-deduction",
+      "title": "Työtulovähennys pienenee jo 24 250 euron tuloista ja nopeammin suurilla tuloilla",
+      "category": "incomeTax",
+      "confidence": "exact",
+      "changes": {
+        "incomeTax": {
+          "workIncomeDeduction": {
+            "phaseOut": [
+              { "from": 24250, "to": 42550, "rate": 0.0222 },
+              { "from": 42550, "to": null, "rate": 0.0484 }
+            ]
+          }
+        }
+      },
+      "sources": [
+        { "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 48 (PDF), Liite 3, Työtulovähennys, VAS 2027", "excerpt": "1. prosentti 18 · 1. tuloraja 24 250 · 2. prosentti 2,22 · 2. tuloraja 42 550 · 3. prosentti 4,84 · Enimmäismäärä 3 660 · Lapsikorotus 105 · Ikäkorotus 1 200" }
+      ],
+      "note": "Taulukon mukaan vähennys pienenee 2,22 % puhtaan ansiotulon 24 250 euroa ylittävältä osalta 42 550 euroon asti ja 4,84 % sen ylittävältä osalta, kunnes vähennys on nolla."
+    },
+    {
+      "id": "capital-income-on-scale",
+      "title": "Pääomatulot verotetaan valtion tuloveroasteikolla ja kunnallisverolla",
+      "category": "incomeTax",
+      "confidence": "interpreted",
+      "changes": { "incomeTax": { "capitalIncomeTax": { "method": "earnedScale" } } },
+      "sources": [
+        { "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 4 (PDF), Tuloverotus", "excerpt": "Pääomatuloverojen verotuksessa siirrytään käyttämään valtion tuloveroasteikkoa sekä kunnallisveroa. Pääomatulot verotetaan edelleen erillään muusta ansiotulosta eikä muutoksella ole vaikutusta vähennyksiin." }
+      ],
+      "note": "Tulkinta: pääomatulosta lasketaan Vasemmiston valtion tuloveroasteikon mukainen vero ja asuinkunnan kunnallisvero erikseen ansiotuloista, ilman ansiotulojen vähennyksiä, kirkollisveroa tai sairaanhoitomaksua. Budjetti ei kerro näitä yksityiskohtia."
+    },
+    {
+      "id": "commuting",
+      "title": "Työmatkavähennys: omavastuu 750 euroon, enimmäismäärä 8 400 euroon",
+      "category": "incomeTax",
+      "confidence": "exact",
+      "changes": { "incomeTax": { "commutingDeduction": { "selfShare": 750, "max": 8400 } } },
+      "sources": [
+        { "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 4 (PDF), Tuloverotus", "excerpt": "Työmatkakulujen omavastuu alennetaan 750 euroon ja enimmäismäärän korottaminen 8 400 euroon" },
+        { "id": "vavm-28-2026", "locator": "s. 49 (PDF), Vastalause 3, 93 §", "excerpt": "Näitä matkakustannuksia voidaan kuitenkin vähentää enintään 8 400 euroa ja vain siltä osin kuin ne ylittävät verovuonna 750 euroa (omavastuuosuus)." }
+      ]
+    },
+    {
+      "id": "union-fees",
+      "title": "Ammattiliiton jäsenmaksu vähennyskelpoiseksi kaksinkertaisena",
+      "category": "incomeTax",
+      "confidence": "exact",
+      "changes": { "incomeTax": { "unionFeeDeduction": { "deductible": true, "multiplier": 2 } } },
+      "sources": [
+        { "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 4 (PDF), Tuloverotus", "excerpt": "Palautetaan työmarkkinajärjestöjen jäsenmaksujen vähennyskelpoisuus kaksinkertaisena" },
+        { "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 37 (PDF), L1.1 Työmarkkinajärjestöjen jäsenmaksut", "excerpt": "Vasemmiston vaihtoehdossa työmarkkinajärjestöjen jäsenmaksut palautetaan vähennyskelpoiseksi kaksinkertaisina. Kassan jäsenmaksun vähennyskelpoisuus säilyy ennallaan." }
+      ]
+    },
+    {
+      "id": "bike-benefit",
+      "title": "Työsuhdepolkupyörä taas verovapaaksi 1 200 euroon asti",
+      "category": "incomeTax",
+      "confidence": "exact",
+      "changes": { "incomeTax": { "bikeBenefitTaxFree": { "max": 1200 } } },
+      "sources": [
+        { "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 4 (PDF), Tuloverotus", "excerpt": "Perutaan työsuhdepolkupyöräedun verovapauden poistaminen" },
+        { "id": "he-98-2025", "locator": "s. 11, 2.4", "excerpt": "työnantajan työntekijälleen antama enintään 1 200 euron arvoinen polkupyöräetu on verovapaata tuloa" }
+      ],
+      "note": "Poiston peruminen palauttaa ennen vuotta 2026 voimassa olleen säännön."
+    },
+    {
+      "id": "kiky-contributions",
+      "title": "Kiky-maksut takaisin työnantajille: palkansaajan työttömyysvakuutusmaksu −0,31 ja eläkemaksu −1,2 prosenttiyksikköä",
+      "category": "incomeTax",
+      "confidence": "exact",
+      "changes": { "incomeTax": { "employeeUnemploymentRate": 0.0043, "employeePensionRate": 0.061 } },
+      "sources": [
+        { "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 37 (PDF), L1.1 Maksumuutokset", "excerpt": "Reformissa siirretään työttömyysvakuutusmaksuja 0,31 prosenttiyksikköä työntekijöiltä työnantajille ... Työeläkemaksujen osalta siirretään 1,2 prosenttiyksikköä työntekijöiltä työnantajille." }
+      ],
+      "note": "Vertailutason maksut 0,74 % ja 7,30 % (Verohallinnon ennakonpidätyspäätös 2027). Työnantajan maksujen nousu ei näy henkilön tuloksessa."
+    },
+    {
+      "id": "vat-general",
+      "title": "Yleinen arvonlisäverokanta takaisin 24 prosenttiin",
+      "category": "vat",
+      "confidence": "exact",
+      "changes": { "consumption": { "vatRates": { "general": 0.24 } } },
+      "sources": [
+        { "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 4 (PDF), Kulutusverot", "excerpt": "Perutaan yleisen arvonlisäverokannan nosto (2025)" },
+        { "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 8 (PDF), taulukko 2.1, 3.1", "excerpt": "3.1. Perutaan yleisen arvonlisäverokannan nosto -1 011" }
+      ],
+      "note": "Nosto oli 24 %:sta 25,5 %:iin 1.9.2024 (vero.fi, Arvonlisäverokantojen muutokset tiivistetysti)."
+    },
+    {
+      "id": "vat-ten-percent",
+      "title": "Lääkkeet, majoitus, liikunta-, kulttuuri- ja virkistyspalvelut sekä henkilökuljetukset takaisin 10 prosentin kantaan",
+      "category": "vat",
+      "confidence": "exact",
+      "changes": {
+        "consumption": {
+          "vatGroupRates": { "medicines": 0.10, "accommodation": 0.10, "cultureSport": 0.10, "publicTransport": 0.10, "taxi": 0.10, "otherPassengerTransport": 0.10 }
+        }
+      },
+      "sources": [
+        { "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 4 (PDF), Kulutusverot", "excerpt": "Perutaan 10 prosentin alv-kantaan kuuluvien tuotteiden siirto 14 prosenttiin (2025)" },
+        { "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 8 (PDF), taulukko 2.1, 3.2", "excerpt": "Alennetaan lääkkeet, majoituspalvelut, urheilu- ja virkistyspalvelut, kulttuuripalvelut ja henkilökuljetuspalvelut takaisin 10 prosentin kantaan -179" }
+      ]
+    },
+    {
+      "id": "vat-hygiene",
+      "title": "Kuukautissuojat, inkontinenssisuojat ja vaipat 10 prosentin kantaan",
+      "category": "vat",
+      "confidence": "exact",
+      "changes": { "consumption": { "vatGroupRates": { "hygieneProducts": 0.10 } } },
+      "sources": [
+        { "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 4 (PDF), Kulutusverot", "excerpt": "Siirretään inkontinenssisuojat, kuukautissuojat ja vaipat 10 prosentin kantaan" }
+      ]
+    },
+    {
+      "id": "vat-books",
+      "title": "Kirjojen arvonlisävero nollaan",
+      "category": "vat",
+      "confidence": "exact",
+      "changes": { "consumption": { "vatGroupRates": { "books": 0 } } },
+      "sources": [
+        { "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 4 (PDF), Kulutusverot", "excerpt": "Alennetaan kirjojen arvonlisävero nollakantaan" }
+      ]
+    },
+    {
+      "id": "beer-tax",
+      "title": "Oluen veronalennus perutaan",
+      "category": "fuelAndExcise",
+      "confidence": "interpreted",
+      "changes": { "consumption": { "priceChanges": { "beer": 0.0152 } } },
+      "sources": [
+        { "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 8 (PDF), taulukko 2.1, 3.5", "excerpt": "3.5. Perutaan oluen verotuksen kevennys +25 HE 37/2023" },
+        { "id": "he-37-2023", "locator": "s. 1, esityksen pääasiallinen sisältö", "excerpt": "Oluiden hinnat laskisivat arviolta keskimäärin 1,5 prosenttia" }
+      ],
+      "note": "Tulkinta: alennuksen peruminen nostaa oluen hintaa saman verran kuin alennus sitä laski, eli 1 / (1 − 0,015) − 1 ≈ 1,52 %. Hintavaikutus on hallituksen esityksen vuoden 2023 arvio."
+    },
+    {
+      "id": "distribution-obligation",
+      "title": "Jakeluvelvoitteen alennukset perutaan (polttoaine kallistuu)",
+      "category": "fuelAndExcise",
+      "confidence": "exact",
+      "changes": { "consumption": { "fuelPumpPrice": { "petrol": 0.071, "diesel": 0.071 } } },
+      "sources": [
+        { "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 4 (PDF), Kulutusverot", "excerpt": "Perutaan jakeluvelvoitteen muutokset (2024–2027)" },
+        { "id": "he-121-2024", "locator": "s. 19, taulukko 1", "excerpt": "EUR / litra, diesel 2027: Aikaisempi laki 1,885 ... Hallitusohjelma 1,814 ... E10 bensiini 2027: Aikaisempi laki 1,899 ... Hallitusohjelma 1,828" }
+      ],
+      "note": "Hintavaikutus on hallituksen esityksen arvio vuodelle 2027: diesel 1,885 − 1,814 = 0,071 €/l ja bensiini 1,899 − 1,828 = 0,071 €/l. Esitys itse toteaa arvion epävarmaksi."
+    }
+  ],
+  "notCalculable": [],
+  "companyLevel": [
+    {
+      "title": "Työnantajien sosiaalivakuutusmaksut nousevat, kun kiky-maksut siirretään takaisin",
+      "amount": "+972 milj. € (työnantajan maksut)",
+      "sources": [{ "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 5 (PDF), taulukko 2.1", "excerpt": "Työantajan maksut +972 milj. euroa" }]
+    },
+    {
+      "title": "Yrittäjävähennyksen korotus perutaan",
+      "amount": "+13 milj. €",
+      "sources": [{ "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 5 (PDF), taulukko 2.1, 1.6", "excerpt": "1.6. Perutaan yrittäjävähennyksen korottaminen +13" }]
+    }
+  ],
+  "outOfScope": [
+    {
+      "title": "Listaamattomien yhtiöiden osinkojen verotus yhtenäistetään listattujen kanssa (85 % osingosta pääomatuloa)",
+      "amount": "+550 milj. €",
+      "reason": "Koskee osakasyrittäjiä ja listaamattomien yhtiöiden omistajia; laskuri ei erittele osinkoja.",
+      "sources": [{ "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 4 ja 5 (PDF)", "excerpt": "Listaamattomien yhtiöiden osinkoverotus yhtenäistetään listattujen yhtiöiden osinkoverotuksen kanssa. Osingosta 85 prosenttia verotetaan pääomatulona." }]
+    },
+    {
+      "title": "Eläketulon lisäveron tuloraja 60 000 eurosta 47 000 euroon",
+      "reason": "Eläketuloja ei vielä lasketa.",
+      "sources": [{ "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 48 (PDF), Liite 3", "excerpt": "Eläketulon lisävero: Tuloraja, € 60 000 / 60 000 / 47 000; Veroprosentti 5,85" }]
+    },
+    {
+      "title": "Kotitalousvähennyksen määräaikainen korotus perutaan",
+      "amount": "+77 milj. €",
+      "reason": "Laskuri ei vielä kysy kotitalousvähennykseen oikeuttavia ostoja.",
+      "sources": [{ "id": "vasemmisto-vaihtoehtobudjetti-2027", "locator": "s. 5 (PDF), taulukko 2.1, 1.7", "excerpt": "1.7. Perutaan kotitalousvähennyksen määräaikainen korottaminen +77" }]
+    }
+  ]
+}

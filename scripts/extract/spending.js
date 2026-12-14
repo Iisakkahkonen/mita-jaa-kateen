@@ -40,6 +40,8 @@ const GROUPS = [
   { id: 'otherPassengerTransport', label: 'Kotimaan lennot ja laivat', vatClass: 'reduced', codes: ['07331', '0734'] },
   { id: 'repairs', label: 'Vaatteiden ja kenkien korjaus', vatClass: 'general', codes: ['03142', '0322'] },
   { id: 'beer', label: 'Olut', vatClass: 'general', codes: ['0213'] },
+  // Not a separate item in the survey (part of COICOP 13.1.2), so no default: the user enters it.
+  { id: 'hygieneProducts', label: 'Kuukautissuojat, inkontinenssisuojat ja lasten vaipat', vatClass: 'reduced', codes: [], noDefault: true },
   {
     id: 'otherGeneral',
     label: 'Muut yleisen verokannan ostokset',
@@ -114,6 +116,7 @@ for (const group of GROUPS) {
     vatClass: group.vatClass,
     perConsumptionUnit: perCu.map(round),
     coicop: components,
+    ...(group.noDefault ? { noDefault: true, note: 'Kulutustutkimus ei erittele näitä tuotteita, joten oletus on 0 €. Syötä oma summasi.' } : {}),
   };
 }
 

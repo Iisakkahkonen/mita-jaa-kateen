@@ -308,6 +308,20 @@
         }
       ]
     },
+    "hygieneProducts": {
+      "label": "Kuukautissuojat, inkontinenssisuojat ja lasten vaipat",
+      "vatClass": "reduced",
+      "perConsumptionUnit": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "coicop": [],
+      "noDefault": true,
+      "note": "Kulutustutkimus ei erittele näitä tuotteita, joten oletus on 0 €. Syötä oma summasi."
+    },
     "otherGeneral": {
       "label": "Muut yleisen verokannan ostokset",
       "vatClass": "general",
