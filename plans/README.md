@@ -81,3 +81,11 @@ Kunkin listan alkio sisältää kentät:
 
 - `npm test` (`tests/plans.test.js`) tarkistaa, että jokainen mallitiedosto on `plans/index.json`-listassa, kaikki muutetut parametripolut löytyvät vertailutasosta, lähdeviitteet osoittavat tunnettuihin lähteisiin ja tulkituilla toimilla on `note`.
 - `node scripts/dev/check-excerpts.mjs <repo> <txtdir>` tarkistaa lainausten sanatarkkuuden tekstiksi puretuista lähdeasiakirjoista.
+
+## Käännökset
+
+Toimien nimet, selitykset ja syyt on käännetty ruotsiksi ja englanniksi tiedostoissa `plans/i18n/sv.json` ja `plans/i18n/en.json` (vertailutason huomautukset ja tuoteryhmien nimet: `data/2027/i18n/`). Suomenkielinen teksti tässä kansiossa on aina lähde; lähteiden lainauksia (`excerpt`) ei käännetä.
+
+- Toimet tunnistetaan tunnisteella (`id`), luvun ulkopuoliset listat järjestysnumerolla.
+- Jokaisessa käännöksessä on kenttä `src`, joka on suomenkielisen tekstin tiiviste. Jos muutat suomenkielistä tekstiä, `npm test` kertoo, mitkä käännökset pitää tarkistaa.
+- Lisää tai korjaa käännös ja aja `node scripts/i18n-stamp.js` (uudet kohdat) tai `node scripts/i18n-stamp.js --restamp sv` / `--restamp en` (kun olet tarkistanut muuttuneet käännökset).

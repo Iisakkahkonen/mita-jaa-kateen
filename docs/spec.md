@@ -112,7 +112,7 @@ The result screen shows one number per plan: "€X per year compared with curren
 - **Click any euro** to see the rule, the parameter, and the source page it came from.
 - **"Not counted" box per plan:** vague measures, company-level taxes, service and healthcare changes.
 - **No verdicts:** no "best party for you", no party logos or colours.
-- **Mobile first,** Finnish first; Swedish and English later.
+- **Mobile first,** in Finnish, Swedish and English (Finnish is the source language; see Decisions).
 - **Shareable without data:** a share image shows only the euro figures, never the inputs.
 
 ## Scope: v1 vs later
@@ -126,7 +126,7 @@ v1 covers one adult with ordinary finances, done well. Everything else waits.
 | Benefits | Asumistuki, opintotuki with asumislisä, basic unemployment benefit, lapsilisä, perustoimeentulotuki, with tapering and interactions | Earnings-related unemployment benefit, full benefit set |
 | Consumption | VAT on a few big categories, fuel, alcohol | More excise categories, pass-through slider |
 | Plans | Government plus every parliamentary party with a published plan | Multi-year view across the term |
-| Distribution | Website | Embeddable widget for media, Swedish and English |
+| Distribution | Website in Finnish, Swedish and English | Embeddable widget for media |
 
 ## Build order
 
@@ -165,3 +165,5 @@ Settled questions, kept here so the reasoning stays visible.
 - **Congestion charges and other city-level measures:** not in v1.
 - **Name and hosting:** *Mitä jää käteen*, hosted on GitHub Pages from [github.com/Iisakkahkonen/mita-jaa-kateen](https://github.com/Iisakkahkonen/mita-jaa-kateen). Custom domain later, maybe.
 - **Timeline:** no scope cuts for time; v1 is built as specified.
+- **Languages (v2):** the site is in Finnish, Swedish and English, at `/`, `/sv/` and `/en/`. Finnish is the source of truth: the plan and data files stay in Finnish, and translations live beside them (`plans/i18n/`, `data/2027/i18n/`), each stamped with a hash of the Finnish text so a stale translation fails the tests. Quotes from sources are never translated and are shown in the original language. The changelog is kept in Finnish. The calculation is identical in every language. Party names use each party's own Swedish and English names, and parties are sorted alphabetically in the language shown.
+- **Colours (v2):** a neutral ink-on-paper palette; the earlier blue accent was dropped because blue reads as a party colour. Results never use colour to suggest good or bad.

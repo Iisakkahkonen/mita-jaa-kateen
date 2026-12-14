@@ -1,4 +1,4 @@
-# Handoff: state of the work (2026-12-14)
+# Handoff: state of the work (2026-12-14, after v2 UI/i18n)
 
 Read this first, then `docs/spec.md` (spec and Decisions) and `CHANGELOG.md`.
 
@@ -6,7 +6,7 @@ Read this first, then `docs/spec.md` (spec and Decisions) and `CHANGELOG.md`.
 
 "Mitä jää käteen": a static, privacy-first, offline-capable web calculator showing Finnish voters (in €/year) how each opposition party's 2027 alternative budget compares to 2027 law.
 - **Live site**: https://iisakkahkonen.github.io/mita-jaa-kateen/ (GitHub Pages, auto-deployed by `.github/workflows/pages.yml` on every push to `main`: `npm test` → `npm run build` → deploy `_site/`).
-- **Test suite**: `npm test` (Node ≥ 22, zero dependencies; currently **69/69 passing** in ~0.5 s).
+- **Test suite**: `npm test` (Node ≥ 22, zero dependencies; currently **86/86 passing** in ~0.5 s).
 - **Local preview**: `node scripts/serve.js` (default port 8080; use `$env:PORT=8081; node scripts/serve.js` if 8080 is busy).
 
 ## Hard rules (from the owner)
@@ -26,6 +26,26 @@ Read this first, then `docs/spec.md` (spec and Decisions) and `CHANGELOG.md`.
 - **Helsinki `asumistuki` max-cost estimates** (Vasemmistoliitto & Vihreät): accepted as-is (~1 € accuracy from scaling 2014 statutory amounts, marked *Tulkittu* with explanation).
 - **Vihreät index-freeze reversal (`151 M€` vs Vasemmistoliitto's `361 M€`)**: keep applying the full reversal and keep the note explaining the budget gap.
 - **Mid-year `opintoetuuslaki` (1.8.2027, `HE 177/2026`)**: keep as-is — only modelled where it changes 2027 euro amounts (`+30 €/kk` per extra child from Oct 2027).
+
+## v2: UI, accessibility and languages (this session, commits `72e612d` → latest, all pushed & live)
+
+- **Languages**: Finnish `/`, Swedish `/sv/`, English `/en/` for the calculator, methodology (`menetelma` / `sv/metod` / `en/methodology`), privacy (`tietosuoja` / `sv/dataskydd` / `en/privacy`) and changelog (`muutokset` / `sv/andringar` / `en/changelog`). Page map: `PAGES` in `site/js/i18n.js`.
+  - **UI strings**: `site/js/i18n/{fi,sv,en}.js` (same keys; tests enforce). `site/index.html` is the Finnish source with `data-i18n`, `data-i18n-rich` (`[text](page:x)` links), `data-i18n-attr`, `data-page`, `data-lang-link` attributes. **`site/sv/index.html` and `site/en/index.html` are generated**: after editing `site/index.html` or a dictionary, run `node scripts/i18n-pages.js` (test fails otherwise; generating `fi` must reproduce `site/index.html` exactly).
+  - **In-place switching** on the calculator (`switchLanguage` in `site/js/app.js`) keeps typed inputs, re-renders results, updates `<html lang>` and the URL via `history.replaceState`. Nothing about the language is stored.
+  - **Plan & data texts**: `plans/i18n/{sv,en}.json`, `data/2027/i18n/{sv,en}.json`, each entry with `src` = hash of the Finnish text (`scripts/i18n-content.js`). When a Finnish title/note/reason/label changes, `npm test` lists stale entries; fix the translation and run `node scripts/i18n-stamp.js --restamp sv|en` (new entries: plain `node scripts/i18n-stamp.js`). Lists (`notCalculable` etc.) are matched by index.
+  - **Never translated**: source excerpts, locators and document titles (marked `lang="fi"` and captioned "quote in the original language"), the CHANGELOG (sv/en pages explain it is kept in Finnish), and the JSON export (Finnish names, identical in all languages).
+  - **Swedish municipality names**: new source `vero-kunta-seurakunta-2027-sv` (Swedish Vero decision, `"lang": "sv"` in the manifest); `scripts/extract/municipalities.js` pairs rows by name, unique rate tuple, then a 16-entry `RATE_TIES` table, and writes `nameSv`. Search accepts both names in all languages; sv shows Swedish names, en shows Finnish except Åland (Swedish). Calculation always uses the Finnish name.
+  - Party names: own sv/en names (Centern i Finland / Centre Party of Finland, etc.); alphabetical order follows the displayed language (`Intl.Collator`).
+- **Design**: neutral ink-on-paper palette (old blue accent dropped as a party-colour risk), system fonts, 17 px base that follows the reader's font size, results summary table linking to each party card, localised number formats (`fi-FI`, `sv-FI`, `en-GB`; true minus sign), share PNG in the page language with wrapping text, print styles.
+- **Accessibility (WCAG 2.2 AA)**: skip link, visible focus ring, ≥44 px controls, hints/errors via `aria-describedby`, `aria-invalid` + focus on the first invalid field (opens "Tarkenna" if needed), `role="status"` announcement and focus to the result heading, toggles with `aria-expanded` + `aria-controls` + descriptive `aria-label` (label-in-name), table captions/headers, h2→h3→h4 order, reduced motion (smooth scroll only when allowed), forced colours, global `[hidden] { display: none !important }`. `tests/a11y.test.js` checks palette contrast (light & dark), labels, landmarks, lang; `tests/i18n.test.js` checks dictionaries, generated pages, stale translations, every link/asset, language switch targets, SW precache, and that `engine/` has no formatting/translation code.
+- **Service worker**: registered from the site root (`sw-register.js` uses `import.meta.url`), cache `mjk-v2`, precaches all pages in all languages.
+- **Verified live** (GitHub Pages, desktop + 375 px mobile, light + dark): calculation, in-place switching fi↔sv↔en with byte-identical JSON export, detail panels, share image, keyboard combobox and error flow, no horizontal overflow. Note: in unattended runs `preview_start` for the "site" config was declined, so checks were done on the live deploy; the browser pane also blocks service workers ("An unknown error occurred when fetching the script" — not a site bug).
+- **Behaviour change**: unticking "Muista tiedot" now deletes only the saved copy (form stays); "Unohda tietoni" still clears everything.
+
+### Suggested follow-ups for v2 polish
+
+- Native-speaker review of the Swedish and English texts (UI, plan translations in `plans/i18n/`, methodology/privacy pages). Kela/Vero official terms were used where known; English party names are the parties' own usual English names.
+- Optional: screen reader pass with NVDA/VoiceOver on the result page (structure is in place; not tested with a real screen reader in this session).
 
 ## Current state (v1 complete, audited, and live)
 
@@ -65,10 +85,11 @@ All 5 parliamentary opposition groups are encoded and audited against their prim
 - `engine/`: `index.js`, `income-tax.js`, `benefits.js`, `consumption.js`, `params.js`
 - `data/2027/`: `income-tax.json`, `benefits.json`, `consumption.json`, `municipalities.json`, `spending.json`, `toimeentulotuki-housing.json`
 - `plans/`: `index.json`, `keskusta.json`, `liike-nyt.json`, `sdp.json`, `vasemmistoliitto.json`, `vihreat.json`
-- `scripts/`: `serve.js`, `build.js`, `layout.js`, `fetch-sources.js`, `extract/*.js`, `dev/personas.mjs`, `dev/check-excerpts.mjs`
-- `site/`: `index.html`, `menetelma.html`, `muutokset.html`, `tietosuoja.html`, `favicon.svg`, `sw.js`, `css/style.css`, `js/{app,ui,share,changelog,sw-register}.js`
+- `scripts/`: `serve.js`, `build.js`, `layout.js`, `fetch-sources.js`, `extract/*.js`, `dev/personas.mjs`, `dev/check-excerpts.mjs`, `i18n-*.js`
+- `site/`: `index.html` (fi source), `sv/` and `en/` (generated `index.html` + hand-written prose pages), `menetelma.html`, `muutokset.html`, `tietosuoja.html`, `favicon.svg`, `sw.js`, `css/style.css`, `js/{app,ui,content,i18n,share,changelog,sw-register}.js`, `js/i18n/{fi,sv,en}.js`
+- i18n: `plans/i18n/`, `data/2027/i18n/`, `scripts/i18n-pages.js`, `scripts/i18n-content.js`, `scripts/i18n-stamp.js`
 - `sources/`: `manifest.json`, `index.json`, `files/` (all stored source PDFs/HTML/JSON)
-- `tests/`: `benefits.test.js`, `consumption.test.js`, `engine.test.js`, `income-tax.test.js`, `plans.test.js`, `privacy.test.js`, `sources.test.js`
+- `tests/`: `a11y.test.js`, `benefits.test.js`, `consumption.test.js`, `engine.test.js`, `i18n.test.js`, `income-tax.test.js`, `plans.test.js`, `privacy.test.js`, `sources.test.js`
 
 ## Next steps — v2 candidates (ask owner or pick highest impact)
 
@@ -82,5 +103,4 @@ All 5 parliamentary opposition groups are encoded and audited against their prim
    - Shared `asumistuki`, `toimeentulotuki`, `lapsilisä`, combined disposable income & consumption units, and separate tax calculation per adult.
 4. **Other v2 options**:
    - `kotihoidon tuki` (unlocks SDP's `<24 kk` cut & sibling-increase removal `+120 M€` and Vasemmistoliitto's index reversal).
-   - Swedish & English UI (`docs/spec.md` lists them as later).
    - VAT pass-through slider (`docs/spec.md` lists as later).

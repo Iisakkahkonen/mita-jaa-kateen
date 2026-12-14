@@ -13,7 +13,7 @@ Vertailuvuosi on 2027 (hallituksen vuoden 2027 talousarvio). Malli on staattinen
 
 | Kansio | Sisältö |
 | --- | --- |
-| `site/` | Verkkosivu (HTML, CSS, JS), ei ulkoisia riippuvuuksia |
+| `site/` | Verkkosivu (HTML, CSS, JS) suomeksi, ruotsiksi (`site/sv/`) ja englanniksi (`site/en/`), ei ulkoisia riippuvuuksia |
 | `engine/` | Laskentamoottori, ajetaan selaimessa |
 | `plans/` | Puolueiden mallit, yksi tiedosto per puolue, jokaisella parametrilla lähde ja sivunumero |
 | `data/` | Lähtötason parametrit: veroasteikot, kuntaverot, etuuksien määrät, kulutusoletukset |
@@ -30,6 +30,12 @@ npm start
 ```
 
 Avaa sitten http://localhost:8080.
+
+Ruotsin- ja englanninkielinen laskurisivu muodostetaan suomenkielisestä sivusta. Jos muutat tiedostoa `site/index.html` tai tekstejä kansiossa `site/js/i18n/`, aja:
+
+```
+node scripts/i18n-pages.js
+```
 
 Testit:
 
