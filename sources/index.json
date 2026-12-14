@@ -679,6 +679,15 @@
     "sha256": "6d01185b9d4a813f73e1ac70b2bab18cab021698b6c17355e7345724a6f79f4f",
     "content_type": "text/html; charset=utf-8"
   },
+  "vero-kunta-seurakunta-2027-sv": {
+    "url": "https://www.vero.fi/sv/Detaljerade_skatteanvisningar/beslut/47465/kommunernas-och-forsamlingarnas-inkomstskattesatser-ar-2027/",
+    "final_url": "https://www.vero.fi/sv/Detaljerade_skatteanvisningar/beslut/47465/kommunernas-och-forsamlingarnas-inkomstskattesatser-ar-2027/",
+    "file": "files/vero-kunta-seurakunta-2027-sv.html",
+    "fetched_at": "2026-12-14T02:52:33.273Z",
+    "bytes": 207995,
+    "sha256": "89bb904f64365be8102d7b279f64d46988ecd95b1bac30229bb767a7c0ece7a3",
+    "content_type": "text/html; charset=utf-8"
+  },
   "vero-valmistevero-muutokset-2027": {
     "url": "https://www.vero.fi/tietoa-verohallinnosta/uutishuone/verotuksen_muutoksia/valmisteverotuksen-muutoksia-1.1.2027",
     "final_url": "https://www.vero.fi/tietoa-verohallinnosta/uutishuone/verotuksen_muutoksia/valmisteverotuksen-muutoksia-1.1.2027",

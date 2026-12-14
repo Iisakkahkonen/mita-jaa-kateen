@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { ROOT } from '../scripts/layout.js';
+import { decodeEntities } from '../scripts/extract/util.js';
 
 const SOURCES = path.join(ROOT, 'sources');
 const FILES = path.join(SOURCES, 'files');
@@ -67,4 +68,17 @@ test('extracted data files match the SHA-256 of their stored sources', async () 
   assert.equal(ttHousing.source.sha256, index[ttHousing.source.id].sha256, 'toimeentulotuki-housing.json: source hash mismatch');
   const mainland = municipalities.municipalities.filter((m) => !m.aland).map((m) => m.name).sort();
   assert.deepEqual(Object.keys(ttHousing.limits).sort(), mainland, 'toimeentulotuki-housing.json must match mainland municipalities 1-to-1');
+});
+
+test('Swedish municipality names come from the Swedish version of the same Vero decision', async () => {
+  const municipalities = await readJson(path.join(ROOT, 'data', '2027', 'municipalities.json'));
+  const sv = municipalities.svSource;
+  assert.ok(sv && sourceIds.has(sv.id), 'municipalities.json: unknown Swedish source');
+  assert.equal(sv.sha256, index[sv.id].sha256, 'municipalities.json: Swedish source hash mismatch');
+  const svNames = municipalities.municipalities.map((m) => m.nameSv ?? m.name);
+  assert.equal(new Set(svNames).size, svNames.length, 'Swedish names must be unique');
+  const html = await readFile(path.join(SOURCES, index[sv.id].file), 'utf8');
+  const rows = JSON.parse(decodeEntities(html.match(/:rows="([^"]*)"/)[1]));
+  const inSource = new Set(rows.map((r) => decodeEntities(r.column_0.text).trim()));
+  assert.deepEqual([...svNames].sort(), [...inSource].sort(), 'Swedish names must match the Swedish table exactly');
 });

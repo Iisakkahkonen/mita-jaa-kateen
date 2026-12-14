@@ -18,6 +18,14 @@
       "used_for": "Baseline: municipal and church tax rates"
     },
     {
+      "id": "vero-kunta-seurakunta-2027-sv",
+      "title": "Kommunernas och församlingarnas inkomstskattesatser år 2027 (VH/5774/00.01.00/2026)",
+      "publisher": "Skatteförvaltningen",
+      "url": "https://www.vero.fi/sv/Detaljerade_skatteanvisningar/beslut/47465/kommunernas-och-forsamlingarnas-inkomstskattesatser-ar-2027/",
+      "format": "html",
+      "used_for": "Swedish municipality names for the Swedish user interface (same decision as vero-kunta-seurakunta-2027)"
+    },
+    {
       "id": "he-174-2026",
       "title": "HE 174/2026 vp: laeiksi vuoden 2027 tuloveroasteikosta ja tuloverolain muuttamisesta",
       "publisher": "Valtioneuvosto / Eduskunta",
