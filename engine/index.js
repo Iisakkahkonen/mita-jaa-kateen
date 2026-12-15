@@ -39,14 +39,14 @@ export function applyMeasures(base, measures) {
 /**
  * Turns form input into the engine's person and household.
  * input: {
- *   wage, bikeBenefit, capitalIncome, birthYear, municipality (name), church ('none' |
+ *   wage, bikeBenefit, capitalIncome, pension (€/yr), partialPension, birthYear, municipality (name), church ('none' |
  *   'lutheran' | 'orthodox'), children, singleParent, commuteKm, unionFee,
  *   unemploymentFundFee, longTermUnemployedStartingWork,
  *   drives, fuelType ('petrol' | 'diesel' | 'hybrid' | 'electric'), fuelLitres,
  *   spending: { [groupId]: €/yr } overrides of the defaults,
  *   childrenUnder3, children10to17, unemployedMonths, wageWhileUnemployed (part of wage), studyMonths,
  *   housing: { type, rent, waterSeparate, heatingSeparate, heatingRegion, maintenance,
- *              loanInterest } (€/month), assets (€)
+ *              loanInterest (€/month), area (m²), builtBefore1974 }, assets (€)
  * }
  */
 export function resolveInput(input, model) {
@@ -59,6 +59,7 @@ export function resolveInput(input, model) {
     wage: pos(input.wage),
     bikeBenefit: pos(input.bikeBenefit),
     capitalIncome: pos(input.capitalIncome),
+    pension: pos(input.pension),
     birthYear: input.birthYear ? Number(input.birthYear) : undefined,
     municipalRate: muni.municipalRate,
     churchRate,
@@ -88,6 +89,8 @@ export function resolveInput(input, model) {
   const situation = {
     wage,
     capitalIncome: person.capitalIncome,
+    pension: person.pension,
+    partialPension: person.pension > 0 && Boolean(input.partialPension),
     age: person.birthYear ? BASELINE_YEAR - person.birthYear : undefined,
     children,
     childrenUnder3,
@@ -109,6 +112,8 @@ export function resolveInput(input, model) {
       heatingRegion: ['base', 'east', 'north'].includes(h.heatingRegion) ? h.heatingRegion : 'base',
       maintenance: pos(h.maintenance),
       loanInterest: pos(h.loanInterest),
+      area: pos(h.area),
+      builtBefore1974: Boolean(h.builtBefore1974),
     },
     assets: pos(input.assets),
     municipality: muni.name,
@@ -153,7 +158,7 @@ function evaluate(params, resolved, model) {
 
 function householdFor(input, model, baseline, resolved) {
   const { person, consumptionUnits } = resolved;
-  const disposable = person.wage + person.capitalIncome + baseline.ben.total - baseline.tax.total;
+  const disposable = person.wage + person.pension + person.capitalIncome + baseline.ben.total - baseline.tax.total;
   const defaults = defaultSpending(model.spending, disposable, consumptionUnits);
   const spending = { ...defaults };
   const overridden = [];
@@ -245,7 +250,7 @@ export function calculate(input, model) {
       incomeTax: baseline.tax,
       benefits: baseline.ben,
       consumption: baseConsumption,
-      netIncome: round2(person.wage + person.capitalIncome + baseline.ben.total - baseline.tax.total),
+      netIncome: round2(person.wage + person.pension + person.capitalIncome + baseline.ben.total - baseline.tax.total),
     },
     plans,
   };

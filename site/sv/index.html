@@ -59,6 +59,16 @@
       </div>
 
       <div class="field">
+        <label for="pension" data-i18n="pension.label">Pensioner, € per månad</label>
+        <input id="pension" name="pension" type="number" inputmode="numeric" min="0" step="10" placeholder="0" aria-describedby="pension-hint">
+        <p class="hint" id="pension-hint" data-i18n="pension.hint">Alla dina pensioner sammanlagt före skatt: arbetspension, folkpension och garantipension. Om du bara får pension, skriv 0 som bruttoinkomst från arbete.</p>
+      </div>
+      <div class="field" data-show-pension hidden>
+        <label class="check"><input id="partialPension" name="partialPension" type="checkbox" aria-describedby="partialPension-hint"> <span data-i18n="partialPension.label">Min pension är bara partiell invalidpension eller partiell förtida ålderspension</span></label>
+        <p class="hint" id="partialPension-hint" data-i18n="partialPension.hint">Annars antar kalkylatorn ålderspension, full invalidpension eller en annan pension som ger rätt till bostadsbidrag för pensionstagare och hindrar allmänt stöd och studiestöd.</p>
+      </div>
+
+      <div class="field">
         <label for="municipality" data-i18n="municipality.label">Hemkommun</label>
         <div class="combobox">
           <input id="municipality" name="municipality" type="text" autocomplete="off" spellcheck="false"
@@ -247,6 +257,12 @@
             <option value="east" data-i18n="heatingRegion.east">Södra Savolax, Norra Savolax eller Norra Karelen</option>
             <option value="north" data-i18n="heatingRegion.north">Norra Österbotten, Kajanaland eller Lappland</option>
           </select>
+        </div>
+        <div class="field" data-show-pensioner-heating hidden>
+          <label for="area" data-i18n="area.label">Bostadens yta, m²</label>
+          <input id="area" name="area" type="number" inputmode="numeric" min="1" step="1" placeholder="70" aria-describedby="area-hint">
+          <p class="hint" id="area-hint" data-i18n="area.hint">I bostadsbidraget för pensionstagare räknas uppvärmningskostnaderna enligt ytan, för högst 70 kvadratmeter.</p>
+          <label class="check"><input id="builtBefore1974" name="builtBefore1974" type="checkbox"> <span data-i18n="builtBefore1974.label">Huset blev färdigt eller grundrenoverades före 1974</span></label>
         </div>
         <div class="field">
           <label for="assets" data-i18n="assets.label">Insättningar och placeringar, € sammanlagt</label>

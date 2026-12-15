@@ -6,7 +6,7 @@ Read this first, then `docs/spec.md` (spec and Decisions) and `CHANGELOG.md`.
 
 "Mitä jää käteen": a static, privacy-first, offline-capable web calculator showing Finnish voters (in €/year) how each opposition party's 2027 alternative budget compares to 2027 law.
 - **Live site**: https://iisakkahkonen.github.io/mita-jaa-kateen/ (GitHub Pages, auto-deployed by `.github/workflows/pages.yml` on every push to `main`: `npm test` → `npm run build` → deploy `_site/`).
-- **Test suite**: `npm test` (Node ≥ 22, zero dependencies; currently **86/86 passing** in ~0.5 s).
+- **Test suite**: `npm test` (Node ≥ 22, zero dependencies; currently **116/116 passing** in ~1 s).
 - **Local preview**: `node scripts/serve.js` (default port 8080; use `$env:PORT=8081; node scripts/serve.js` if 8080 is busy).
 
 ## Hard rules (from the owner)
@@ -83,6 +83,15 @@ All 5 parliamentary opposition groups are encoded and audited against their prim
 4. `e7f635b` — Replaced the 308-option `kotikunta` `<select>` with a searchable combobox and added local JSON export for testing.
 5. `27f9424` — Full audit of all 5 party plans against primary PDFs & 17-scenario engine stress test (0 invariant errors): caught and added Vihreät's missing `kotitalousvähennys` reversal (`+77 M€`) plus 8 missing uncounted items, added missing SDP uncounted items & fixed Kela-reimbursement wording, and corrected `he-73-2023` / `he-74-2023` page locators across plans.
 
+## Pensions (done)
+
+- **Input**: `pension` (€/yr; the form asks €/month), `partialPension` (shown only when pension > 0), `housing.area` and `housing.builtBefore1974` (shown only for a full-pension household without children that pays its own heating or lives in a detached house).
+- **Tax** (`engine/income-tax.js`): pension is earned income; `pensionIncomeDeduction` (TVL 100 §: max 11 340 €, 51 % phase-out above the max, 19,6 % above 22 500 €) comes off before the basic deduction in both state and municipal tax; Åland municipal tax uses `alandPensionIncomeDeduction` (11 530 €). `pensionSurtax` 5,85 % above 60 000 € after the deduction, own line, not reduced by credits. Validated against the HE 174/2026 pension tax-rate table (which uses the 2026 max 11 080 €; source `vero-ennakonpidatys-elake-2026`) — every row within table rounding.
+- **EAT** (`pensionerHousing` in `engine/benefits.js`): law 571/2007 + VNA 977/2022 (all amounts frozen 2024–2027; `indexFactors.nationalPension` scales them for parties that reverse the freeze). Accepted costs are monthly to the cent (Kela's example), not rounded yearly. Full pension and no children only (`pensionerHousingEligible`); otherwise general housing allowance with pension as income. Checked: SISU example takuueläke 1 015 €/kk, Tampere rent 640 → 437,19 €/kk (SISU 437), Vasemmistoliitto 465,06 (SISU 465); Kela's Aino example → 97,84 with the decree's water 32,40 (Kela's page uses 35,22 in the example only; with 35,22 we get Kela's 100,24).
+- **Blocking**: full pension → no yleistuki (`pensionUnemployment`), no opintotuki (`pensionStudy`).
+- **Party measures**: Vasemmistoliitto `pension-surtax`, `eat-varallisuus`, `eat-lisaomavastuu`, `eat-ansiotulovahennys` (interpreted as €/month); Vihreät `pension-surtax`, `eat-varallisuus`, `eat-lisaomavastuu` (interpreted: VaVM dissents only).
+- **Not modelled**: pension amounts themselves (user enters them; no kansaneläke/takuueläke computation or index rises), spouses, care allowances, front-veteran supplements.
+
 ## Layout quick reference
 
 - `engine/`: `index.js`, `income-tax.js`, `benefits.js`, `consumption.js`, `params.js`
@@ -92,14 +101,13 @@ All 5 parliamentary opposition groups are encoded and audited against their prim
 - `site/`: `index.html` (fi source), `sv/` and `en/` (generated `index.html` + hand-written prose pages), `menetelma.html`, `muutokset.html`, `tietosuoja.html`, `favicon.svg`, `sw.js`, `css/style.css`, `js/{app,ui,content,i18n,share,changelog,sw-register}.js`, `js/i18n/{fi,sv,en}.js`
 - i18n: `plans/i18n/`, `data/2027/i18n/`, `scripts/i18n-pages.js`, `scripts/i18n-content.js`, `scripts/i18n-stamp.js`
 - `sources/`: `manifest.json`, `index.json`, `files/` (all stored source PDFs/HTML/JSON)
-- `tests/`: `a11y.test.js`, `benefits.test.js`, `consumption.test.js`, `engine.test.js`, `i18n.test.js`, `income-tax.test.js`, `plans.test.js`, `privacy.test.js`, `sources.test.js`
+- `tests/`: `a11y.test.js`, `benefits.test.js`, `consumption.test.js`, `engine.test.js`, `i18n.test.js`, `income-tax.test.js`, `pensions.test.js`, `plans.test.js`, `privacy.test.js`, `sources.test.js`
 
 ## Next steps — v2 candidates (ask owner or pick highest impact)
 
 *Remember: do NOT start party review emails or launch steps until the owner asks.*
 
-1. **Pensions (`eläketulo`)**:
-   - Pension income tax (`eläketulovähennys`, `eläketulon lisävero` — unlocks Vasemmistoliitto & Vihreät surtax threshold `60 000 € → 47 000 €`) + `eläkkeensaajan asumistuki` (unlocks Vasemmistoliitto's `300 €` earned-income deduction, asset-test reversal, and index-freeze reversal for pensioners).
+1. ~~Pensions~~ — **done** (see "Pensions" above).
 2. **Earnings-related unemployment (`ansiosidonnainen työttömyysturva`)**:
    - Unlocks Vasemmistoliitto's `porrastus` reversal (`−149 M€`, `HE 13/2024`) and applies the `300 €` / `500 €` suojaosa & child increases for union/kassa members (SDP, Liike Nyt, Vasemmistoliitto, Vihreät).
 3. **Couples / two-adult household mode**:

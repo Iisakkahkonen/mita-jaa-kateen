@@ -1,5 +1,5 @@
 {
-  "about": "Baseline benefit rules for 2027: Kela's yleistuki, yleinen asumistuki, opintoraha with asumislisä, lapsilisä, and perustoimeentulotuki. Monthly amounts in euros unless the unit says otherwise. Each value cites a source id from sources/manifest.json.",
+  "about": "Baseline benefit rules for 2027: Kela's yleistuki, yleinen asumistuki, opintoraha with asumislisä, lapsilisä, eläkkeensaajan asumistuki and perustoimeentulotuki. Monthly amounts in euros unless the unit says otherwise. Each value cites a source id from sources/manifest.json.",
   "year": 2027,
   "params": {
     "indexFactors": {
@@ -385,6 +385,360 @@
         "excerpt": "Nostamatta olevat opintolainat huomioimme tulona myös kesäajalla. ... Jos et pysty opiskelemaan kesällä opintotuen turvin etkä saa aktiivisesta hakemisestasi huolimatta kesätöitä tai tule toimeen muilla tuloillasi ja varoillasi, voit hakea kesäksi toimeentulotukea. Päätoimisena opiskelijana sinun ei tarvitse näissä tilanteissa ilmoittautua työttömäksi työnhakijaksi työllisyyspalveluihin ja lakkauttaa opintojasi. Perusosaa ei myöskään tällöin alenneta."
       },
       "note": "Laskuri olettaa, että opiskelija on nostanut lukuvuoden opintolainan tukikuukausina, joten kesällä tuloksi ei lueta nostamatonta lainaa, ja että kesätöitä on haettu aktiivisesti. Jos opintotukikuukaudet ovat loppuneet kesken opintojen, Kela voi alentaa perusosaa, ellei opiskelija ilmoittaudu kokoaikatyön hakijaksi (kela-toimeentulotuki-voitko-saada). Laskuri ei alenna perusosaa, vaan mainitsee asiasta tuloksessa."
+    },
+    "pensionerHousing": {
+      "value": {
+        "rate": 0.85,
+        "baseOwnShare": 681.39,
+        "incomeLimit": 10280,
+        "extraOwnShareRate": 0.435,
+        "minimumPayment": 7.46,
+        "capitalIncomeFrom": 60
+      },
+      "unit": "rate and extraOwnShareRate fractions; baseOwnShare and incomeLimit €/year; minimumPayment €/month; capital income counts when above capitalIncomeFrom €/year",
+      "source": {
+        "id": "kela-elakkeensaajan-asumistuki",
+        "locator": "Kuinka paljon voit saada tukea?; Tulojen ja omaisuuden vaikutus",
+        "excerpt": "Tuen määrä on 85 % niistä asumismenoista, jotka Kela ottaa huomioon tukea laskettaessa. ... perusomavastuu, joka on 681,39 e/v eli noin 56,78 e/kk. Määrä on kaikille tuen saajille sama. ... lisäomavastuu, jos tulosi ylittävät vuositulorajan. Lisäomavastuu on 43,5 % siitä tulojen osasta, joka ylittää tulorajan. ... yksin tukea saavalle 7,46 e/kk. ... yksin asuva: 10 280 e/v ... Korko- ja osinkotulot vaikuttavat eläkkeensaajan asumistukeen, jos ne yhteensä ylittävät 60 euroa vuodessa."
+      },
+      "note": "Eläkkeensaajan asumistuen rahamäärät on jäädytetty vuosiksi 2024–2027 (HE 75/2023, 1 § 6 kohta), joten Kelan vuoden 2026 määrät ovat voimassa myös 2027: laissa 491,51 €, 7 415 € ja 5,38 € on ilmaistu vuoden 2001 indeksitasossa (1 302), ja ne vastaavat pisteluvulla 1 805 tarkistettuina 681,39 €:a, 10 280 €:a ja 7,46 €:a (laki 571/2007 11, 19 ja 53 §). Lisäomavastuu nousi 41,3 prosentista 43,5 prosenttiin vuonna 2025 (HE 126/2024). Tuloina otetaan huomioon bruttotulot, myös eläkkeet, palkat ja korot; opintorahaa, lapsilisää ja toimeentulotukea ei oteta huomioon (12 ja 14 §). Asumistuki on verotonta. indexFactors.nationalPension kertoo tämän sivun rahamäärät, enimmäisasumismenot sekä vesi-, lämmitys- ja kunnossapitonormit, jotka jäädytys myös koskee (laki 571/2007 54 § 3 mom.)."
+    },
+    "pensionerHousingAssets": {
+      "value": {
+        "threshold": 15000,
+        "rate": 0.15,
+        "indexed": false,
+        "depositAllowance": 2000
+      },
+      "unit": "threshold and depositAllowance €; rate a fraction of net assets above the threshold counted as yearly income; indexed: threshold follows the national pension index",
+      "source": {
+        "id": "kela-elakkeensaajan-asumistuki",
+        "locator": "Mikä omaisuus vaikuttaa eläkkeensaajan asumistukeen ja mikä ei?",
+        "excerpt": "Sen jälkeen asumistuessa huomioon otettaviin tuloihin lisätään 15 % siitä omaisuuden osasta, joka ylittää omaisuusrajan. ... yksin asuvalle henkilölle 15 000 euroa ... Jos sinulla on talletuksia tai säästöjä, niistä otetaan omaisuutena huomioon määrä, joka ylittää käyttövaroiksi katsottavan 2 000 euroa."
+      },
+      "note": "Omaisuusraja ei ole indeksisidonnainen (HE 126/2024, 51 §). Omassa käytössä olevaa asuntoa ei lasketa omaisuudeksi. Laskuri olettaa, että ilmoitetut varat ovat talletuksia ja sijoituksia, joista vähennetään 2 000 euron käyttövarat."
+    },
+    "pensionerHousingEarnedIncome": {
+      "value": {
+        "deduction": 0
+      },
+      "unit": "€/month of wages not counted as income",
+      "source": {
+        "id": "he-126-2024",
+        "locator": "7.2 Laki eläkkeensaajan asumistuesta, 27 ja 51 § perustelut (s. 28)",
+        "excerpt": "Momentissa viitataan ansiotulovähennykseen, joka on kumottu lailla 1241/2023."
+      },
+      "note": "Eläkkeensaajan asumistuessa palkkatulot otetaan huomioon kokonaan; ansiotulovähennystä ei ole."
+    },
+    "pensionerHousingCosts": {
+      "value": {
+        "maxCosts": {
+          "capital": 9287,
+          "bigCities": 8541,
+          "other": 7493
+        },
+        "groups": {
+          "capital": [
+            "Helsinki",
+            "Espoo",
+            "Kauniainen",
+            "Vantaa"
+          ],
+          "bigCities": [
+            "Hyvinkää",
+            "Hämeenlinna",
+            "Joensuu",
+            "Jyväskylä",
+            "Järvenpää",
+            "Kerava",
+            "Kirkkonummi",
+            "Kouvola",
+            "Kuopio",
+            "Lahti",
+            "Lappeenranta",
+            "Lohja",
+            "Nurmijärvi",
+            "Oulu",
+            "Pori",
+            "Porvoo",
+            "Raisio",
+            "Riihimäki",
+            "Rovaniemi",
+            "Seinäjoki",
+            "Sipoo",
+            "Tampere",
+            "Turku",
+            "Tuusula",
+            "Vaasa",
+            "Vihti"
+          ]
+        },
+        "water": 32.4,
+        "heating": {
+          "g1": {
+            "from1974": 2.07,
+            "before1974": 2.69
+          },
+          "g2": {
+            "from1974": 2.2,
+            "before1974": 2.86
+          },
+          "g3": {
+            "from1974": 2.35,
+            "before1974": 3.06
+          }
+        },
+        "heatingGroups": {
+          "g1": [
+            "Askola",
+            "Aura",
+            "Espoo",
+            "Eura",
+            "Eurajoki",
+            "Hamina",
+            "Hanko",
+            "Harjavalta",
+            "Helsinki",
+            "Huittinen",
+            "Hyvinkää",
+            "Iitti",
+            "Imatra",
+            "Inkoo",
+            "Jämijärvi",
+            "Järvenpää",
+            "Kaarina",
+            "Kankaanpää",
+            "Karkkila",
+            "Karvia",
+            "Kauniainen",
+            "Kemiönsaari",
+            "Kerava",
+            "Kirkkonummi",
+            "Kokemäki",
+            "Koski Tl",
+            "Kotka",
+            "Kouvola",
+            "Kustavi",
+            "Laitila",
+            "Lapinjärvi",
+            "Lappeenranta",
+            "Lemi",
+            "Lieto",
+            "Lohja",
+            "Loimaa",
+            "Loviisa",
+            "Luumäki",
+            "Marttila",
+            "Masku",
+            "Merikarvia",
+            "Miehikkälä",
+            "Mynämäki",
+            "Myrskylä",
+            "Mäntsälä",
+            "Naantali",
+            "Nakkila",
+            "Nousiainen",
+            "Nurmijärvi",
+            "Orimattila",
+            "Oripää",
+            "Paimio",
+            "Parainen",
+            "Parikkala",
+            "Pomarkku",
+            "Pori",
+            "Pornainen",
+            "Porvoo",
+            "Pukkila",
+            "Punkalaidun",
+            "Pyhtää",
+            "Pyhäranta",
+            "Pöytyä",
+            "Raasepori",
+            "Raisio",
+            "Rauma",
+            "Rautjärvi",
+            "Ruokolahti",
+            "Rusko",
+            "Salo",
+            "Sastamala",
+            "Sauvo",
+            "Savitaipale",
+            "Siikainen",
+            "Sipoo",
+            "Siuntio",
+            "Somero",
+            "Säkylä",
+            "Taipalsaari",
+            "Taivassalo",
+            "Turku",
+            "Tuusula",
+            "Ulvila",
+            "Uusikaupunki",
+            "Vantaa",
+            "Vehmaa",
+            "Vihti",
+            "Virolahti",
+            "Brändö",
+            "Eckerö",
+            "Finström",
+            "Föglö",
+            "Geta",
+            "Hammarland",
+            "Jomala",
+            "Kumlinge",
+            "Kökar",
+            "Lemland",
+            "Lumparland",
+            "Maarianhamina",
+            "Saltvik",
+            "Sottunga",
+            "Sund",
+            "Vårdö"
+          ],
+          "g2": [
+            "Akaa",
+            "Alajärvi",
+            "Alavus",
+            "Asikkala",
+            "Enonkoski",
+            "Evijärvi",
+            "Forssa",
+            "Halsua",
+            "Hartola",
+            "Hattula",
+            "Hausjärvi",
+            "Heinola",
+            "Heinävesi",
+            "Hirvensalmi",
+            "Hollola",
+            "Humppila",
+            "Hämeenkyrö",
+            "Hämeenlinna",
+            "Ikaalinen",
+            "Ilmajoki",
+            "Isojoki",
+            "Isokyrö",
+            "Janakkala",
+            "Jokioinen",
+            "Joroinen",
+            "Juupajoki",
+            "Juva",
+            "Kangasala",
+            "Kangasniemi",
+            "Kannus",
+            "Karijoki",
+            "Kaskinen",
+            "Kauhajoki",
+            "Kauhava",
+            "Kaustinen",
+            "Kihniö",
+            "Kokkola",
+            "Korsnäs",
+            "Kristiinankaupunki",
+            "Kruunupyy",
+            "Kuortane",
+            "Kurikka",
+            "Kärkölä",
+            "Lahti",
+            "Laihia",
+            "Lappajärvi",
+            "Lapua",
+            "Lempäälä",
+            "Lestijärvi",
+            "Loppi",
+            "Luoto",
+            "Maalahti",
+            "Mikkeli",
+            "Mustasaari",
+            "Mänttä-Vilppula",
+            "Mäntyharju",
+            "Nokia",
+            "Närpiö",
+            "Orivesi",
+            "Padasjoki",
+            "Parkano",
+            "Pedersören kunta",
+            "Perho",
+            "Pieksämäki",
+            "Pietarsaari",
+            "Pirkkala",
+            "Puumala",
+            "Pälkäne",
+            "Rantasalmi",
+            "Riihimäki",
+            "Ruovesi",
+            "Savonlinna",
+            "Seinäjoki",
+            "Soini",
+            "Sulkava",
+            "Sysmä",
+            "Tammela",
+            "Tampere",
+            "Teuva",
+            "Toholampi",
+            "Urjala",
+            "Uusikaarlepyy",
+            "Vaasa",
+            "Valkeakoski",
+            "Vesilahti",
+            "Veteli",
+            "Vimpeli",
+            "Virrat",
+            "Vöyri",
+            "Ylöjärvi",
+            "Ypäjä",
+            "Ähtäri"
+          ]
+        },
+        "houseMaintenance": {
+          "from1974": 47.84,
+          "before1974": 62.19
+        },
+        "reasonableArea": 70
+      },
+      "unit": "maxCosts €/year; water €/month per person; heating €/m²/month by heating group (g3 = other municipalities); houseMaintenance €/month; reasonableArea m² for one person",
+      "source": {
+        "id": "vna-977-2022",
+        "locator": "1 §, 2 §, 3 § ja 4 §",
+        "excerpt": "lämmityskustannuksina otetaan huomioon seuraava asunnon sijainnin mukaan määräytyvä rahamäärä neliömetriltä kerrottuna asunnon pinta-alan neliömetreillä: ... I lämmitysryhmä 2,07 ... II lämmitysryhmä 2,20 ... III lämmitysryhmä 2,35 ... 2) vesikustannuksina otetaan huomioon 32,40 euroa kuukaudessa henkilöltä; 3) asunnon kunnossapitokustannuksina otetaan huomioon 47,84 euroa kuukaudessa. Edellä 1 momentin 1 ja 3 kohdassa mainittuja rahamääriä korotetaan 30 prosentilla, jos rakennus on valmistunut tai perusparannettu ennen vuotta 1974. Yksin asuvan henkilön asunnon pinta-alan kohtuullisena neliömetrimääränä otetaan huomioon enintään 70 neliömetriä sovellettaessa 1 momentin 1 kohtaa. ... Jos asunnon vuokraan tai vastikkeeseen ei sisälly lämmityksestä aiheutuvia kustannuksia, lämmityskustannukset otetaan huomioon siten kuin 1 §:ssä säädetään. ... I kuntaryhmä 9 287 ... II kuntaryhmä 8 541 ... 7 493"
+      },
+      "note": "Asetus on annettu vuodelle 2023, ja lain 571/2007 54 §:n 3 momentin mukaan lämmitys-, vesi- ja kunnossapitokustannukset sekä enimmäisasumismenot ovat vuosina 2024–2027 samat kuin vuonna 2023; Kela soveltaa samoja määriä (kela-eat-asumismenot). Ennen vuotta 1974 valmistuneen tai perusparannetun rakennuksen lämmitys- ja kunnossapitomäärät ovat 30 % suuremmat, sentteihin pyöristettyinä Kelan tapaan: 2,69, 2,86 ja 3,06 e/m²/kk sekä 62,19 e/kk. Kuntaryhmä II: Hyvinkää, Hämeenlinna, Joensuu, Jyväskylä, Järvenpää, Kerava, Kirkkonummi, Kouvola, Kuopio, Lahti, Lappeenranta, Lohja, Nurmijärvi, Oulu, Pori, Porvoo, Raisio, Riihimäki, Rovaniemi, Seinäjoki, Sipoo, Tampere, Turku, Tuusula, Vaasa ja Vihti (4 §). Lämmitysryhmien kuntaluettelot ovat 2 §:stä; sittemmin yhdistynyt Pertunmaa on jätetty pois ja nimet sovitettu Verohallinnon kuntaluetteloon (Koski Tl, Pedersören kunta). Kelan sivun omakotitaloesimerkissä vesi on 35,22 e/kk, mutta asetus ja saman sivun taulukko antavat 32,40 e/kk henkilöltä, jota laskuri käyttää. Omistusasunnon lainojen korot hyväksytään kokonaan (laki 571/2007 5 § 3 kohta). Enimmäismäärä koskee kaikkia asumismenoja yhteensä."
+    },
+    "pensionerHousingEligibility": {
+      "value": {
+        "onlyPensionersHousehold": true
+      },
+      "unit": "rule: the allowance is for a pensioner living alone (or with a spouse, or only with other pensioners); a household with children gets the general housing allowance",
+      "source": {
+        "id": "kela-elakkeensaajan-asumistuki",
+        "locator": "Voitko saada eläkkeensaajan asumistukea?",
+        "excerpt": "Voit saada eläkkeensaajan asumistukea, jos asut vakinaisesti Suomessa, olet pienituloinen ja saat eläkettä, joka oikeuttaa eläkkeensaajan asumistukeen. ... useamman henkilön kanssa (esim. kimppakämpässä) ja nämä kaikki henkilöt saavat eläkettä, joka oikeuttaa eläkkeensaajan asumistukeen. Jos et voi saada eläkkeensaajan asumistukea, sinulla voi olla oikeus yleiseen asumistukeen."
+      },
+      "note": "Oikeuttavia eläkkeitä ovat vanhuuseläke, täysi työkyvyttömyyseläke ja kuntoutustuki, takuueläke ja leskeneläke; pelkkä osatyökyvyttömyyseläke tai osittainen varhennettu vanhuuseläke ei oikeuta tukeen (kela-elakkeensaajan-asumistuki). Yleistä asumistukea ei myönnetä ruokakunnalle, jonka ainoalla jäsenellä on oikeus eläkkeensaajan asumistukeen (laki 938/2014 8 §). Jos samassa taloudessa asuu lapsia, ruokakunta saa yleistä asumistukea, jossa eläke on tuloa."
+    },
+    "pensionUnemployment": {
+      "value": {
+        "blocked": true
+      },
+      "unit": "rule: no unemployment benefit while receiving an old-age pension or a full disability pension",
+      "source": {
+        "id": "finlex-tyottomyysturvalaki-1290-2002",
+        "locator": "3 luku 3 § (Työkyvyttömyys) ja 4 § 2 mom. 1 kohta (Estävät sosiaalietuudet)",
+        "excerpt": "Työkyvyttömällä henkilöllä ei ole oikeutta työttömyysetuuteen. Työkyvyttömänä pidetään henkilöä, joka saa sairausvakuutuslain mukaista sairauspäivärahaa tai osasairauspäivärahaa tai kansaneläkelain mukaista työkyvyttömyyseläkettä tai kuntoutustukea taikka täyden työkyvyttömyyden perusteella maksettavaa etuutta jonkin muun lain nojalla. ... joka saa kansaneläkelain tai työeläkelakien mukaista vanhuuseläkettä tai varhennettua vanhuuseläkettä;"
+      },
+      "note": "Osatyökyvyttömyyseläkettä saava voi saada työttömyysetuutta (2 luku 1 §). Laskuri ei vähennä osaeläkettä yleistuesta."
+    },
+    "pensionStudy": {
+      "value": {
+        "blocked": true
+      },
+      "unit": "rule: no study aid while receiving an old-age pension, a full disability pension or a guarantee pension",
+      "source": {
+        "id": "finlex-opintotukilaki-65-1994",
+        "locator": "4 § (opintotuen myöntämisen esteet)",
+        "excerpt": "saa kansaneläkelain taikka työntekijän eläkelain tai sen 3 §:ssä mainittujen työeläkelakien mukaista vanhuuseläkettä tai varhennettua vanhuuseläkettä; saa täyden työkyvyttömyyden perusteella maksettavaa eläkettä tai kansaneläkelain mukaista työkyvyttömyyseläkettä; ... saa takuueläkkeestä annetun lain mukaista takuueläkettä."
+      },
+      "note": "Osatyökyvyttömyyseläke ei estä opintotukea."
     }
   }
 }

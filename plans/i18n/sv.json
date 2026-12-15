@@ -304,9 +304,9 @@
         "note": "Prisverkan är regeringspropositionens uppskattning för 2027: diesel 1,885 − 1,814 = 0,071 €/l och bensin 1,899 − 1,828 = 0,071 €/l. Propositionen konstaterar själv att uppskattningen är osäker."
       },
       "indeksijaadytys-peruminen": {
-        "src": "cdeeb9e7fe6f",
+        "src": "0e80e2b8da24",
         "title": "Indexfrysningarna av förmåner 2024–2027 återkallas",
-        "note": "Att återkalla frysningen innebär att förmåner och belopp justeras med folkpensionsindexet för 2027, 1983, och inte med poängtalet före frysningen, 1805: koefficient 1983 / 1805 = 1,098615. Det gäller dagpenningen och barnförhöjningarna i det allmänna stödet, studiepenningen och försörjartillägget samt beloppen i det allmänna bostadsbidraget. De maximala boendeutgifterna i bostadsbidraget är bundna till levnadskostnadsindexet för oktober, så deras koefficient är förhållandet mellan poängtalen för oktober 2026 och oktober 2022, 2412 / 2211 = 1,090909. Barnbidraget är inte indexbundet. Kalkylatorn räknar inte ut bostadsbidrag för pensionstagare, minimibeloppet av sjukdagpenning eller hemvårdsstöd, som frysningen också gäller."
+        "note": "Att återkalla frysningen innebär att förmåner och belopp justeras med folkpensionsindexet för 2027, 1983, och inte med poängtalet före frysningen, 1805: koefficient 1983 / 1805 = 1,098615. Det gäller dagpenningen och barnförhöjningarna i det allmänna stödet, studiepenningen och försörjartillägget samt beloppen i det allmänna bostadsbidraget. De maximala boendeutgifterna i bostadsbidraget är bundna till levnadskostnadsindexet för oktober, så deras koefficient är förhållandet mellan poängtalen för oktober 2026 och oktober 2022, 2412 / 2211 = 1,090909. Barnbidraget är inte indexbundet. Koefficienten 1,098615 gäller också beloppen i bostadsbidraget för pensionstagare, de maximala boendeutgifterna samt normerna för uppvärmning, vatten och underhåll, som frysts på samma sätt (lag 571/2007 54 § 3 mom.); justeringar av de maximala boendeutgifterna enligt förändringen i boendeutgifterna, som görs genom förordning, uppskattar kalkylatorn inte. Kalkylatorn räknar inte ut minimibeloppet av sjukdagpenning eller hemvårdsstöd, som frysningen också gäller."
       },
       "asumistuki-korvausaste": {
         "src": "353072457d0d",
@@ -382,6 +382,26 @@
         "src": "4835c3a3e9b9",
         "title": "Den tillfälliga höjningen av hushållsavdraget återkallas (35 %, högst 1 600 €)",
         "note": "Återkallar den tillfälliga höjningen för 2026–2027 i RP 113/2026: avdragsprocenten för arbete som köpts av ett företag går tillbaka från 40 procent till 35 procent och maximibeloppet från 2 100 euro till 1 600 euro (självrisken stannar på 150 euro)."
+      },
+      "pension-surtax": {
+        "src": "b7dd39a06311",
+        "title": "Inkomstgränsen för tilläggsskatten på pensionsinkomst från 60 000 euro till 47 000 euro",
+        "note": "Inkomstgränsen för 2025 återställs. Tilläggsskatten är 5,85 % av den del av pensionsinkomsten som efter pensionsinkomstavdraget överstiger inkomstgränsen."
+      },
+      "eat-varallisuus": {
+        "src": "9fbb19466bcd",
+        "title": "Skärpningen av förmögenhetsprövningen i bostadsbidraget för pensionstagare återkallas",
+        "note": "Före 2025 räknades 8 % av förmögenheten som inkomst till den del den översteg lagens 13 205 euro i 2001 års indexnivå (1 302). Gränsen är indexbunden: med poängtalet 1 805 är den 18 306 euro, och om indexfrysningen återkallas höjer kalkylatorn den med samma koefficient som de andra beloppen. Från insättningar dras fortfarande av 2 000 euro i brukstillgångar."
+      },
+      "eat-lisaomavastuu": {
+        "src": "4edcaf273f6f",
+        "title": "Självriskandelen i bostadsbidraget för pensionstagare från 43,5 procent till 41,3 procent",
+        "note": "Den procentsats för tilläggssjälvrisken som gällde före 2025 återställs."
+      },
+      "eat-ansiotulovahennys": {
+        "src": "374d4d493783",
+        "title": "Ett förvärvsinkomstavdrag på 300 euro i bostadsbidraget för pensionstagare",
+        "note": "Budgeten säger inte om 300 euro är ett månads- eller årsbelopp. Enligt reservationen ska bostadsbidraget för pensionstagare få \"en skyddsdel som motsvarar det allmänna bostadsbidraget\"; förvärvsinkomstavdraget i det allmänna bostadsbidraget var 300 euro i månaden före 2024, så kalkylatorn lämnar 300 €/mån av löneinkomsterna obeaktade."
       }
     },
     "notCalculable": [
@@ -418,20 +438,15 @@
         "reason": "Gäller delägarföretagare och ägare av onoterade bolag; kalkylatorn specificerar inte dividender."
       },
       {
-        "src": "44b5cc524148",
-        "title": "Inkomstgränsen för tilläggsskatten på pensionsinkomst från 60 000 euro till 47 000 euro",
-        "reason": "Pensionsinkomster räknas inte ut ännu."
-      },
-      {
         "src": "4b834b3992cb",
         "title": "Stegringen av det inkomstrelaterade arbetslöshetsskyddet återkallas",
         "amount": "−149 milj. €",
         "reason": "Det inkomstrelaterade arbetslöshetsskyddet ingår inte i kalkylatorn."
       },
       {
-        "src": "af0412d270c2",
-        "title": "Ändringar i bostadsbidraget för pensionstagare, sjukdagpenningen, rehabiliteringspenningen, stödet för närståendevård och hemvårdsstödet",
-        "amount": "sammanlagt cirka −200 milj. €",
+        "src": "f6f6741add7b",
+        "title": "Minimiåldern för folkpension och garantipension samt ändringar i sjukdagpenningen, rehabiliteringspenningen, stödet för närståendevård och hemvårdsstödet",
+        "amount": "sammanlagt cirka −167 milj. €",
         "reason": "Förmånerna ingår inte i kalkylatorn."
       }
     ]
@@ -490,9 +505,9 @@
         "note": "Tolkning: De gröna anger inte nivån. Partiets uppskattning på −55 milj. € är densamma som Vänsterförbundets uppskattning för att återkalla regeringens ändringar av distributionsskyldigheten, så en återgång till den tidigare lagens nivå antas. Prisverkan är regeringspropositionens uppskattning: 0,071 €/l."
       },
       "indeksijaadytys-peruminen": {
-        "src": "cc47a13b2d3f",
+        "src": "080d3ebc744f",
         "title": "Indexfrysningarna av förmåner återkallas",
-        "note": "Att återkalla frysningen innebär att förmåner och belopp justeras med folkpensionsindexet för 2027, 1983, och inte med poängtalet före frysningen, 1805: koefficient 1983 / 1805 = 1,098615. Det gäller dagpenningen och barnförhöjningarna i det allmänna stödet, studiepenningen och försörjartillägget samt beloppen i det allmänna bostadsbidraget. De maximala boendeutgifterna i bostadsbidraget är bundna till levnadskostnadsindexet för oktober, så deras koefficient är förhållandet mellan poängtalen för oktober 2026 och oktober 2022, 2412 / 2211 = 1,090909. Barnbidraget är inte indexbundet. Kalkylatorn räknar inte ut bostadsbidrag för pensionstagare, minimibeloppet av sjukdagpenning eller hemvårdsstöd, som frysningen också gäller. I De grönas budget har 151 milj. euro reserverats för att återkalla frysningarna och \"andra försämringar av den sociala tryggheten\", mindre än Vänsterförbundets uppskattning för enbart återkallandet av frysningen (361 milj. €). Reservationen säger ändå direkt att frysningarna återkallas, så kalkylatorn tillämpar ett fullt återkallande."
+        "note": "Att återkalla frysningen innebär att förmåner och belopp justeras med folkpensionsindexet för 2027, 1983, och inte med poängtalet före frysningen, 1805: koefficient 1983 / 1805 = 1,098615. Det gäller dagpenningen och barnförhöjningarna i det allmänna stödet, studiepenningen och försörjartillägget samt beloppen i det allmänna bostadsbidraget. De maximala boendeutgifterna i bostadsbidraget är bundna till levnadskostnadsindexet för oktober, så deras koefficient är förhållandet mellan poängtalen för oktober 2026 och oktober 2022, 2412 / 2211 = 1,090909. Barnbidraget är inte indexbundet. Koefficienten 1,098615 gäller också beloppen i bostadsbidraget för pensionstagare, de maximala boendeutgifterna samt normerna för uppvärmning, vatten och underhåll, som frysts på samma sätt (lag 571/2007 54 § 3 mom.); justeringar av de maximala boendeutgifterna enligt förändringen i boendeutgifterna, som görs genom förordning, uppskattar kalkylatorn inte. Kalkylatorn räknar inte ut minimibeloppet av sjukdagpenning eller hemvårdsstöd, som frysningen också gäller. I De grönas budget har 151 milj. euro reserverats för att återkalla frysningarna och \"andra försämringar av den sociala tryggheten\", mindre än Vänsterförbundets uppskattning för enbart återkallandet av frysningen (361 milj. €). Reservationen säger ändå direkt att frysningarna återkallas, så kalkylatorn tillämpar ett fullt återkallande."
       },
       "asumistuki-leikkausten-peruminen": {
         "src": "0415e45f6bd7",
@@ -528,6 +543,21 @@
         "src": "89ff8e1a256f",
         "title": "Den tillfälliga höjningen av hushållsavdraget återkallas (35 %, högst 1 600 €)",
         "note": "Återkallar den tillfälliga höjningen för 2026–2027 i RP 113/2026 (+77 milj. €): avdragsprocenten för arbete som köpts av ett företag går tillbaka från 40 procent till 35 procent och maximibeloppet från 2 100 euro till 1 600 euro (självrisken stannar på 150 euro)."
+      },
+      "pension-surtax": {
+        "src": "f844264516e9",
+        "title": "Inkomstgränsen för tilläggsskatten på pensionsinkomst från 60 000 euro till 47 000 euro",
+        "note": "Alternativbudgeten nämner inte tilläggsskatten på pensionsinkomst; ändringen kommer från De grönas lagförslag i reservationen (FiUB 28/2026, reservation 2, 124 § i inkomstskattelagen)."
+      },
+      "eat-varallisuus": {
+        "src": "225c6139076b",
+        "title": "Skärpningen av förmögenhetsprövningen i bostadsbidraget för pensionstagare återkallas",
+        "note": "Klämförslag i reservationen; i alternativbudgeten finns ingen egen rad för ändringen. Före 2025 räknades 8 % av förmögenheten som inkomst till den del den översteg lagens 13 205 euro i 2001 års indexnivå (1 302). Gränsen är indexbunden: med poängtalet 1 805 är den 18 306 euro, och om indexfrysningen återkallas höjer kalkylatorn den med samma koefficient som de andra beloppen. Från insättningar dras fortfarande av 2 000 euro i brukstillgångar."
+      },
+      "eat-lisaomavastuu": {
+        "src": "cd4d6a71382f",
+        "title": "Självriskandelen i bostadsbidraget för pensionstagare från 43,5 procent till 41,3 procent",
+        "note": "Klämförslag i reservationen; i alternativbudgeten finns ingen egen rad för ändringen. Kalkylatorn återställer den procentsats för tilläggssjälvrisken som gällde före 2025."
       }
     },
     "notCalculable": [
@@ -618,11 +648,6 @@
       }
     ],
     "outOfScope": [
-      {
-        "src": "ccf9a551a9c4",
-        "title": "Inkomstgränsen för tilläggsskatten på pensionsinkomst till 47 000 euro",
-        "reason": "Pensionsinkomster räknas inte ut ännu."
-      },
       {
         "src": "8fd1bf124f7a",
         "title": "Reform av dividendbeskattningen för onoterade bolag",

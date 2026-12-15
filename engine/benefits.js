@@ -1,9 +1,13 @@
 // Kela benefits for one adult (with children) over a calendar year: yleistuki,
-// yleinen asumistuki, opintoraha with asumislisä, lapsilisä, and perustoimeentulotuki.
+// yleinen asumistuki, eläkkeensaajan asumistuki, opintoraha with asumislisä, lapsilisä,
+// and perustoimeentulotuki.
 // Pure functions. Parameter shapes: data/2027/benefits.json.
 //
 // situation (from engine/index.js resolveInput):
 //   wage                 gross wage €/yr (all months)
+//   pension              gross pensions €/yr (old-age or full disability pension, incl. Kela's)
+//   partialPension       the pension is only a partial disability pension or a partial early
+//                        old-age pension (no pensioners' housing allowance; no bar on other benefits)
 //   capitalIncome        €/yr
 //   age                  age reached during the year, or undefined
 //   children, childrenUnder3, children10to17, singleParent
@@ -17,7 +21,8 @@
 //   parentsChildren      parents' other minor children living in the same household
 //   housing: { type: 'rent' | 'rightOfOccupancy' | 'ownerShare' | 'ownerHouse' | 'parents' | 'none',
 //              rent, waterSeparate, heatingSeparate, heatingRegion ('base' | 'east' | 'north'),
-//              maintenance, loanInterest }   (€/month; rent is your own share)
+//              maintenance, loanInterest,   (€/month; rent is your own share)
+//              area, builtBefore1974 }      (m² and building age, for the pensioners' allowance)
 //   assets               deposits and investments counted in the housing allowance and toimeentulotuki, €
 //   municipality         name;  aland  boolean
 //   studyMonths          older input: n months of study (≤ 5 = graduating in spring, more = all year)
@@ -78,6 +83,11 @@ export function unemploymentCalendar(plan, n) {
   return plan.pattern === 'untilSpring' ? free.slice(0, k) : free.slice(free.length - k);
 }
 
+/** A pension that bars unemployment benefit and study aid and gives the pensioners' housing allowance. */
+export function fullPension(s) {
+  return pos(s.pension) > 0 && !s.partialPension;
+}
+
 /** Housing allowance municipality group: 'aland', a named group, or 'other'. */
 export function housingGroup(groups, municipality, aland) {
   if (aland) return 'aland';
@@ -106,6 +116,7 @@ export function yleistuki(p, s) {
   const blockedMonths = asked - months;
   const zero = (note) => ({ amount: 0, months, monthly: 0, paidMonths: 0, unpaidDays: 0, blockedMonths, note, calendar: Array(12).fill(0), unemployedCalendar: unemploymentCalendar(plan, months) });
   if (!months) return zero(blockedMonths ? 'student' : undefined);
+  if (p.pensionUnemployment?.blocked && fullPension(s)) return zero('pension');
   if (s.age !== undefined && (s.age < y.ageFrom || s.age > y.ageTo)) return zero('age');
 
   const k = p.indexFactors.nationalPension;
@@ -188,10 +199,11 @@ function opintorahaWithParents(w, age, parentsIncome) {
 export function opintotuki(p, s, group) {
   const o = p.opintotuki;
   const plan = studyPlan(s, p.studentUnemployment.autumnTermFromMonth);
-  const aidMonths = plan.aidCalendar.length;
+  const aidMonths = p.pensionStudy?.blocked && fullPension(s) ? 0 : plan.aidCalendar.length;
   if (!aidMonths) {
     const empty = Array(12).fill(0);
-    return { opintoraha: 0, guardian: 0, asumislisa: 0, months: 0, studyMonths: 0, cancelled: 0, pattern: plan.pattern, aidCalendar: [], calendar: empty, asumislisaCalendar: empty };
+    const pensionBlocked = plan.aidCalendar.length > 0;
+    return { opintoraha: 0, guardian: 0, asumislisa: 0, months: 0, studyMonths: 0, cancelled: 0, pattern: plan.pattern, aidCalendar: [], calendar: empty, asumislisaCalendar: empty, pensionBlocked };
   }
   // Annual income limit: fewer support months give a higher limit (Kela, vuositulorajat).
   const income = pos(s.wage) + pos(s.capitalIncome);
@@ -278,6 +290,7 @@ export function asumistuki(p, s, group, monthlyIncome, wageMonthly) {
   const h = s.housing;
   const none = (reason) => ({ amount: 0, months: 0, monthly: 0, reason, calendar: Array(12).fill(0) });
   if (h.type === 'none' || h.type === 'parents') return none('housing');
+  if (pensionerHousingEligible(p, s)) return none('pensioner');
   if ((h.type === 'ownerShare' || h.type === 'ownerHouse') && !a.owners.eligible) return none('owner');
 
   const excluded = studentExcludedMonths(p, s);
@@ -308,6 +321,82 @@ export function asumistuki(p, s, group, monthlyIncome, wageMonthly) {
   let monthly = cents(rate * pos(accepted - ownShare));
   if (monthly < a.minimumPayment) monthly = 0;
   return { amount: cents(monthly * eligibleMonths), months: eligibleMonths, monthly, calendar: calendarOf(eligible, () => monthly), accepted: cents(accepted), maxCost, ownShare: cents(ownShare), income };
+}
+
+/**
+ * Whether the household gets the pensioners' housing allowance instead of the general one:
+ * a pensioner living alone. A household with children gets the general allowance.
+ */
+export function pensionerHousingEligible(p, s) {
+  if (!p.pensionerHousing || !fullPension(s)) return false;
+  if (p.pensionerHousingEligibility?.onlyPensionersHousehold && s.children > 0) return false;
+  return true;
+}
+
+/** Pensioners' housing allowance municipality group for the maximum housing costs. */
+function pensionerGroup(c, municipality) {
+  for (const [group, names] of Object.entries(c.groups)) if (names.includes(municipality)) return group;
+  return 'other';
+}
+
+function heatingGroup(c, municipality) {
+  for (const [group, names] of Object.entries(c.heatingGroups)) if (names.includes(municipality)) return group;
+  return 'g3';
+}
+
+/**
+ * Eläkkeensaajan asumistuki, €/yr (laki 571/2007). 85 % of accepted housing costs (up to the
+ * municipality's maximum) less the basic own share and 43,5 % of yearly income above the limit.
+ */
+export function pensionerHousing(p, s) {
+  const none = (reason) => ({ amount: 0, monthly: 0, months: 0, reason, calendar: Array(12).fill(0) });
+  const e = p.pensionerHousing;
+  if (!e) return none('disabled');
+  if (!pos(s.pension)) return none('noPension');
+  if (s.partialPension) return none('partialPension');
+  if (!pensionerHousingEligible(p, s)) return none('children');
+  const h = s.housing;
+  if (h.type === 'none' || h.type === 'parents') return none('housing');
+
+  const k = p.indexFactors.nationalPension;
+  const c = p.pensionerHousingCosts;
+  const old = Boolean(h.builtBefore1974);
+  const age = old ? 'before1974' : 'from1974';
+  const area = Math.min(pos(h.area) || c.reasonableArea, c.reasonableArea);
+  const heatRate = c.heating[heatingGroup(c, s.municipality)][age];
+  const house = h.type === 'ownerHouse';
+  const heating = h.heatingSeparate || house ? cents(area * cents(heatRate * k)) : 0;
+  const water = h.waterSeparate || house ? cents(c.water * k) : 0;
+  let costs = 0;
+  if (h.type === 'rent' || h.type === 'rightOfOccupancy') costs = pos(h.rent) + water + heating;
+  else if (h.type === 'ownerShare') costs = pos(h.maintenance) + pos(h.loanInterest) + water + heating;
+  else if (house) costs = heating + water + cents(c.houseMaintenance[age] * k) + pos(h.loanInterest);
+  const group = pensionerGroup(c, s.municipality);
+  const maxCost = euros(c.maxCosts[group] * k);
+  const accepted = Math.min(cents(costs) * 12, maxCost);
+
+  // Yearly gross income: pensions, wages (less any earned income deduction), capital income
+  // above the small-interest limit, and a share of assets above the limit.
+  const as = p.pensionerHousingAssets;
+  const wageDeduction = Math.min(pos(s.wage) / 12, pos(p.pensionerHousingEarnedIncome?.deduction)) * 12;
+  const capital = pos(s.capitalIncome) > e.capitalIncomeFrom ? pos(s.capitalIncome) : 0;
+  const netAssets = pos(pos(s.assets) - as.depositAllowance);
+  const assetIncome = as.rate * pos(netAssets - (as.indexed ? euros(as.threshold * k) : as.threshold));
+  const income = euros(pos(s.pension) + pos(s.wage) - wageDeduction + capital + assetIncome);
+
+  const baseMonthly = cents(e.baseOwnShare * k / 12);
+  const limit = euros(e.incomeLimit * k);
+  const extraMonthly = cents(e.extraOwnShareRate * pos(income - limit) / 12);
+  let monthly = cents(e.rate * pos(accepted / 12 - baseMonthly - extraMonthly));
+  if (monthly < cents(e.minimumPayment * k)) monthly = 0;
+  return {
+    amount: cents(monthly * 12), monthly, months: monthly > 0 ? 12 : 0,
+    calendar: Array(12).fill(monthly),
+    costs: cents(costs), accepted: cents(accepted / 12), maxCost: cents(maxCost / 12), group,
+    heating, water, area: heating ? area : 0,
+    income, assetIncome: euros(assetIncome), limit, baseOwnShare: baseMonthly, extraOwnShare: extraMonthly,
+    reason: monthly > 0 ? null : 'income',
+  };
 }
 
 /** Lapsilisä, €/yr. */
@@ -374,7 +463,8 @@ export function toimeentulotuki(p, s, housingLimits, primaryBenefits, tax) {
   const grossCapital = pos(s.capitalIncome);
   const taxableBen = pos(primaryBenefits.taxable);
   const taxTotal = pos(tax.total);
-  const grossTaxable = grossWage + grossCapital + taxableBen;
+  const grossPension = pos(s.pension);
+  const grossTaxable = grossWage + grossCapital + taxableBen + grossPension;
   // Taxes are shared over the months in proportion to taxable income.
   const netShare = grossTaxable > 0 ? pos(grossTaxable - taxTotal) / grossTaxable : 0;
 
@@ -386,7 +476,7 @@ export function toimeentulotuki(p, s, housingLimits, primaryBenefits, tax) {
     const earnedTax = pos(taxTotal - capitalTax);
     const wageDirect = lineAmt('pension') + lineAmt('unemployment') + lineAmt('dailyAllowance');
     const sharedEarnedTax = pos(earnedTax - wageDirect);
-    const wageShare = grossWage / (grossWage + taxableBen);
+    const wageShare = grossWage / (grossWage + taxableBen + grossPension);
     netWageAnnual = pos(grossWage - wageDirect - sharedEarnedTax * wageShare);
   }
 
@@ -402,17 +492,18 @@ export function toimeentulotuki(p, s, housingLimits, primaryBenefits, tax) {
   const otCal = d.opintotuki.calendar ?? zeros;
   const lisaCal = d.opintotuki.asumislisaCalendar ?? zeros;
   const atCal = d.asumistuki.calendar ?? zeros;
+  const eatCal = d.pensionerHousing?.calendar ?? zeros;
   const aidMonths = d.opintotuki.aidCalendar ?? [];
   const lapsilisaMonthly = t.lapsilisaExempt ? 0 : pos(d.lapsilisa.amount) / 12;
 
   const months = [];
   for (let m = 1; m <= 12; m++) {
     const wage = wageFor(m);
-    const taxableMonth = wage + grossCapital / 12 + ytCal[m - 1] + otCal[m - 1];
+    const taxableMonth = wage + grossCapital / 12 + grossPension / 12 + ytCal[m - 1] + otCal[m - 1];
     const netWage = grossWage > 0 ? netWageAnnual * (wage / grossWage) : 0;
     const deduction = t.earnedIncomeDeduction > 0 ? Math.min(t.earnedIncomeDeduction, netWage) : 0;
     const loan = aidMonths.includes(m) ? t.studentLoanPerMonth : 0;
-    const income = pos(taxableMonth * netShare - deduction + atCal[m - 1] + lisaCal[m - 1] + lapsilisaMonthly + loan);
+    const income = pos(taxableMonth * netShare - deduction + atCal[m - 1] + eatCal[m - 1] + lisaCal[m - 1] + lapsilisaMonthly + loan);
     months.push({ income, deduction, loan, support: pos(expenses - income) });
   }
   // Months of study without study aid: the summer between terms, or aid months used up.
@@ -471,17 +562,20 @@ export function benefits(p, s) {
   const o = opintotuki(p, s, studentGroup === 'aland' ? 'other' : studentGroup);
   // Income counted in the housing allowance: wages, capital income, yleistuki and opintoraha
   // (not the guardian's increase, asumislisä or lapsilisä), as a monthly average over the year.
-  const monthlyIncome = (pos(s.wage) + pos(s.capitalIncome) + y.amount + o.opintoraha) / 12;
+  // Pensions count in full (a pensioner with children gets the general allowance).
+  const monthlyIncome = (pos(s.wage) + pos(s.pension) + pos(s.capitalIncome) + y.amount + o.opintoraha) / 12;
   const at = asumistuki(p, s, group, monthlyIncome, pos(s.wage) / 12);
+  const eat = pensionerHousing(p, s);
   const ll = lapsilisa(p, s);
   const lines = [
     { key: 'yleistuki', amount: y.amount, taxable: true },
     { key: 'opintoraha', amount: cents(o.opintoraha + o.guardian), taxable: true },
     { key: 'asumislisa', amount: o.asumislisa, taxable: false },
     { key: 'asumistuki', amount: at.amount, taxable: false },
+    { key: 'pensionerHousing', amount: eat.amount, taxable: false },
     { key: 'lapsilisa', amount: ll.amount, taxable: false },
   ];
   const taxable = cents(lines.filter((l) => l.taxable).reduce((t, l) => t + l.amount, 0));
   const total = cents(lines.reduce((t, l) => t + l.amount, 0));
-  return { lines, taxable, total, detail: { group, yleistuki: y, opintotuki: o, asumistuki: at, lapsilisa: ll } };
+  return { lines, taxable, total, detail: { group, yleistuki: y, opintotuki: o, asumistuki: at, pensionerHousing: eat, lapsilisa: ll } };
 }

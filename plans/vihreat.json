@@ -153,6 +153,27 @@
       ]
     },
     {
+      "confidence": "interpreted",
+      "id": "pension-surtax",
+      "title": "Eläketulon lisäveron tuloraja 60 000 eurosta 47 000 euroon",
+      "category": "incomeTax",
+      "changes": {
+        "incomeTax": {
+          "pensionSurtax": {
+            "threshold": 47000
+          }
+        }
+      },
+      "note": "Vaihtoehtobudjetti ei mainitse eläketulon lisäveroa; muutos on vihreiden vastalauseen lakiehdotuksesta (VaVM 28/2026, vastalause 2, tuloverolain 124 §).",
+      "sources": [
+        {
+          "id": "vavm-28-2026",
+          "locator": "s. 42 (PDF), Vastalause 2, 124 §",
+          "excerpt": "Luonnollisen henkilön on suoritettava eläketulon lisäveroa 5,85 prosenttia siltä osin kuin eläketulo vähennettynä eläketulovähennyksen määrällä ylittää 47 000 euroa."
+        }
+      ]
+    },
+    {
       "id": "vat-ten-percent",
       "title": "Lääkkeet, kulttuuri- ja liikuntapalvelut, kuukautis- ja inkontinenssisuojat, vaipat ja korjauspalvelut 10 prosentin kantaan",
       "category": "vat",
@@ -310,7 +331,7 @@
           }
         }
       },
-      "note": "Jäädytyksen peruminen tarkoittaa, että etuudet ja rahamäärät tarkistetaan vuoden 2027 kansaneläkeindeksillä 1983 eikä jäädytystä edeltäneellä pisteluvulla 1805: kerroin 1983 / 1805 = 1,098615. Se koskee yleistuen päivärahaa ja lapsikorotuksia, opintorahaa ja huoltajakorotusta sekä yleisen asumistuen rahamääriä. Asumistuen enimmäisasumismenot on sidottu lokakuun elinkustannusindeksiin, joten niiden kerroin on lokakuun 2026 ja lokakuun 2022 pistelukujen suhde 2412 / 2211 = 1,090909. Lapsilisä ei ole indeksisidonnainen. Laskuri ei laske eläkkeensaajan asumistukea, sairauspäivärahan vähimmäismäärää eikä kotihoidon tukea, joita jäädytys myös koskee. Vihreiden budjetissa jäädytysten ja \"muiden sosiaaliturvaheikennysten\" perumiseen on varattu 151 milj. euroa, vähemmän kuin Vasemmistoliiton arvio pelkälle jäädytyksen perumiselle (361 milj. €). Vastalause sanoo kuitenkin suoraan, että jäädytykset perutaan, joten laskuri soveltaa täyttä perumista.",
+      "note": "Jäädytyksen peruminen tarkoittaa, että etuudet ja rahamäärät tarkistetaan vuoden 2027 kansaneläkeindeksillä 1983 eikä jäädytystä edeltäneellä pisteluvulla 1805: kerroin 1983 / 1805 = 1,098615. Se koskee yleistuen päivärahaa ja lapsikorotuksia, opintorahaa ja huoltajakorotusta sekä yleisen asumistuen rahamääriä. Asumistuen enimmäisasumismenot on sidottu lokakuun elinkustannusindeksiin, joten niiden kerroin on lokakuun 2026 ja lokakuun 2022 pistelukujen suhde 2412 / 2211 = 1,090909. Lapsilisä ei ole indeksisidonnainen. Kerroin 1,098615 koskee myös eläkkeensaajan asumistuen rahamääriä, enimmäisasumismenoja sekä lämmitys-, vesi- ja kunnossapitonormeja, jotka on jäädytetty samalla tavalla (laki 571/2007 54 § 3 mom.); enimmäisasumismenojen asetuksella tehtäviä asumismenojen muutoksen tarkistuksia laskuri ei arvioi. Laskuri ei laske sairauspäivärahan vähimmäismäärää eikä kotihoidon tukea, joita jäädytys myös koskee. Vihreiden budjetissa jäädytysten ja \"muiden sosiaaliturvaheikennysten\" perumiseen on varattu 151 milj. euroa, vähemmän kuin Vasemmistoliiton arvio pelkälle jäädytyksen perumiselle (361 milj. €). Vastalause sanoo kuitenkin suoraan, että jäädytykset perutaan, joten laskuri soveltaa täyttä perumista.",
       "sources": [
         {
           "id": "vihreat-vaihtoehtobudjetti-2027",
@@ -621,6 +642,60 @@
       ]
     },
     {
+      "confidence": "interpreted",
+      "id": "eat-varallisuus",
+      "title": "Eläkkeensaajan asumistuen varallisuusharkinnan kiristys perutaan",
+      "category": "benefits",
+      "changes": {
+        "benefits": {
+          "pensionerHousingAssets": {
+            "threshold": 18306,
+            "rate": 0.08,
+            "indexed": true
+          }
+        }
+      },
+      "note": "Vastalauseen lausumaehdotus; vaihtoehtobudjetissa muutokselle ei ole omaa riviä. Ennen vuotta 2025 omaisuudesta luettiin tuloksi 8 % siltä osin kuin se ylitti lain 13 205 euroa vuoden 2001 indeksitasossa (1 302). Raja on indeksisidonnainen: pisteluvulla 1 805 se on 18 306 euroa, ja jos indeksijäädytys perutaan, laskuri korottaa sen samalla kertoimella kuin muut rahamäärät. Talletuksista vähennetään edelleen 2 000 euron käyttövarat.",
+      "sources": [
+        {
+          "id": "vavm-39-2026",
+          "locator": "s. 230, Vastalause 3 /vihr, 40. Eläkkeet, lausumaehdotus 127",
+          "excerpt": "Hallituksen toteuttamat eläkkeensaajan asumistuen varallisuusharkinnan ja lisäomavastuun kiristykset heikentävät pienituloisten eläkeläisten toimeentuloa. ... Eduskunta edellyttää, että hallitus palauttaa eläkkeensaajan asumistuen varallisuusharkinnan ja peruu lisäomavastuun kiristykset."
+        },
+        {
+          "id": "he-126-2024",
+          "locator": "Rinnakkaistekstit, 12 § (s. 43) ja 7.2 Laki eläkkeensaajan asumistuesta, 12 § (s. 28)",
+          "excerpt": "Vuositulona otetaan lisäksi huomioon kahdeksan prosenttia siitä 13 §:n mukaisesta omaisuudesta, josta on vähennetty velat ja jolla hakijan omaisuus ylittää 13 205 euroa ... Edellä todetut omaisuusrajat on ilmaistu kansaneläkeindeksin vuoden 2001 pisteluvun (1 302) tasossa"
+        }
+      ]
+    },
+    {
+      "confidence": "interpreted",
+      "id": "eat-lisaomavastuu",
+      "title": "Eläkkeensaajan asumistuen lisäomavastuu 43,5 prosentista 41,3 prosenttiin",
+      "category": "benefits",
+      "changes": {
+        "benefits": {
+          "pensionerHousing": {
+            "extraOwnShareRate": 0.413
+          }
+        }
+      },
+      "note": "Vastalauseen lausumaehdotus; vaihtoehtobudjetissa muutokselle ei ole omaa riviä. Laskuri palauttaa ennen vuotta 2025 voimassa olleen lisäomavastuuprosentin.",
+      "sources": [
+        {
+          "id": "vavm-39-2026",
+          "locator": "s. 230, Vastalause 3 /vihr, 40. Eläkkeet, lausumaehdotus 127",
+          "excerpt": "Hallituksen toteuttamat eläkkeensaajan asumistuen varallisuusharkinnan ja lisäomavastuun kiristykset heikentävät pienituloisten eläkeläisten toimeentuloa. ... Eduskunta edellyttää, että hallitus palauttaa eläkkeensaajan asumistuen varallisuusharkinnan ja peruu lisäomavastuun kiristykset."
+        },
+        {
+          "id": "he-126-2024",
+          "locator": "Rinnakkaistekstit, 11 § (s. 43)",
+          "excerpt": "Lisäomavastuu on 41,3 prosenttia siitä vuositulon osasta, joka ylittää 7 415 euroa."
+        }
+      ]
+    },
+    {
       "confidence": "exact",
       "id": "household-deduction",
       "title": "Kotitalousvähennyksen määräaikainen korotus perutaan (35 %, enintään 1 600 €)",
@@ -827,17 +902,6 @@
     }
   ],
   "outOfScope": [
-    {
-      "title": "Eläketulon lisäveron tuloraja 47 000 euroon",
-      "reason": "Eläketuloja ei vielä lasketa.",
-      "sources": [
-        {
-          "id": "vavm-28-2026",
-          "locator": "s. 42 (PDF), Vastalause 2, 124 §",
-          "excerpt": "Luonnollisen henkilön on suoritettava eläketulon lisäveroa 5,85 prosenttia siltä osin kuin eläketulo vähennettynä eläketulovähennyksen määrällä ylittää 47 000 euroa."
-        }
-      ]
-    },
     {
       "title": "Listaamattomien yhtiöiden osinkoverotuksen uudistus",
       "amount": "+304 milj. €",

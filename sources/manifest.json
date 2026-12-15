@@ -724,6 +724,62 @@
       "url": "https://www.finlex.fi/fi/lainsaadanto/1994/65",
       "format": "html",
       "used_for": "Baseline: who is entitled to asumislisä (14 §); opintoraha when living with parents (11 §)"
+    },
+    {
+      "id": "vero-ennakonpidatys-elake-2027",
+      "title": "Verohallinnon päätös ennakonpidätysprosenttien laskentaperusteista eläkettä ja eläkkeensaajan palkkatuloa varten sekä ennakonkannossa määrättävän ennakkoveron laskentaperusteista vuodelle 2027",
+      "publisher": "Verohallinto",
+      "url": "https://www.vero.fi/syventavat-vero-ohjeet/paatokset/47176/verohallinnon-paatos-ennakonpidatysprosenttien-laskentaperusteista-elaketta-ja-elakkeensaajan-palkkatuloa-varten-seka-ennakonkannossa-maarattavan-ennakkoveron-laskentaperusteista-vuodelle-2027/",
+      "format": "html",
+      "used_for": "Baseline: pension income deductions and pension income surtax for 2027"
+    },
+    {
+      "id": "vero-ennakonpidatys-elake-2026",
+      "title": "Verohallinnon päätös ennakonpidätysprosenttien laskentaperusteista eläkettä ja eläkkeensaajan palkkatuloa varten sekä ennakonkannossa määrättävän ennakkoveron laskentaperusteista vuodelle 2026",
+      "publisher": "Verohallinto",
+      "url": "https://www.vero.fi/syventavat-vero-ohjeet/paatokset/47176/verohallinnon-paatos-ennakonpidatysprosenttien-laskentaperusteista-elaketta-ja-elakkeensaajan-palkkatuloa-varten-seka-ennakonkannossa-maarattavan-ennakkoveron-laskentaperusteista-vuodelle-2026/",
+      "format": "html",
+      "used_for": "Validation only: 2026 pension income deduction used in the HE 174/2026 pension tax-rate table"
+    },
+    {
+      "id": "finlex-tuloverolaki-1535-1992",
+      "title": "Tuloverolaki (1535/1992), ajantasainen teksti",
+      "publisher": "Finlex / Oikeusministeriö",
+      "url": "https://www.finlex.fi/fi/lainsaadanto/1992/1535",
+      "format": "html",
+      "used_for": "Baseline: pension income deductions (100, 101 §) and pension income surtax (124 §)"
+    },
+    {
+      "id": "finlex-eat-laki-571-2007",
+      "title": "Laki eläkkeensaajan asumistuesta (571/2007), ajantasainen teksti",
+      "publisher": "Finlex / Oikeusministeriö",
+      "url": "https://www.finlex.fi/fi/lainsaadanto/2007/571",
+      "format": "html",
+      "used_for": "Baseline: pensioners housing allowance rules"
+    },
+    {
+      "id": "kela-elakkeensaajan-asumistuki",
+      "title": "Eläkkeensaajan asumistuki",
+      "publisher": "Kela",
+      "url": "https://www.kela.fi/elakkeensaajan-asumistuki",
+      "format": "html",
+      "used_for": "Baseline: pensioners housing allowance"
+    },
+    {
+      "id": "kela-eat-asumismenot",
+      "title": "Eläkkeensaajan asumistuki – Asumismenot, joihin voi saada tukea",
+      "publisher": "Kela",
+      "url": "https://www.kela.fi/elakkeensaajan-asumistuki-mihin-asumismenoihin-tukea",
+      "format": "html",
+      "used_for": "Baseline: pensioners housing allowance housing costs and maximums"
+    },
+    {
+      "id": "vna-977-2022",
+      "title": "Valtioneuvoston asetus eläkkeensaajan asumistuen määräytymisperusteista vuonna 2023 (977/2022)",
+      "publisher": "Finlex / Oikeusministeriö",
+      "url": "https://data.finlex.fi/api/media/statute/15281/mainPdf/main.pdf",
+      "format": "pdf",
+      "used_for": "Baseline: pensioners housing allowance heating, water and maintenance norms, heating groups and maximum housing costs (frozen at 2023 level for 2024–2027)"
     }
   ]
 }

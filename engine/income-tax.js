@@ -15,6 +15,7 @@
 //   longTermUnemployedStartingWork  started a job in the tax year after at least 12 months
 //                    of unemployment (only some plans give a credit for this)
 //   taxableBenefits  taxable social benefits €/yr (e.g. yleistuki, opintoraha)
+//   pension          gross pension income €/yr (earnings-related, national and guarantee pensions)
 //   capitalIncome    net capital income €/yr
 //   municipalRate    fraction, e.g. 0.053
 //   churchRate       fraction, 0 if not a member
@@ -73,6 +74,16 @@ function phaseOutAmount(segments, netEarned) {
   return segments.reduce((sum, { from, to, rate }) => sum + rate * pos(Math.min(netEarned, to ?? Infinity) - from), 0);
 }
 
+// Pension income deduction (eläketulovähennys): at most the pension and at most max, reduced by
+// rate × net earned income above max, and by upperRate instead above upperFrom.
+export function pensionIncomeDeduction(d, pension, netEarned) {
+  if (!d || pension <= 0) return 0;
+  const full = Math.min(pension, d.max);
+  const upperFrom = d.upperFrom ?? Infinity;
+  const cut = d.rate * pos(Math.min(netEarned, upperFrom) - d.max) + (d.upperRate ?? d.rate) * pos(netEarned - upperFrom);
+  return Math.min(netEarned, pos(full - cut));
+}
+
 export function incomeTax(p, person) {
   const bike = pos(person.bikeBenefit ?? 0);
   const bikeTaxable = pos(bike - (p.bikeBenefitTaxFree?.max ?? 0));
@@ -81,6 +92,7 @@ export function incomeTax(p, person) {
   const ageBeforeYear = age === null ? null : age - 1;
   const limits = p.ageLimits;
   const benefits = pos(person.taxableBenefits ?? 0);
+  const pensionIncome = pos(person.pension ?? 0);
   const capital = pos(person.capitalIncome ?? 0);
   const municipalRate = person.municipalRate ?? 0;
   const churchRate = person.churchRate ?? 0;
@@ -96,7 +108,7 @@ export function incomeTax(p, person) {
   // the flat income acquisition deduction.
   const fundFees = p.unemploymentFundFeeDeduction.deductible ? pos(person.unemploymentFundFee ?? 0) : 0;
   const unionFees = p.unionFeeDeduction.deductible ? pos(person.unionFee ?? 0) * p.unionFeeDeduction.multiplier : 0;
-  const netEarned = pos(wage + benefits - incomeAcquisition - commuting - fundFees - unionFees);
+  const netEarned = pos(wage + benefits + pensionIncome - incomeAcquisition - commuting - fundFees - unionFees);
 
   // 2. Employee contributions, deducted from net earned income
   const pension = pensionAge(limits.pension, age, person.birthYear) ? wage * p.employeePensionRate : 0;
@@ -104,13 +116,23 @@ export function incomeTax(p, person) {
   const dailyAllowance = within(age, limits.dailyAllowance) && wage >= p.dailyAllowanceContribution.threshold
     ? wage * p.dailyAllowanceContribution.rate : 0;
 
-  // 3. Taxable incomes. The basic deduction is made in both state and municipal
-  //    taxation (decision kohta 4.3.4 and 5.2); Åland's municipal taxation has its own (4.4.2).
+  // 3. Taxable incomes. The pension income deduction comes off net earned income before the
+  //    basic deduction, in both state and municipal taxation (Vero's pension decision 4.2 and 5.2);
+  //    Åland's municipal taxation has its own (4.3.1). The basic deduction is made in both
+  //    (decision kohta 4.3.4 and 5.2); Åland's municipal taxation has its own (4.4.2).
   const afterContributions = pos(netEarned - pension - unemployment - dailyAllowance);
-  const basic = basicDeduction(p.basicDeduction, afterContributions);
-  const stateTaxable = pos(afterContributions - basic);
-  const municipalBasic = aland ? basicDeduction(p.alandBasicDeduction, afterContributions) : basic;
-  const municipalTaxable = pos(afterContributions - municipalBasic);
+  const pensionDeduction = Math.min(afterContributions, pensionIncomeDeduction(p.pensionIncomeDeduction, pensionIncome, netEarned));
+  const municipalPensionDeduction = aland
+    ? Math.min(afterContributions, pensionIncomeDeduction(p.alandPensionIncomeDeduction, pensionIncome, netEarned))
+    : pensionDeduction;
+  const afterPensionState = pos(afterContributions - pensionDeduction);
+  const afterPensionMunicipal = pos(afterContributions - municipalPensionDeduction);
+  const basic = basicDeduction(p.basicDeduction, afterPensionState);
+  const stateTaxable = pos(afterPensionState - basic);
+  const municipalBasic = aland
+    ? basicDeduction(p.alandBasicDeduction, afterPensionMunicipal)
+    : basicDeduction(p.basicDeduction, afterPensionMunicipal);
+  const municipalTaxable = pos(afterPensionMunicipal - municipalBasic);
 
   // 4. Taxes before credits
   const stateTax = scaleTax(p.stateScale, stateTaxable, aland ? p.alandStateRateReduction : 0);
@@ -118,6 +140,9 @@ export function incomeTax(p, person) {
   const churchTax = municipalTaxable * churchRate;
   const medicalCare = municipalTaxable * p.medicalCareContribution.rate
     + pos(municipalTaxable - wage) * p.medicalCareContribution.surchargeRate;
+  // Pension income surtax (eläketulon lisävero): a separate state tax, not reduced by credits.
+  const st = p.pensionSurtax;
+  const pensionSurtax = st ? st.rate * pos(pensionIncome - pensionIncomeDeduction(p.pensionIncomeDeduction, pensionIncome, netEarned) - st.threshold) : 0;
 
   // 5. Work income deduction: a credit, first against state tax, the rest
   //    against municipal tax, medical care contribution and church tax in proportion.
@@ -181,11 +206,14 @@ export function incomeTax(p, person) {
     }
   }
   const hhParam = hhCredit > 0 ? ['householdDeduction'] : [];
+  const pensionParam = pensionIncome > 0 ? ['pensionIncomeDeduction'] : [];
+  const municipalPensionParam = pensionIncome > 0 ? [aland ? 'alandPensionIncomeDeduction' : 'pensionIncomeDeduction'] : [];
 
   const lines = [
-    { key: 'stateTax', amount: stateEarnedAfter, params: ['stateScale', 'workIncomeDeduction', 'basicDeduction', 'commutingDeduction', 'unionFeeDeduction', 'unemploymentFundFeeDeduction', 'bikeBenefitTaxFree', ...(aland ? ['alandStateRateReduction'] : []), ...hhParam] },
-    { key: 'municipalTax', amount: muniAfter, params: ['basicDeduction', 'workIncomeDeduction', 'municipalRate', ...hhParam] },
-    { key: 'churchTax', amount: churchAfter, params: ['basicDeduction', 'churchRate', ...hhParam] },
+    { key: 'stateTax', amount: stateEarnedAfter, params: ['stateScale', 'workIncomeDeduction', 'basicDeduction', ...pensionParam, 'commutingDeduction', 'unionFeeDeduction', 'unemploymentFundFeeDeduction', 'bikeBenefitTaxFree', ...(aland ? ['alandStateRateReduction'] : []), ...hhParam] },
+    { key: 'pensionSurtax', amount: pensionSurtax, params: ['pensionSurtax', 'pensionIncomeDeduction'] },
+    { key: 'municipalTax', amount: muniAfter, params: ['basicDeduction', ...municipalPensionParam, 'workIncomeDeduction', 'municipalRate', ...hhParam] },
+    { key: 'churchTax', amount: churchAfter, params: ['basicDeduction', ...municipalPensionParam, 'churchRate', ...hhParam] },
     { key: 'medicalCare', amount: medAfter, params: ['medicalCareContribution', ...hhParam] },
     { key: 'dailyAllowance', amount: dailyAllowance, params: ['dailyAllowanceContribution', 'ageLimits'] },
     { key: 'pension', amount: pension, params: ['employeePensionRate', 'ageLimits'] },
@@ -202,6 +230,8 @@ export function incomeTax(p, person) {
       stateTaxable: round2(stateTaxable),
       municipalTaxable: round2(municipalTaxable),
       basicDeduction: round2(basic),
+      pensionIncomeDeduction: round2(pensionDeduction),
+      municipalPensionIncomeDeduction: round2(municipalPensionDeduction),
       workIncomeDeduction: round2(workCredit),
       householdDeduction: round2(hhCredit),
       commutingDeduction: round2(commuting),

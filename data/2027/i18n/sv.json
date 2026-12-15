@@ -91,6 +91,46 @@
     "toimeentulotukiStudents": {
       "src": "448da68a238c",
       "note": "Kalkylatorn antar att den studerande har lyft läsårets studielån under stödmånaderna, så inget olyft lån räknas som inkomst på sommaren, och att sommarjobb har sökts aktivt. Om stödmånaderna tar slut mitt i studierna kan FPA sänka grunddelen, om inte den studerande anmäler sig som sökande av heltidsarbete (kela-toimeentulotuki-voitko-saada). Kalkylatorn sänker inte grunddelen men nämner det i resultatet."
+    },
+    "pensionIncomeDeduction": {
+      "src": "c60982dcd4d5",
+      "note": "Pensionsinkomstavdraget görs från nettoförvärvsinkomsten både i stats- och i kommunalbeskattningen före grundavdraget (beslutets punkter 4.2 och 5.2). Avdraget är högst pensionsinkomstens belopp, så löneinkomst ökar det inte men minskar det via nettoförvärvsinkomsten."
+    },
+    "alandPensionIncomeDeduction": {
+      "src": "577ef368b16c",
+      "note": "Gäller bara Ålands kommunalbeskattning; i statsbeskattningen används på Åland det allmänna pensionsinkomstavdraget."
+    },
+    "pensionSurtax": {
+      "src": "a6f549e61043",
+      "note": "Inkomstgränsen höjdes från 47 000 euro till 60 000 euro från och med 2026 (RP 98/2025). På tilläggsskatten tillämpas bestämmelserna om statens förvärvsinkomstskatt (ISL 124 §); i kalkylatorn dras avdragen från skatten av från statens inkomstskatt, som för pensionsinkomster som omfattas av tilläggsskatten alltid är större än avdragen. Förhöjningen av sjukvårdsavgiften (0,39 %) räknas på pensioner på samma sätt som på andra förvärvsinkomster än lön (beslutets punkt 7.1)."
+    },
+    "pensionerHousing": {
+      "src": "f2cc1973688b",
+      "note": "Beloppen i bostadsbidraget för pensionstagare har frysts för 2024–2027 (RP 75/2023, 1 § 6 punkten), så FPA:s belopp för 2026 gäller också 2027: i lagen anges 491,51 €, 7 415 € och 5,38 € i 2001 års indexnivå (1 302), och justerade med poängtalet 1 805 motsvarar de 681,39 €, 10 280 € och 7,46 € (lag 571/2007 11, 19 och 53 §). Tilläggssjälvrisken steg från 41,3 procent till 43,5 procent 2025 (RP 126/2024). Som inkomster beaktas bruttoinkomster, också pensioner, löner och räntor; studiepenning, barnbidrag och utkomststöd beaktas inte (12 och 14 §). Bostadsbidraget är skattefritt. indexFactors.nationalPension multiplicerar beloppen på denna sida, de maximala boendeutgifterna samt normerna för vatten, uppvärmning och underhåll, som frysningen också gäller (lag 571/2007 54 § 3 mom.)."
+    },
+    "pensionerHousingAssets": {
+      "src": "28726672b1e6",
+      "note": "Förmögenhetsgränsen är inte indexbunden (RP 126/2024, 51 §). En bostad i eget bruk räknas inte som förmögenhet. Kalkylatorn antar att de angivna tillgångarna är insättningar och placeringar, från vilka 2 000 euro i brukstillgångar dras av."
+    },
+    "pensionerHousingEarnedIncome": {
+      "src": "eaab1dc4e3fb",
+      "note": "I bostadsbidraget för pensionstagare beaktas löneinkomster helt; det finns inget förvärvsinkomstavdrag."
+    },
+    "pensionerHousingCosts": {
+      "src": "5a57dfe85dbc",
+      "note": "Förordningen gavs för 2023, och enligt 54 § 3 mom. i lag 571/2007 är kostnaderna för uppvärmning, vatten och underhåll samt de maximala boendeutgifterna 2024–2027 desamma som 2023; FPA tillämpar samma belopp (kela-eat-asumismenot). För en byggnad som färdigställts eller grundrenoverats före 1974 är uppvärmnings- och underhållsbeloppen 30 % högre, avrundade till cent på FPA:s sätt: 2,69, 2,86 och 3,06 €/m²/mån samt 62,19 €/mån. Kommungrupp II: Hyvinge, Tavastehus, Joensuu, Jyväskylä, Träskända, Kervo, Kyrkslätt, Kouvola, Kuopio, Lahtis, Villmanstrand, Lojo, Nurmijärvi, Uleåborg, Björneborg, Borgå, Reso, Riihimäki, Rovaniemi, Seinäjoki, Sibbo, Tammerfors, Åbo, Tusby, Vasa och Vichtis (4 §). Kommunlistorna för uppvärmningsgrupperna är från 2 §; Pertunmaa, som sedan dess har gått samman med en annan kommun, har lämnats bort och namnen har anpassats till Skatteförvaltningens kommunlista (Koski Tl, Pedersören kunta). I exemplet med ett egnahemshus på FPA:s sida är vattnet 35,22 €/mån, men förordningen och tabellen på samma sida ger 32,40 €/mån per person, som kalkylatorn använder. Räntor på lån för en ägarbostad godkänns helt (lag 571/2007 5 § 3 punkten). Maximibeloppet gäller alla boendeutgifter sammanlagt."
+    },
+    "pensionerHousingEligibility": {
+      "src": "bd870222b68b",
+      "note": "Pensioner som ger rätt till bidraget är ålderspension, full invalidpension och rehabiliteringsstöd, garantipension och änkepension; enbart partiell invalidpension eller partiell förtida ålderspension ger inte rätt till bidraget (kela-elakkeensaajan-asumistuki). Allmänt bostadsbidrag beviljas inte ett hushåll vars enda medlem har rätt till bostadsbidrag för pensionstagare (lag 938/2014 8 §). Om barn bor i samma hushåll får hushållet allmänt bostadsbidrag, där pensionen är inkomst."
+    },
+    "pensionUnemployment": {
+      "src": "ef7ce11901f0",
+      "note": "Den som får partiell invalidpension kan få arbetslöshetsförmån (2 kap. 1 §). Kalkylatorn drar inte av delpensionen från det allmänna stödet."
+    },
+    "pensionStudy": {
+      "src": "1448f56c2552",
+      "note": "Partiell invalidpension hindrar inte studiestöd."
     }
   },
   "spending": {

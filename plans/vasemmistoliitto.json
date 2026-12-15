@@ -218,6 +218,27 @@
       "note": "Vertailutason maksut 0,74 % ja 7,30 % (Verohallinnon ennakonpidätyspäätös 2027). Työnantajan maksujen nousu ei näy henkilön tuloksessa."
     },
     {
+      "confidence": "exact",
+      "id": "pension-surtax",
+      "title": "Eläketulon lisäveron tuloraja 60 000 eurosta 47 000 euroon",
+      "category": "incomeTax",
+      "changes": {
+        "incomeTax": {
+          "pensionSurtax": {
+            "threshold": 47000
+          }
+        }
+      },
+      "note": "Palautetaan vuoden 2025 tuloraja. Lisävero on 5,85 % siitä eläketulon osasta, joka eläketulovähennyksen jälkeen ylittää tulorajan.",
+      "sources": [
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "s. 48 (PDF), Liite 3",
+          "excerpt": "Eläketulon lisävero: Tuloraja, € 60 000 / 60 000 / 47 000; Veroprosentti 5,85"
+        }
+      ]
+    },
+    {
       "id": "vat-general",
       "title": "Yleinen arvonlisäverokanta takaisin 24 prosenttiin",
       "category": "vat",
@@ -379,7 +400,7 @@
           }
         }
       },
-      "note": "Jäädytyksen peruminen tarkoittaa, että etuudet ja rahamäärät tarkistetaan vuoden 2027 kansaneläkeindeksillä 1983 eikä jäädytystä edeltäneellä pisteluvulla 1805: kerroin 1983 / 1805 = 1,098615. Se koskee yleistuen päivärahaa ja lapsikorotuksia, opintorahaa ja huoltajakorotusta sekä yleisen asumistuen rahamääriä. Asumistuen enimmäisasumismenot on sidottu lokakuun elinkustannusindeksiin, joten niiden kerroin on lokakuun 2026 ja lokakuun 2022 pistelukujen suhde 2412 / 2211 = 1,090909. Lapsilisä ei ole indeksisidonnainen. Laskuri ei laske eläkkeensaajan asumistukea, sairauspäivärahan vähimmäismäärää eikä kotihoidon tukea, joita jäädytys myös koskee.",
+      "note": "Jäädytyksen peruminen tarkoittaa, että etuudet ja rahamäärät tarkistetaan vuoden 2027 kansaneläkeindeksillä 1983 eikä jäädytystä edeltäneellä pisteluvulla 1805: kerroin 1983 / 1805 = 1,098615. Se koskee yleistuen päivärahaa ja lapsikorotuksia, opintorahaa ja huoltajakorotusta sekä yleisen asumistuen rahamääriä. Asumistuen enimmäisasumismenot on sidottu lokakuun elinkustannusindeksiin, joten niiden kerroin on lokakuun 2026 ja lokakuun 2022 pistelukujen suhde 2412 / 2211 = 1,090909. Lapsilisä ei ole indeksisidonnainen. Kerroin 1,098615 koskee myös eläkkeensaajan asumistuen rahamääriä, enimmäisasumismenoja sekä lämmitys-, vesi- ja kunnossapitonormeja, jotka on jäädytetty samalla tavalla (laki 571/2007 54 § 3 mom.); enimmäisasumismenojen asetuksella tehtäviä asumismenojen muutoksen tarkistuksia laskuri ei arvioi. Laskuri ei laske sairauspäivärahan vähimmäismäärää eikä kotihoidon tukea, joita jäädytys myös koskee.",
       "sources": [
         {
           "id": "vasemmisto-vaihtoehtobudjetti-2027",
@@ -685,6 +706,86 @@
     },
     {
       "confidence": "exact",
+      "id": "eat-varallisuus",
+      "title": "Eläkkeensaajan asumistuen varallisuusharkinnan kiristys perutaan",
+      "category": "benefits",
+      "changes": {
+        "benefits": {
+          "pensionerHousingAssets": {
+            "threshold": 18306,
+            "rate": 0.08,
+            "indexed": true
+          }
+        }
+      },
+      "note": "Ennen vuotta 2025 omaisuudesta luettiin tuloksi 8 % siltä osin kuin se ylitti lain 13 205 euroa vuoden 2001 indeksitasossa (1 302). Raja on indeksisidonnainen: pisteluvulla 1 805 se on 18 306 euroa, ja jos indeksijäädytys perutaan, laskuri korottaa sen samalla kertoimella kuin muut rahamäärät. Talletuksista vähennetään edelleen 2 000 euron käyttövarat.",
+      "sources": [
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "s. 3 ja liite, kohdat 2.3.b ja 2.3.c (s. 6)",
+          "excerpt": "Perutaan eläkkeensaajan asumistukeen tehdyt muutokset vuodelta 2025 a. varallisuusharkinnan kiristys b. lisäomavastuun kiristys 43,5 prosenttiin"
+        },
+        {
+          "id": "he-126-2024",
+          "locator": "Rinnakkaistekstit, 12 § (s. 43) ja 7.2 Laki eläkkeensaajan asumistuesta, 12 § (s. 28)",
+          "excerpt": "Vuositulona otetaan lisäksi huomioon kahdeksan prosenttia siitä 13 §:n mukaisesta omaisuudesta, josta on vähennetty velat ja jolla hakijan omaisuus ylittää 13 205 euroa ... Edellä todetut omaisuusrajat on ilmaistu kansaneläkeindeksin vuoden 2001 pisteluvun (1 302) tasossa"
+        }
+      ]
+    },
+    {
+      "confidence": "exact",
+      "id": "eat-lisaomavastuu",
+      "title": "Eläkkeensaajan asumistuen lisäomavastuu 43,5 prosentista 41,3 prosenttiin",
+      "category": "benefits",
+      "changes": {
+        "benefits": {
+          "pensionerHousing": {
+            "extraOwnShareRate": 0.413
+          }
+        }
+      },
+      "note": "Palautetaan ennen vuotta 2025 voimassa ollut lisäomavastuuprosentti.",
+      "sources": [
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "s. 3 ja liite, kohdat 2.3.b ja 2.3.c (s. 6)",
+          "excerpt": "Perutaan eläkkeensaajan asumistukeen tehdyt muutokset vuodelta 2025 a. varallisuusharkinnan kiristys b. lisäomavastuun kiristys 43,5 prosenttiin"
+        },
+        {
+          "id": "he-126-2024",
+          "locator": "Rinnakkaistekstit, 11 § (s. 43)",
+          "excerpt": "Lisäomavastuu on 41,3 prosenttia siitä vuositulon osasta, joka ylittää 7 415 euroa."
+        }
+      ]
+    },
+    {
+      "confidence": "interpreted",
+      "id": "eat-ansiotulovahennys",
+      "title": "Eläkkeensaajan asumistukeen 300 euron ansiotulovähennys",
+      "category": "benefits",
+      "changes": {
+        "benefits": {
+          "pensionerHousingEarnedIncome": {
+            "deduction": 300
+          }
+        }
+      },
+      "note": "Budjetti ei kerro, onko 300 euroa kuukausi- vai vuosimäärä. Vastalauseen mukaan eläkkeensaajan asumistukeen ulotetaan \"yleistä asumistukea vastaava suojaosa\"; yleisen asumistuen ansiotulovähennys oli 300 euroa kuukaudessa ennen vuotta 2024, joten laskuri jättää palkkatuloista 300 €/kk huomiotta.",
+      "sources": [
+        {
+          "id": "vasemmisto-vaihtoehtobudjetti-2027",
+          "locator": "s. 3 ja liite, kohta 2.3.i (s. 7)",
+          "excerpt": "Eläkkeensaajan asumistukeen luodaan 300 euron ansiotulovähennys ... Lisätään eläkkeensaajan asumistukeen 300 euron ansiotulovähennys -12 SISU-malli"
+        },
+        {
+          "id": "vavm-39-2026",
+          "locator": "s. 308, Vastalause 4 /vas, 40. Eläkkeet",
+          "excerpt": "Eläkkeensaajien asumistukeen kohdistuvat leikkaukset tulisi perua ja lisäksi eläkkeensaajien asumistukeen tulisi ulottaa yleistä asumistukea vastaava suojaosa, jotta työn vastaanottamista helpotettaisiin niille eläkeläisille, jotka ovat halukkaita jatkamaan työuraansa."
+        }
+      ]
+    },
+    {
+      "confidence": "exact",
       "id": "tyottomyysturva-suojaosa-500",
       "title": "Työttömyysturvan suojaosa palautetaan ja korotetaan 500 euroon kuukaudessa",
       "category": "benefits",
@@ -945,17 +1046,6 @@
       ]
     },
     {
-      "title": "Eläketulon lisäveron tuloraja 60 000 eurosta 47 000 euroon",
-      "reason": "Eläketuloja ei vielä lasketa.",
-      "sources": [
-        {
-          "id": "vasemmisto-vaihtoehtobudjetti-2027",
-          "locator": "s. 48 (PDF), Liite 3",
-          "excerpt": "Eläketulon lisävero: Tuloraja, € 60 000 / 60 000 / 47 000; Veroprosentti 5,85"
-        }
-      ]
-    },
-    {
       "title": "Ansiosidonnaisen työttömyysturvan porrastus perutaan",
       "amount": "−149 milj. €",
       "reason": "Ansiosidonnainen työttömyysturva ei ole laskurissa.",
@@ -968,14 +1058,14 @@
       ]
     },
     {
-      "title": "Eläkkeensaajan asumistuen, sairauspäivärahan, kuntoutusrahan, omaishoidon tuen ja kotihoidon tuen muutokset",
-      "amount": "yhteensä noin −200 milj. €",
+      "title": "Kansaneläkkeen ja takuueläkkeen alaikäraja sekä sairauspäivärahan, kuntoutusrahan, omaishoidon tuen ja kotihoidon tuen muutokset",
+      "amount": "yhteensä noin −167 milj. €",
       "reason": "Etuudet eivät ole laskurissa.",
       "sources": [
         {
           "id": "vasemmisto-vaihtoehtobudjetti-2027",
-          "locator": "liite, kohdat 2.3.b, 2.3.c, 2.3.i, 2.4, 2.5, 2.8 ja 2.9",
-          "excerpt": "2.3.i. Lisätään eläkkeensaajan asumistukeen 300 euron ansiotulovähennys -12 ... 2.9. Omaishoidontuen hoitopalkkioiden korottaminen 20 prosenttia -66"
+          "locator": "liite, kohdat 2.4, 2.5, 2.8 ja 2.9 (s. 7)",
+          "excerpt": "2.4. Perutaan kansaneläkkeen, takuueläkkeen, sairauspäivärahan ja kuntoutusrahan alaikärajan nosto 18 ikävuoteen -36 ... 2.5. Perutaan sairauspäivärahan laskukaavan muutokset -59 ... 2.8. Perutaan kotihoidon tuen asumisaikavaatimus ... 2.9. Omaishoidontuen hoitopalkkioiden korottaminen 20 prosenttia -66"
         }
       ]
     }

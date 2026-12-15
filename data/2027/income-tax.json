@@ -293,6 +293,47 @@
         "excerpt": "kotitalousvähennyksen enimmäismäärää korotettaisiin 2 100 euroon vuosina 2026 ja 2027. ... Työkorvauksen osalta vähennysprosentti korotettaisiin 40 prosenttiin ... Kotitalousvähennyksen enimmäismäärää korotettaisiin nykyisestä 1 600 eurosta 2 100 euroon. ... Vähennysprosenttia ennakkoperintärekisteriin merkitylle tuloveronalaista toimintaa harjoittavalle maksetusta työkorvauksesta korotettaisiin 35 prosentista 40 prosenttiin."
       },
       "note": "Omavastuu on 150 €/vuosi (vero-kotitalousvahennys-maara). Laskuri käsittelee yritykseltä ostettua tavanomaista kotitalous-, kunnostus-, perusparannus- sekä hoiva- ja hoitotyötä; öljylämmityksestä luopumisen erillistä korotettua vähennystä (60 %, enintään 3 500 €) tai oman työntekijän palkkaamista ei kysytä. Vähennys tehdään verosta TVL 127 c §:n mukaisesti ensisijaisesti valtion tuloverosta (ansio- ja pääomatuloverojen suhteessa) ja ylittäviltä osin kunnallis-, sairaanhoito- ja kirkollisverosta."
+    },
+    "pensionIncomeDeduction": {
+      "value": {
+        "max": 11340,
+        "rate": 0.51,
+        "upperFrom": 22500,
+        "upperRate": 0.196
+      },
+      "unit": "max €/year (at most the pension); rate reduces it for net earned income above max, upperRate instead for net earned income above upperFrom",
+      "source": {
+        "id": "vero-ennakonpidatys-elake-2027",
+        "locator": "4.2.1 Eläketulovähennys",
+        "excerpt": "Eläketulovähennys on enintään 11 340 euroa tai tätä pienempi eläkkeen tai suorituksen määrä. Jos verovelvollisen puhdas ansiotulo ylittää täyden eläketulovähennyksen 11 340 määrän, eläketulovähennystä pienennetään 51 prosentilla ylimenevän osan määrästä. Siltä osin kuin verovelvollisen puhdas ansiotulo ylittää 22 500 euroa, vähennyksen määrä kuitenkin pienenee 19,6 prosentilla ylittävältä osalta."
+      },
+      "note": "Eläketulovähennys tehdään puhtaasta ansiotulosta sekä valtion- että kunnallisverotuksessa ennen perusvähennystä (päätöksen kohdat 4.2 ja 5.2). Vähennys on enintään eläketulon määrä, joten palkkatulo ei kasvata sitä mutta pienentää sitä puhtaan ansiotulon kautta."
+    },
+    "alandPensionIncomeDeduction": {
+      "value": {
+        "max": 11530,
+        "rate": 0.51
+      },
+      "unit": "max €/year (at most the pension); rate reduces it for net earned income above max",
+      "source": {
+        "id": "vero-ennakonpidatys-elake-2027",
+        "locator": "4.3.1 Eläketulovähennys (Ahvenanmaan kunnallisverotus)",
+        "excerpt": "Ahvenanmaan kunnallisverotuksessa eläketulovähennys on enintään 11 530 euroa tai tätä pienempi eläkkeen tai suorituksen määrä. Jos verovelvollisen puhtaan ansiotulon määrä on suurempi kuin 11 530 euroa, pienennetään eläketulovähennystä 51 prosentilla määrästä, jolla puhdas ansiotulo ylittää 11 530 euroa."
+      },
+      "note": "Koskee vain Ahvenanmaan kunnallisverotusta; valtionverotuksessa Ahvenanmaalla käytetään yleistä eläketulovähennystä."
+    },
+    "pensionSurtax": {
+      "value": {
+        "rate": 0.0585,
+        "threshold": 60000
+      },
+      "unit": "rate as a fraction of pension income less the state pension income deduction above threshold (€/year)",
+      "source": {
+        "id": "vero-ennakonpidatys-elake-2027",
+        "locator": "7.1 Valtion ansiotulovero, kunnallisvero, kirkollisvero ja sairausvakuutuksen sairaanhoitomaksu",
+        "excerpt": "Eläketuloa saaville lasketaan valtion ansiotuloveron lisäksi eläketulon lisävero. Eläketulon lisävero lasketaan, jos eläketulo vähennettynä valtionverotuksen eläketulovähennyksellä on suurempi kuin 60 000 euroa. Lisäveron määrä on 5,85 prosenttia sen perusteena olevista tuloista."
+      },
+      "note": "Tuloraja nostettiin 47 000 eurosta 60 000 euroon vuodesta 2026 (HE 98/2025). Lisäveroon sovelletaan valtion ansiotuloveroa koskevia säännöksiä (TVL 124 §); laskurissa verosta tehtävät vähennykset vähennetään valtion tuloverosta, joka on lisäveron piiriin tulevilla eläketuloilla aina niitä suurempi. Sairaanhoitomaksun korotus (0,39 %) lasketaan eläkkeistä samoin kuin muista ansiotuloista kuin palkasta (päätöksen kohta 7.1)."
     }
   }
 }

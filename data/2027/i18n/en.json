@@ -91,6 +91,46 @@
     "toimeentulotukiStudents": {
       "src": "448da68a238c",
       "note": "The calculator assumes that the student has drawn the year's student loan in the aid months, so no undrawn loan is counted as income in the summer, and that summer work has been actively sought. If the aid months run out during studies, Kela may reduce the basic amount unless the student registers as a full-time job seeker (kela-toimeentulotuki-voitko-saada). The calculator does not reduce the basic amount but mentions this in the result."
+    },
+    "pensionIncomeDeduction": {
+      "src": "c60982dcd4d5",
+      "note": "The pension income deduction comes off net earned income in both state and municipal taxation, before the basic deduction (decision sections 4.2 and 5.2). It is at most the amount of pension, so wages do not increase it but reduce it through net earned income."
+    },
+    "alandPensionIncomeDeduction": {
+      "src": "577ef368b16c",
+      "note": "Applies only to municipal taxation in Åland; in state taxation the general pension income deduction is used in Åland as well."
+    },
+    "pensionSurtax": {
+      "src": "a6f549e61043",
+      "note": "The threshold was raised from €47,000 to €60,000 from 2026 (HE 98/2025). The rules on state earned income tax apply to the additional tax (Income Tax Act, section 124); the calculator deducts tax credits from state income tax, which on pension incomes above the threshold is always larger than the credits. The medical care contribution surcharge (0.39%) is charged on pensions as on other earned income than wages (decision section 7.1)."
+    },
+    "pensionerHousing": {
+      "src": "f2cc1973688b",
+      "note": "The amounts in housing allowance for pensioners are frozen for 2024–2027 (HE 75/2023, section 1, item 6), so Kela’s 2026 amounts also apply in 2027: the Act states €491.51, €7,415 and €5.38 at the 2001 index level (1,302), and adjusted to index value 1,805 they are €681.39, €10,280 and €7.46 (Act 571/2007, sections 11, 19 and 53). The additional own share rose from 41.3% to 43.5% in 2025 (HE 126/2024). Income is counted gross, including pensions, wages and interest; the study grant, child benefit and social assistance are not counted (sections 12 and 14). The allowance is tax-free. indexFactors.nationalPension multiplies the amounts on this page, the maximum housing costs and the water, heating and maintenance norms, which the freeze also covers (Act 571/2007, section 54(3))."
+    },
+    "pensionerHousingAssets": {
+      "src": "28726672b1e6",
+      "note": "The asset limit is not tied to an index (HE 126/2024, section 51). A home you live in does not count as assets. The calculator assumes the assets you enter are deposits and investments, from which €2,000 is left out as spending money."
+    },
+    "pensionerHousingEarnedIncome": {
+      "src": "eaab1dc4e3fb",
+      "note": "Housing allowance for pensioners counts wages in full; there is no earned income deduction."
+    },
+    "pensionerHousingCosts": {
+      "src": "5a57dfe85dbc",
+      "note": "The decree was issued for 2023, and under section 54(3) of Act 571/2007 the heating, water and maintenance costs and the maximum housing costs are the same in 2024–2027 as in 2023; Kela applies the same amounts (kela-eat-asumismenot). For a building completed or renovated before 1974 the heating and maintenance amounts are 30% higher, rounded to cents as Kela does: 2.69, 2.86 and 3.06 €/m²/month and €62.19/month. Municipality group II: Hyvinkää, Hämeenlinna, Joensuu, Jyväskylä, Järvenpää, Kerava, Kirkkonummi, Kouvola, Kuopio, Lahti, Lappeenranta, Lohja, Nurmijärvi, Oulu, Pori, Porvoo, Raisio, Riihimäki, Rovaniemi, Seinäjoki, Sipoo, Tampere, Turku, Tuusula, Vaasa and Vihti (section 4). The heating group lists come from section 2; Pertunmaa, since merged, is left out, and names follow the Tax Administration’s list (Koski Tl, Pedersören kunta). Kela’s detached-house example uses €35.22/month for water, but the decree and the table on the same page give €32.40/month per person, which the calculator uses. Interest on loans for an owner-occupied home is accepted in full (Act 571/2007, section 5(3)). The maximum covers all housing costs together."
+    },
+    "pensionerHousingEligibility": {
+      "src": "bd870222b68b",
+      "note": "Pensions that give the right to the allowance are the old-age pension, a full disability pension and rehabilitation subsidy, the guarantee pension and the survivor’s pension; a partial disability pension or a partial early old-age pension alone does not (kela-elakkeensaajan-asumistuki). General housing allowance is not granted to a household whose only member is entitled to housing allowance for pensioners (Act 938/2014, section 8). If children live in the household, it gets general housing allowance, in which the pension counts as income."
+    },
+    "pensionUnemployment": {
+      "src": "ef7ce11901f0",
+      "note": "Someone on a partial disability pension can get unemployment benefit (chapter 2, section 1). The calculator does not reduce the unemployment benefit by a partial pension."
+    },
+    "pensionStudy": {
+      "src": "1448f56c2552",
+      "note": "A partial disability pension does not prevent study aid."
     }
   },
   "spending": {

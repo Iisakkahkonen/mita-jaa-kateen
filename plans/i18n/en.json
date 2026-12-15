@@ -304,9 +304,9 @@
         "note": "The price effect is the government proposal’s estimate for 2027: diesel 1.885 − 1.814 = €0.071/l and petrol 1.899 − 1.828 = €0.071/l. The proposal itself calls the estimate uncertain."
       },
       "indeksijaadytys-peruminen": {
-        "src": "cdeeb9e7fe6f",
+        "src": "0e80e2b8da24",
         "title": "The 2024–2027 index freezes of benefits are cancelled",
-        "note": "Cancelling the freeze means that benefits and amounts are adjusted with the 2027 national pension index of 1983 instead of the pre-freeze index of 1805: multiplier 1983 / 1805 = 1.098615. It applies to the daily amount and child increases of the unemployment benefit (yleistuki), the study grant and guardian’s increase, and the amounts in general housing allowance. Maximum housing costs in housing allowance are tied to the October cost-of-living index, so their multiplier is the ratio of the October 2026 and October 2022 index values, 2412 / 2211 = 1.090909. Child benefit is not tied to an index. The calculator does not include housing allowance for pensioners, the minimum sickness allowance or child home care allowance, which the freeze also affects."
+        "note": "Cancelling the freeze means that benefits and amounts are adjusted with the 2027 national pension index of 1983 instead of the pre-freeze index of 1805: multiplier 1983 / 1805 = 1.098615. It applies to the daily amount and child increases of the unemployment benefit (yleistuki), the study grant and guardian’s increase, and the amounts in general housing allowance. Maximum housing costs in housing allowance are tied to the October cost-of-living index, so their multiplier is the ratio of the October 2026 and October 2022 index values, 2412 / 2211 = 1.090909. Child benefit is not tied to an index. The multiplier 1.098615 also applies to the amounts in housing allowance for pensioners, its maximum housing costs and its heating, water and maintenance norms, which are frozen in the same way (Act 571/2007, section 54(3)); the calculator does not estimate the yearly decree adjustments of maximum housing costs to changes in housing costs. The calculator does not include the minimum sickness allowance or child home care allowance, which the freeze also affects."
       },
       "asumistuki-korvausaste": {
         "src": "353072457d0d",
@@ -382,6 +382,26 @@
         "src": "4835c3a3e9b9",
         "title": "The temporary increase in the tax credit for household expenses is cancelled (35%, at most €1,600)",
         "note": "Cancels the temporary increase for 2026–2027 in HE 113/2026: the rate for work bought from a company goes back from 40% to 35%, and the maximum from €2,100 to €1,600 (the deductible stays at €150)."
+      },
+      "pension-surtax": {
+        "src": "b7dd39a06311",
+        "title": "Income threshold of the additional tax on pension income from €60,000 to €47,000",
+        "note": "The 2025 threshold is restored. The additional tax is 5.85% of the part of pension income that exceeds the threshold after the pension income deduction."
+      },
+      "eat-varallisuus": {
+        "src": "9fbb19466bcd",
+        "title": "The tightened asset test in housing allowance for pensioners is reversed",
+        "note": "Before 2025, 8% of assets were counted as income to the extent they exceeded the Act’s €13,205 at the 2001 index level (1,302). The limit is tied to the index: at index value 1,805 it is €18,306, and if the index freeze is cancelled the calculator raises it with the same multiplier as the other amounts. €2,000 of deposits still count as spending money and are left out."
+      },
+      "eat-lisaomavastuu": {
+        "src": "4edcaf273f6f",
+        "title": "Additional own share in housing allowance for pensioners from 43.5% to 41.3%",
+        "note": "The additional own-share percentage in force before 2025 is restored."
+      },
+      "eat-ansiotulovahennys": {
+        "src": "374d4d493783",
+        "title": "A €300 earned income deduction in housing allowance for pensioners",
+        "note": "The budget does not say whether €300 is a monthly or a yearly amount. According to the dissenting opinion, housing allowance for pensioners should get \"a protected amount corresponding to general housing allowance\"; general housing allowance had a €300 a month earned income deduction before 2024, so the calculator leaves €300/month of wages out of income."
       }
     },
     "notCalculable": [
@@ -418,20 +438,15 @@
         "reason": "Concerns shareholder-entrepreneurs and owners of unlisted companies; the calculator does not separate dividends."
       },
       {
-        "src": "44b5cc524148",
-        "title": "Income threshold of the additional tax on pension income from €60,000 to €47,000",
-        "reason": "Pension income is not calculated yet."
-      },
-      {
         "src": "4b834b3992cb",
         "title": "The duration steps of earnings-related unemployment allowance are cancelled",
         "amount": "−€149 million",
         "reason": "Earnings-related unemployment allowance is not in the calculator."
       },
       {
-        "src": "af0412d270c2",
-        "title": "Changes to housing allowance for pensioners, sickness allowance, rehabilitation allowance, informal care support and child home care allowance",
-        "amount": "about −€200 million in total",
+        "src": "f6f6741add7b",
+        "title": "The minimum age for national pension and guarantee pension, and changes to sickness allowance, rehabilitation allowance, informal care support and child home care allowance",
+        "amount": "about −€167 million in total",
         "reason": "These benefits are not in the calculator."
       }
     ]
@@ -490,9 +505,9 @@
         "note": "Interpretation: the Greens do not give the level. Their estimate of −€55 million is the same as the Left Alliance’s estimate for cancelling the government’s changes to the distribution obligation, so a return to the earlier law is assumed. The price effect is the government proposal’s estimate: €0.071/l."
       },
       "indeksijaadytys-peruminen": {
-        "src": "cc47a13b2d3f",
+        "src": "080d3ebc744f",
         "title": "The index freezes of benefits are cancelled",
-        "note": "Cancelling the freeze means that benefits and amounts are adjusted with the 2027 national pension index of 1983 instead of the pre-freeze index of 1805: multiplier 1983 / 1805 = 1.098615. It applies to the daily amount and child increases of the unemployment benefit (yleistuki), the study grant and guardian’s increase, and the amounts in general housing allowance. Maximum housing costs in housing allowance are tied to the October cost-of-living index, so their multiplier is the ratio of the October 2026 and October 2022 index values, 2412 / 2211 = 1.090909. Child benefit is not tied to an index. The calculator does not include housing allowance for pensioners, the minimum sickness allowance or child home care allowance, which the freeze also affects. The Greens’ budget sets aside €151 million for cancelling the freezes and \"other cuts to social security\", less than the Left Alliance’s estimate for cancelling the freeze alone (€361 million). The dissenting opinion, however, says directly that the freezes are cancelled, so the calculator applies the full cancellation."
+        "note": "Cancelling the freeze means that benefits and amounts are adjusted with the 2027 national pension index of 1983 instead of the pre-freeze index of 1805: multiplier 1983 / 1805 = 1.098615. It applies to the daily amount and child increases of the unemployment benefit (yleistuki), the study grant and guardian’s increase, and the amounts in general housing allowance. Maximum housing costs in housing allowance are tied to the October cost-of-living index, so their multiplier is the ratio of the October 2026 and October 2022 index values, 2412 / 2211 = 1.090909. Child benefit is not tied to an index. The multiplier 1.098615 also applies to the amounts in housing allowance for pensioners, its maximum housing costs and its heating, water and maintenance norms, which are frozen in the same way (Act 571/2007, section 54(3)); the calculator does not estimate the yearly decree adjustments of maximum housing costs to changes in housing costs. The calculator does not include the minimum sickness allowance or child home care allowance, which the freeze also affects. The Greens’ budget sets aside €151 million for cancelling the freezes and \"other cuts to social security\", less than the Left Alliance’s estimate for cancelling the freeze alone (€361 million). The dissenting opinion, however, says directly that the freezes are cancelled, so the calculator applies the full cancellation."
       },
       "asumistuki-leikkausten-peruminen": {
         "src": "0415e45f6bd7",
@@ -528,6 +543,21 @@
         "src": "89ff8e1a256f",
         "title": "The temporary increase in the tax credit for household expenses is cancelled (35%, at most €1,600)",
         "note": "Cancels the temporary increase for 2026–2027 in HE 113/2026 (+€77 million): the rate for work bought from a company goes back from 40% to 35%, and the maximum from €2,100 to €1,600 (the deductible stays at €150)."
+      },
+      "pension-surtax": {
+        "src": "f844264516e9",
+        "title": "Income threshold of the additional tax on pension income from €60,000 to €47,000",
+        "note": "The alternative budget does not mention the additional tax on pension income; the change comes from the Greens’ bill in their dissenting opinion (VaVM 28/2026, dissent 2, section 124 of the Income Tax Act)."
+      },
+      "eat-varallisuus": {
+        "src": "225c6139076b",
+        "title": "The tightened asset test in housing allowance for pensioners is reversed",
+        "note": "A proposed parliamentary statement in the dissenting opinion; the alternative budget has no line of its own for the change. Before 2025, 8% of assets were counted as income to the extent they exceeded the Act’s €13,205 at the 2001 index level (1,302). The limit is tied to the index: at index value 1,805 it is €18,306, and if the index freeze is cancelled the calculator raises it with the same multiplier as the other amounts. €2,000 of deposits still count as spending money and are left out."
+      },
+      "eat-lisaomavastuu": {
+        "src": "cd4d6a71382f",
+        "title": "Additional own share in housing allowance for pensioners from 43.5% to 41.3%",
+        "note": "A proposed parliamentary statement in the dissenting opinion; the alternative budget has no line of its own for the change. The calculator restores the additional own-share percentage in force before 2025."
       }
     },
     "notCalculable": [
@@ -618,11 +648,6 @@
       }
     ],
     "outOfScope": [
-      {
-        "src": "ccf9a551a9c4",
-        "title": "Income threshold of the additional tax on pension income to €47,000",
-        "reason": "Pension income is not calculated yet."
-      },
       {
         "src": "8fd1bf124f7a",
         "title": "Reform of dividend taxation of unlisted companies",

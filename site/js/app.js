@@ -205,6 +205,8 @@ function readForm() {
   const rawMuni = (data.get('municipality') || '').trim();
   const input = {
     wage: num('wage') ?? 0,
+    pension: (num('pension') ?? 0) * 12,
+    partialPension: data.get('partialPension') === 'on',
     municipality: muniLookup(rawMuni) ?? rawMuni,
     church: data.get('church') || 'none',
     drives: data.get('drives') === 'yes',
@@ -238,6 +240,8 @@ function readForm() {
       waterSeparate: data.get('waterSeparate') === 'on',
       heatingSeparate: data.get('heatingSeparate') === 'on',
       heatingRegion: data.get('heatingRegion') || 'base',
+      area: num('area') ?? 0,
+      builtBefore1974: data.get('builtBefore1974') === 'on',
     },
     assets: num('assets') ?? 0,
     fuelType: data.get('fuelType') || 'petrol',
@@ -260,6 +264,8 @@ const freeMonths = (study) => FREE_MONTHS[study] ?? 12;
 /** The first problem with the input, as { field, key, params }, or null. */
 function validate(input) {
   if (!(input.wage >= 0) || form.wage.value === '') return { field: 'wage', key: 'err.wage' };
+  if (!(input.pension >= 0)) return { field: 'pension', key: 'err.pension' };
+  if (!(input.housing.area >= 0)) return { field: 'area', key: 'err.area' };
   if (!input.municipality) return { field: 'municipality', key: 'err.municipality' };
   if (!muniLookup(input.municipality)) return { field: 'municipality', key: 'err.municipalityList' };
   if (input.birthYear && (input.birthYear < 1900 || input.birthYear > BASELINE_YEAR)) return { field: 'birthYear', key: 'err.birthYear' };
@@ -320,6 +326,12 @@ function updateVisibility() {
   form.querySelector('[data-show-work-condition]').hidden = !((noDegreeShown && form.noDegree.checked) || parentsUnemployed);
   form.querySelector('[data-show-parents-children]').hidden = !(parentsUnemployed && !form.workCondition.checked);
   form.querySelector('[data-show-heating]').hidden = !form.heatingSeparate.checked;
+  // Pensioners' housing allowance counts heating by floor area, for a full pension without children.
+  const pension = Number(form.pension.value) > 0;
+  form.querySelector('[data-show-pension]').hidden = !pension;
+  const pensioner = pension && !form.partialPension.checked && !(Number(form.children.value) > 0);
+  const heats = form.heatingSeparate.checked || type === 'ownerHouse';
+  form.querySelector('[data-show-pensioner-heating]').hidden = !(pensioner && heats && !['none', 'parents'].includes(type));
   const wage = Number(form.wage.value) || 0;
   form.wageWhileUnemployed.placeholder = String(months === 12 ? wage : 0);
 }
@@ -568,6 +580,13 @@ function benefitExplanation(key, r) {
     steps.push(t('at.ownShare', { amount: money(a.ownShare) }));
     steps.push(t('at.total', { monthly: money(a.monthly), months: a.months, amount: money(a.amount) }));
     if (a.months < 12) { steps.push(t('at.studentMonths', { months: 12 - a.months })); extra.push('studentHousing'); }
+  } else if (key === 'pensionerHousing') {
+    const e = d.pensionerHousing;
+    steps.push(t('eat.costs', { costs: money(e.costs), heating: e.heating ? money(e.heating) : null, area: e.area, water: e.water ? money(e.water) : null, max: money(e.maxCost), accepted: money(e.accepted) }));
+    steps.push(t('eat.income', { income: eurPlain(e.income), assets: e.assetIncome > 0, wage: r.person.wage > 0 }));
+    steps.push(t('eat.ownShare', { base: money(e.baseOwnShare), extra: money(e.extraOwnShare), limit: eurPlain(e.limit) }));
+    steps.push(t('eat.total', { monthly: money(e.monthly), amount: money(e.amount) }));
+    extra.push('pensionerHousingCosts', 'pensionerHousingAssets', 'pensionerHousingEligibility');
   } else if (key === 'lapsilisa') {
     steps.push(t('ll.total', { monthly: money(d.lapsilisa.monthly) }));
   } else if (key === 'toimeentulotuki') {
@@ -615,6 +634,12 @@ function benefitsBox(r) {
   const yt = ben.detail.yleistuki;
   if (yt.blockedMonths) box.append(el('p', { class: 'muted small' }, t('yleistukiZero.student', { months: yt.blockedMonths })));
   if (yt.belowMinimum) box.append(el('p', { class: 'muted small' }, t('yleistukiZero.minimum')));
+  if (yt.note === 'pension') box.append(el('p', { class: 'muted small' }, t('yleistukiZero.pension')));
+  if (ben.detail.opintotuki?.pensionBlocked) box.append(el('p', { class: 'muted small' }, t('opintotukiZero.pension')));
+  const eat = ben.detail.pensionerHousing;
+  const housed = !['none', 'parents'].includes(r.situation.housing.type);
+  if (housed && eat?.reason === 'income') box.append(el('p', { class: 'muted small' }, t('pensionerHousingZero.income')));
+  if (housed && eat?.reason === 'children') box.append(el('p', { class: 'muted small' }, t('pensionerHousingZero.children')));
   const reason = ben.detail.asumistuki.reason;
   if (ASUMISTUKI_ZERO.includes(reason) && !['none', 'parents'].includes(r.situation.housing.type)) box.append(el('p', { class: 'muted small' }, t(`asumistukiZero.${reason}`)));
   if (ben.detail.toimeentulotuki?.reason === 'aland') box.append(el('p', { class: 'muted small' }, t('base.aland')));
@@ -640,6 +665,10 @@ function baselineSection(r) {
       for (const key of line.params) box.append(paramInfo(key, r, ctx));
       return box;
     }, detailRow)),
+    tax.detail.pensionIncomeDeduction ? el('p', { class: 'muted small' }, t('base.pensionDeduction', {
+      amount: money(tax.detail.pensionIncomeDeduction),
+      municipal: tax.detail.municipalPensionIncomeDeduction !== tax.detail.pensionIncomeDeduction ? money(tax.detail.municipalPensionIncomeDeduction) : null,
+    })) : null,
     tax.detail.householdDeduction ? el('p', { class: 'muted small' }, t('base.householdDeduction', { amount: money(tax.detail.householdDeduction) })) : null,
     el('p', { class: 'muted small' }, t('base.rates', {
       rate: pct(r.municipality.municipalRate), name: muniDisplay(r.municipality.name), church: r.person.churchRate ? pct(r.person.churchRate) : null,

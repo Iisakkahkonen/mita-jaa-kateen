@@ -8,6 +8,15 @@
     "sha256": "e5e5afa18e578cda275b85f3fa90434209ebfdecdf7f67a6ed88c5b733fbb48d",
     "content_type": "text/html; charset=utf-8"
   },
+  "finlex-eat-laki-571-2007": {
+    "url": "https://www.finlex.fi/fi/lainsaadanto/2007/571",
+    "final_url": "https://www.finlex.fi/fi/lainsaadanto/2007/571",
+    "file": "files/finlex-eat-laki-571-2007.html",
+    "fetched_at": "2026-12-15T12:13:46.760Z",
+    "bytes": 1203928,
+    "sha256": "89339deb60e80248035c954dbcfd7ca1d26444bb97ac78c9569cc2afd5c73341",
+    "content_type": "text/html; charset=utf-8"
+  },
   "finlex-opintotukilaki-65-1994": {
     "url": "https://www.finlex.fi/fi/lainsaadanto/1994/65",
     "final_url": "https://www.finlex.fi/fi/lainsaadanto/1994/65",
@@ -15,6 +24,15 @@
     "fetched_at": "2026-12-14T11:23:53.868Z",
     "bytes": 2364755,
     "sha256": "856504e7854066bcc3c1e3bc541343b3a50ace470ba1941883948fed4da377c0",
+    "content_type": "text/html; charset=utf-8"
+  },
+  "finlex-tuloverolaki-1535-1992": {
+    "url": "https://www.finlex.fi/fi/lainsaadanto/1992/1535",
+    "final_url": "https://www.finlex.fi/fi/lainsaadanto/1992/1535",
+    "file": "files/finlex-tuloverolaki-1535-1992.html",
+    "fetched_at": "2026-12-15T12:13:46.731Z",
+    "bytes": 6704830,
+    "sha256": "c97798d3deba96439f02e8c66e52c03074a88aef3b3fc32e8a3bf9216b20fbb3",
     "content_type": "text/html; charset=utf-8"
   },
   "finlex-tyottomyysturvalaki-1290-2002": {
@@ -177,6 +195,24 @@
     "fetched_at": "2026-12-14T00:25:34.128Z",
     "bytes": 1183258,
     "sha256": "fceb787e3812554ccb6accb3eaddd0a0c58dd17133a8cbda636585d457b6158c",
+    "content_type": "text/html; charset=utf-8"
+  },
+  "kela-eat-asumismenot": {
+    "url": "https://www.kela.fi/elakkeensaajan-asumistuki-mihin-asumismenoihin-tukea",
+    "final_url": "https://www.kela.fi/elakkeensaajan-asumistuki-mihin-asumismenoihin-tukea",
+    "file": "files/kela-eat-asumismenot.html",
+    "fetched_at": "2026-12-15T12:13:47.170Z",
+    "bytes": 976967,
+    "sha256": "54f01530f0a06641cc5adbf3e3ba669e71200da8f73ac58ab28cf166add5207d",
+    "content_type": "text/html; charset=utf-8"
+  },
+  "kela-elakkeensaajan-asumistuki": {
+    "url": "https://www.kela.fi/elakkeensaajan-asumistuki",
+    "final_url": "https://www.kela.fi/elakkeensaajan-asumistuki",
+    "file": "files/kela-elakkeensaajan-asumistuki.html",
+    "fetched_at": "2026-12-15T12:13:47.021Z",
+    "bytes": 1158449,
+    "sha256": "2f7415e70db34f2b114c1a9ac66c2f550dc301066134f5cd6fca407c1da4c349",
     "content_type": "text/html; charset=utf-8"
   },
   "kela-euromaarat-2027": {
@@ -706,6 +742,24 @@
     "sha256": "29efee1d2196d6fe9e6cad97137ba92be73efba94d84a27e5f302fa5f377aec2",
     "content_type": "text/html; charset=utf-8"
   },
+  "vero-ennakonpidatys-elake-2026": {
+    "url": "https://www.vero.fi/syventavat-vero-ohjeet/paatokset/47176/verohallinnon-paatos-ennakonpidatysprosenttien-laskentaperusteista-elaketta-ja-elakkeensaajan-palkkatuloa-varten-seka-ennakonkannossa-maarattavan-ennakkoveron-laskentaperusteista-vuodelle-2026/",
+    "final_url": "https://www.vero.fi/syventavat-vero-ohjeet/paatokset/47176/verohallinnon-paatos-ennakonpidatysprosenttien-laskentaperusteista-elaketta-ja-elakkeensaajan-palkkatuloa-varten-seka-ennakonkannossa-maarattavan-ennakkoveron-laskentaperusteista-vuodelle-2026/",
+    "file": "files/vero-ennakonpidatys-elake-2026.html",
+    "fetched_at": "2026-12-15T12:30:40.824Z",
+    "bytes": 138194,
+    "sha256": "41d9ab66209931c9836821a2d3eb45dc3a18fe22353e97007afbcd26a6a7d33f",
+    "content_type": "text/html; charset=utf-8"
+  },
+  "vero-ennakonpidatys-elake-2027": {
+    "url": "https://www.vero.fi/syventavat-vero-ohjeet/paatokset/47176/verohallinnon-paatos-ennakonpidatysprosenttien-laskentaperusteista-elaketta-ja-elakkeensaajan-palkkatuloa-varten-seka-ennakonkannossa-maarattavan-ennakkoveron-laskentaperusteista-vuodelle-2027/",
+    "final_url": "https://www.vero.fi/syventavat-vero-ohjeet/paatokset/47176/verohallinnon-paatos-ennakonpidatysprosenttien-laskentaperusteista-elaketta-ja-elakkeensaajan-palkkatuloa-varten-seka-ennakonkannossa-maarattavan-ennakkoveron-laskentaperusteista-vuodelle-2027/",
+    "file": "files/vero-ennakonpidatys-elake-2027.html",
+    "fetched_at": "2026-12-15T12:13:46.634Z",
+    "bytes": 137221,
+    "sha256": "c9d204c83f2bd674ca42649af259ee2c476349615576588154eee063eb5cde50",
+    "content_type": "text/html; charset=utf-8"
+  },
   "vero-kotitalousvahennys-maara": {
     "url": "https://www.vero.fi/henkiloasiakkaat/vahennykset/kotitalousvahennys/kotitalousvahennyksen-maara/",
     "final_url": "https://www.vero.fi/henkiloasiakkaat/vahennykset/kotitalousvahennys/kotitalousvahennyksen-maara/",
@@ -777,5 +831,14 @@
     "bytes": 2038235,
     "sha256": "0845d83b9bf2d2e3d4eafcb989c896f7087cc723b1c3da5f442c53da7a366f3e",
     "content_type": "text/html; charset=utf-8"
+  },
+  "vna-977-2022": {
+    "url": "https://data.finlex.fi/api/media/statute/15281/mainPdf/main.pdf",
+    "final_url": "https://data.finlex.fi/api/media/statute/15281/mainPdf/main.pdf",
+    "file": "files/vna-977-2022.pdf",
+    "fetched_at": "2026-12-15T12:22:00.618Z",
+    "bytes": 85870,
+    "sha256": "af389bc159b7296dbac847134b54d3162008f58b8c149519b56a35c9992fbece",
+    "content_type": "application/pdf"
   }
 }

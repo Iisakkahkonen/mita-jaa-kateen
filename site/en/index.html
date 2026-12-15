@@ -59,6 +59,16 @@
       </div>
 
       <div class="field">
+        <label for="pension" data-i18n="pension.label">Pensions, € a month</label>
+        <input id="pension" name="pension" type="number" inputmode="numeric" min="0" step="10" placeholder="0" aria-describedby="pension-hint">
+        <p class="hint" id="pension-hint" data-i18n="pension.hint">All your pensions together before tax: earnings-related pension, national pension and guarantee pension. If you only get a pension, enter 0 as gross income from work.</p>
+      </div>
+      <div class="field" data-show-pension hidden>
+        <label class="check"><input id="partialPension" name="partialPension" type="checkbox" aria-describedby="partialPension-hint"> <span data-i18n="partialPension.label">My pension is only a partial disability pension or a partial early old-age pension</span></label>
+        <p class="hint" id="partialPension-hint" data-i18n="partialPension.hint">Otherwise the calculator assumes an old-age pension, a full disability pension or another pension that gives the right to housing allowance for pensioners and rules out the unemployment benefit and study aid.</p>
+      </div>
+
+      <div class="field">
         <label for="municipality" data-i18n="municipality.label">Home municipality</label>
         <div class="combobox">
           <input id="municipality" name="municipality" type="text" autocomplete="off" spellcheck="false"
@@ -247,6 +257,12 @@
             <option value="east" data-i18n="heatingRegion.east">South Savo, North Savo or North Karelia</option>
             <option value="north" data-i18n="heatingRegion.north">North Ostrobothnia, Kainuu or Lapland</option>
           </select>
+        </div>
+        <div class="field" data-show-pensioner-heating hidden>
+          <label for="area" data-i18n="area.label">Floor area of your home, m²</label>
+          <input id="area" name="area" type="number" inputmode="numeric" min="1" step="1" placeholder="70" aria-describedby="area-hint">
+          <p class="hint" id="area-hint" data-i18n="area.hint">Housing allowance for pensioners counts heating costs by floor area, for up to 70 square metres.</p>
+          <label class="check"><input id="builtBefore1974" name="builtBefore1974" type="checkbox"> <span data-i18n="builtBefore1974.label">The building was completed or fully renovated before 1974</span></label>
         </div>
         <div class="field">
           <label for="assets" data-i18n="assets.label">Savings and investments, € in total</label>

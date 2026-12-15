@@ -101,7 +101,7 @@ export function paramInfo(key, result, ctx) {
   return box;
 }
 
-const PERCENT_FIELDS = new Set(['rate', 'careRate', 'upperRate', 'general', 'reduced', 'surchargeRate', 'phaseOutRate', 'adjustmentRate', 'interestShare', 'shareMaintenanceCapShare', 'financingCapShare', 'floorShare', 'minimumPaymentShareOfDaily', 'stepCut']);
+const PERCENT_FIELDS = new Set(['rate', 'careRate', 'upperRate', 'general', 'reduced', 'surchargeRate', 'phaseOutRate', 'adjustmentRate', 'interestShare', 'shareMaintenanceCapShare', 'financingCapShare', 'extraOwnShareRate', 'floorShare', 'minimumPaymentShareOfDaily', 'stepCut']);
 const PERCENT_PARAMS = new Set(['employeePensionRate', 'employeeUnemploymentRate', 'vatGroupRates', 'priceChanges', 'alandStateRateReduction']);
 
 function formatScalar(v, asPercent) {
